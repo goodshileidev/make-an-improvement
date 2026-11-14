@@ -1,0 +1,1269 @@
+{
+ "cert": "SCS-C03",
+ "title": "AWS SCS-C03 知识体系与备考知识库",
+ "subtitle": "五层结构：考试领域 → 知识模块 → AWS 服务/技术 → 子功能/组件 → 原理与考试场景（SCS-C03 新版大纲）",
+ "weight_note": "SCS-C02 已于 2025-12-01 退役，SCS-C03 自 2025-12-02 起生效；本表按 SCS-C03 六领域大纲（16/14/18/20/18/14）编写。",
+ "concept_header": "AWS 服务/技术",
+ "exam_header": "SCS-C03 考试判断点",
+ "domains": [
+  {
+   "name": "Domain 1：检测",
+   "weight": "16%",
+   "goal": "建立以日志、威胁检测、配置合规与敏感数据发现为核心的检测体系",
+   "content": "CloudTrail 组织跟踪与 Lake、GuardDuty 保护计划、Security Hub 合规标准、Config 规则与合规包、Macie 敏感数据发现、Inspector 漏洞扫描、Detective 与 Security Lake、日志源覆盖、告警调优"
+  },
+  {
+   "name": "Domain 2：事件响应",
+   "weight": "14%",
+   "goal": "按准备、检测、遏制、根除、恢复、复盘闭环处置云上安全事件",
+   "content": "响应生命周期、云上取证、自动化响应编排、IAM 凭证泄露、S3 公开访问、EC2 隔离、GuardDuty 与 Security Hub 联动、日志保全与证据链、事后复盘"
+  },
+  {
+   "name": "Domain 3：基础设施安全",
+   "weight": "18%",
+   "goal": "从网络分层、边界、私有连接、主机与容器到边缘构建纵深防御",
+   "content": "安全组与 NACL、子网分层与 VPC 端点、WAF 与 Shield、Network Firewall 与 DNS Firewall、PrivateLink 与 VPC Lattice、混合网络、EC2 加固、EKS 容器安全、CloudFront 与网络访问分析"
+  },
+  {
+   "name": "Domain 4：身份与访问管理",
+   "weight": "20%",
+   "goal": "掌握 IAM 多层策略评估、跨账户信任、联邦身份、提权防护与权限分析",
+   "content": "策略类型与评估逻辑、AssumeRole 与信任策略、Identity Center 与联邦、角色链与提权防护、凭证管理、ABAC、KMS 密钥策略、根用户与特权访问、Access Analyzer"
+  },
+  {
+   "name": "Domain 5：数据保护",
+   "weight": "18%",
+   "goal": "覆盖密钥、存储、传输、备份与数据驻留的数据全生命周期保护",
+   "content": "KMS 密钥类型与多区域密钥、密钥轮换与销毁、S3 加密与对象锁、EBS/EFS/RDS 加密、Secrets Manager 与 Parameter Store、TLS 与 ACM、数据分类分级、DLP、备份复制与数据驻留"
+  },
+  {
+   "name": "Domain 6：安全基础与治理",
+   "weight": "14%",
+   "goal": "建立治理、合规、基线、人员与生成式 AI 安全的组织级安全能力",
+   "content": "责任共担、Control Tower 与 Landing Zone、Organizations SCP/RCP、合规框架与 Audit Manager、安全基线与度量、意识培训、第三方与供应链、IR 演练、生成式 AI 安全"
+  }
+ ],
+ "nav_notes": [
+  "本表按五层组织：考试领域 → 知识模块 → AWS 服务/技术 → 子功能/组件 → 原理与考试场景。先读领域表确定范围，再从左到右逐层深入，不要跳读。",
+  "每行先读功能说明与考试判断点，建立这个考点是什么、会怎么考的最小认知；再读 L5 原理与关键术语补细节，最后用易混淆概念做区分。",
+  "领域表已开启筛选：可按知识模块筛出同类考点，按学习优先级筛出高优先内容；学习状态与个人笔记由使用者自行更新，便于二轮复习。",
+  "SCS-C03 考试为 65 题、其中 50 题计分、170 分钟、1000 分制 750 分通过；六个领域中身份与访问管理权重最高，为 20%。",
+  "AWS 服务能力与合规要求会持续演进，具体功能、区域可用性与条款以 AWS 官方考试指南和文档为准。"
+ ],
+ "knowledge_sheets": [
+  {
+   "sheet": "01_检测",
+   "domain": "Domain 1：检测",
+   "rows": [
+    {
+     "module": "日志审计",
+     "concept": "CloudTrail 组织跟踪",
+     "en": "AWS CloudTrail Organization Trail",
+     "l4": "组织跟踪、管理事件与数据事件、日志文件完整性校验、S3 与 CloudWatch Logs 投递",
+     "desc": "CloudTrail 记录 AWS 账户中的 API 调用与管理事件，是审计与取证的基础日志。组织跟踪在 Organizations 管理账户创建，自动覆盖全部成员账户，把事件统一投递到受保护的 S3 桶，避免成员账户各自配置或私自关闭日志。",
+     "l5": "跟踪分管理事件、数据事件与 Insights 事件；管理事件默认记录，S3 对象级与 Lambda 调用等数据事件需显式开启且额外计费。组织跟踪要求启用可信访问，成员账户不能修改或删除。日志文件完整性校验用 SHA-256 摘要文件验证事件未被篡改，投递桶应开启版本控制、Object Lock 与限制性桶策略。",
+     "terms": "OrganizationTrail、Management Events、Data Events、Log File Integrity Validation、SHA-256 Digest、IsMultiRegionTrail、CloudWatch Logs",
+     "scenario": "多账户企业需要统一留存所有账户的 API 审计日志，并满足取证与合规保留要求。",
+     "exam_tip": "题干出现多账户统一审计、成员账户不可关闭日志→组织跟踪；出现对象级上传下载审计→数据事件；出现防篡改与取证→日志完整性校验加 Object Lock。",
+     "confusion": "组织跟踪解决覆盖面与集中投递，日志完整性校验解决防篡改，两者要同时配置。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "日志审计",
+     "concept": "CloudTrail Lake 与事件数据存储",
+     "en": "AWS CloudTrail Lake",
+     "l4": "事件数据存储、SQL 查询、OCSF 格式、保留期、保存查询",
+     "desc": "CloudTrail Lake 把 CloudTrail 事件集中存入可查询的事件数据存储，用 SQL 直接检索历史活动，不需要自己搭 Athena 或维护表结构。适合跨账户、跨区域的长期审计与事件调查，查询结果可保存复用，便于反复取证。",
+     "l5": "事件数据存储可选 CloudTrail 事件、Insights 事件或配置来源，保留期可在数年至十年间调整；事件以 OCSF 或原生格式存储，支持 SQL 查询与保存查询。与用 Athena 查 S3 日志相比，Lake 免去分区与建表，但数据进入 Lake 后不再走 S3 投递链路，二者可以并存。",
+     "terms": "Event Data Store、CloudTrail Lake、SQL Query、OCSF、Retention Period、Saved Query、CloudTrail Insights",
+     "scenario": "安全团队需要在不建数据管道的情况下，快速查询过去两年的跨账户 API 调用。",
+     "exam_tip": "题干要求用 SQL 直接查历史 CloudTrail、免维护 Athena 表→CloudTrail Lake；出现长期保留与跨账户集中查询→事件数据存储；需要原始日志文件与完整性校验→仍选 S3 投递。",
+     "confusion": "Lake 面向查询分析，S3 投递面向原始日志留存与第三方工具消费，二者不是替代关系。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "威胁检测",
+     "concept": "GuardDuty 威胁检测与保护计划",
+     "en": "Amazon GuardDuty",
+     "l4": "基础数据源、S3 保护、EKS 保护、RDS 登录活动、Lambda 保护、恶意软件扫描",
+     "desc": "GuardDuty 是托管的威胁检测服务，持续分析 CloudTrail 管理事件、VPC 流日志和 DNS 查询日志，用威胁情报、机器学习和异常行为模型识别恶意活动，不需要部署代理，也不影响业务性能。",
+     "l5": "基础数据源始终启用；保护计划按需开启：S3 保护分析对象级访问，EKS 保护分析审计日志与运行时行为，RDS 保护分析登录活动，Lambda 保护分析函数调用，恶意软件保护对 EC2 与 EBS 做无代理扫描。发现按高、中、低严重级别分级，可经 EventBridge 触发自动响应。",
+     "terms": "Foundational Data Sources、S3 Protection、EKS Protection、RDS Login Activity、Lambda Protection、Malware Protection、Finding Severity",
+     "scenario": "账户出现异常 API 调用或实例对外发起挖矿连接，需要在不装 Agent 的前提下快速发现。",
+     "exam_tip": "题干出现无需代理、持续威胁检测、威胁情报→GuardDuty；出现 S3 对象异常访问或 EKS 审计日志→对应保护计划；出现漏洞 CVE→Inspector，敏感数据→Macie；出现挖矿域名解析异常也归它。",
+     "confusion": "GuardDuty 判恶意行为，Inspector 找漏洞，Macie 找敏感数据，三者的发现类型不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "聚合治理",
+     "concept": "Security Hub 与合规标准",
+     "en": "AWS Security Hub",
+     "l4": "ASFF 发现格式、安全标准、控制项、安全评分、自动化规则、跨账户聚合",
+     "desc": "Security Hub 聚合 GuardDuty、Inspector、Macie、Config 等来源的安全发现，按统一格式归一化，并持续运行合规标准检查，给出安全评分，让团队在一个面板看到跨账户风险与合规偏差，面板可按账户与区域下钻。",
+     "l5": "发现以 ASFF 格式写入，支持跨区域与跨账户聚合。标准包括 AWS Foundational Security Best Practices、CIS AWS Foundations Benchmark、PCI DSS、NIST SP 800-53 等，每个控制项由 Config 规则或内置检查评估。可用自动化规则改严重级别、打标签、抑制，或用自定义动作把发现送到 EventBridge；标准控制项会标注严重级别与修复建议，便于排优先级。",
+     "terms": "ASFF、Security Standards、Control、Security Score、Automation Rules、Custom Actions、Finding Aggregation",
+     "scenario": "多账户组织需要统一查看高危发现，并向管理层汇报合规达标情况。",
+     "exam_tip": "题干出现统一聚合多服务发现、合规评分、ASFF→Security Hub；出现按标准逐条检查配置→Security Hub 标准或 Config 合规包；需要自动改状态与抑制→自动化规则；评分不能替代逐项核查。",
+     "confusion": "Security Hub 负责聚合与评分，Config 负责资源级配置合规与修复，标准底层的规则多由 Config 提供。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "配置合规",
+     "concept": "Config 规则与合规包",
+     "en": "AWS Config Rules and Conformance Packs",
+     "l4": "配置项、托管规则、自定义 Lambda 规则、合规包、聚合器、自动修复",
+     "desc": "AWS Config 持续记录资源配置变更，并按规则评估资源是否合规。规则可以是 AWS 托管规则、自定义 Lambda 规则或 Guard 策略，合规包把一组规则打包，用于整套基线或法规要求的批量部署。",
+     "l5": "配置项变化触发变更型规则，也可设定周期型规则。评估结果分合规、不合规、无适用资源。合规包可跨账户跨区域部署同一套规则，配合聚合器汇总多账户数据。修复动作可绑定 SSM Automation 文档自动执行，但默认不自动修复，需要显式配置。",
+     "terms": "Configuration Item、Managed Rule、Custom Lambda Rule、Conformance Pack、Aggregator、Remediation Action、SSM Automation",
+     "scenario": "要求所有 S3 桶开启加密与版本控制，并对不合规资源自动打标或修复。",
+     "exam_tip": "题干出现持续记录资源配置、资源变更历史→Config；出现一组规则批量部署到多账户→合规包；出现自动修复→Config 修复动作加 SSM Automation；出现修复失败→查看 SSM Automation 执行记录。",
+     "confusion": "Config 记录并评估配置，CloudTrail 记录谁调用了 API，二者互补但不能互替。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "敏感数据",
+     "concept": "Macie 敏感数据发现",
+     "en": "Amazon Macie",
+     "l4": "托管数据标识符、自定义标识符、发现任务、自动发现、敏感度评分",
+     "desc": "Macie 用机器学习和模式匹配自动发现 S3 中的敏感数据，如个人信息、信用卡号、凭证和密钥，并按严重级别生成发现，帮助定位不应公开或不应长期保留的数据。",
+     "l5": "使用托管数据标识符识别常见敏感类型，也可用正则定义自定义数据标识符。支持按桶的自动发现与一次性发现任务，扫描范围可限定对象前缀、大小和文件类型。发现包含敏感类型、桶与对象路径、公开访问状态，可经 EventBridge 触发隔离或收紧权限。",
+     "terms": "Managed Data Identifier、Custom Data Identifier、Discovery Job、Automated Discovery、Finding Severity、S3 Bucket",
+     "scenario": "数据治理团队需要知道哪些桶存有客户个人信息，并优先处理可公开访问的敏感对象。",
+     "exam_tip": "题干出现 PII、信用卡号、凭证泄露、扫描 S3 对象内容→Macie；出现 CVE 漏洞→Inspector；出现恶意行为→GuardDuty。Macie 仅覆盖 S3，不扫描 EBS 与 RDS，发现后可经 EventBridge 触发收紧权限；发现可导出到 SIEM 做追踪。",
+     "confusion": "Macie 看数据内容是否敏感，不判断访问是否恶意；公开访问配置问题更多看 Access Analyzer 与 Config。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "漏洞管理",
+     "concept": "Inspector 漏洞扫描",
+     "en": "Amazon Inspector",
+     "l4": "EC2 扫描、ECR 镜像扫描、Lambda 代码扫描、CVE、CVSS、网络可达性",
+     "desc": "Amazon Inspector 是托管的漏洞管理服务，自动发现 EC2 实例、ECR 容器镜像和 Lambda 函数中的软件漏洞与意外暴露，按风险评分排序，减少手工扫描与资产清点的负担，扫描按需自动进行，无需手工排期。",
+     "l5": "EC2 扫描依赖 SSM Agent 上报的软件清单，检查操作系统与软件包 CVE、网络可达性；ECR 在推送镜像时扫描，支持增强扫描；Lambda 扫描函数代码与依赖。发现包含 CVSS 分数、可利用性、修复建议，可汇总到 Security Hub 并触发 EventBridge 响应；发现可按账户聚合，便于跨环境排序。",
+     "terms": "CVE、CVSS、Network Reachability、ECR Enhanced Scanning、Lambda Code Scanning、Inspector Risk Score",
+     "scenario": "需要持续掌握生产账户中哪些实例和镜像存在可被利用的高危漏洞。",
+     "exam_tip": "题干出现 CVE、软件包漏洞、容器镜像扫描、Lambda 依赖→Inspector；出现是否可被公网利用→网络可达性；出现敏感数据→Macie；出现镜像推送时自动扫描→ECR 增强扫描。",
+     "confusion": "Inspector 找已知漏洞，GuardDuty 找正在发生的恶意行为，前者是暴露面，后者是活动。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "安全分析",
+     "concept": "Detective 与 Security Lake",
+     "en": "Amazon Detective and Security Lake",
+     "l4": "行为图、实体关联、OCSF 归一化、S3 数据湖、订阅者、Lake Formation",
+     "desc": "Detective 用行为图把用户、角色、IP、资源和时间关联起来，加速安全事件调查；Security Lake 把多源安全日志按 OCSF 统一格式集中到 S3 数据湖，供查询与第三方分析，两者常配合调查与长期留存。",
+     "l5": "Detective 自动从 CloudTrail、VPC 流日志、GuardDuty 发现和 EKS 审计日志构建行为图，行为图数据保留可达一年，可从发现一键跳转调查。Security Lake 用 OCSF 归一化 CloudTrail、Route 53 Resolver、VPC 流日志与 Security Hub 等来源，数据存于 S3 并由 Lake Formation 管理权限，可订阅给 SIEM 或对接 Athena 查询；行为图保留原始事件引用，便于回查。",
+     "terms": "Behavior Graph、Entity、OCSF、Security Lake、Data Lake、Subscriber、Lake Formation",
+     "scenario": "收到 GuardDuty 高危发现后，需要快速还原涉事角色的完整活动链路并保留原始日志。",
+     "exam_tip": "题干出现关联实体、行为图、调查时间线→Detective；出现统一日志格式、OCSF、供 SIEM 消费→Security Lake；出现长期原始日志存储→S3 加生命周期；出现跨源日志关联调查→Detective 加 Lake。",
+     "confusion": "Detective 做调查与关联，Security Lake 做日志归一化与集中存储，前者消费后者或自身数据源。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "运营优化",
+     "concept": "检测覆盖与告警调优",
+     "en": "Detection Coverage and Alert Tuning",
+     "l4": "日志源清单、区域覆盖、抑制规则、自动化规则、事件路由、误报治理",
+     "desc": "检测覆盖指把 CloudTrail、VPC 流日志、DNS 日志、S3 访问日志、WAF 与负载均衡日志等关键来源接入检测与留存；告警调优则是压低噪声，让高价值发现能被人真正处理，覆盖不足时任何检测服务都无能为力。",
+     "l5": "先按攻击面列日志源清单，确认区域、账户与服务是否全部开启，再统一投递到集中账户。调优手段包括 GuardDuty 抑制规则、Security Hub 自动化规则与工作流状态、EventBridge 事件模式过滤、按严重级别路由到不同通道，并定期复盘误报率与漏报。",
+     "terms": "VPC Flow Logs、Route 53 Resolver Logs、S3 Access Logs、WAF Logs、Suppression Rule、EventBridge Pattern、Signal-to-Noise",
+     "scenario": "安全运营中心发现每天数百条低危告警无人处理，需要在不降低检出率的前提下收敛噪声。",
+     "exam_tip": "题干出现日志没开、检测不到→先补日志源与区域覆盖；出现告警太多、误报→抑制规则与自动化规则；出现按严重级别通知不同团队→EventBridge 路由。",
+     "confusion": "抑制是让已知无害的发现不再生成，归档只是改状态，前者减少噪声，后者保留记录。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "02_事件响应",
+   "domain": "Domain 2：事件响应",
+   "rows": [
+    {
+     "module": "响应流程",
+     "concept": "事件响应生命周期",
+     "en": "Incident Response Lifecycle",
+     "l4": "准备、检测与分析、遏制、根除、恢复、事后活动",
+     "desc": "事件响应按准备、检测与分析、遏制根除与恢复、事后活动推进。准备阶段建立团队、权限、工具与预案；检测阶段确认事件范围；遏制阶段止血；根除清除据点；恢复回到正常；事后复盘改进。",
+     "l5": "NIST SP 800-61 把响应分为四阶段，其中遏制、根除、恢复常合称处置阶段。云上关键差异是遏制手段以身份与网络为主：禁用凭证、收紧安全组、隔离账户，而不是拔网线。遏制前要先评估证据保全，避免重启或删除实例导致内存与临时数据丢失。",
+     "terms": "NIST SP 800-61、Preparation、Detection and Analysis、Containment、Eradication、Recovery、Post-Incident Activity",
+     "scenario": "收到凭证可能泄露的告警，需要按既定流程从确认影响，到止血，再到恢复。",
+     "exam_tip": "题干问下一步做什么先定位所处阶段；出现止血、限制影响→遏制；出现清除后门、补漏洞→根除；出现恢复业务并验证→恢复；顺序题注意取证常在遏制之前或同时。",
+     "confusion": "遏制是限制扩散，根除是消除原因，恢复是回到业务，三者不能颠倒。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "取证分析",
+     "concept": "云上取证与证据保全",
+     "en": "Cloud Forensics",
+     "l4": "EBS 快照、内存采集、取证账户、取证 VPC、隔离安全组、时间线",
+     "desc": "云上取证通过 EBS 快照复制磁盘、通过 SSM 或专用工具采集内存、把副本挂载到隔离取证环境分析，避免在原实例上操作破坏证据。取证账户与取证 VPC 可限制访问并保留完整审计。",
+     "l5": "先对实例做快照并打标签记录实例 ID、时间与操作者，再把快照复制到取证账户创建卷，挂载到无公网出口的取证实例。内存易失，需在隔离后尽快采集，常用 SSM Run Command 执行采集脚本并上传到受限 S3。原实例保持运行或至少不终止，避免丢失内存与临时文件。",
+     "terms": "EBS Snapshot、Forensic Account、Forensic VPC、Memory Acquisition、SSM Run Command、Chain of Custody",
+     "scenario": "实例疑似被入侵，需要保留磁盘与内存证据，同时不影响生产网络。",
+     "exam_tip": "题干出现保留证据、事后分析→快照加取证账户；出现内存、易失数据→先隔离再采集且不要重启；出现在原实例上直接删文件查杀→错误选项。",
+     "confusion": "快照保全磁盘，内存采集保全进程与网络连接，两者都要，不能只做其一。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "自动化响应",
+     "concept": "自动化响应编排",
+     "en": "Automated Incident Response",
+     "l4": "EventBridge 规则、Lambda、SSM Automation、Step Functions、审批步骤、幂等",
+     "desc": "自动化响应把发现到处置的动作串成可重复的流程：EventBridge 捕获安全事件，Lambda 做判断与调用 API，SSM Automation 在实例上执行隔离、取证或修复，Step Functions 编排多步审批与回滚，编排要把权限、审批与回滚一起设计。",
+     "l5": "事件模式按 source、detail-type、severity 过滤，避免全量触发。Lambda 要有最小权限角色，并对同一资源做幂等判断。SSM Automation 适合需要人工审批的操作，可挂审批步骤。自动化必须先隔离后取证，且保留 CloudTrail 记录；高风险动作应设计人工确认，防止误伤生产。",
+     "terms": "EventBridge Rule、Event Pattern、Lambda、SSM Automation、Step Functions、Approval Step、Idempotency",
+     "scenario": "高危发现需要在数分钟内自动隔离实例并通知值班人员，而不是等人工上线。",
+     "exam_tip": "题干出现自动隔离、自动打快照、按事件触发→EventBridge 加 Lambda 加 SSM Automation；出现需要人工审批再执行→Step Functions 或 Automation 审批步骤；出现所有事件都触发同一脚本→模式过宽。",
+     "confusion": "EventBridge 负责路由事件，Lambda 负责决策与调用，SSM Automation 负责在实例上执行，不要混为一谈。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "身份处置",
+     "concept": "IAM 凭证泄露处置",
+     "en": "IAM Credential Compromise Response",
+     "l4": "禁用访问密钥、显式拒绝、撤销会话、轮换、追溯调用",
+     "desc": "发现访问密钥或临时凭证泄露时，先止血再清理：禁用或删除密钥、给主体附加显式拒绝策略、撤销已签发会话，然后轮换关联凭证并用 CloudTrail 追溯泄露期间的全部调用。",
+     "l5": "仅删除密钥不够，已签发的临时凭证在过期前仍可用，需要附加拒绝策略或撤销会话。撤销会话可用基于 aws:TokenIssueTime 的拒绝策略，或删除并重建角色。处置顺序通常是确认主体、附加拒绝、禁用密钥、撤销会话、排查其创建的资源与后门、再恢复最小权限。",
+     "terms": "Access Key、Explicit Deny、aws:TokenIssueTime、Revoke Session、Rotate Credential、CloudTrail LookupEvents",
+     "scenario": "代码仓库里发现硬编码的访问密钥，需要立即阻断其滥用并评估影响范围。",
+     "exam_tip": "题干出现密钥泄露、立即阻止继续使用→禁用密钥加显式拒绝；出现临时凭证仍在有效期内→必须撤销会话；出现只删密钥就结束→错误，会话未失效。",
+     "confusion": "禁用密钥阻止新签名，撤销会话让已签发临时凭证失效，两者作用对象不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据暴露",
+     "concept": "S3 公开访问处置",
+     "en": "S3 Public Access Remediation",
+     "l4": "账户与桶级 Block Public Access、桶策略、ACL、对象所有权、OAC",
+     "desc": "S3 数据暴露处置先关闭公开入口再清理策略：在账户和桶两级启用 Block Public Access，移除允许通配 principal 的桶策略与公开 ACL，启用对象所有权禁用 ACL，再用 Access Analyzer 确认没有外部访问路径。",
+     "l5": "Block Public Access 有四组开关，账户级设置优先且可覆盖桶级；它会阻止新的公开策略与 ACL，但不会自动删除已有公开策略，所以还要逐桶清理。若桶服务于 CloudFront，应改用 Origin Access Control 并限制桶策略只允许该分发，而不是开放公共读；账户级开关还会影响新桶，需评估业务影响。",
+     "terms": "Block Public Access、Bucket Policy、ACL、Object Ownership、Origin Access Control、Access Analyzer for S3",
+     "scenario": "合规扫描发现多个桶对公网可读，需要在不影响 CDN 的前提下关闭公开访问。",
+     "exam_tip": "题干出现立即阻止公网访问→先开 Block Public Access；出现已有公开策略仍在生效→需手工删除策略；出现 CloudFront 回源不能公开→改用 OAC；注意 OAC 需要桶策略配合。",
+     "confusion": "Block Public Access 是总开关，不删除历史公开策略；删策略不等于阻断所有路径，要两者都做。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "主机遏制",
+     "concept": "EC2 实例隔离",
+     "en": "EC2 Instance Isolation",
+     "l4": "替换安全组、移除入站出站、保留实例、终止保护、快照",
+     "desc": "隔离被入侵的 EC2 实例，标准做法是把安全组替换为无任何入站与出站规则的隔离组，切断横向移动与数据外传，同时保留实例运行状态以便取证，不重启、不终止。",
+     "l5": "直接修改原安全组会丢失原始配置证据，应先记录原安全组与规则再替换。隔离组默认拒绝全部流量，若仍需取证通道，可通过 SSM 会话或独立管理网络放行。停止实例会丢失内存，终止会删除根卷（除非设置为不删除），都应在取证完成后再做。",
+     "terms": "Quarantine Security Group、Security Group Replacement、Termination Protection、Stop Protection、EBS Snapshot",
+     "scenario": "实例向外发起异常连接，需要在保留现场的前提下立即切断其网络。",
+     "exam_tip": "题干出现隔离但保留现场→替换为空安全组且不停止实例；出现直接关机→会丢内存；出现删除实例重建→破坏证据；隔离后仍可用 SSM 取证。",
+     "confusion": "隔离是网络层切断，停机是计算层停止，前者保留内存，后者丢失内存。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "检测联动",
+     "concept": "GuardDuty 与 Security Hub 联动响应",
+     "en": "GuardDuty and Security Hub Integration",
+     "l4": "发现聚合、严重级别、自动化规则、自定义动作、工作流状态",
+     "desc": "GuardDuty 产生发现后写入 Security Hub，Security Hub 用统一格式聚合、打分并按自动化规则调整，再把需要处置的发现通过自定义动作或 EventBridge 送给响应流程，形成检测到处置的闭环，联动可减少重复处置。",
+     "l5": "GuardDuty 发现经 EventBridge 可直接触发响应；若经 Security Hub，需注意两者维护的严重级别与工作流状态是分开的。Security Hub 自动化规则可按条件改严重级别、加标签、抑制或送到 EventBridge。处置完成后要回写工作流状态，避免重复处置与统计失真。",
+     "terms": "GuardDuty Finding、ASFF、Automation Rule、Custom Action、Workflow Status、EventBridge",
+     "scenario": "SOC 用 Security Hub 做统一看板，需要把高危发现自动派单并跟踪关闭状态。",
+     "exam_tip": "题干出现统一看板加自动派单→Security Hub 自动化规则；出现从发现直接触发 Lambda→GuardDuty 或 Security Hub 的 EventBridge 事件；出现状态没关闭导致重复告警→工作流状态未回写。",
+     "confusion": "GuardDuty 的发现状态与 Security Hub 的工作流状态各自独立，需要同步更新。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "证据管理",
+     "concept": "日志保全与证据链",
+     "en": "Log Preservation and Chain of Custody",
+     "l4": "日志完整性、Object Lock、集中日志账户、保留策略、访问审计",
+     "desc": "证据链要求从采集到呈交全过程可追溯：日志集中到受控账户、开启完整性校验、用 Object Lock 防删改、记录谁在何时访问过证据，并对每一步操作留有审计记录。",
+     "l5": "CloudTrail 日志文件完整性校验用摘要文件验证未被修改；S3 Object Lock 的合规模式在保留期内任何人不能删除，治理模式可被有权限者绕过。取证快照与镜像要打标签、计算哈希并记录保管人。日志账户应与生产账户隔离，且只允许安全团队读取。",
+     "terms": "Log File Integrity Validation、S3 Object Lock、Compliance Mode、Legal Hold、Hash、Custodian、Central Log Account",
+     "scenario": "事件可能进入法律程序，需要证明证据自采集后未被篡改。",
+     "exam_tip": "题干出现防篡改、不可删除、保留期→Object Lock 合规模式；出现验证日志未被修改→完整性校验；出现证据交给法务→哈希加保管记录；日志账户要独立。",
+     "confusion": "版本控制防覆盖但不防删除，Object Lock 才提供保留期内的删除保护。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "复盘改进",
+     "concept": "事后复盘与改进",
+     "en": "Post-Incident Review",
+     "l4": "根因分析、时间线、整改项、演练、MTTD 与 MTTR",
+     "desc": "事后复盘在事件关闭后还原时间线、定位根因、评估响应有效性，并产出可跟踪的整改项。目标不是追责，而是修正检测规则、权限、流程与架构缺陷，降低同类事件再次发生的概率。",
+     "l5": "复盘输入包括 CloudTrail、GuardDuty、工单与沟通记录，输出包括根因、影响范围、处置耗时与整改清单。指标常用 MTTD 与 MTTR 衡量检测与响应效率。整改项要有负责人和截止时间，并通过桌面演练或故障注入验证有效性，形成闭环。",
+     "terms": "Root Cause Analysis、Timeline、Corrective Action、MTTD、MTTR、Tabletop Exercise、Game Day",
+     "scenario": "一次凭证泄露处置结束后，管理层要求给出改进计划并验证不再复发。",
+     "exam_tip": "题干出现事件结束后做什么→复盘与整改；出现衡量检测速度→MTTD；出现验证预案是否有效→桌面演练或故障注入；出现追责个人→不是复盘目标。",
+     "confusion": "复盘找系统性原因并改进，问责聚焦个人责任，考试更强调前者。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "03_基础设施安全",
+   "domain": "Domain 3：基础设施安全",
+   "rows": [
+    {
+     "module": "网络分段",
+     "concept": "安全组与网络 ACL",
+     "en": "Security Groups and Network ACLs",
+     "l4": "有状态与无状态、允许规则、规则编号、默认拒绝、安全组引用",
+     "desc": "安全组作用在弹性网卡层面，是有状态的虚拟防火墙，只支持允许规则；网络 ACL 作用在子网层面，是无状态的，按编号从小到大匹配，支持允许与拒绝。两者配合实现实例级与子网级双重控制。",
+     "l5": "安全组自动放行返回流量，规则只写方向与端口；NACL 需要分别配置入站与出站，且要放行临时端口范围，否则返回流量被丢。NACL 规则按编号升序首次匹配即生效，默认规则为拒绝全部。安全组引用其他安全组可实现应用层分组授权，跨 VPC 需借助对等连接或 Transit Gateway。",
+     "terms": "Stateful、Stateless、Security Group Reference、NACL Rule Number、Ephemeral Ports、Default Deny",
+     "scenario": "数据库子网需要只允许应用层安全组访问，同时在子网级阻断已知恶意网段。",
+     "exam_tip": "题干出现只允许特定源、跟随连接状态→安全组；出现按子网、需要显式拒绝、规则编号→NACL；出现返回流量被丢→NACL 未放行临时端口；安全组不能写拒绝规则。",
+     "confusion": "安全组有状态且只能允许，NACL 无状态且可拒绝，排查连通性时先看哪一个取决于症状方向。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络分段",
+     "concept": "子网分层与 VPC 端点",
+     "en": "Subnet Tiers and VPC Endpoints",
+     "l4": "公有私有隔离子网、路由表、网关端点、接口端点、端点策略",
+     "desc": "子网按路由分为公有、私有与隔离三类：公有子网有互联网网关，私有子网经 NAT 出网，隔离子网无外网路径。VPC 端点让私有子网在不经互联网的情况下访问 S3、DynamoDB 或其他 AWS 服务。",
+     "l5": "网关端点通过路由表指向 S3 与 DynamoDB，不占弹性网卡、不支持从本地或对等网络访问；接口端点基于 PrivateLink，在子网内创建弹性网卡，可用安全组与端点策略控制。端点策略是资源级策略，默认全部允许，收紧后可限制只能访问指定桶或账号。",
+     "terms": "Public Subnet、Private Subnet、Isolated Subnet、Gateway Endpoint、Interface Endpoint、Endpoint Policy、Route Table",
+     "scenario": "私有子网中的应用需要访问 S3 又不能走公网，同时要限制只能访问本公司桶。",
+     "exam_tip": "题干出现私有访问 S3 或 DynamoDB、免费→网关端点；出现私有访问其他服务、从本地可用、安全组控制→接口端点；出现限制只能访问某桶→端点策略。",
+     "confusion": "网关端点靠路由表，接口端点靠弹性网卡与 PrivateLink，前者不支持本地与对等网络访问。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "边界防护",
+     "concept": "边缘防护与 DDoS 缓解",
+     "en": "Edge Protection and DDoS Mitigation",
+     "l4": "WAF Web ACL、托管规则、速率限制、Shield Advanced、CloudFront、OAC",
+     "desc": "边缘防护在请求到达源站前过滤流量：WAF 按规则检查 HTTP 请求，Shield 吸收 DDoS 流量，CloudFront 缓存与分散攻击面，OAC 让回源只接受来自指定分发的请求，避免源站暴露，四者组合形成分层防护。",
+     "l5": "WAF 支持托管规则组、速率限制规则、Bot Control、IP 集与地理匹配，可挂在 CloudFront、ALB、API Gateway 等入口。Shield Standard 自动防护三层与四层攻击；Shield Advanced 提供 DDoS 响应团队、成本保护与更细的健康检查。CloudFront 关闭源站公网入口并用 OAC 签名回源，是防直连的关键；源站安全组只允许 CloudFront 前缀列表，可进一步防绕过。",
+     "terms": "Web ACL、Managed Rule Group、Rate-Based Rule、Shield Advanced、SRT、Origin Access Control、DDoS Cost Protection",
+     "scenario": "公网应用遭大流量攻击，需要在不暴露源站的前提下清洗流量并控制成本。",
+     "exam_tip": "题干出现 SQL 注入、XSS、按请求内容拦截→WAF；出现大流量 DDoS、成本保护、响应团队→Shield Advanced；出现源站被绕过直连→CloudFront 加 OAC 加源站安全组；出现按地域封禁→WAF 地理匹配。",
+     "confusion": "WAF 处理七层内容攻击，Shield 处理三层四层流量攻击，Network Firewall 管 VPC 出入向，三者层级不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "边界防护",
+     "concept": "Network Firewall 与 DNS Firewall",
+     "en": "AWS Network Firewall and Route 53 Resolver DNS Firewall",
+     "l4": "有状态与无状态规则组、Suricata 规则、防火墙策略、域名列表、解析规则",
+     "desc": "AWS Network Firewall 在 VPC 边界做深度包检测与入侵防御，支持有状态与无状态规则、Suricata 兼容规则和 TLS 检查；Route 53 Resolver DNS Firewall 在 DNS 解析层按域名列表放行或阻断，两者分别看守流量内容与域名解析。",
+     "l5": "Network Firewall 通过防火墙策略绑定规则组，部署在专用子网并经路由表引流，可集中到检查 VPC 由 Transit Gateway 串联。DNS Firewall 规则组按优先级匹配域名列表，动作有允许、阻断、告警，能阻断已知恶意域名与数据外传通道，但不检查 HTTP 内容；可与集中检查 VPC 配合。",
+     "terms": "Stateless Rule Group、Stateful Rule Group、Suricata、Firewall Policy、TLS Inspection、Domain List、Resolver Rule",
+     "scenario": "需要阻断实例访问已知恶意域名，并对出向流量做入侵检测。",
+     "exam_tip": "题干出现入侵防御、Suricata、深度包检测→Network Firewall；出现按域名阻断、DNS 层防护→DNS Firewall；出现只靠 NACL 阻断域名→做不到，NACL 不看域名；出现域名白名单→DNS Firewall 规则组；出现按域名告警→DNS Firewall 告警动作。",
+     "confusion": "Network Firewall 看流量内容，DNS Firewall 只看域名解析，后者不能替代前者。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "私有连接",
+     "concept": "PrivateLink 与 VPC Lattice",
+     "en": "AWS PrivateLink and VPC Lattice",
+     "l4": "端点服务、网络负载均衡、接口端点、服务网络、监听器、身份认证",
+     "desc": "PrivateLink 把服务以接口端点形式暴露给其他 VPC 或账户，流量不出 AWS 骨干网，避免 VPC 对等的大网段互联。VPC Lattice 在更上层提供服务网络，把多个服务统一发布并做跨 VPC、跨账户的访问控制。",
+     "l5": "PrivateLink 端点服务通常由网络负载均衡承载，消费方创建接口端点并可用私有 DNS 覆盖服务域名；提供方看不到消费方网段，只需批准连接。VPC Lattice 用服务网络关联 VPC，监听器配规则，支持 IAM 身份认证与基于角色的访问，适合微服务横向通信。",
+     "terms": "Endpoint Service、Network Load Balancer、Interface Endpoint、Private DNS、Service Network、Listener、Auth Policy",
+     "scenario": "SaaS 厂商需要把服务私有地提供给客户 VPC，而不暴露公网也不做网段对等。",
+     "exam_tip": "题干出现单向访问、不暴露网段、跨账户私有服务→PrivateLink；出现多个微服务统一发布与鉴权→VPC Lattice；出现需要双向路由与网段互通→VPC 对等或 Transit Gateway。",
+     "confusion": "PrivateLink 是单向服务消费，对等连接是双向网段互通，安全边界差别很大。",
+     "priority": "中",
+     "note": "VPC Lattice 功能与区域可用性以官方文档为准"
+    },
+    {
+     "module": "混合连接",
+     "concept": "混合网络安全",
+     "en": "Hybrid Network Security",
+     "l4": "Site-to-Site VPN、Direct Connect、Transit Gateway、路由隔离",
+     "desc": "混合网络把本地数据中心与 VPC 连接：Site-to-Site VPN 走互联网加 IPsec 加密，部署快；Direct Connect 走专线，时延稳定；Transit Gateway 作为中心枢纽连接多个 VPC 与本地网络，并按路由表做分段，选型取决于时延、成本与合规要求。",
+     "l5": "VPN 用两条隧道做冗余，可配加速；Direct Connect 提供私有、公有与传输虚拟接口，支持 MACsec 链路加密。Transit Gateway 通过关联与传播路由表实现隔离，不同业务用不同路由表避免互相可达。安全组、NACL 与本地防火墙仍需各自配置，云上不会自动继承本地策略。",
+     "terms": "IPsec、Virtual Private Gateway、Transit Gateway、Direct Connect Gateway、Private VIF、MACsec、Route Table Segmentation",
+     "scenario": "企业要把本地数据中心与数十个 VPC 互联，同时隔离生产与非生产流量。",
+     "exam_tip": "题干出现快速建立、走互联网、加密→VPN；出现专线、稳定时延、不走互联网→Direct Connect；出现多 VPC 枢纽与路由分段→Transit Gateway；出现本地与多 VPC 互通→Transit Gateway 加 VPN；出现专线冗余→双线路加 VPN 备份。",
+     "confusion": "VPN 加密但不保证带宽与时延，Direct Connect 稳定但不默认加密，需要 MACsec 或叠加 VPN。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "计算加固",
+     "concept": "EC2 加固与补丁管理",
+     "en": "EC2 Hardening and Patch Management",
+     "l4": "IMDSv2、Session Manager、Patch Manager、最小化 AMI、EBS 加密",
+     "desc": "EC2 加固从镜像、元数据、访问通道与补丁四方面入手：使用最小化且已加固的 AMI，强制 IMDSv2，用 Session Manager 替代公网 SSH，按补丁基线定期更新，并默认加密 EBS 卷，加固后仍需持续监控与补丁验证。",
+     "l5": "IMDSv2 要求先用 PUT 获取令牌再访问元数据，可设置令牌跳数限制为 1，降低 SSRF 窃取凭证的风险，并可在账户级默认强制。Session Manager 不需要开放 22 端口，也不需要堡垒机，操作全程可记录到 CloudWatch Logs 或 S3。Patch Manager 用补丁基线、维护窗口与合规报告管理补丁状态。",
+     "terms": "IMDSv2、Hop Limit、Session Manager、Patch Baseline、Maintenance Window、Golden AMI、EBS Default Encryption",
+     "scenario": "安全基线要求实例不暴露 SSH、不能通过元数据窃取角色凭证，并可审计登录操作。",
+     "exam_tip": "题干出现 SSRF 窃取实例角色凭证→强制 IMDSv2 并限制跳数；出现不开公网端口运维→Session Manager；出现补丁合规报告→Patch Manager；出现实例元数据被探测→检查 IMDS 配置。",
+     "confusion": "IMDSv2 防的是元数据被 SSRF 滥用，不替代安全组；Session Manager 替代的是堡垒机与 SSH 端口。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "容器安全",
+     "concept": "EKS 与容器安全",
+     "en": "Amazon EKS Security",
+     "l4": "控制面日志、访问条目、IRSA、Pod Identity、网络策略、镜像扫描、运行时监控",
+     "desc": "EKS 安全覆盖控制面、节点、工作负载与镜像四层：开启控制面审计日志，用访问条目管理集群权限，用 IRSA 或 Pod Identity 给 Pod 最小权限，限制网络策略，扫描镜像并对运行时行为监控。",
+     "l5": "控制面日志分 api、audit、authenticator、controllerManager、scheduler 五类，审计日志是调查 kubectl 操作的关键。IRSA 通过 OIDC 把 Kubernetes 服务账户映射到 IAM 角色，避免在节点上放长期密钥。EKS 访问条目可替代 aws-auth 配置映射管理集群访问；镜像可用 ECR 增强扫描，运行时可用 GuardDuty 运行时监控；集群端点应限制公网访问。",
+     "terms": "Control Plane Logging、Access Entries、IRSA、Pod Identity、Network Policy、ECR Enhanced Scanning、Runtime Monitoring",
+     "scenario": "多团队共享集群，需要按命名空间限制权限并避免 Pod 获得节点级凭证。",
+     "exam_tip": "题干出现 Pod 访问 AWS 服务、避免长期密钥→IRSA 或 Pod Identity；出现谁执行了 kubectl→控制面审计日志；出现集群权限管理→访问条目；出现镜像漏洞→ECR 增强扫描加 Inspector。",
+     "confusion": "IRSA 授权到 Pod 级别，节点实例角色授权到节点上所有 Pod，粒度与风险不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可达分析",
+     "concept": "网络访问分析",
+     "en": "Network Access Analysis",
+     "l4": "Reachability Analyzer、Network Access Analyzer、路径分析、阻断组件、意外暴露",
+     "desc": "网络访问分析用于回答能不能通与该不该通：Reachability Analyzer 静态分析源到目的地的路径与阻断点，Network Access Analyzer 找出不符合预期的访问路径，二者都不需要实际发送业务流量。",
+     "l5": "Reachability Analyzer 基于配置分析安全组、NACL、路由表、负载均衡与端点，返回可达或不可达及具体阻断组件，适合排障与变更验证。Network Access Analyzer 定义网络访问范围，扫描出允许但不符合范围的路径，用于发现意外暴露。二者配合 VPC 流日志可区分配置允许与实际流量。",
+     "terms": "Reachability Analyzer、Network Access Analyzer、Network Insights Path、Network Insights Scope、VPC Flow Logs、Blocking Component",
+     "scenario": "变更安全组后需要确认生产流量仍可达，同时排查是否存在意外的公网入口。",
+     "exam_tip": "题干出现为什么不通、哪条规则挡住→Reachability Analyzer；出现找出不该存在的访问路径、意外暴露→Network Access Analyzer；出现实际流量记录→VPC 流日志；出现配置变更验证→Reachability Analyzer。",
+     "confusion": "Reachability 验证指定路径，Network Access 扫描范围外路径，前者排障，后者审计。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "04_身份与访问管理",
+   "domain": "Domain 4：身份与访问管理",
+   "rows": [
+    {
+     "module": "策略评估",
+     "concept": "IAM 策略类型与评估逻辑",
+     "en": "IAM Policy Types and Evaluation Logic",
+     "l4": "身份策略、资源策略、SCP、RCP、权限边界、会话策略、显式拒绝",
+     "desc": "IAM 授权由多类策略共同决定：身份策略挂在用户、组或角色上，资源策略挂在资源上，SCP 与 RCP 在 Organizations 层设上限，权限边界与会话策略再收窄。请求只有在所有适用层都允许且无显式拒绝时才通过。",
+     "l5": "评估顺序是先查任何策略中的显式拒绝，有则直接拒绝；再检查 SCP 与 RCP 是否允许；然后看身份策略或资源策略是否允许；最后用权限边界与会话策略取交集。权限边界不授予权限，只限制身份策略的最大范围。跨账户访问通常需要调用方身份策略与被访问方资源策略双向允许。",
+     "terms": "Identity-Based Policy、Resource-Based Policy、SCP、RCP、Permissions Boundary、Session Policy、Explicit Deny",
+     "scenario": "某角色被 SCP、权限边界和身份策略同时约束，需要判断为何仍被拒绝或仍被允许。",
+     "exam_tip": "题干出现任何一处拒绝→显式拒绝优先；出现只限制不授予→权限边界；出现组织级上限→SCP 或 RCP；出现临时收窄角色权限→会话策略。",
+     "confusion": "SCP 限制整个账户可用权限，权限边界限制单个主体的身份策略，作用对象不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "跨账户访问",
+     "concept": "跨账户信任与 AssumeRole",
+     "en": "Cross-Account Trust and AssumeRole",
+     "l4": "信任策略、sts:AssumeRole、ExternalId、角色链、源身份、组织条件",
+     "desc": "跨账户访问通常用角色：目标账户在信任策略中声明可信主体，调用方账户的身份策略允许 sts:AssumeRole，调用后获得临时凭证。第三方访问应加 ExternalId，防止混淆代理问题。",
+     "l5": "信任策略是资源策略，只说明谁能扮演角色，不授予角色权限；角色自身的身份策略才决定能做什么。角色链用角色凭证再扮演下一个角色时，会话时长上限通常为 1 小时。可用 sts:SourceIdentity 与会话标签追踪调用者，用 aws:PrincipalOrgID 限制只能来自本组织。",
+     "terms": "Trust Policy、sts:AssumeRole、ExternalId、Role Chaining、SourceIdentity、aws:PrincipalOrgID、Confused Deputy",
+     "scenario": "公司让外部监控厂商读取账户指标，需要避免厂商被诱导访问其他客户账户。",
+     "exam_tip": "题干出现跨账户、临时凭证→AssumeRole；出现第三方、防止混淆代理→ExternalId；出现只能本组织角色可访问→aws:PrincipalOrgID；出现信任策略即权限→错误；出现角色链时限→1 小时。",
+     "confusion": "信任策略管谁能进来，身份策略管进来后能做什么，缺一不可。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "身份联邦",
+     "concept": "IAM Identity Center 与联邦登录",
+     "en": "AWS IAM Identity Center",
+     "l4": "身份源、权限集、账户分配、SAML 2.0、OIDC、SCIM 同步",
+     "desc": "IAM Identity Center 集中管理员工身份与多账户访问：身份源可以是内置目录、Active Directory 或外部 IdP，权限集定义角色与策略，账户分配决定谁在哪个账户拿到什么权限，用户经门户单点登录。",
+     "l5": "外部 IdP 通过 SAML 2.0 做身份联合，SCIM 自动同步用户与组，避免手工维护。权限集本质是预置到各账户的 IAM 角色与策略组合，可带会话时长与中继状态。OIDC 更多用于应用侧联合身份，SAML 用于企业目录单点登录。Identity Center 与 Organizations 集成后可一次授权多账户。",
+     "terms": "Identity Source、Permission Set、Account Assignment、SAML 2.0、SCIM、OIDC、Access Portal",
+     "scenario": "员工离职时需要在所有 AWS 账户立即失效，而不是逐账户删 IAM 用户。",
+     "exam_tip": "题干出现多账户单点登录、集中权限集→Identity Center；出现自动同步用户组→SCIM；出现应用侧联合身份、OIDC→Cognito 或 OIDC 身份池；出现逐账户建 IAM 用户→错误；出现离职即时失效→禁用身份源账户。",
+     "confusion": "Identity Center 管员工访问 AWS 账户，Cognito 管面向客户的应用身份，受众不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "提权防护",
+     "concept": "角色链与权限提升防护",
+     "en": "Privilege Escalation Prevention",
+     "l4": "iam:PassRole、CreatePolicyVersion、AttachUserPolicy、角色链、权限组合",
+     "desc": "权限提升常利用看似无害的权限组合：能把角色传给服务即可借服务执行，能改策略版本或附加策略即可给自己扩权，能创建新角色或凭证即可持久化。防护要从权限组合而非单个 API 去看。",
+     "l5": "典型路径包括 iam:PassRole 加 lambda:CreateFunction 或 ec2:RunInstances，iam:CreatePolicyVersion 设置默认版本，iam:AttachUserPolicy 直接附加管理员策略，以及 sts:AssumeRole 通配。控制手段有限制 PassRole 的资源条件、禁止创建策略版本、用 SCP 设权限上限，并用 Access Analyzer 与权限评审定期发现；权限评审要覆盖角色、策略与信任关系三条线。",
+     "terms": "iam:PassRole、iam:CreatePolicyVersion、iam:AttachUserPolicy、sts:AssumeRole、Privilege Escalation、iam:PassedToService",
+     "scenario": "开发角色需要部署函数，但不能因此获得账户管理员权限。",
+     "exam_tip": "题干出现给角色传权限后借服务执行→PassRole；出现改策略版本变管理员→CreatePolicyVersion；出现只检查单个 API 是否敏感→要看权限组合；出现通配 AssumeRole→横向移动风险。",
+     "confusion": "PassRole 本身不授予服务权限，它只是把角色交给服务，风险来自目标服务的执行能力。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "凭证管理",
+     "concept": "凭证管理与 IAM Roles Anywhere",
+     "en": "Credential Management and IAM Roles Anywhere",
+     "l4": "Secrets Manager 轮换、STS 临时凭证、信任锚、配置文件、X.509 证书",
+     "desc": "长期密钥应尽量替换为临时凭证：AWS 内工作负载用角色，本地或混合环境用 IAM Roles Anywhere 以 X.509 证书换取临时凭证，应用密钥放 Secrets Manager 并按计划轮换，避免硬编码，轮换要保证应用无感切换。",
+     "l5": "Roles Anywhere 由信任锚绑定证书颁发机构，配置文件和角色共同决定换取哪套权限，调用 CreateSession 返回临时凭证。Secrets Manager 轮换通常由 Lambda 执行创建、设置、测试、完成四步，密钥版本用 AWSCURRENT 与 AWSPREVIOUS 管理，轮换期间新旧版本短暂并存；应用应缓存并定期刷新，避免每次调用都取密钥。",
+     "terms": "IAM Roles Anywhere、Trust Anchor、Profile、CreateSession、Rotation Lambda、AWSCURRENT、AWSPREVIOUS",
+     "scenario": "本地机房服务器需要访问 S3，但不能存放长期访问密钥。",
+     "exam_tip": "题干出现本地服务器、无长期密钥、证书换临时凭证→Roles Anywhere；出现数据库密码定期自动更换→Secrets Manager 轮换；出现把密钥写进配置文件→错误；出现证书过期→检查信任锚。",
+     "confusion": "Roles Anywhere 面向 AWS 外工作负载，IRSA 面向 EKS Pod，二者都用临时凭证但信任源不同。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "标签授权",
+     "concept": "ABAC 与标签授权",
+     "en": "Attribute-Based Access Control",
+     "l4": "主体标签、会话标签、资源标签、PrincipalTag、ResourceTag、创建时打标",
+     "desc": "ABAC 用标签而不是资源 ARN 列表来授权：策略条件比较主体标签与资源标签，只要标签匹配就允许访问。新增资源时无需改策略，适合资源数量大、按项目或成本中心隔离的场景。",
+     "l5": "主体标签可挂在 IAM 用户或角色上，会话标签在 AssumeRole 或联合登录时传入，需要 sts:TagSession 权限。策略用 aws:PrincipalTag 与 aws:ResourceTag 做相等判断。标签必须在创建时写入才能防止篡改，敏感标签应通过 SCP 限制谁能修改；标签治理要先统一键名与取值范围，否则策略难以维护。",
+     "terms": "aws:PrincipalTag、aws:ResourceTag、Session Tag、sts:TagSession、Tag-on-Create、ABAC",
+     "scenario": "数百个团队各自拥有资源，希望新增桶时自动按团队标签隔离，不用逐个 ARN 授权。",
+     "exam_tip": "题干出现按标签自动匹配、资源增长不改策略→ABAC；出现登录时传入部门标签→会话标签加 TagSession；出现标签可被用户随意改→需 SCP 限制改标签。",
+     "confusion": "ABAC 靠标签匹配动态授权，RBAC 靠角色与固定策略，前者扩展性好但依赖标签治理。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "密钥授权",
+     "concept": "KMS 密钥策略与 IAM 配合",
+     "en": "KMS Key Policies and IAM",
+     "l4": "密钥策略、密钥管理员、密钥使用者、授权、跨账户、加密上下文",
+     "desc": "KMS 密钥策略是资源策略，决定谁能管理密钥、谁能使用密钥。默认策略把权限委托给账户根，再由 IAM 策略细化；若密钥策略不委托，即使 IAM 允许也无法使用该密钥。跨账户使用必须两侧都允许。",
+     "l5": "密钥策略中的 Principal 为账户根时表示委托给该账户的 IAM，此时 IAM 策略可授予 kms:Decrypt 等操作；若直接写具体角色，则只有该角色可用。授权 Grant 适合临时、细粒度授权，可限定操作与加密上下文，且不需要改密钥策略。跨账户场景需要密钥策略允许外部账户，同时调用方身份策略允许 kms 操作。",
+     "terms": "Key Policy、Key Administrator、Key User、Grant、Encryption Context、kms:ViaService、Cross-Account",
+     "scenario": "多个账户需要共用一把密钥解密共享数据，但只允许特定角色使用。",
+     "exam_tip": "题干出现 IAM 允许但仍不能解密→密钥策略未授权；出现临时授权、不改密钥策略→Grant；出现限制只能经某服务使用→kms:ViaService 条件；出现密钥策略不委托→IAM 无法生效。",
+     "confusion": "密钥策略是必须通过的资源策略，IAM 策略只是可能的一层，密钥策略不委托时 IAM 无效。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "特权管理",
+     "concept": "根用户与特权访问管理",
+     "en": "Root User and Privileged Access Management",
+     "l4": "根用户锁定、MFA、break-glass、SCP 限制、根访问密钥禁用",
+     "desc": "根用户拥有账户内不可限制的最高权限，只能用于少数账户级任务。治理要求是移除根访问密钥、启用 MFA、把凭证锁入受控保管流程，日常操作改用 Identity Center 或角色，并对根登录做告警。",
+     "l5": "管理账户自身不受 SCP 限制，但成员账户的根用户仍受 SCP 约束。可用 SCP 拒绝根用户执行除必要操作外的动作，用 CloudTrail 与 EventBridge 对根登录实时告警。break-glass 流程要有人工审批、时限、双人保管与事后审计，避免长期可用；所有根操作都要留审计记录。",
+     "terms": "Root User、Root Access Key、MFA、Break-Glass、SCP、Root Login Alarm、Account-level Task",
+     "scenario": "合规要求根用户不得日常使用，但必须保留紧急恢复通道。",
+     "exam_tip": "题干出现最高权限、无法被 IAM 限制→根用户；出现紧急使用但需审批与审计→break-glass；出现删除根用户→根用户不能删除，只能移除凭证；根用户不能施加权限边界。",
+     "confusion": "根用户不可被删除，只能不使用并保护；IAM 管理员权限再高也不是根。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "权限分析",
+     "concept": "Access Analyzer 与 Access Advisor",
+     "en": "IAM Access Analyzer and Access Advisor",
+     "l4": "外部访问发现、未使用权限、策略校验、访问预览、服务最后访问时间",
+     "desc": "IAM Access Analyzer 分析资源策略，找出允许外部访问的桶、角色、密钥等，并能识别未使用的权限与角色、校验策略、生成最小权限策略。IAM Access Advisor 显示主体最后访问了哪些服务，用于裁剪权限。",
+     "l5": "Access Analyzer 的外部访问发现基于区域与组织边界判断，可信组织内访问不算外部。未使用访问发现按权限、角色、凭证维度给出建议，需要观察期。策略校验能发现语法与安全风险，CheckNoNewAccess 可在 CI 中阻止扩大权限的变更。Access Advisor 提供的是服务级最后访问时间，粒度较粗。",
+     "terms": "External Access Finding、Unused Access、Policy Validation、CheckNoNewAccess、Access Preview、Service Last Accessed",
+     "scenario": "季度权限评审需要找出可删除的角色与可收缩的策略，并阻止新策略扩大外部访问。",
+     "exam_tip": "题干出现哪些资源对外部开放→Access Analyzer 外部访问；出现哪些权限没用过→未使用访问或 Access Advisor；出现 CI 阻止权限扩大→CheckNoNewAccess；出现策略语法错误→策略校验。",
+     "confusion": "Access Analyzer 看资源策略与未使用权限，Access Advisor 只看服务级访问时间，后者不能替代前者。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "05_数据保护",
+   "domain": "Domain 5：数据保护",
+   "rows": [
+    {
+     "module": "密钥体系",
+     "concept": "KMS 密钥类型与多区域密钥",
+     "en": "KMS Key Types and Multi-Region Keys",
+     "l4": "对称与非对称、HMAC、密钥材料来源、多区域主键与副本、自定义密钥库",
+     "desc": "KMS 密钥按用途分对称、非对称与 HMAC，按材料来源分 AWS 生成、外部导入与 CloudHSM 自定义密钥库。多区域密钥在同一组区域内复制密钥材料，用相同密钥 ID 支持跨区域加解密与灾备。",
+     "l5": "对称密钥用于加密解密，非对称用于签名验签或公钥加密，HMAC 用于完整性校验。多区域密钥分主键与副本，副本的密钥策略需单独设置，密钥材料与密钥 ID 自动同步但策略不自动同步。AWS 正逐步引入后量子算法，ML-DSA 用于签名、ML-KEM 用于密钥封装，可用范围以官方文档为准。",
+     "terms": "Symmetric、Asymmetric、HMAC、Multi-Region Key、Primary Key、Replica Key、Custom Key Store、ML-DSA、ML-KEM",
+     "scenario": "跨区域灾备要求在另一区域直接解密同一份密文，而不重新加密。",
+     "exam_tip": "题干出现跨区域同一密钥解密→多区域密钥；出现导入自有密钥材料→EXTERNAL 来源；出现 HSM 单租户→自定义密钥库；出现后量子签名→ML-DSA；出现 HMAC→完整性校验。",
+     "confusion": "多区域密钥同步材料与 ID，不同步密钥策略；跨区域复制密文不等于多区域密钥。",
+     "priority": "高",
+     "note": "后量子算法支持范围以 KMS 官方文档为准"
+    },
+    {
+     "module": "密钥生命周期",
+     "concept": "密钥轮换与销毁",
+     "en": "Key Rotation and Deletion",
+     "l4": "自动轮换、手动轮换、待删除窗口、导入材料过期、取消删除",
+     "desc": "密钥轮换定期更换底层密钥材料以限制单把密钥的暴露量；销毁密钥是不可逆操作，需要排期删除并确认没有数据仍依赖它。轮换不等于重新加密历史数据，旧材料会保留用于解密。",
+     "l5": "对称且材料由 KMS 生成的密钥支持自动轮换，周期可设，默认约一年；非对称与导入材料需手动轮换。计划删除有 7 至 30 天等待期，期间可取消，删除后密文永久无法解密。导入的密钥材料可设置过期时间，到期即失效。销毁前应确认备份、快照与跨区域副本都不再依赖该密钥。",
+     "terms": "Automatic Key Rotation、Manual Rotation、Pending Deletion、Waiting Period、Imported Key Material Expiration、Cancel Key Deletion",
+     "scenario": "合规要求密钥每年轮换，同时要安全下线一把不再使用的旧密钥。",
+     "exam_tip": "题干出现定期换底层材料、旧数据仍可解→自动轮换；出现立即删除密钥→不可立即，需 7 至 30 天等待期；出现删除后能否恢复→不能，除非在等待期内取消。",
+     "confusion": "轮换保留旧材料用于解密，销毁删除全部材料，前者可逆，后者不可逆。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "对象存储保护",
+     "concept": "S3 加密与对象锁",
+     "en": "S3 Encryption and Object Lock",
+     "l4": "SSE-S3、SSE-KMS、DSSE-KMS、SSE-C、桶密钥、对象锁、版本控制",
+     "desc": "S3 默认加密所有新对象，可选 SSE-S3、SSE-KMS、双层加密 DSSE-KMS 或客户提供密钥的 SSE-C。对象锁在版本控制之上提供 WORM 保护，保留期内对象不可覆盖或删除，启用对象锁前必须先开启版本控制。",
+     "l5": "SSE-KMS 便于审计与细粒度授权，可用桶密钥减少 KMS 调用与成本，并支持加密上下文；SSE-C 要求客户端每次请求带密钥且必须走 HTTPS，KMS 不保存密钥。对象锁有治理模式与合规模式，合规模式下保留期内任何人包括根用户都不能删除，法律保留可另行加锁。",
+     "terms": "SSE-S3、SSE-KMS、DSSE-KMS、SSE-C、Bucket Key、Object Lock、Governance Mode、Compliance Mode、Legal Hold",
+     "scenario": "财务归档需要保证对象在七年内不可被删除或篡改，即使管理员也不行。",
+     "exam_tip": "题干出现不可删除、WORM、保留期→对象锁；出现管理员也不可绕过→合规模式；出现可授权绕过→治理模式；出现自带密钥不存 AWS→SSE-C；出现桶密钥降 KMS 调用成本。",
+     "confusion": "版本控制防覆盖但可删除，对象锁才提供保留期保护；治理模式可被特权绕过，合规模式不能。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "存储加密",
+     "concept": "EBS、EFS 与 RDS 加密",
+     "en": "EBS, EFS and RDS Encryption",
+     "l4": "EBS 默认加密、快照加密、EFS 静态与传输加密、RDS 创建时加密",
+     "desc": "EBS 支持账户级默认加密，加密卷的快照也加密，跨账户复制时需指定密钥；EFS 在创建时启用静态加密并支持传输中 TLS；RDS 与 Aurora 的静态加密必须在创建实例或集群时开启，之后不能直接切换。",
+     "l5": "未加密卷可通过快照复制并指定加密来转换为加密卷，再替换原卷。EFS 加密在创建后不可开启，只能新建文件系统迁移。RDS 加密实例的只读副本与快照保持加密，跨区域复制快照要指定目标区域密钥；加密实例不支持改为未加密。密钥删除会导致数据不可恢复。",
+     "terms": "EBS Default Encryption、Encrypted Snapshot、EFS Encryption at Rest、TLS、RDS Storage Encryption、Aurora Cluster Encryption",
+     "scenario": "审计发现部分旧卷和数据库未加密，需要在不丢数据的前提下完成加密迁移。",
+     "exam_tip": "题干出现已有未加密 EBS 如何加密→快照复制时加密再换卷；出现 EFS 创建后开加密→不行，必须新建；出现 RDS 改成加密→创建时决定，不能原地切换。",
+     "confusion": "EBS 可通过快照迁移实现加密，EFS 与 RDS 的加密属性在创建时固定，迁移方式不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "密钥与配置",
+     "concept": "Secrets Manager 与 Parameter Store",
+     "en": "Secrets Manager and Systems Manager Parameter Store",
+     "l4": "密钥版本、自动轮换、跨区域复制、标准与高级参数、SecureString",
+     "desc": "Secrets Manager 面向需要轮换的敏感凭证，内置版本管理与 Lambda 轮换，支持跨区域复制与跨账户共享。Parameter Store 面向配置项与简单密钥，分标准与高级层级，SecureString 用 KMS 加密，两者都可用 KMS 加密静态数据。",
+     "l5": "Secrets Manager 用 AWSCURRENT、AWSPREVIOUS 等版本标签，轮换时应用可继续读取旧版本，避免中断；跨账户访问需资源策略加 KMS 密钥策略。Parameter Store 标准参数有大小与数量限制且免费，高级参数支持更大容量、参数策略与过期通知，但没有原生轮换，需要自行用 Lambda 实现。",
+     "terms": "Secret Version、AWSCURRENT、Rotation Lambda、Replicate Secret、Parameter Tier、SecureString、Parameter Policy",
+     "scenario": "应用需要读取数据库口令并每 30 天自动更换，同时不能把口令写进代码。",
+     "exam_tip": "题干出现自动轮换、版本回退、跨区域复制→Secrets Manager；出现配置项、层级、免费、SecureString→Parameter Store；出现 Parameter Store 原生轮换→不支持；出现跨账户共享密钥→资源策略加密钥策略。",
+     "confusion": "Secrets Manager 强在轮换与版本，Parameter Store 强在配置管理与成本，敏感且需轮换优先前者。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "传输加密",
+     "concept": "TLS 与证书管理",
+     "en": "TLS and Certificate Management",
+     "l4": "ACM 公有证书、私有 CA、DNS 验证、自动续期、mTLS、安全策略",
+     "desc": "传输加密靠 TLS 证书证明服务身份并加密通道。ACM 提供免费公有证书并自动续期，私有 CA 为内部服务签发证书，负载均衡、CloudFront 与 API Gateway 可绑定证书并选择最低 TLS 版本，证书链要与客户端信任库匹配。",
+     "l5": "公有证书用 DNS 或邮件验证域名所有权，签发后不能导出私钥，只能用于集成的 AWS 服务；私有证书可导出用于自建服务。安全策略可限制最低 TLS 版本与密码套件，满足合规要求。mTLS 要求客户端证书，可用于服务间强身份认证。证书到期会导致中断，必须监控续期状态。",
+     "terms": "ACM Public Certificate、Private CA、DNS Validation、Auto Renewal、Security Policy、mTLS、TLS 1.2、TLS 1.3",
+     "scenario": "对外站点需要强制 HTTPS 并满足最低 TLS 1.2 的合规要求。",
+     "exam_tip": "题干出现免费证书、自动续期、绑定 ALB 或 CloudFront→ACM 公有证书；出现内部服务签发、需要导出→私有 CA；出现客户端证书双向认证→mTLS；出现证书链不完整→检查中间证书。",
+     "confusion": "ACM 公有证书不能导出私钥，私有 CA 证书可以导出，选择取决于部署位置。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "数据治理",
+     "concept": "数据分类分级",
+     "en": "Data Classification",
+     "l4": "分类分级标准、标签体系、敏感类型、扫描与人工复核、分级策略",
+     "desc": "数据分类分级先按业务与法规定义级别，如公开、内部、机密、受限，再给数据打标签并落到存储、访问与保留策略。分类是 DLP、加密与访问控制的前提，没有分类就无法判断哪些数据需要额外保护。",
+     "l5": "落地通常先用 Macie 等工具扫描 S3 发现敏感类型，再结合人工复核与业务上下文定级，把级别写入对象标签或目录元数据。策略用标签驱动加密、跨区域限制与访问审批。分类结果要定期复核，避免新数据流入却未定级，也要覆盖非结构化与半结构化数据。",
+     "terms": "Data Classification、Data Labeling、Sensitivity Level、Tag-Based Policy、Macie、Data Catalog",
+     "scenario": "企业要统一标识客户数据与财务数据的敏感级别，并据此限制跨境访问。",
+     "exam_tip": "题干出现先定级再保护、按级别施策→分类分级；出现自动发现 PII 辅助定级→Macie；出现只加密不分类→缺少治理前提；出现标签驱动加密→分类结果落地。",
+     "confusion": "分类回答数据是什么级别，DLP 回答如何阻止外泄，前者是后者的输入。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "数据防泄漏",
+     "concept": "数据防泄漏与出口控制",
+     "en": "Data Loss Prevention and Egress Control",
+     "l4": "桶策略、Block Public Access、端点策略、PrivateLink、TLS 检查、外传通道",
+     "desc": "云上 DLP 以收敛出口为核心：用桶策略与 Block Public Access 禁止公开，用 VPC 端点策略限制可访问的服务与资源，用 PrivateLink 避免走公网，用 Network Firewall 检查出向流量，并对异常外传做检测，目标是让数据只能按批准路径流动。",
+     "l5": "预防手段分身份、网络与数据三层：身份层限制谁能读，网络层限制数据能去哪，数据层用加密与脱敏降低泄露价值。端点策略可限定只能访问指定桶，Network Firewall 支持 TLS 检查识别敏感内容，但解密会带来性能与合规权衡。检测侧用 Macie、CloudTrail 数据事件与 VPC 流日志发现异常批量读取。",
+     "terms": "VPC Endpoint Policy、Block Public Access、PrivateLink、TLS Inspection、Data Exfiltration、CloudTrail Data Events",
+     "scenario": "需要阻止实例把数据传到外部存储，同时保留对授权 SaaS 的访问。",
+     "exam_tip": "题干出现限制只能访问指定桶→端点策略；出现流量不出公网→PrivateLink；出现检查出向内容→Network Firewall TLS 检查；出现发现批量下载→Macie 加数据事件；出现端点策略拒绝→检查资源 ARN。",
+     "confusion": "DLP 是目标与组合手段，不是单一服务；Macie 只做发现，不负责阻断。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "备份与驻留",
+     "concept": "备份加密、跨区域复制与数据驻留",
+     "en": "Backup Encryption, Cross-Region Copy and Data Residency",
+     "l4": "AWS Backup、备份保管库锁、跨区域复制、多区域密钥、区域限制",
+     "desc": "备份保护要同时考虑加密、隔离与可恢复：备份写入独立保管库并用独立密钥加密，保管库锁防删除，跨区域复制应对区域级故障。数据驻留则要求数据与密钥不离开指定区域，复制策略必须先过合规判断。",
+     "l5": "AWS Backup 用备份计划统一编排，保管库锁分治理与合规模式，合规模式下保留期内不可删除。跨区域复制需目标区域密钥，若要求同密钥解密可用多区域密钥。数据驻留可用 SCP 以 aws:RequestedRegion 拒绝非批准区域的操作，并注意 CloudFront、Bedrock 等服务的跨区域特性。",
+     "terms": "AWS Backup、Backup Vault、Vault Lock、Cross-Region Copy、Multi-Region Key、aws:RequestedRegion、Data Residency",
+     "scenario": "监管要求备份不得离开本国区域，同时要能抵御勒索软件删除备份。",
+     "exam_tip": "题干出现备份不可删除、防勒索→保管库锁合规模式；出现区域故障恢复→跨区域复制；出现数据不得离开某区域→SCP 限制区域加本地密钥。",
+     "confusion": "跨区域复制提升韧性但可能违反驻留要求，两者要先做合规取舍。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "06_安全基础与治理",
+   "domain": "Domain 6：安全基础与治理",
+   "rows": [
+    {
+     "module": "安全治理",
+     "concept": "责任共担模型",
+     "en": "Shared Responsibility Model",
+     "l4": "云基础设施安全、云中安全、服务类型差异、客户责任边界",
+     "desc": "责任共担把安全分为 AWS 负责的云本身与客户负责的云中部分。AWS 负责物理设施、网络、虚拟化与托管服务底层，客户负责数据、身份、配置与访问控制；分界线随 IaaS、PaaS、SaaS 变化。",
+     "l5": "EC2 等 IaaS 中客户要管操作系统补丁、防火墙与主机安全；RDS 等托管服务中补丁与底层由 AWS 负责，客户仍管数据、账号与网络访问；S3 中 AWS 管存储基础设施，客户管桶策略、加密与对象权限。考试常以具体服务问谁负责某项控制。",
+     "terms": "Security of the Cloud、Security in the Cloud、IaaS、PaaS、SaaS、Customer Responsibility、AWS Responsibility",
+     "scenario": "审计问数据库补丁由谁负责，需要按服务类型说明责任分界。",
+     "exam_tip": "题干出现物理安全、虚拟化层→AWS；出现数据分类、IAM 策略、安全组→客户；出现 RDS 操作系统补丁→AWS，但库内数据与账号仍是客户；出现客户数据泄露→客户仍负主要责任。",
+     "confusion": "托管服务减轻的是底层运维，不转移数据与访问控制责任。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "多账户治理",
+     "concept": "Control Tower 与 Landing Zone",
+     "en": "AWS Control Tower and Landing Zone",
+     "l4": "Landing Zone、OU 结构、控制项、Account Factory、漂移检测",
+     "desc": "Control Tower 用自动化方式搭建并维护多账户环境：预置 Landing Zone、组织单元、集中日志与审计账户，通过 Account Factory 开通新账户，并用控制项持续检查或阻止不合规配置，它把治理基线产品化。",
+     "l5": "控制项分强制、推荐与可选，类型上有预防性 SCP、检测性 Config 规则与主动性钩子。Landing Zone 集成 Organizations、Identity Center、CloudTrail、Config 与 Security Hub。漂移检测会发现被手工改动的基线并可重置。Account Factory 用 Service Catalog 产品开通账户，保证新账户从第一天就符合基线；控制项状态可在仪表盘按 OU 查看。",
+     "terms": "Landing Zone、OU、Control、Account Factory、Drift Detection、Preventive Control、Detective Control、Proactive Control",
+     "scenario": "企业每月新开多个账户，要求自动带上日志、护栏与网络基线。",
+     "exam_tip": "题干出现快速搭建多账户基线、自动开通账户→Control Tower；出现新账户不合规→漂移或控制项；出现开通前就阻止不合规资源→主动性控制。",
+     "confusion": "Control Tower 是编排与基线，SCP 是具体的预防机制，前者会生成后者。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "组织护栏",
+     "concept": "Organizations SCP 与 RCP 护栏",
+     "en": "Organizations SCP and RCP",
+     "l4": "SCP 继承、允许列表与拒绝列表、RCP、管理账户例外、服务关联角色",
+     "desc": "SCP 限制成员账户内主体可用的最大权限，RCP 限制成员账户资源可被谁访问。二者都是组织级护栏，不直接授予权限，而是在 IAM 授权之上再加一层上限，通常用拒绝列表快速封禁高风险操作。",
+     "l5": "SCP 沿 OU 树继承并取交集，管理账户不受 SCP 限制，服务关联角色通常也不受限制。拒绝列表在 FullAWSAccess 基础上追加拒绝，维护成本低；允许列表只放行明确列出的服务，安全性高但易误伤。RCP 从资源侧限制访问，首批覆盖 S3、SQS、SNS、KMS 等，具体支持范围以官方文档为准。",
+     "terms": "Service Control Policy、Resource Control Policy、Allow List、Deny List、FullAWSAccess、OU Inheritance、Management Account",
+     "scenario": "要求所有成员账户禁止关闭 CloudTrail 与删除日志，且管理账户除外。",
+     "exam_tip": "题干出现限制账户能用哪些服务或操作→SCP；出现限制资源能被谁访问→RCP；出现管理账户是否受限→不受 SCP 限制；出现 SCP 直接授权→错误。",
+     "confusion": "SCP 管主体能做什么，RCP 管资源能被谁碰，方向相反。",
+     "priority": "高",
+     "note": "RCP 支持的服务列表以 Organizations 文档为准"
+    },
+    {
+     "module": "合规管理",
+     "concept": "合规框架与 Audit Manager",
+     "en": "Compliance Frameworks and AWS Audit Manager",
+     "l4": "SOC、ISO 27001、PCI DSS、HIPAA、Artifact、评估与证据",
+     "desc": "AWS 合规项目覆盖 SOC、ISO/IEC 27001、PCI DSS、HIPAA 等框架，审计报告与协议通过 Artifact 获取。Audit Manager 把控制项映射到框架，自动从 Config、CloudTrail 等收集证据，减少手工取证，合规是共同责任，AWS 的认证不覆盖客户自身配置。",
+     "l5": "SOC 1 关注财务报告相关控制，SOC 2 关注安全、可用性、保密性等信任原则，SOC 3 是对外公开摘要。ISO/IEC 27001 是信息安全管理体系认证。PCI DSS 适用于支付卡数据，HIPAA 需要签 BAA。Audit Manager 按评估收集证据并生成报告，但合规结论仍要结合客户自身控制。",
+     "terms": "SOC 1、SOC 2、SOC 3、ISO/IEC 27001、PCI DSS、HIPAA BAA、AWS Artifact、Audit Manager",
+     "scenario": "准备年度审计，需要收集 AWS 侧控制证据并映射到自身合规框架。",
+     "exam_tip": "题干出现索要 AWS 审计报告→Artifact；出现自动收集证据、按框架评估→Audit Manager；出现支付卡数据标准→PCI DSS；出现医疗数据需签协议→HIPAA BAA；出现评估范围→按框架选择控制项。",
+     "confusion": "Artifact 提供 AWS 自身合规证据，Audit Manager 帮客户组织自身证据，二者来源不同。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "持续监控",
+     "concept": "安全基线与度量",
+     "en": "Security Baseline and Metrics",
+     "l4": "Config 合规包、Security Hub 标准、SSM 合规、评分与指标",
+     "desc": "安全基线是一组必须持续满足的配置要求，用 Config 规则、Security Hub 标准与 SSM 补丁合规落地。度量则把基线状态转成可比较的指标，如合规率、未修复发现数、补丁覆盖率，用于跟踪改进。",
+     "l5": "基线应覆盖身份、日志、网络、加密与补丁五类，优先采用 AWS Foundational Security Best Practices 与 CIS 基准，再补组织特有要求。Security Hub 安全评分是加权结果，不能只看总分，要下钻到具体控制项。指标要能按账户、业务线、严重级别拆分，并设定目标与趋势告警。",
+     "terms": "Security Baseline、Conformance Pack、FSBP、CIS Benchmark、Patch Compliance、Security Score、KPI",
+     "scenario": "管理层要求按月汇报安全状况，并能定位到具体账户与未达标项。",
+     "exam_tip": "题干出现持续检查配置是否符合基线→Config 合规包或 Security Hub 标准；出现补丁覆盖情况→SSM 合规；出现只看总分就判定安全→错误，需下钻控制项。",
+     "confusion": "基线定义应该是什么样，度量反映现在差多少，前者是标准，后者是观测。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "人员安全",
+     "concept": "安全意识与培训",
+     "en": "Security Awareness and Training",
+     "l4": "角色化培训、钓鱼演练、培训记录、内部威胁、上报流程",
+     "desc": "安全意识培训按角色设计内容：普通员工识别钓鱼与数据处理规范，管理员强化特权操作与审批，开发人员学习安全编码与密钥管理。培训要可记录、可考核，并配合钓鱼演练检验效果。",
+     "l5": "培训体系通常包含入职培训、年度复训与事件后的针对性强化，内容要覆盖社会工程、凭证保护、数据分类与上报流程。钓鱼演练应事先取得授权并在事后提供辅导，而不是单纯惩罚。指标可用完成率、演练点击率与上报率，但要注意点击率下降不等于行为改变。",
+     "terms": "Security Awareness、Phishing Simulation、Role-Based Training、Completion Rate、Report Rate、Insider Threat",
+     "scenario": "多次凭证泄露源于钓鱼邮件，需要验证培训是否真正降低了风险。",
+     "exam_tip": "题干出现员工识别钓鱼、上报可疑邮件→意识培训；出现管理员特权操作规范→角色化培训；出现只统计培训完成率就证明有效→不够，需行为指标。",
+     "confusion": "培训提升意识与技能，钓鱼演练检验行为，二者要配合而非互相替代。",
+     "priority": "低",
+     "note": ""
+    },
+    {
+     "module": "供应链安全",
+     "concept": "第三方与供应链风险",
+     "en": "Third-Party and Supply Chain Risk",
+     "l4": "供应商评估、Artifact 报告、Marketplace、软件物料清单、合同约束",
+     "desc": "第三方风险覆盖供应商、SaaS、开源组件与软件供应链：评估对方的安全控制与合规证明，明确数据访问边界与事件通知义务，并验证交付物未被篡改。云上还要关注 Marketplace 镜像与容器的来源。",
+     "l5": "尽调通常索取 SOC 2、ISO 27001 等报告并通过 Artifact 验证 AWS 侧合规，合同中约定数据归属、子处理者、违规通知时限与审计权。软件供应链要管依赖漏洞、构建完整性与制品签名，可用 SBOM 盘点组件，用私有制品库限制来源；关键供应商应定期复评并保留退出方案。",
+     "terms": "Third-Party Risk、Due Diligence、SOC 2 Report、SBOM、Artifact Repository、Vendor Contract、Subprocessor",
+     "scenario": "引入新的 SaaS 处理客户数据，需要评估其安全能力并写入合同约束。",
+     "exam_tip": "题干出现供应商尽调、索要合规报告→第三方风险管理；出现开源依赖与镜像来源→供应链与 SBOM；出现只签合同不验证→控制不足。",
+     "confusion": "供应商合规报告证明其体系，不能替代你对自身配置与数据流的验证。",
+     "priority": "低",
+     "note": ""
+    },
+    {
+     "module": "响应准备",
+     "concept": "事件响应计划与演练",
+     "en": "Incident Response Plan and Exercises",
+     "l4": "预案文档、角色与联络、桌面演练、故障注入、runbook",
+     "desc": "事件响应计划把职责、升级路径、沟通模板与处置步骤写成可执行文档，并通过桌面演练与故障注入验证。计划要覆盖云上特有场景，如凭证泄露、公开桶、区域故障与账户被接管。",
+     "l5": "计划应定义事件分级、指挥官角色、法务与公关介入点、外部通知时限与证据保全要求。桌面演练用假设场景走决策链，故障注入可在受控环境验证检测与自动化是否按预期触发。演练后要更新 runbook 与权限，避免文档与实际脱节。",
+     "terms": "Incident Response Plan、Runbook、Tabletop Exercise、Game Day、AWS Fault Injection Service、Escalation Path、Severity Level",
+     "scenario": "监管要求每年验证一次事件响应能力，需要留下演练记录与改进项。",
+     "exam_tip": "题干出现验证预案、走决策流程→桌面演练；出现受控环境注入故障→故障注入；出现计划写完就归档→缺少演练与更新；出现跨团队协同→明确指挥官与升级路径。",
+     "confusion": "桌面演练验证决策与沟通，故障注入验证技术与自动化，两者验证对象不同。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "AI 安全",
+     "concept": "生成式 AI 安全",
+     "en": "Generative AI Security",
+     "l4": "Bedrock Guardrails、内容过滤、PII 脱敏、模型调用日志、VPC 端点、提示注入",
+     "desc": "生成式 AI 安全要管输入、输出、数据与调用四侧：用 Guardrails 过滤有害内容与敏感信息，用 VPC 端点与 KMS 保护调用链路与数据，开启模型调用日志做审计，并防范提示注入与越权工具调用。",
+     "l5": "Bedrock Guardrails 可配置拒绝主题、内容过滤器、敏感词、PII 检测与上下文 grounding 检查，独立于模型生效。模型调用日志可投递到 CloudWatch Logs 与 S3，记录请求 ID、模型、输入输出与 token 数，便于审计与计费分析。数据默认不用于训练基础模型，但跨区域推理与第三方模型的数据流仍需评估。",
+     "terms": "Amazon Bedrock、Guardrails、Denied Topics、Content Filter、PII Filter、Contextual Grounding、Model Invocation Logging、Prompt Injection",
+     "scenario": "客服机器人需要避免输出敏感信息与不当内容，并留下完整调用审计。",
+     "exam_tip": "题干出现过滤有害输出、拒绝主题、PII 脱敏→Bedrock Guardrails；出现记录模型输入输出用于审计→模型调用日志；出现提示注入、越权调用工具→输入校验与最小权限。",
+     "confusion": "Guardrails 管模型交互内容，IAM 与 VPC 端点管调用权限与网络路径，层次不同。",
+     "priority": "中",
+     "note": "Bedrock 功能与区域可用性以官方文档为准"
+    }
+   ]
+  }
+ ],
+ "comparisons": {
+  "sheet": "07_服务对比",
+  "rows": [
+   {
+    "topic": "CloudTrail vs Config vs GuardDuty",
+    "diff": "CloudTrail 记录谁在何时调用了什么 API；Config 记录资源配置及变更并按规则评估合规；GuardDuty 分析日志识别恶意行为。三者分别回答谁做了什么、配置变成什么、是否有人作恶。",
+    "judge": "题干问审计调用→CloudTrail；问配置漂移或合规→Config；问威胁发现→GuardDuty。"
+   },
+   {
+    "topic": "Security Hub vs AWS Config",
+    "diff": "Security Hub 聚合多服务发现、运行安全标准并给出评分；Config 负责资源级配置记录、规则评估与修复。Security Hub 的标准控制项大量依赖 Config 规则实现。",
+    "judge": "要统一看板与跨账户评分选 Security Hub；要逐资源合规判断与自动修复选 Config。"
+   },
+   {
+    "topic": "GuardDuty vs Inspector vs Macie",
+    "diff": "GuardDuty 检测恶意活动与异常行为；Inspector 扫描 EC2、ECR、Lambda 的软件漏洞与暴露面；Macie 发现 S3 中的敏感数据。",
+    "judge": "恶意行为选 GuardDuty；CVE 与镜像漏洞选 Inspector；PII 与凭证内容选 Macie。"
+   },
+   {
+    "topic": "Detective vs Security Lake",
+    "diff": "Detective 用行为图关联实体、辅助调查；Security Lake 把多源日志按 OCSF 归一化存入 S3 数据湖，供查询或订阅给 SIEM。前者是调查工具，后者是日志底座。",
+    "judge": "要还原时间线与实体关系选 Detective；要统一格式、长期留存与第三方消费选 Security Lake。"
+   },
+   {
+    "topic": "安全组 vs 网络 ACL",
+    "diff": "安全组作用于弹性网卡、有状态、只允许；NACL 作用于子网、无状态、按编号顺序匹配且可拒绝。安全组跟随实例，NACL 跟随子网。",
+    "judge": "需要显式拒绝或子网级阻断选 NACL；需要跟随连接状态与实例级授权选安全组。"
+   },
+   {
+    "topic": "WAF vs Shield Advanced vs Network Firewall",
+    "diff": "WAF 检查七层 HTTP 内容并拦截注入、爬虫与高频请求；Shield Advanced 缓解 DDoS 并提供响应团队与成本保护；Network Firewall 在 VPC 边界做三层到七层检测与 IPS。",
+    "judge": "SQL 注入与速率限制选 WAF；大流量 DDoS 选 Shield；VPC 出向 IPS 与域名控制选 Network Firewall。"
+   },
+   {
+    "topic": "网关端点 vs 接口端点",
+    "diff": "网关端点通过路由表接入 S3 与 DynamoDB，不占网卡、不支持本地访问；接口端点基于 PrivateLink，在子网创建网卡，可用安全组和端点策略，支持更多服务。",
+    "judge": "私有访问 S3 或 DynamoDB 且要省钱选网关端点；访问其他服务或需从本地可用选接口端点。"
+   },
+   {
+    "topic": "PrivateLink vs VPC 对等 vs Transit Gateway",
+    "diff": "PrivateLink 是单向服务消费，不暴露网段；对等连接双向互通但不可传递；Transit Gateway 是中心枢纽，可连接大量 VPC 与本地网络并做路由分段。",
+    "judge": "只暴露一个服务选 PrivateLink；两个 VPC 少量互通选对等；多 VPC 与混合网络选 Transit Gateway。"
+   },
+   {
+    "topic": "SCP vs 权限边界 vs RCP",
+    "diff": "SCP 限制账户内主体可用权限；权限边界限制单个 IAM 主体的身份策略上限；RCP 从资源侧限制谁能访问成员账户中的资源。三者都不主动授予权限。",
+    "judge": "组织级统一封禁选 SCP；单个角色收窄选权限边界；限制资源被外部访问选 RCP。"
+   },
+   {
+    "topic": "身份策略 vs 资源策略 vs 会话策略",
+    "diff": "身份策略挂在用户、组、角色上；资源策略挂在 S3、KMS、SQS 等资源上；会话策略在 AssumeRole 或联合登录时传入，只能收窄不能扩权。",
+    "judge": "授权主体能做什么选身份策略；跨账户授权访问资源选资源策略；临时降低权限选会话策略。"
+   },
+   {
+    "topic": "KMS 密钥策略 vs IAM 策略",
+    "diff": "密钥策略是资源策略，必须允许访问，否则 IAM 再宽也不行；IAM 策略在密钥策略委托给账户根后才生效。跨账户需要两者同时允许。",
+    "judge": "IAM 允许仍无法解密，先查密钥策略；需要临时细粒度授权，用 Grant 而不是改 IAM。"
+   },
+   {
+    "topic": "AWS 托管密钥 vs 客户托管密钥",
+    "diff": "AWS 托管密钥由 AWS 创建与轮换，密钥策略固定，不能跨账户细粒度授权；客户托管密钥由客户创建，可自定义密钥策略、轮换周期、跨账户共享与多区域复制。",
+    "judge": "需要自定义授权、审计隔离或跨账户选客户托管；只需默认加密且不关心策略选 AWS 托管。"
+   },
+   {
+    "topic": "SSE-S3 vs SSE-KMS vs SSE-C",
+    "diff": "SSE-S3 由 S3 管理密钥；SSE-KMS 用 KMS 密钥，支持审计与细粒度权限，可用桶密钥降成本；SSE-C 由客户端每次请求提供密钥，AWS 不保存。",
+    "judge": "要 KMS 审计与权限控制选 SSE-KMS；要自有密钥且不托管选 SSE-C；默认低成本选 SSE-S3。"
+   },
+   {
+    "topic": "Secrets Manager vs Parameter Store",
+    "diff": "Secrets Manager 内置版本与自动轮换、跨区域复制，按密钥计费；Parameter Store 面向配置，标准层免费、高级层支持更大容量与策略，但没有原生轮换。",
+    "judge": "需要自动轮换与版本回退选 Secrets Manager；只是配置项或成本敏感选 Parameter Store。"
+   },
+   {
+    "topic": "IAM Access Analyzer vs Access Advisor",
+    "diff": "Access Analyzer 分析资源策略的外部访问、未使用权限并校验策略；Access Advisor 只显示主体对各个服务的最后访问时间，粒度到服务级。",
+    "judge": "找对外公开的资源或未使用权限选 Access Analyzer；快速看某角色最近用过哪些服务选 Access Advisor。"
+   },
+   {
+    "topic": "对象锁治理模式 vs 合规模式",
+    "diff": "治理模式在保留期内阻止删除，但拥有 s3:BypassGovernanceRetention 权限者可绕过；合规模式在保留期内任何人都不能删除或缩短保留期，包括根用户。",
+    "judge": "需要不可绕过的 WORM 选合规模式；需要保留但保留应急绕过能力选治理模式。"
+   }
+  ]
+ },
+ "basics": {
+  "sheet": "08_基础概念",
+  "rows": [
+   {
+    "module": "IAM 评估",
+    "concept": "策略评估顺序",
+    "definition": "一个请求要依次通过显式拒绝检查、组织护栏检查、授权允许检查与边界收窄检查，任一层不通过即被拒绝。",
+    "formula": "显式拒绝 → SCP/RCP 允许 → 身份或资源策略允许 → 权限边界与会话策略交集",
+    "exam": "顺序题先找显式拒绝；没有拒绝再看是否有允许；权限边界只减不增。"
+   },
+   {
+    "module": "IAM 评估",
+    "concept": "显式拒绝",
+    "definition": "任何适用策略中出现 Effect 为 Deny 的语句，请求立即被拒绝，且不能被其他策略的 Allow 覆盖。",
+    "formula": "Deny 优先于所有 Allow",
+    "exam": "题干出现拒绝某操作、阻止根用户、禁止关闭日志，都是在考显式拒绝的最高优先级。"
+   },
+   {
+    "module": "IAM 评估",
+    "concept": "SCP 继承与交集",
+    "definition": "SCP 沿组织单元树向下继承，子节点同时受父节点与自身 SCP 约束，最终可用权限是各层允许范围的交集。",
+    "formula": "有效权限 = 各层 SCP 允许 ∩ 身份策略允许",
+    "exam": "管理账户不受 SCP 限制；SCP 不授予权限，只设上限；允许列表比拒绝列表更易误伤。"
+   },
+   {
+    "module": "IAM 评估",
+    "concept": "权限边界",
+    "definition": "附加在用户或角色上的托管策略，定义该主体身份策略能授予的最大权限，本身不授予任何权限。",
+    "formula": "有效权限 = 身份策略允许 ∩ 权限边界允许",
+    "exam": "题干出现只限制不授权、给开发者设上限，选权限边界；它不影响资源策略授权。"
+   },
+   {
+    "module": "IAM 评估",
+    "concept": "会话策略",
+    "definition": "在 AssumeRole 或联合登录时传入的内联策略，用于临时收窄本次会话权限，不能扩大角色本身权限。",
+    "formula": "会话有效权限 = 角色身份策略 ∩ 会话策略",
+    "exam": "题干出现临时降低权限、同一角色不同会话不同权限，选会话策略。"
+   },
+   {
+    "module": "跨账户",
+    "concept": "信任策略与 ExternalId",
+    "definition": "信任策略声明哪些主体可以扮演角色；ExternalId 是第三方代客访问时由客户提供的共享标识，用于防止混淆代理攻击。",
+    "formula": "允许扮演 = 信任策略 Principal 匹配 且 sts:ExternalId 条件匹配",
+    "exam": "题干出现第三方 SaaS 跨账户访问、防止其他客户被诱导，必须加 ExternalId。"
+   },
+   {
+    "module": "标签授权",
+    "concept": "ABAC 标签匹配",
+    "definition": "策略用主体标签与资源标签做条件比较，标签一致才允许访问，从而在不改策略的情况下支持新资源。",
+    "formula": "允许条件：aws:PrincipalTag/键 = aws:ResourceTag/键",
+    "exam": "题干出现按项目或部门自动隔离、资源增长不改策略，选 ABAC 加会话标签。"
+   },
+   {
+    "module": "密钥授权",
+    "concept": "KMS 密钥策略委派",
+    "definition": "密钥策略默认允许账户根管理密钥，从而把授权委托给该账户的 IAM；若不委托，IAM 策略无法授予该密钥的使用权。",
+    "formula": "可用密钥 = 密钥策略允许 ∩ IAM 允许（同账户且已委托）",
+    "exam": "题干出现 IAM 有 kms:Decrypt 但仍被拒绝，先检查密钥策略是否委托给账户根。"
+   },
+   {
+    "module": "日志审计",
+    "concept": "CloudTrail 日志完整性",
+    "definition": "CloudTrail 为每个日志文件生成 SHA-256 摘要并汇总到摘要文件，可用其验证日志自投递后未被修改或删除。",
+    "formula": "摘要文件哈希 = SHA-256（日志文件）",
+    "exam": "题干出现证明日志未被篡改、取证有效性，选日志文件完整性校验。"
+   },
+   {
+    "module": "日志标准",
+    "concept": "OCSF",
+    "definition": "开放网络安全架构框架，定义安全事件的统一字段与类别，让不同来源的日志可以用同一套模式查询与关联。",
+    "formula": "关联：Security Lake、Detective、SIEM 消费",
+    "exam": "题干出现统一日志格式、跨源关联、Security Lake 存储格式，选 OCSF。"
+   },
+   {
+    "module": "漏洞管理",
+    "concept": "CVSS",
+    "definition": "通用漏洞评分系统，用 0 到 10 的分数描述漏洞严重性，综合利用难度、影响范围与所需权限等因素。",
+    "formula": "CVSS 分数越高，漏洞越严重",
+    "exam": "题干出现漏洞评分、优先级排序选 CVSS；它不等于业务风险，还要结合可达性与数据敏感度。"
+   },
+   {
+    "module": "事件响应",
+    "concept": "5W 事件范围界定",
+    "definition": "用谁、做了什么、何时、对什么、如何做到五个问题还原事件，确定受影响的主体、资源与时间窗口。",
+    "formula": "Who / What / When / Where / How",
+    "exam": "题干要求确定影响范围与时间线，按 5W 从 CloudTrail、流日志与发现中取证。"
+   },
+   {
+    "module": "安全度量",
+    "concept": "MTTD 与 MTTR",
+    "definition": "MTTD 是平均检测时间，衡量从事件发生到被发现的速度；MTTR 是平均响应或恢复时间，衡量从发现到处置完成的速度。",
+    "formula": "MTTD = 总检测耗时 / 事件数；MTTR = 总处置耗时 / 事件数",
+    "exam": "题干问检测能力选 MTTD；问恢复或处置效率选 MTTR，两者不要混用。"
+   },
+   {
+    "module": "备份恢复",
+    "concept": "RPO 与 RTO",
+    "definition": "RPO 是可接受的数据丢失时间窗口，决定备份频率；RTO 是可接受的业务恢复时长，决定架构与切换方式。",
+    "formula": "RPO 决定备份间隔；RTO 决定恢复手段",
+    "exam": "题干出现最多丢多少数据选 RPO；出现多久必须恢复选 RTO。"
+   },
+   {
+    "module": "主机加固",
+    "concept": "IMDSv2",
+    "definition": "实例元数据服务的第二版，要求先用 PUT 请求获取会话令牌，再带令牌访问元数据，降低 SSRF 窃取临时凭证的风险。",
+    "formula": "PUT /latest/api/token → 带 X-aws-ec2-metadata-token 访问元数据",
+    "exam": "题干出现 SSRF、元数据凭证泄露，选强制 IMDSv2 并设置跳数限制。"
+   },
+   {
+    "module": "边缘防护",
+    "concept": "Origin Access Control",
+    "definition": "CloudFront 访问私有 S3 源站的身份机制，用签名请求让桶策略只允许指定分发读取，避免桶公开。",
+    "formula": "桶策略 Principal = cloudfront.amazonaws.com 且 SourceArn = 指定分发",
+    "exam": "题干出现 CloudFront 回源私有桶、禁止直连 S3，选 OAC 而不是公开桶或旧版 OAI。"
+   }
+  ]
+ },
+ "focus": {
+  "sheet": "09_考试重点",
+  "rows": [
+   {
+    "domain": "Domain 1：检测",
+    "topic": "CloudTrail 组织跟踪与数据事件",
+    "know": "组织跟踪在管理账户创建并覆盖成员账户；管理事件默认开，S3 对象级与 Lambda 调用属数据事件需另开且计费；日志投递到集中账户并加完整性校验与对象锁。",
+    "priority": "高",
+    "trap": "成员账户不能关闭组织跟踪，但可以在自己账户再建跟踪；只开管理事件查不到对象级下载。"
+   },
+   {
+    "domain": "Domain 1：检测",
+    "topic": "GuardDuty 保护计划选择",
+    "know": "基础数据源含 CloudTrail 管理事件、VPC 流日志、DNS 日志；S3、EKS、RDS、Lambda、恶意软件保护按需开启；发现按严重级别分级并可经 EventBridge 响应。",
+    "priority": "高",
+    "trap": "GuardDuty 不扫描镜像漏洞，也不判断数据是否敏感；EKS 保护需要单独启用。"
+   },
+   {
+    "domain": "Domain 1：检测",
+    "topic": "Security Hub 与 Config 分工",
+    "know": "Security Hub 聚合发现、跑安全标准、给评分；Config 记录配置、评估规则、执行修复；标准中的控制项多由 Config 规则支撑。",
+    "priority": "高",
+    "trap": "问统一看板与跨账户评分选 Security Hub；问某资源配置是否合规选 Config。"
+   },
+   {
+    "domain": "Domain 1：检测",
+    "topic": "Macie 与 Inspector 选型",
+    "know": "Macie 只覆盖 S3，识别 PII、凭证等敏感内容；Inspector 覆盖 EC2、ECR、Lambda，识别 CVE 与网络可达性。",
+    "priority": "中",
+    "trap": "EC2 磁盘里的敏感文件不是 Macie 的范围；镜像漏洞不是 GuardDuty 的范围。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "响应阶段顺序",
+    "know": "准备→检测与分析→遏制→根除→恢复→事后活动；云上遏制以禁用凭证、替换安全组、隔离账户为主；取证通常与遏制同时或之前完成。",
+    "priority": "高",
+    "trap": "先删实例或先重装系统会破坏证据；顺序题注意根除在遏制之后、恢复之前。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "凭证泄露处置顺序",
+    "know": "确认主体→附加显式拒绝→禁用或删除访问密钥→撤销已签发会话→排查其创建的资源与后门→轮换并恢复最小权限→复盘。",
+    "priority": "高",
+    "trap": "只删访问密钥不够，临时凭证在过期前仍有效；不撤销会话等于没止血。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "S3 公开访问处置顺序",
+    "know": "账户与桶两级开启 Block Public Access→删除公开桶策略与 ACL→启用对象所有权→用 Access Analyzer 复核→CDN 场景改 OAC。",
+    "priority": "高",
+    "trap": "Block Public Access 不会删除已有公开策略；只删策略不加总开关仍可能被重新公开。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "EC2 隔离与取证",
+    "know": "记录原安全组→替换为无入站出站规则的隔离组→保留实例运行→快照复制到取证账户→按需采集内存→分析后再决定终止。",
+    "priority": "高",
+    "trap": "停止实例会丢内存；终止会删根卷；在原实例上查杀会污染证据。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "证据链与日志保全",
+    "know": "日志集中到独立账户，开启完整性校验与 Object Lock；快照与镜像打标签、算哈希、记录保管人；全过程留 CloudTrail 审计。",
+    "priority": "中",
+    "trap": "版本控制不能防删除；治理模式可被特权绕过，法律场景选合规模式。"
+   },
+   {
+    "domain": "Domain 2：事件响应",
+    "topic": "自动化响应设计",
+    "know": "EventBridge 按 source、detail-type、severity 过滤；Lambda 做判断与幂等；SSM Automation 执行隔离与取证；高风险动作加人工审批。",
+    "priority": "中",
+    "trap": "事件模式过宽会误伤生产；自动化必须先取证再修复，且要能回滚。"
+   },
+   {
+    "domain": "Domain 3：基础设施安全",
+    "topic": "安全组与 NACL 规则评估",
+    "know": "安全组有状态、只允许、按所有规则聚合判断；NACL 无状态、按编号升序首次匹配、默认拒绝，需放行临时端口。",
+    "priority": "高",
+    "trap": "NACL 返回流量被丢常因未放行 1024 以上临时端口；安全组不能写拒绝规则。"
+   },
+   {
+    "domain": "Domain 3：基础设施安全",
+    "topic": "私有访问端点选型",
+    "know": "S3 与 DynamoDB 用网关端点走路由表；其他服务用接口端点走 PrivateLink；端点策略可限制只能访问指定资源。",
+    "priority": "高",
+    "trap": "网关端点不支持从本地或对等网络访问；接口端点才支持安全组与私有 DNS。"
+   },
+   {
+    "domain": "Domain 3：基础设施安全",
+    "topic": "边缘与边界防护分层",
+    "know": "CloudFront 加 WAF 挡七层攻击与隐藏源站，Shield 挡 DDoS，Network Firewall 管 VPC 出向与 IPS，DNS Firewall 管恶意域名。",
+    "priority": "中",
+    "trap": "WAF 不防三层四层流量攻击；NACL 不看域名；源站安全组必须只允许 CloudFront 网段或前缀列表。"
+   },
+   {
+    "domain": "Domain 4：身份与访问管理",
+    "topic": "IAM 策略评估全链路",
+    "know": "显式拒绝最优先；SCP 与 RCP 设组织上限；身份策略或资源策略提供允许；权限边界与会话策略取交集；跨账户需双侧允许。",
+    "priority": "高",
+    "trap": "权限边界不授予权限；资源策略可绕过权限边界；管理账户不受 SCP 约束。"
+   },
+   {
+    "domain": "Domain 4：身份与访问管理",
+    "topic": "跨账户 AssumeRole 双向授权",
+    "know": "目标账户信任策略允许调用方主体；调用方身份策略允许 sts:AssumeRole；第三方加 ExternalId；组织内可用 aws:PrincipalOrgID 限制。",
+    "priority": "高",
+    "trap": "只配信任策略不配调用方身份策略仍失败；信任策略不等于角色权限。"
+   },
+   {
+    "domain": "Domain 4：身份与访问管理",
+    "topic": "SCP 与权限边界区别",
+    "know": "SCP 作用于账户内所有主体，沿 OU 继承取交集；权限边界只作用于单个用户或角色，限制其身份策略上限。",
+    "priority": "高",
+    "trap": "SCP 不能授予权限；权限边界不影响资源策略；两者叠加时取更严格者。"
+   },
+   {
+    "domain": "Domain 4：身份与访问管理",
+    "topic": "权限提升组合识别",
+    "know": "PassRole 加计算服务可借角色执行；CreatePolicyVersion 可改默认版本提权；AttachUserPolicy 可直接附加管理员策略；AssumeRole 通配可横向。",
+    "priority": "高",
+    "trap": "不要只看单个 API 是否高危，要看权限组合；PassRole 需配合服务创建权限才可利用。"
+   },
+   {
+    "domain": "Domain 4：身份与访问管理",
+    "topic": "权限分析与最小化",
+    "know": "Access Analyzer 找外部访问与未使用权限、校验策略、支持 CheckNoNewAccess；Access Advisor 看服务级最后访问时间。",
+    "priority": "中",
+    "trap": "Access Advisor 粒度只到服务，不能证明某个具体操作未使用；外部访问发现以区域与组织边界判断。"
+   },
+   {
+    "domain": "Domain 5：数据保护",
+    "topic": "KMS 跨账户与密钥策略",
+    "know": "密钥策略必须允许外部账户或角色；调用方身份策略也要允许 kms 操作；临时细粒度授权用 Grant；可加 kms:ViaService 限制使用途径。",
+    "priority": "高",
+    "trap": "只改 IAM 不改密钥策略无法跨账户解密；多区域密钥副本策略不自动同步。"
+   },
+   {
+    "domain": "Domain 5：数据保护",
+    "topic": "S3 对象锁模式",
+    "know": "对象锁需版本控制；治理模式可被 BypassGovernanceRetention 绕过；合规模式保留期内任何人包括根用户都不能删除。",
+    "priority": "高",
+    "trap": "版本控制本身不防删除；对象锁不能关闭版本控制；合规模式不能缩短保留期。"
+   },
+   {
+    "domain": "Domain 5：数据保护",
+    "topic": "Secrets Manager 与 Parameter Store",
+    "know": "需要自动轮换、版本标签、跨区域复制选 Secrets Manager；配置项、标准层免费、SecureString 选 Parameter Store。",
+    "priority": "中",
+    "trap": "Parameter Store 没有原生轮换；SecureString 只是加密存储，不等于自动更换。"
+   },
+   {
+    "domain": "Domain 6：安全基础与治理",
+    "topic": "责任共担边界",
+    "know": "AWS 负责云本身：物理、网络、虚拟化与托管服务底层；客户负责云中：数据、身份、配置、访问控制；分界随 IaaS、PaaS、SaaS 变化。",
+    "priority": "高",
+    "trap": "托管服务不等于客户免责；RDS 补丁归 AWS，但库内数据与账号权限仍归客户。"
+   },
+   {
+    "domain": "Domain 6：安全基础与治理",
+    "topic": "Control Tower 与组织护栏",
+    "know": "Landing Zone 预置 OU、集中日志与审计账户；控制项分预防性 SCP、检测性 Config、主动性钩子；Account Factory 开通合规账户；漂移检测修复手工改动。",
+    "priority": "高",
+    "trap": "Control Tower 不替代 SCP，它生成并管理控制项；管理账户不受 SCP 约束。"
+   },
+   {
+    "domain": "Domain 6：安全基础与治理",
+    "topic": "生成式 AI 安全控制",
+    "know": "Bedrock Guardrails 过滤拒绝主题、有害内容与 PII；模型调用日志记录输入输出用于审计；VPC 端点与 KMS 保护链路；IAM 最小权限防越权调用。",
+    "priority": "中",
+    "trap": "Guardrails 不等于网络隔离；调用日志要单独开启，默认不一定记录完整内容。"
+   }
+  ]
+ },
+ "resources": {
+  "sheet": "10_范围与资料",
+  "rows": [
+   {
+    "category": "官方考试页",
+    "name": "AWS Certified Security - Specialty 官方认证页",
+    "url": "https://aws.amazon.com/certification/certified-security-specialty/",
+    "use": "确认考试版本、报名方式、考试时长与最新考试指南下载入口。"
+   },
+   {
+    "category": "安全文档总览",
+    "name": "AWS Security Documentation",
+    "url": "https://docs.aws.amazon.com/security/",
+    "use": "按服务查阅安全最佳实践、托管服务的安全配置与责任边界。"
+   },
+   {
+    "category": "IAM 文档",
+    "name": "AWS Identity and Access Management User Guide",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/",
+    "use": "策略类型、评估逻辑、AssumeRole、权限边界与 Access Analyzer 的一手依据。"
+   },
+   {
+    "category": "KMS 文档",
+    "name": "AWS Key Management Service Developer Guide",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/",
+    "use": "密钥类型、密钥策略、授权、轮换、多区域密钥与跨账户使用的准确说明。"
+   },
+   {
+    "category": "GuardDuty 文档",
+    "name": "Amazon GuardDuty User Guide",
+    "url": "https://docs.aws.amazon.com/guardduty/latest/ug/",
+    "use": "发现类型、保护计划、恶意软件扫描与抑制规则的权威来源。"
+   },
+   {
+    "category": "安全中心",
+    "name": "AWS Security 官方页面",
+    "url": "https://aws.amazon.com/security/",
+    "use": "了解 AWS 安全产品组合、合规项目与最新安全公告。"
+   },
+   {
+    "category": "考试范围说明",
+    "name": "SCS-C03 考试范围与使用说明",
+    "url": "",
+    "use": "本科知识库为知识梳理，不替代官方 Exam Guide；题目数量、计分与领域权重以官方考试指南为准，服务能力持续更新。"
+   }
+  ]
+ }
+}

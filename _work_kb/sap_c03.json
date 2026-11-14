@@ -1,0 +1,1201 @@
+{
+ "cert": "SAP-C03",
+ "title": "AWS SAP-C03 知识体系与备考知识库",
+ "subtitle": "五层结构：考试领域 → 知识模块 → AWS 服务/技术 → 子功能/组件 → 原理与考试场景（2026 新版大纲）",
+ "weight_note": "SAP-C02 最后考试日为 2026-11-16，SAP-C03 自 2026-11-17 起生效；本表按 SAP-C03 五领域大纲（25/25/15/15/20）编写。",
+ "concept_header": "AWS 服务/技术",
+ "exam_header": "SAP-C03 考试判断点",
+ "domains": [
+  {
+   "name": "Domain 1：为云构建的架构设计与实现",
+   "weight": "25%",
+   "goal": "掌握多账户、网络、计算、数据与生成式 AI 的架构选型与落地设计",
+   "content": "多账户与 Landing Zone、Transit Gateway 与 VPC Lattice、混合云连接、计算与存储选型、数据湖仓、事件驱动解耦、多租户 SaaS、Bedrock 生成式 AI 架构"
+  },
+  {
+   "name": "Domain 2：安全、合规与治理",
+   "weight": "25%",
+   "goal": "建立身份、加密、边界、检测与合规的纵深防御视角",
+   "content": "IAM 与 Identity Center、SCP 与 RCP、KMS 与后量子算法、数据驻留、WAF 与 Network Firewall、GuardDuty 与 Security Hub、Config 与 Audit Manager、策略即代码"
+  },
+  {
+   "name": "Domain 3：成本优化架构设计",
+   "weight": "15%",
+   "goal": "在满足业务目标的前提下把云支出转化为可度量、可优化的单位成本",
+   "content": "Cost Explorer 与 CUR、标签与成本分摊、Savings Plans 与 RI/Spot、存储分层、网络与 AI 推理成本、FinOps 与成本性能权衡"
+  },
+  {
+   "name": "Domain 4：韧性、迁移与业务连续性",
+   "weight": "15%",
+   "goal": "用可验证的冗余、备份与迁移路径保障业务连续性",
+   "content": "多 AZ 与多区域、Route 53 与 Global Accelerator、AWS Backup、DR 四策略与 RTO/RPO、FIS 与 Resilience Hub/ARC、7R 与迁移工具、应用现代化"
+  },
+  {
+   "name": "Domain 5：运营卓越与自动化",
+   "weight": "20%",
+   "goal": "用 IaC、CI/CD、可观测性与自动化把运维变成可重复的工程流程",
+   "content": "CloudFormation 与 CDK、CodePipeline、发布策略、CloudWatch 与 X-Ray/OpenTelemetry、SLO 与错误预算、Systems Manager、事件响应自动化、治理与运营评审"
+  }
+ ],
+ "nav_notes": [
+  "五层结构自上而下阅读：考试领域决定方向，知识模块完成归类，AWS 服务/技术是复习单元，L4 列出关键组件，L5 给出原理与考试场景。",
+  "每行先读功能说明建立概念，再读 SAP-C03 考试判断点掌握题干线索与干扰项，最后用易混淆概念完成辨析。",
+  "用表头筛选器按知识模块、学习优先级、学习状态检索；学习状态与个人笔记列可自行更新，便于第二轮查漏补缺。",
+  "SAP-C03 考试形式：75 题（其中 65 题计分）、180 分钟、1000 分制 720 分通过；SAP-C02 最后考试日为 2026-11-16，SAP-C03 自 2026-11-17 起生效。",
+  "AWS 服务与功能持续演进，具体能力、区域与配额以 AWS 官方考试指南与服务文档为准，本表不替代官方资料。"
+ ],
+ "knowledge_sheets": [
+  {
+   "sheet": "01_架构设计与实现",
+   "domain": "Domain 1：为云构建的架构设计与实现",
+   "rows": [
+    {
+     "module": "多账户治理",
+     "concept": "多账户策略与 Landing Zone",
+     "en": "Multi-Account Strategy and Landing Zone",
+     "l4": "组织单元划分、账户工厂、防护栏、集中日志与安全账户、AFT",
+     "desc": "多账户把安全边界、配额、计费与生命周期按业务或环境切开，Landing Zone 是预置好身份、网络、日志与防护栏的标准化基线。Control Tower 在 Organizations 之上自动创建并持续治理这套基线，避免每个账户手工搭建。",
+     "l5": "账户常按安全、日志归档、共享服务、生产与非生产、业务线组织为 OU。Control Tower 部署集中日志与审计账户，集成 IAM Identity Center，并用强制、检测、主动三类防护栏约束成员账户。Account Factory 用模板批量开账户，AFT 以 Terraform 做规模化定制。管理账户不承载业务负载，聚合账单与策略仍由此处统管。",
+     "terms": "AWS Organizations、OU、Control Tower、Landing Zone、Account Factory、AFT、Guardrails、Management Account",
+     "scenario": "集团要把 200 个业务账户纳入统一合规基线，并要求新账户在 30 分钟内可用。",
+     "exam_tip": "题干出现大量账户、统一基线、自动开通、集中日志，选 Control Tower；只问策略继承与合并账单选 Organizations；问跨账户批量开通选 Account Factory 或 AFT；注意管理账户不受 SCP 约束。",
+     "confusion": "Organizations 只管账户归类与策略，Control Tower 才提供可落地的 Landing Zone 与自动防护栏。",
+     "priority": "高",
+     "note": "Control Tower 防护栏类型与控制台能力以官方文档为准"
+    },
+    {
+     "module": "网络架构",
+     "concept": "集中式网络与 Transit Gateway",
+     "en": "Centralized Network with Transit Gateway",
+     "l4": "TGW 附件、路由表分段、TGW Peering、共享 VPC、集中出网、Network Manager",
+     "desc": "多 VPC 多账户场景下用 Transit Gateway 做中心辐射式互联，替代数量随 VPC 平方增长的对等连接。配合共享 VPC 与集中出网 VPC，可把网络职责收敛到网络账户统一治理，并用分段路由限制非预期互访。",
+     "l5": "TGW 是区域级资源，VPC、VPN、Direct Connect 网关与 TGW Peering 都以附件接入。每个附件关联一张 TGW 路由表，用多张路由表实现生产、非生产与安全区段隔离，避免非预期横向可达。跨区域用 TGW Peering，它不传递路由，需逐跳显式配置。共享 VPC 让业务账户借用网络账户的子网，集中出网 VPC 用 NAT 网关收敛公网出口并统一检查。",
+     "terms": "Transit Gateway、Attachment、TGW Route Table、TGW Peering、Shared VPC、Egress VPC、AWS Network Manager",
+     "scenario": "企业有 40 个 VPC 分属 6 个账户，需要生产与非生产网段隔离并统一审计出网流量。",
+     "exam_tip": "题干出现 VPC 数量多、网状对等难维护、需要分段与集中出网，选 Transit Gateway；只有两个 VPC 互联且成本敏感选 VPC Peering；跨区域互联选 TGW Peering，注意它不传递路由。",
+     "confusion": "VPC Peering 无传递性且连接数随 VPC 增长，TGW 是区域中枢可汇聚但需逐跳配置路由表。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络架构",
+     "concept": "私有服务访问：PrivateLink 与 VPC Lattice",
+     "en": "AWS PrivateLink and Amazon VPC Lattice",
+     "l4": "接口端点、端点服务、服务网络、监听器与目标组、SigV4 鉴权、跨账户共享",
+     "desc": "PrivateLink 用一个弹性网络接口把服务以私有 IP 暴露给其他 VPC，流量不出 AWS 骨干网。VPC Lattice 在其上抽象出服务网络，提供跨 VPC、跨账户、跨计算类型的服务发现、负载均衡与鉴权。",
+     "l5": "PrivateLink 分两端：服务方创建 Network Load Balancer 并注册为端点服务，消费方创建接口端点，安全组与端点策略双向控制访问，跨区域端点需显式开启。Lattice 用服务网络、服务、监听器、目标组四层模型，目标可以是 EC2、ECS、Lambda 或 Kubernetes，规则可按路径与方法路由，并支持 IAM SigV4 鉴权。两者都避免公网暴露与对等连接的网状膨胀。",
+     "terms": "Interface VPC Endpoint、Endpoint Service、Network Load Balancer、Private DNS、VPC Lattice Service Network、Listener、Target Group、Signature Version 4",
+     "scenario": "SaaS 厂商要向 50 个客户 VPC 暴露 API 而不做对等连接，并需要按客户鉴权与灰度。",
+     "exam_tip": "题干出现私有访问第三方或 SaaS、单向暴露、不能改对端路由，选 PrivateLink；出现多 VPC 微服务互通、按路径路由、服务间鉴权，选 VPC Lattice；两者都不替代安全组与网络策略。",
+     "confusion": "PrivateLink 是点到点的私有连接，Lattice 是多对多的应用层服务网络，后者不替代前者在数据库等四层场景的作用。",
+     "priority": "中",
+     "note": "Lattice 的目标类型与鉴权能力以官方文档为准"
+    },
+    {
+     "module": "网络架构",
+     "concept": "混合云连接：Direct Connect 与 Site-to-Site VPN",
+     "en": "Hybrid Connectivity with Direct Connect and Site-to-Site VPN",
+     "l4": "专用连接、虚拟接口、DX 网关、Transit VIF、BGP、VPN 备份、MACsec",
+     "desc": "Direct Connect 提供不经过公网的专用链路，带宽稳定、时延可预期；Site-to-Site VPN 走公网但可快速开通。生产架构常以 DX 为主链路、VPN 为备份，并用 BGP 完成故障切换与路径优选，并按需启用链路加密。",
+     "l5": "DX 在 DX Location 落地，经交叉连接到 AWS 设备，再以私有 VIF 接 VPC、Transit VIF 接 TGW、公共 VIF 接公共 AWS 服务。路由由 BGP 交换，可启用 MACsec 做链路加密。单链路故障影响大，需双 Location 双设备冗余。VPN 支持静态与 BGP 两种模式，两条隧道部署在不同设备上。用 DX Gateway 可一次连接访问多个区域。",
+     "terms": "Direct Connect、Virtual Interface、Private VIF、Transit VIF、DX Gateway、BGP、MACsec、Site-to-Site VPN",
+     "scenario": "制造业要把本地机房 SAP 与 AWS 生产 VPC 打通，要求时延稳定且月度带宽可预测。",
+     "exam_tip": "只问最快建立、加密、可做备份，选 Site-to-Site VPN；问稳定带宽与可预测时延选 Direct Connect；问 DX 高可用要答双 Location 双设备并配 VPN 备份；注意 DX 本身不加密，需要 MACsec 或上层加密",
+     "confusion": "DX 本身不加密，需要 MACsec 或上层加密；VPN 天然加密但走公网，时延抖动大。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "计算与弹性",
+     "concept": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+     "en": "Compute Service Selection",
+     "l4": "实例族与 Graviton、Fargate、容器编排、函数并发与冷启动、Batch",
+     "desc": "选型从运维负担与运行特征出发：EC2 给最大控制力，ECS 与 EKS 承载容器化应用，Lambda 适合事件驱动短任务。Graviton 与 Fargate 分别从性价比和运维负担两个维度改变取舍，Batch 则承接批量计算，按任务形态组合使用。",
+     "l5": "判断维度是执行时长、启动时延、伸缩粒度、状态与依赖。Lambda 单次上限 15 分钟、按调用与 GB-秒计费、并发受账户配额约束，冷启动可用预置并发缓解。ECS on Fargate 无需管理节点，适合长驻容器；EKS 提供 Kubernetes 生态与调度能力，但需承担控制面升级与插件运维。EC2 适合有状态、需特定内核或授权绑定的负载。混合架构常见 EC2 与 EKS 承载核心服务，Lambda 处理事件与胶水逻辑。",
+     "terms": "AWS Graviton、AWS Fargate、Lambda Provisioned Concurrency、ECS Service、EKS Managed Node Group、Karpenter、AWS Batch",
+     "scenario": "团队要把单体拆成 API 服务与异步任务，要求低运维并控制成本。",
+     "exam_tip": "题干出现事件触发、短时任务、免运维选 Lambda；出现容器镜像、sidecar、长连接选 ECS 或 EKS；出现特殊授权、GPU 驱动、超大内存选 EC2；问批量计算选 Batch；容器化但不想管节点选 Fargate。",
+     "confusion": "Fargate 只解决节点运维，不解决编排；Lambda 不适合长时间、大内存的常驻服务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "计算与弹性",
+     "concept": "可扩展性与弹性设计",
+     "en": "Scalability and Elasticity Design",
+     "l4": "无状态化、水平与垂直扩展、Auto Scaling 策略、队列缓冲、单元化架构、限流",
+     "desc": "可扩展性靠无状态与分区，弹性靠按需伸缩与缓冲。设计时把会话与状态外置到 ElastiCache 或 DynamoDB，用队列削峰，用 Auto Scaling 按指标或计划扩缩，并用单元化架构限制故障半径、支持按单元扩容。",
+     "l5": "扩展策略分目标追踪、步进、计划与预测式。扩容有冷启动与预热成本，缩容要留缓冲避免抖动，可结合生命周期钩子做优雅下线。队列式负载均衡把突发流量转成可控消费速率。单元化架构把用户分片到独立单元，限制故障半径并支持按单元扩容。数据库层用读副本、分片或合理的分区键承接写入扩展，缓存要设计穿透与雪崩保护。",
+     "terms": "Auto Scaling、Target Tracking、Step Scaling、Predictive Scaling、Queue-Based Load Leveling、Cell-Based Architecture、ElastiCache",
+     "scenario": "电商大促流量是日常的 20 倍，要求不宕机且不大规模常备容量。",
+     "exam_tip": "问突发流量削峰，选 SQS 缓冲加消费者水平扩展；问按指标自动伸缩选目标追踪策略；问限制爆炸半径与按单元扩容选单元化架构；只加实例不解决状态耦合。",
+     "confusion": "可扩展性是容量随负载增长的能力，弹性是自动按需增减；垂直扩展有上限且常需停机。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据架构",
+     "concept": "存储与湖仓架构",
+     "en": "Storage and Lakehouse Architecture",
+     "l4": "S3 存储类、EBS 卷类型、EFS 与 FSx、Lake Formation 权限、Iceberg 表格式、S3 Tables",
+     "desc": "按访问模式选存储：块存储 EBS 服务单机低时延，文件系统 EFS 与 FSx 提供共享文件语义，对象存储 S3 承载海量非结构化数据并作为湖仓底座。湖仓在其上用开放表格式补齐事务与模式演进。",
+     "l5": "EBS 随实例绑定可用区，gp3 可独立配置 IOPS 与吞吐，io2 Block Express 面向高 IOPS 事务库。EFS 按需弹性吞吐适合共享目录，FSx for Lustre 面向高性能计算与训练，FSx for Windows 提供 SMB 与 AD 集成。S3 用前缀分区提升请求并发，配合生命周期、版本控制与 Object Lock 管理成本与合规。湖仓以 S3 为存储层、Glue Data Catalog 为元数据、Iceberg 提供 ACID 与时间旅行，Lake Formation 做行级列级权限与标签授权。",
+     "terms": "EBS gp3、io2 Block Express、EFS Elastic Throughput、FSx for Lustre、S3 Prefix、Object Lock、Glue Data Catalog、Apache Iceberg、LF-Tag",
+     "scenario": "数据分析团队要建支持 ACID 更新与行级权限的数据湖，同时 BI 与模型训练共用同一份数据。",
+     "exam_tip": "题干出现共享文件、多实例同时读写，排除 EBS 选 EFS 或 FSx；出现数据湖加行级权限选 Lake Formation；出现 upsert、时间旅行、开放格式选 Iceberg；出现共享 Windows 目录选 FSx；问共享 POSIX 选 EFS。",
+     "confusion": "EBS 是单可用区块设备不可共享；S3 不是文件系统，小文件高频改写的场景要换方案。",
+     "priority": "高",
+     "note": "S3 Tables 等新特性以官方文档为准"
+    },
+    {
+     "module": "集成架构",
+     "concept": "解耦与事件驱动集成",
+     "en": "Decoupling and Event-Driven Integration",
+     "l4": "队列与主题、事件总线、规则路由、FIFO、死信队列、Saga、幂等",
+     "desc": "解耦把生产者与消费者在时间、容量和故障上分开：SQS 做点对点缓冲，SNS 做一对多推送，EventBridge 按事件内容路由并支持跨账户与 SaaS 事件。配合幂等与死信队列才能承受重试与乱序。",
+     "l5": "SQS 标准队列至少一次投递、高吞吐，FIFO 队列保证分区内顺序并用消息组并行。可见性超时与最大接收次数决定重试节奏，超限进死信队列。SNS 支持标准与 FIFO 主题、消息过滤策略与扇出。EventBridge 用事件总线加规则做内容路由，支持模式注册、归档与重放，可跨账户跨区域。长流程编排交给 Step Functions，用状态机实现补偿型 Saga，消费端必须幂等。",
+     "terms": "SQS Standard、SQS FIFO、Visibility Timeout、Dead-Letter Queue、SNS Fanout、Message Filtering、EventBridge Rule、Archive and Replay、Step Functions",
+     "scenario": "订单服务要把下单、库存、通知解耦，并在下游故障时保证不丢单、不重复扣款。",
+     "exam_tip": "问缓冲削峰、消费者按能力拉取选 SQS；问一次发布多方订阅与移动推送选 SNS；问按事件属性路由与跨账户集成选 EventBridge；问多步流程与补偿选 Step Functions。",
+     "confusion": "SNS 是推送且无缓冲，SQS 是拉取且有缓冲；EventBridge 偏事件路由与集成，不替代队列做削峰。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "SaaS 架构",
+     "concept": "多租户 SaaS 隔离模型",
+     "en": "Multi-Tenant SaaS Isolation Models",
+     "l4": "Silo 与 Pool 模型、租户上下文、动态策略、每租户配额、噪声邻居",
+     "desc": "多租户要在成本与隔离间取舍：Silo 每租户独立资源栈，隔离最强成本最高；Pool 共享资源靠逻辑隔离；Bridge 把关键组件独立、其余共享。隔离维度包括计算、数据、网络与身份。",
+     "l5": "数据层隔离可用独立库、独立模式或共享表加租户 ID，配合行级安全与加密上下文。请求进入时从 JWT 或 Cognito 声明解析租户，用 IAM 动态策略或 STS 会话标签把租户上下文传到下游，避免应用层漏判。共享资源要设每租户限流与配额，防止噪声邻居。按租户打标签做计费与成本分摊，合规要求强的租户可单独部署到专属账户或专属 VPC。",
+     "terms": "Silo Model、Pool Model、Bridge Model、Tenant Context、JWT Claim、STS Session Tags、ABAC、Noisy Neighbor、Row-Level Security",
+     "scenario": "B2B SaaS 既要给大客户承诺数据隔离，又要把中小客户成本压到最低。",
+     "exam_tip": "题干出现强隔离、可单独定价、合规审计选 Silo；出现成本优先、海量小租户选 Pool；出现按租户限流与计费，要答出租户上下文与标签方案。",
+     "confusion": "共享表加租户 ID 属于逻辑隔离，不能等同于独立数据库的物理隔离承诺。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "生成式 AI",
+     "concept": "生成式 AI 应用架构",
+     "en": "Generative AI Architecture on Amazon Bedrock",
+     "l4": "基础模型调用、Knowledge Bases 检索增强、Agents 与 AgentCore、Guardrails、提示缓存与跨区域推理",
+     "desc": "Bedrock 以 API 方式提供多家基础模型，应用层在其上组合知识库检索、工具调用与安全护栏。检索增强用私有数据补充模型知识，Agent 负责多步任务编排，Guardrails 约束输入与输出。",
+     "l5": "检索增强流程是文档切分、嵌入、写入向量库、查询时召回并拼进提示，切分粒度与召回数量直接影响答案质量与 token 成本。Agent 通过 action group 调用 Lambda 或 API，AgentCore 提供运行时、身份、记忆与网关等模块。Guardrails 做拒答主题、内容过滤、敏感信息脱敏与上下文一致性校验。跨区域推理配置可提升容量与吞吐，具体能力以官方文档为准。",
+     "terms": "Amazon Bedrock、Foundation Model、Knowledge Bases、Embedding、Vector Store、Action Group、AgentCore、Guardrails、Cross-Region Inference",
+     "scenario": "企业要把内部制度文档做成问答助手，要求答案可溯源、不泄露个人信息、成本可控。",
+     "exam_tip": "问用私有文档增强回答并引用来源选 Knowledge Bases；问输出合规过滤与敏感信息脱敏选 Guardrails；问多步任务调用内部 API 选 Agents；问降低重复提示成本考虑提示缓存。",
+     "confusion": "检索增强不改模型参数，只改上下文；微调改变参数，成本高迭代慢，知识频繁更新时优先前者。",
+     "priority": "高",
+     "note": "AgentCore 与模型清单持续更新，以官方文档为准"
+    }
+   ]
+  },
+  {
+   "sheet": "02_安全合规与治理",
+   "domain": "Domain 2：安全、合规与治理",
+   "rows": [
+    {
+     "module": "身份与权限",
+     "concept": "IAM 权限评估与最小权限",
+     "en": "IAM Policy Evaluation Logic",
+     "l4": "身份策略、资源策略、权限边界、会话策略、显式拒绝、条件键、ABAC",
+     "desc": "IAM 的授权结果是多类策略叠加后的判定：默认拒绝，任一显式拒绝即失败，身份策略与资源策略至少一方允许才通过。权限边界与会话策略只做上限裁剪，本身不能授予权限。",
+     "l5": "同账户内请求需身份策略允许，或资源策略允许且身份策略不拒绝；跨账户必须双方都允许。评估顺序为显式拒绝、SCP 与 RCP、资源策略、权限边界、会话策略、身份策略。权限边界把角色可授予的最大权限封顶，常与允许创建角色但只能创建带边界角色的策略配合，防止权限提升。ABAC 用主体标签与资源标签匹配，减少策略数量。Access Analyzer 可查外部访问与未使用权限。",
+     "terms": "Identity-Based Policy、Resource-Based Policy、Permissions Boundary、Session Policy、Explicit Deny、Condition Key、aws:PrincipalTag、IAM Access Analyzer",
+     "scenario": "平台团队要允许开发者自建角色，但不能创建超过自身权限的角色。",
+     "exam_tip": "问限制可授予的最大权限选权限边界；问跨账户访问要求信任策略与身份策略双向允许；问按标签批量授权选 ABAC；出现显式拒绝时任何允许都无效。",
+     "confusion": "权限边界不是授予权限只是上限；SCP 作用于账户内所有主体，权限边界只作用于被附加的 IAM 实体。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "身份与权限",
+     "concept": "集中身份与联合访问",
+     "en": "IAM Identity Center Federation",
+     "l4": "身份源、SAML 2.0、SCIM、权限集、账户分配、可信身份传播",
+     "desc": "IAM Identity Center 把组织内的人员身份集中到一处，用权限集定义角色模板并分配到多账户，用户通过门户单点登录。它对接外部身份提供商时以 SAML 完成认证、SCIM 同步用户与组。",
+     "l5": "权限集本质是预置在成员账户中的 IAM 角色集合，分配时按主体、权限集、账户三元组落地，角色名与路径固定便于审计。外部身份提供商有两种模式：Identity Center 作为服务提供方接企业身份源，或以自身为身份源。SCIM 自动同步用户组减少手工维护。可信身份传播让下游服务拿到原始用户身份而非角色身份，便于细粒度授权。管理账户与委派管理员可分离。",
+     "terms": "IAM Identity Center、Permission Set、Account Assignment、SAML 2.0、SCIM、Identity Store、Trusted Identity Propagation、Delegated Administrator",
+     "scenario": "企业已有 Okta，要求员工一次登录访问 80 个 AWS 账户，并自动同步入离职。",
+     "exam_tip": "问员工多账户单点登录选 Identity Center；问与 Okta 或 Entra ID 集成并自动同步用户组，答 SAML 加 SCIM；问下游服务要识别具体用户选可信身份传播；注意权限集本质是角色模板。",
+     "confusion": "Identity Center 面向企业人员身份，Cognito 面向应用最终用户；长期 IAM 用户不适合做人员身份管理。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "组织治理",
+     "concept": "组织级防护栏：SCP 与 RCP",
+     "en": "Service Control Policies and Resource Control Policies",
+     "l4": "拒绝列表与允许列表、继承与覆盖、RCP 资源边界、管理账户豁免、策略合并",
+     "desc": "SCP 限定成员账户内主体能做什么，RCP 限定成员账户内的资源能被谁访问，二者都是组织级上限而非授权。它们构成账户与资源两侧的防护栏，用于兜住误配置与越权。",
+     "l5": "SCP 从根到 OU 再到账户逐层继承，每层都生效并取交集，管理账户不受约束。常用拒绝列表封禁未批准区域、服务或关闭审计的能力。SCP 不授予权限，仍需 IAM 允许。RCP 依附于资源，限制成员账户中资源被哪些主体访问，可阻断来自组织外或未受信主体的资源策略授权，与数据边界中的可信资源思路一致。两者都需与 IaC 和 Config 检测配合，避免策略漂移。",
+     "terms": "SCP、RCP、Deny List、Allow List、OU Inheritance、Management Account Exemption、Data Perimeter、策略交集",
+     "scenario": "合规要求所有成员账户禁止在指定区域外创建资源，并禁止关闭审计日志。",
+     "exam_tip": "问限制账户内可用的服务或区域选 SCP；问限制账户内资源被外部主体访问选 RCP；题干问为何管理账户仍能操作，因为管理账户不受 SCP 约束。",
+     "confusion": "SCP 管主体行为，RCP 管资源可被谁访问；两者都不能替代 IAM 授予权限。",
+     "priority": "高",
+     "note": "RCP 的适用范围与支持服务以官方文档为准"
+    },
+    {
+     "module": "数据保护",
+     "concept": "加密与密钥管理",
+     "en": "Encryption and AWS KMS",
+     "l4": "信封加密、客户管理密钥与密钥策略、授权、多区域密钥、自动轮换、自定义密钥库、CloudHSM",
+     "desc": "KMS 用信封加密解决大量数据加密而密钥不外泄的问题：数据密钥加密数据，客户管理密钥再加密数据密钥。密钥策略决定谁能用这把密钥，跨账户共享必须同时修改密钥策略与调用方 IAM。",
+     "l5": "每个客户管理密钥都有密钥策略，是唯一必须存在的策略；授权适合临时或服务集成场景。自动轮换默认每年更换底层材料，旧数据仍可解密，但密钥标识不变。多区域密钥在主区域轮换后同步到副本区域，适合跨区域加解密同一份数据。加密上下文把附加数据绑定到密文，防止密文被挪用。需要单租户与硬件级保护时选 CloudHSM 自定义密钥库。",
+     "terms": "Envelope Encryption、Customer Managed Key、Key Policy、Grant、Multi-Region Key、Automatic Rotation、Encryption Context、Custom Key Store、CloudHSM",
+     "scenario": "跨区域部署的应用要能读写同一份加密数据，且合规要求密钥由企业控制。",
+     "exam_tip": "问跨区域加解密同一数据选多区域密钥；问临时授权某服务使用密钥选授权；问密钥材料不归 AWS 管选 CloudHSM；问轮换后旧数据能否解密，答能。",
+     "confusion": "轮换只换底层材料不换密钥标识；S3 托管密钥无法做密钥策略与跨账户细粒度授权。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据保护",
+     "concept": "后量子密码迁移",
+     "en": "Post-Quantum Cryptography Migration",
+     "l4": "ML-KEM、ML-DSA、SLH-DSA、混合密钥交换、先收集后解密、密码敏捷性",
+     "desc": "量子计算对 RSA 与椭圆曲线算法构成威胁，NIST 已标准化 ML-KEM 与 ML-DSA 等算法。迁移思路是先用混合模式把经典算法与后量子算法叠加，再逐步替换，优先保护长期敏感数据。",
+     "l5": "ML-KEM 用于密钥封装，替代椭圆曲线密钥协商；ML-DSA 与 SLH-DSA 用于数字签名，替代 RSA 与 ECDSA 签名。混合模式在握手时同时运行经典与后量子算法，任一被破仍安全，是过渡期主流做法。先收集后解密意味着今天被截获的密文未来可能被解，长期机密数据必须现在开始迁移。工程上要求密码敏捷性：算法可配置、证书可轮换、清点硬编码算法与自建密码库。",
+     "terms": "ML-KEM、ML-DSA、SLH-DSA、FIPS 203、FIPS 204、Hybrid Key Exchange、Harvest Now Decrypt Later、Crypto Agility",
+     "scenario": "金融机构评估十年期客户数据的加密方案，要求提前应对量子破译风险。",
+     "exam_tip": "问密钥协商与封装选 ML-KEM；问数字签名选 ML-DSA 或 SLH-DSA；问过渡期最稳妥做法选混合模式；问迁移优先级，先保护长期机密数据；问为何现在就要迁移，答先收集后解密。",
+     "confusion": "后量子算法不是量子通信；混合模式不是降级兼容，而是同时使用两套算法。",
+     "priority": "中",
+     "note": "AWS 各服务的后量子支持进度以官方文档为准"
+    },
+    {
+     "module": "数据保护",
+     "concept": "数据分类与数据驻留",
+     "en": "Data Protection and Data Residency",
+     "l4": "敏感数据发现、数据边界、区域锁定、跨境传输控制、静态与传输加密、防泄漏",
+     "desc": "数据驻留要求数据在指定地理范围内存储与处理。落地手段包括区域选型、SCP 区域限制、服务区域化配置与跨境复制的显式审批，并配合分类分级识别敏感数据落在哪里。",
+     "l5": "先用 Macie 对 S3 做敏感数据发现与分类，再用标签把分类结果映射到控制要求。数据边界由三重可信构成：可信身份决定谁能访问，可信资源决定哪些资源可被访问，可信网络决定请求从哪里来，分别用 IAM 条件、RCP、VPC 端点策略与网络策略实现。跨境场景要区分控制面与数据面，注意备份、日志、CDN 与跨区域复制都会产生副本。",
+     "terms": "Data Residency、Amazon Macie、Data Perimeter、Trusted Identity、Trusted Resource、Trusted Network、SCP Region Deny、AWS Artifact",
+     "scenario": "欧盟客户数据必须留在欧盟境内，但总部需要全球统一运维与审计。",
+     "exam_tip": "问数据不得出境，答区域选型加 SCP 区域拒绝，并检查备份与日志副本；问找出 S3 中的个人敏感信息选 Macie；问防止数据被非可信主体访问选数据边界三要素。",
+     "confusion": "加密不等于满足数据驻留，密钥与密文副本的位置都要纳入范围。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "边界防护",
+     "concept": "网络与边界防护",
+     "en": "Network and Edge Security",
+     "l4": "WAF、Shield Advanced、Network Firewall、安全组与网络 ACL、集中检查 VPC、TLS 检查",
+     "desc": "边界防护按层部署：CloudFront 与 WAF 拦应用层攻击，Shield 抗分布式拒绝服务，Network Firewall 做 VPC 级有状态检查与入侵防御，安全组与网络 ACL 做实例与子网级过滤，形成纵深防御，并按需做 TLS 检查。",
+     "l5": "WAF 以 Web ACL 关联 CloudFront、ALB 或 API Gateway，支持托管规则组、速率限制与机器人控制，规则按优先级顺序评估。Shield Standard 自动防护，Shield Advanced 提供响应团队、成本保护与更细粒度诊断。Network Firewall 用兼容 Suricata 的规则做状态化检查，可做域名过滤与 TLS 检查，通常部署在集中检查 VPC 中由 TGW 引流。安全组有状态只允许，网络 ACL 无状态支持拒绝，二者组合做纵深防御。",
+     "terms": "AWS WAF、Web ACL、Managed Rule Group、Rate-Based Rule、AWS Shield Advanced、AWS Network Firewall、Suricata、Security Group、Network ACL、Inspection VPC",
+     "scenario": "对外 API 遭爬虫与 CC 攻击，需要限速、拦截恶意指纹并保留应急支持。",
+     "exam_tip": "问注入攻击、跨站脚本与限速选 WAF；问大流量拒绝服务与成本保护选 Shield Advanced；问 VPC 间流量做域名过滤、入侵防御与 TLS 检查选 Network Firewall 加集中检查 VPC；WAF 看不到四层攻击。",
+     "confusion": "安全组不能显式拒绝，网络 ACL 无状态需成对放行；WAF 工作在应用层看不到四层攻击。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "安全运营",
+     "concept": "威胁检测与安全响应",
+     "en": "Threat Detection and Incident Response",
+     "l4": "GuardDuty、Security Hub、CloudTrail、Detective、事件聚合、自动化响应",
+     "desc": "检测层由多源信号构成：GuardDuty 识别异常行为，CloudTrail 记录接口调用，Config 记录配置状态，Security Hub 聚合标准化事件并对照合规标准打分，Detective 支撑事后调查，四者分工不同且不可互换。",
+     "l5": "GuardDuty 基于 VPC 流日志、DNS 日志、CloudTrail 与 EKS 审计日志做威胁情报与行为分析，可加载恶意软件扫描与扩展威胁检测，事件按严重度分级。CloudTrail 区分管理事件与数据事件，组织跟踪统一投递到日志账户，日志完整性校验可证明未被篡改。Security Hub 用统一格式汇总并支持跨区域聚合，可对接 EventBridge 触发隔离实例、撤销凭证等自动化。Detective 把事件串成调查图谱。",
+     "terms": "Amazon GuardDuty、AWS Security Hub、ASFF、CloudTrail Organization Trail、Data Events、Amazon Detective、EventBridge、Finding Severity",
+     "scenario": "安全团队要在 5 分钟内发现并隔离被入侵的 EC2，且保留取证证据。",
+     "exam_tip": "问识别异常接口调用或挖矿行为选 GuardDuty；问跨账户聚合合规状态选 Security Hub；问谁删了安全组且要可追责选 CloudTrail；问自动隔离答 EventBridge 加 Lambda 加 Systems Manager；Config 不做威胁检测。",
+     "confusion": "GuardDuty 检测威胁但不记录全部 API 历史；CloudTrail 记录行为但不判断是否恶意。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "合规治理",
+     "concept": "合规证据与持续审计",
+     "en": "Compliance and Continuous Audit",
+     "l4": "Config 规则与合规包、Audit Manager 评估、Artifact 报告、聚合器、自动修复",
+     "desc": "合规工作要持续产出证据而非一次性检查：Config 用规则评估资源配置并保留时间线，Audit Manager 按框架收集证据生成评估报告，Artifact 提供 AWS 自身的合规报告与协议。Config 聚合器可跨账户跨区域汇总合规状态。",
+     "l5": "Config 规则分托管与自定义，触发方式有配置变更与周期两类，可用合规包把一组规则与修复动作打包，用聚合器跨账户跨区域汇总。自动修复通常由 Systems Manager 自动化文档执行。Audit Manager 内置 PCI DSS、HIPAA、SOC 2 等框架，把 Config、CloudTrail、Security Hub 的证据映射到控制项，减少手工取证。Artifact 提供 SOC、ISO、PCI 等报告与协议，用于回应客户与审计方。",
+     "terms": "AWS Config、Managed Rule、Conformance Pack、Aggregator、Remediation、AWS Audit Manager、Assessment、AWS Artifact、SOC 2",
+     "scenario": "年度审计要求证明所有生产账户的 S3 未公开、加密已开启，且能提供连续证据。",
+     "exam_tip": "问持续评估资源配置合规并自动修复选 Config；问按框架生成审计证据包选 Audit Manager；问获取 AWS 自身合规报告选 Artifact；问谁改了什么选 CloudTrail；问跨账户汇总选聚合器。",
+     "confusion": "Config 关注资源配置状态，CloudTrail 关注谁做了什么，Audit Manager 关注把两者映射成控制证据。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "合规治理",
+     "concept": "策略即代码与防护栏自动化",
+     "en": "Policy as Code",
+     "l4": "SCP 与 RCP 版本化、IaC 静态检查、CloudFormation Guard、Hooks、部署前校验、漂移检测",
+     "desc": "策略即代码把组织策略写成可版本化、可测试、可流水线执行的规则，在部署前拦截违规，而不是上线后靠人工审计发现。它同时覆盖基础设施定义与组织策略两类对象。",
+     "l5": "常见分层是：模板层用 CloudFormation Guard 或 cdk-nag 做静态断言，流水线层在合成后部署前跑检查，账户层用 SCP 与 RCP 兜底，运行层用 Config 规则与 CloudFormation Hooks 拦截资源创建与更新。SCP 本身也应纳入版本控制与代码评审，并用 Config 检测策略是否被改动。强制项放组织策略，最佳实践放流水线检查，避免所有规则都塞进 SCP 导致业务受阻。",
+     "terms": "Policy as Code、CloudFormation Guard、cdk-nag、CloudFormation Hooks、Config Rule、Drift Detection、SCP Versioning、Pipeline Gate",
+     "scenario": "平台团队要在 300 个开发提交中自动拦截公开 S3 桶与未加密卷，且不阻塞合法变更。",
+     "exam_tip": "问部署前拦截不合规模板选 Guard 或 cdk-nag 加流水线门禁；问无法绕过的最后防线选 SCP 与 RCP；问创建资源时实时校验选 CloudFormation Hooks；问检测策略被改动选 Config。",
+     "confusion": "静态检查只能约束经过流水线的变更，SCP 才能覆盖控制台与命令行的直连操作。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "03_成本优化架构",
+   "domain": "Domain 3：成本优化架构设计",
+   "rows": [
+    {
+     "module": "成本可见性",
+     "concept": "成本可视化与预算告警",
+     "en": "Cost Visibility with Cost Explorer and Budgets",
+     "l4": "Cost Explorer、Cost and Usage Report、Budgets、成本异常检测、按服务与标签分组、预测",
+     "desc": "成本优化第一步是看得见：Cost Explorer 做多维分析与预测，Budgets 设定阈值并在超支前告警，成本与用量报告提供最细粒度账单明细，异常检测用机器学习发现异常支出。",
+     "l5": "Cost Explorer 支持按服务、账户、标签、区域与使用类型分组，可看日或月粒度与同比环比，但粒度到日且保留期有限。成本与用量报告以小时或日粒度输出到 S3，含资源标识、用量、折扣、摊销与信用，配合 Athena 与 QuickSight 可做单位成本与分摊分析。Budgets 支持成本、用量、预留覆盖率与利用率四类预算，可触发通知或自动化动作。把异常检测接到告警渠道，避免月末才发现超支。",
+     "terms": "AWS Cost Explorer、Cost and Usage Report、Amazon Athena、Amazon QuickSight、AWS Budgets、Cost Anomaly Detection、Amortized Cost、Blended Cost",
+     "scenario": "财务要求每月 5 号前拿到按业务线拆分的云成本，并对异常支出实时告警。",
+     "exam_tip": "问最细粒度含资源标识的账单数据选成本与用量报告；问设定阈值并预测超支选 Budgets；问临时多维分析选 Cost Explorer；问发现异常支出选异常检测。",
+     "confusion": "Cost Explorer 是交互式分析，成本与用量报告是原始明细投递，前者查询方便后者可自定义任意口径。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "FinOps",
+     "concept": "成本分配与分摊机制",
+     "en": "Cost Allocation and Chargeback",
+     "l4": "标签策略、成本类别、账户拆分、共享成本分摊、showback 与 chargeback、单位成本",
+     "desc": "成本分摊把账单映射到责任主体：先用强制标签与成本类别建立口径，再定义网络、安全、平台等共享成本的分摊规则，最后以 showback 或 chargeback 落地问责，并按季度复核口径。",
+     "l5": "标签要有命名规范与必填校验，用标签策略与 SCP 保证新资源合规，用成本类别按业务线、环境、项目重组成本，避免依赖单一维度。共享成本常用按用量比例、按收入比例或固定比例分摊，分摊逻辑要写入文档并定期复核。chargeback 直接进入财务账，阻力大；showback 先做透明化更易推行。单位成本比总额更能反映架构效率。未打标签成本要单独归集并持续压降。",
+     "terms": "Tag Policy、Cost Category、Cost Allocation Tag、Shared Cost Allocation、Showback、Chargeback、Unit Economics、Untagged Cost",
+     "scenario": "三个业务线共用一套网络与安全账户，财务要求各自承担相应成本。",
+     "exam_tip": "问按业务线重组成本选成本类别；问强制新资源必须打标签选标签策略加 SCP；问先把成本透明化再谈问责选 showback；问共享成本怎么分要答出明确分摊规则。",
+     "confusion": "标签是分摊的输入，成本类别是分摊的口径，二者不能互相替代。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "计费模型",
+     "concept": "Savings Plans 承诺折扣",
+     "en": "AWS Savings Plans",
+     "l4": "Compute SP、EC2 Instance SP、SageMaker AI SP、Database SP、承诺额度、覆盖率与利用率",
+     "desc": "Savings Plans 以承诺每小时消费额换取折扣，不绑定具体实例，灵活性高于预留实例。Compute SP 覆盖 EC2、Fargate 与 Lambda，EC2 Instance SP 折扣更深但锁定实例族与区域，需按负载形态选择，避免按峰值过度承诺。",
+     "l5": "承诺以美元每小时计，超出承诺部分按按需计费，未用满也照付，因此承诺额应略低于稳定基线负载。Compute SP 覆盖任意区域、实例族、操作系统与租期的 EC2，以及 Fargate 与 Lambda，适合形态会变化的负载；EC2 Instance SP 限定区域与实例族，折扣更高。Database SP 面向 Aurora、RDS、DynamoDB 等数据库用量，覆盖范围以官方文档为准。用覆盖率与利用率报告持续调优，避免过度承诺。",
+     "terms": "Compute Savings Plans、EC2 Instance Savings Plans、Database Savings Plans、Hourly Commitment、Coverage、Utilization、On-Demand Baseline",
+     "scenario": "企业有稳定的容器与函数负载，希望锁定一年折扣又保留跨区域迁移自由。",
+     "exam_tip": "问跨区域跨实例族的灵活折扣选 Compute SP；问已知固定实例族要最大折扣选 EC2 Instance SP；问数据库用量折扣选 Database SP；问承诺过大风险，答未用满仍计费。",
+     "confusion": "SP 是消费承诺，预留实例是实例预留；SP 不提供容量预留，需要容量保障时用按需容量预留。",
+     "priority": "高",
+     "note": "Database Savings Plans 覆盖范围以官方定价页为准"
+    },
+    {
+     "module": "计费模型",
+     "concept": "预留实例与 Spot 竞价",
+     "en": "Reserved Instances and Spot Instances",
+     "l4": "标准与可转换预留、区域与可用区范围、Spot 中断、Spot 队列、混合实例策略、中断处理",
+     "desc": "预留实例以预留容量换折扣，适合稳定且实例族明确的负载；Spot 用闲置容量换大幅折扣，但可能两分钟内被中断，只适合可中断、可重跑的任务，二者保障目标不同，不能互相替代。",
+     "l5": "标准预留折扣最高但不可改实例族，可转换预留可换族但折扣低；区域级预留提供账单折扣不锁可用区，可用区级预留提供容量预留。Spot 价格随供需浮动，中断前收到两分钟通知，配合检查点、队列与混合实例策略可把影响降到最低。Spot 队列用容量优化策略在多实例族与多可用区间选择可用容量。无状态批处理、持续集成与渲染是典型场景。",
+     "terms": "Standard RI、Convertible RI、Zonal RI、Regional RI、Spot Instance、Spot Interruption Notice、Spot Fleet、Capacity-Optimized Allocation、Checkpointing",
+     "scenario": "视频渲染集群每天跑 6 小时批处理，可接受任务重跑，希望成本降到最低。",
+     "exam_tip": "问可中断可重跑的批处理选 Spot；问稳定负载与指定实例族选预留实例或 EC2 Instance SP；问需要容量预留选可用区级预留；问 Spot 中断怎么办，答检查点加队列加多实例族。",
+     "confusion": "预留实例是计费与容量承诺，Spot 是随时可能被回收的闲置容量，二者不能混用于同一保障目标。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "计费模型",
+     "concept": "数据库成本优化",
+     "en": "Database Cost Optimization",
+     "l4": "Aurora I/O-Optimized、DynamoDB 容量模式、读副本与 Serverless、存储分层、Database SP",
+     "desc": "数据库成本由计算、输入输出与存储三部分组成。Aurora 的 I/O-Optimized 在读写密集时更省，DynamoDB 的按需与预置模式要按流量稳定性选择，历史数据可外置到对象存储，切换前要按读写比例测算拐点。",
+     "l5": "Aurora 标准模式按输入输出请求计费，占比高时切换到 I/O-Optimized 可把该项成本打包进实例价格，需按实际读写比例测算盈亏平衡点。DynamoDB 按需模式无需容量规划但单价高，预置模式配合自动伸缩适合可预测流量，预留容量可进一步降本。读多写少的报表负载用读副本或 Aurora Serverless v2 按容量单位伸缩。",
+     "terms": "Aurora I/O-Optimized、Aurora Serverless v2、ACU、DynamoDB On-Demand、Provisioned with Auto Scaling、Reserved Capacity、Read Replica",
+     "scenario": "订单库夜间批量对账导致 Aurora 输入输出费用飙升，需要在两种计费模式间决策。",
+     "exam_tip": "问 Aurora 输入输出费用高，答按读写比例评估 I/O-Optimized；问流量不可预测的 DynamoDB 选按需；问稳定流量要更低单价选预置加预留容量；问报表负载选读副本。",
+     "confusion": "I/O-Optimized 不是降低读写量，而是改变计费方式，必须按实际比例测算。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "存储成本",
+     "concept": "对象与块存储成本分层",
+     "en": "Storage Tiering and Lifecycle",
+     "l4": "S3 存储类、生命周期规则、Intelligent-Tiering、版本与清理、EBS gp3、快照归档",
+     "desc": "存储成本靠分层与生命周期管理：按访问频率把数据放到合适的 S3 存储类，用生命周期规则自动沉降与过期，用智能分层应对不可预测的访问模式，并按对象大小与保留期测算收益。",
+     "l5": "S3 标准适合热数据，不频繁访问类降低单价但有取回费与最短存储期，归档类逐级降价并拉长取回时间。生命周期规则可基于前缀、标签与对象年龄转移或过期，要注意最小存储天数与转换请求费用，频繁转层反而不省。智能分层按访问自动分层，收少量监控费。gp3 可独立调性能且比 gp2 更省，快照可用归档层降低长期留存成本。",
+     "terms": "S3 Standard、S3 Standard-IA、S3 Glacier Deep Archive、S3 Intelligent-Tiering、Lifecycle Rule、Minimum Storage Duration、EBS gp3、Snapshot Archive",
+     "scenario": "日志与备份数据保留 7 年，前 30 天频繁查询，之后几乎不访问。",
+     "exam_tip": "问访问模式不可预测选智能分层；问明确 90 天后不再访问选生命周期转归档；问小文件频繁转层是否省钱，答转换请求费与最短存储期可能吃掉收益。",
+     "confusion": "智能分层不收取出费用但有监控费；生命周期转层有转换成本，需按对象大小与频率测算。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络成本",
+     "concept": "数据传输成本控制",
+     "en": "Data Transfer Cost",
+     "l4": "跨可用区流量、跨区域流量、NAT 网关、VPC 端点、CloudFront、同区同可用区免费",
+     "desc": "网络成本主要来自跨可用区、跨区域与出公网三类流量。架构上通过同可用区亲和、VPC 端点替代 NAT、CloudFront 缓存回源来减少计费字节，跨可用区流量双向计费，需先用成本报告定位大头。",
+     "l5": "同一可用区内私网地址通信免费，跨可用区双向计费，因此高吞吐组件要评估可用区亲和与放置。NAT 网关按小时加处理字节计费，用 S3 与 DynamoDB 网关端点可完全绕开 NAT；接口端点按小时加流量计费，量大时需比较。跨区域复制与备份会产生跨区域传输费。CloudFront 回源流量计费，提高缓存命中率与压缩能降低回源。",
+     "terms": "Cross-AZ Data Transfer、Inter-Region Transfer、NAT Gateway、Gateway VPC Endpoint、Interface Endpoint、CloudFront Origin Fetch、Same-AZ Free",
+     "scenario": "微服务跨可用区调用频繁，账单中数据传输费用超过计算费用。",
+     "exam_tip": "问如何避免 S3 流量走 NAT 选网关端点；问跨可用区调用成本，答同区亲和加拓扑感知路由；问公网出流量大选 CloudFront 加缓存与压缩；问回源成本先看缓存命中率。",
+     "confusion": "网关端点免费但只支持 S3 与 DynamoDB；接口端点支持更多服务但按小时与流量计费。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "无服务器成本",
+     "concept": "无服务器与容器成本",
+     "en": "Serverless and Container Cost",
+     "l4": "Lambda 调用与 GB-秒、预置并发、Fargate 规格、EKS 集群费、Karpenter、闲置资源",
+     "desc": "无服务器按实际执行计费，空闲不花钱，但高并发长任务可能比常驻容器贵；容器按请求的资源计费，成本取决于利用率、调度效率与镜像启动开销，两者适用场景不同，需按负载曲线而非空闲时账单选择。",
+     "l5": "Lambda 成本由调用次数与执行时长乘分配内存构成，内存调大可能更快从而更省，需用调优工具找拐点；预置并发按小时计费，只为降低冷启动的关键路径配置。Fargate 按虚拟处理器与内存秒计费，与请求量无关，长期满载时 EC2 加 Spot 更省。EKS 控制面按集群小时计费，节点利用率低时用 Karpenter 做快速伸缩与装箱，配合 Graviton 降低单价。镜像大小影响拉取时间与启动成本。",
+     "terms": "GB-Second、Provisioned Concurrency、Lambda Power Tuning、Fargate vCPU and Memory、EKS Cluster Charge、Karpenter Consolidation、Graviton",
+     "scenario": "事件驱动服务白天峰值高、夜间几乎为零，团队在 Lambda 与常驻容器间选择。",
+     "exam_tip": "问间歇性突发且空闲多选 Lambda；问长期稳定高负载容器选 EC2 加 Spot 或 Savings Plans；问容器节点利用率低选 Karpenter 装箱与缩容；问内存调优选调优工具；预置并发只给关键路径。",
+     "confusion": "Lambda 按调用与 GB-秒计费，不是按实例时长；Fargate 不因空闲而降价。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "AI 成本",
+     "concept": "生成式 AI 推理成本",
+     "en": "Generative AI Inference Cost",
+     "l4": "输入与输出 token 计费、预置吞吐、批处理推理、提示缓存、模型分级、上下文长度",
+     "desc": "生成式 AI 成本由 token 量与模型单价决定：输入与输出 token 分别计价，输出通常更贵。控制上下文长度、选用合适规模的模型、把可离线任务改为批处理，是主要降本手段。",
+     "l5": "成本等于输入 token 乘输入单价加输出 token 乘输出单价，长上下文与多轮对话会快速放大。检索增强要控制召回条数与切分大小，避免把整篇文档塞进提示。预置吞吐按模型单元预留，适合稳定高吞吐，但需承诺期限。批处理推理适合离线任务，价格更低但有时延。提示缓存对重复前缀更省，小模型路由也常比全用大模型经济。",
+     "terms": "Input Tokens、Output Tokens、Provisioned Throughput、Model Units、Batch Inference、Prompt Caching、Model Routing、Context Window",
+     "scenario": "客服机器人每天处理十万次对话，提示中包含长知识片段，成本快速上升。",
+     "exam_tip": "问稳定高吞吐要更低单价选预置吞吐；问离线批量总结选批处理推理；问重复系统提示太贵选提示缓存；问降本首选，答缩短上下文加小模型路由。",
+     "confusion": "预置吞吐买的是容量不是 token 包，利用率不足时比按量更贵。",
+     "priority": "中",
+     "note": "Bedrock 计费与功能以官方定价页为准"
+    },
+    {
+     "module": "成本优化",
+     "concept": "成本与性能权衡",
+     "en": "Cost-Performance Trade-off",
+     "l4": "规格调整、Graviton、Compute Optimizer、缓存与 CDN、按需伸缩、性能预算",
+     "desc": "成本优化不是一味降配，而是在满足性能目标的前提下消除浪费：先用指标做规格调整，再用 Graviton 与缓存提升单位成本效率，最后用弹性匹配真实需求。",
+     "l5": "Compute Optimizer 基于 CloudWatch 指标给出实例与卷的过度配置建议，需注意观察期覆盖完整业务周期。Graviton 在多数通用负载上性价比更好，但需验证依赖与编译产物。缓存用少量成本换取数据库与回源压力下降，要评估命中率与一致性代价。性能预算把 p99 时延与单位成本同时作为验收指标，避免为降本牺牲服务目标。过度追求低单价会推高重试与运维成本。",
+     "terms": "Rightsizing、AWS Compute Optimizer、Graviton、ElastiCache、CloudFront、Performance Budget、p99 Latency、Cost per Request",
+     "scenario": "报表服务时延达标但实例处理器长期低于 15%，需要在降本与峰值保障间平衡。",
+     "exam_tip": "问有指标支撑的降配建议选 Compute Optimizer；问同规格更低单价选 Graviton；问降本但不能牺牲时延，先加缓存再调弹性，不要直接缩容；问缓存命中率与一致性要一起评估。",
+     "confusion": "规格调整依据利用率，弹性依据需求曲线，二者要一起用，否则峰值会打穿。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "04_韧性与迁移",
+   "domain": "Domain 4：韧性、迁移与业务连续性",
+   "rows": [
+    {
+     "module": "高可用设计",
+     "concept": "多可用区高可用",
+     "en": "Multi-AZ High Availability",
+     "l4": "故障域、可用区独立供电与网络、跨区复制、健康检查、自动替换、隐藏单点",
+     "desc": "多可用区是 AWS 高可用的基本单位：把无状态层跨至少两个可用区部署，数据层用同步或异步复制，配合健康检查与自动替换消除单点，避免任一机房故障导致业务中断。",
+     "l5": "每个区域由多个物理隔离的可用区组成，区间有独立电力与网络但低时延互联。设计要点是消除跨区单点依赖：负载均衡跨区分发、数据库多可用区同步备、对象存储本身多区冗余、消息队列跨区复制。有状态组件要明确故障切换时间与数据丢失窗口。跨区流量计费但通常值得。要检查隐藏单点：单 NAT 网关、单区缓存主节点与单区批处理节点。",
+     "terms": "Availability Zone、Fault Domain、Multi-AZ Deployment、Cross-AZ Replication、Health Check、Failover、Single Point of Failure",
+     "scenario": "核心交易系统要求单可用区故障时自动切换，且恢复时间小于 5 分钟。",
+     "exam_tip": "问单区故障不影响业务，先答跨至少两个可用区部署并消除单区依赖；问数据库高可用选多可用区同步备；问隐藏单点要检查 NAT 与缓存主节点。",
+     "confusion": "多可用区解决机房级故障，不解决区域级灾难，后者要跨区域方案。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "高可用设计",
+     "concept": "多区域架构与流量调度",
+     "en": "Multi-Region Architecture",
+     "l4": "Route 53 路由策略、健康检查与故障转移、Global Accelerator、数据复制、双活与主备",
+     "desc": "多区域解决区域级灾难与地理时延。流量层用 Route 53 或 Global Accelerator 调度，数据层用跨区域复制，应用层在双活与主备之间按恢复目标、数据冲突与成本做取舍，并按 DNS 缓存调整切流预期。",
+     "l5": "Route 53 支持故障转移、加权、延迟与地理位置路由，健康检查可基于端点或 CloudWatch 告警，故障转移依赖 TTL，客户端缓存会拖长切换时间。Global Accelerator 用任播地址与 AWS 骨干网，切换在秒级且不改 DNS，适合四层协议与需要固定地址的场景。数据层可选 Aurora 全局数据库、DynamoDB 全局表或跨区域复制。双活要解决写冲突与数据归属，成本最高。",
+     "terms": "Route 53 Failover Routing、Health Check、AWS Global Accelerator、Anycast、Aurora Global Database、DynamoDB Global Tables、S3 Cross-Region Replication",
+     "scenario": "全球用户要求本地读写低时延，且单区域故障时业务在分钟级恢复。",
+     "exam_tip": "问秒级切换、固定地址、非 HTTP 协议选 Global Accelerator；问按地理与延迟分流选 Route 53；问跨区域数据库低时延读与托管切换选 Aurora 全局数据库；双活写要先解决冲突。",
+     "confusion": "Route 53 故障转移受 DNS 缓存影响，Global Accelerator 在网络层切换更快。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "高可用设计",
+     "concept": "静态稳定性与故障隔离",
+     "en": "Static Stability and Fault Isolation",
+     "l4": "预置冗余、不依赖故障时扩容、舱壁隔离、熔断、单元化、优雅降级",
+     "desc": "静态稳定性指故障发生时不依赖临时扩容或新建资源来恢复，所有冗余容量预先就位。它把恢复从控制面操作变成数据面切换，避免故障时控制面也不可用，并要求容量预先留足。",
+     "l5": "反例是主可用区挂了才去另一个区启动实例，此时可能遇到配额、镜像缺失与依赖未就绪。正确做法是两套环境常态运行、按容量冗余、用负载均衡或域名切换，数据库用同步备而非故障后重建。舱壁模式按依赖或租户隔离资源池，熔断在 downstream 故障时快速失败并降级。单元化架构把爆炸半径限制在单个单元，配合静态分配容量实现可预测恢复。",
+     "terms": "Static Stability、Warm Standby Capacity、Bulkhead、Circuit Breaker、Graceful Degradation、Cell-Based Architecture、Blast Radius、Control Plane Dependency",
+     "scenario": "支付系统要求主可用区故障时 60 秒内切流，且故障期间不能调用创建资源的接口。",
+     "exam_tip": "题干出现故障时自动扩容或启动新实例，多用静态稳定性反驳；问限制故障影响范围选舱壁或单元化；问下游超时拖垮调用方选熔断加降级。",
+     "confusion": "高可用不等于自动恢复，依赖控制面的自动恢复在区域性故障时可能失效。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据保护",
+     "concept": "集中备份与不可变恢复点",
+     "en": "Centralized Backup and Immutable Recovery Points",
+     "l4": "备份计划、备份保管库、Vault Lock、跨区域与跨账户副本、恢复测试、法律保留",
+     "desc": "AWS Backup 把多服务备份集中到备份计划与保管库，用跨区域跨账户副本抵御账户失陷，用 Vault Lock 保证恢复点不可删改，并用定期恢复测试与切换演练证明真的可以恢复。",
+     "l5": "备份计划按资源标签或资源标识选择对象，定义频率、保留期与生命周期到冷存储。Vault Lock 有合规模式与监管模式，合规模式下即使根用户也不能删除，配合法律保留应对诉讼取证。跨账户复制要先把目标账户加入允许列表，形成生产账户被攻破也删不掉备份的隔离。恢复测试应自动化并验证应用可用性。备份窗口与密钥可用性也要纳入。",
+     "terms": "AWS Backup、Backup Plan、Backup Vault、Vault Lock、Cross-Region Copy、Cross-Account Copy、Legal Hold、Restore Testing",
+     "scenario": "防勒索软件要求备份在 15 分钟内不可被删除，且生产账户失陷后仍可恢复。",
+     "exam_tip": "问备份不可删除且根用户也不能删，选 Vault Lock 合规模式；问防账户失陷选跨账户副本；问如何证明能恢复，答定期恢复测试而非只看备份成功率。",
+     "confusion": "快照是备份的底层形式，AWS Backup 提供跨服务策略与合规锁定；复制不是备份，误删会同步删除。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "业务连续性",
+     "concept": "灾难恢复策略与恢复目标",
+     "en": "Disaster Recovery Strategies and RTO/RPO",
+     "l4": "备份恢复、指示灯、温备、多活、RTO、RPO、成本阶梯、业务影响分析",
+     "desc": "四种灾难恢复策略按成本递增、恢复时间递减排列：备份恢复最便宜但最慢，指示灯预置核心数据，温备保留可扩缩的完整环境，多活常态承载流量。",
+     "l5": "备份恢复只有备份，恢复时间以小时计；指示灯复制数据并保留最小核心服务，故障时再扩起应用层；温备在另一区域运行缩小的完整栈，可直接切流再扩容；多活双区域同时服务，恢复时间近零但要求同步与冲突处理。选择依据是业务影响分析给出的恢复目标与可接受成本。恢复点目标由复制方式决定，异步复制有秒级到分钟级丢失窗口。",
+     "terms": "Backup and Restore、Pilot Light、Warm Standby、Multi-Site Active/Active、RTO、RPO、Business Impact Analysis、Cost of Downtime",
+     "scenario": "监管要求核心系统恢复时间 4 小时、恢复点 15 分钟，预算有限。",
+     "exam_tip": "问成本最低且可容忍长时间停机选备份恢复；问数据库常备应用故障时再起选指示灯；问另一区域有缩小版完整环境选温备；问恢复时间近零选多活。",
+     "confusion": "温备与多活的差别在是否常态承载生产流量；指示灯与温备的差别在应用层是否已部署。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "业务连续性",
+     "concept": "韧性验证与混沌工程",
+     "en": "Resilience Validation",
+     "l4": "故障注入、实验模板、停止条件、韧性评估、恢复就绪检查、区域移位",
+     "desc": "韧性不能靠文档证明，要靠受控实验验证：故障注入模拟真实故障，韧性中心评估应用目标与架构缺口，恢复控制器提供就绪检查与区域移位能力。",
+     "l5": "FIS 用实验模板定义动作与目标，动作包括关实例、断网络、注入接口错误与模拟可用区故障，必须设置停止条件避免扩大影响，先在非生产演练。Resilience Hub 通过组件发现、推荐测试与韧性评分，把恢复目标与架构对照找缺口。ARC 的就绪检查用真实流量做持续可用性验证，路由控制可在不依赖域名的情况下把流量切走，区域移位可把流量移出受损可用区。",
+     "terms": "AWS FIS、Experiment Template、Stop Condition、AWS Resilience Hub、Resiliency Score、Amazon ARC、Routing Control、Readiness Check、Zonal Shift",
+     "scenario": "上线前要证明单可用区失效时订单服务仍可用，且演练不能影响生产客户。",
+     "exam_tip": "问受控注入故障验证假设选 FIS；问评估应用是否满足恢复目标选 Resilience Hub；问不依赖域名快速切区域选 ARC 路由控制；演练必须设停止条件。",
+     "confusion": "FIS 是主动注入故障，Resilience Hub 是评估与建议，ARC 是运行时的切换与就绪控制。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "迁移策略",
+     "concept": "迁移策略 7R",
+     "en": "The 7 Rs of Migration",
+     "l4": "退役、保留、直接搬迁、整体迁移、平移改造、替换采购、重构、组合决策",
+     "desc": "7R 是迁移方式的决策框架：先判断能否退役或保留，再在直接搬迁、平移到托管平台、换软件即服务与重构之间按业务价值选择，同一组合里通常多种策略并存。",
+     "l5": "直接搬迁最快但把原有问题一起搬上云；整体迁移指把虚拟化工作负载原样迁到托管虚拟化平台而不改架构；平移改造做少量改动换取托管能力；重构重写为云原生，成本最高但收益最大；替换采购换成软件即服务；保留暂不迁移；退役直接下线。决策依据是应用价值、技术债、迁移窗口与云原生收益，用评估工具按波次分组推进。",
+     "terms": "Retire、Retain、Rehost、Relocate、Replatform、Repurchase、Refactor、Migration Wave、VMware Cloud on AWS",
+     "scenario": "300 个应用中四成可下线，其余需要在 18 个月内分批迁移并控制风险。",
+     "exam_tip": "问最快迁移且几乎不改代码选直接搬迁；问换托管数据库减少运维选平移改造；问业务价值高且长期收益大选重构；问先下线选退役。",
+     "confusion": "平移改造与重构的界线是改造程度，前者保留主体架构只换组件，后者重写架构。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "迁移策略",
+     "concept": "迁移评估与组合发现",
+     "en": "Migration Assessment and Discovery",
+     "l4": "应用发现、依赖映射、迁移就绪评估、业务案例、迁移波次、加速计划",
+     "desc": "迁移前要先看清现状：用发现工具采集服务器、进程与网络依赖，形成应用组合视图，再按依赖与业务优先级划分迁移波次并做业务案例，避免边迁边发现耦合。",
+     "l5": "应用发现服务有无代理与代理两种采集方式，输出服务器配置、性能与网络连接，迁移中心把发现数据与各迁移工具的进度汇总到同一视图，避免多工具各说各话。评估要标注依赖关系，把强耦合应用放在同一波次，否则先迁的部分要长期维持跨环境连接。业务案例要算总拥有成本、迁移成本与预期收益，并做迁移就绪评估。",
+     "terms": "Application Discovery Service、Agentless Discovery Connector、AWS Migration Hub、Dependency Mapping、Migration Wave、TCO、MAP、Migration Readiness Assessment",
+     "scenario": "企业不清楚数据中心里 500 台服务器的归属与相互调用关系，无法排迁移计划。",
+     "exam_tip": "问采集服务器与网络依赖选应用发现服务；问多工具迁移进度统一视图选迁移中心；问如何划分波次，答按依赖聚类加业务优先级。",
+     "confusion": "发现工具只提供事实数据，波次划分与业务案例属于架构与业务决策。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "数据迁移",
+     "concept": "数据迁移工具选型",
+     "en": "Data Migration Services",
+     "l4": "数据库迁移服务与模式转换、持续复制、文件同步、离线设备、托管文件传输",
+     "desc": "数据迁移按在线或离线、同构或异构、一次性或持续来选工具：数据库迁移服务做库迁移与持续复制，文件同步服务搬文件，离线设备走批量，托管传输服务提供安全文件交换。",
+     "l5": "数据库迁移服务支持同构与异构迁移，异构场景先用模式转换工具转换表结构与存储过程，再以全量加载加持续复制做最小停机切换。文件同步服务通过代理读网络文件系统或直接在 AWS 间同步，做校验和增量传输。离线设备适合 TB 到 PB 级且带宽不足的场景，设备加密后寄回。迁移期常用双写或持续复制保持同步，切流后校验行数与校验和。",
+     "terms": "AWS DMS、Schema Conversion Tool、CDC、DMS Serverless、AWS DataSync、Snowball Edge、AWS Transfer Family、Cutover",
+     "scenario": "本地 Oracle 迁到 Aurora PostgreSQL，要求停机窗口小于 1 小时。",
+     "exam_tip": "问异构数据库迁移选数据库迁移服务加模式转换工具；问停机窗口极小，答持续复制加短切流；问海量文件且带宽不足选离线设备；问托管 SFTP 选文件传输服务。",
+     "confusion": "文件同步服务搬文件与对象，不保证数据库事务一致性；数据库迁移服务不做文件系统同步。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "应用现代化",
+     "concept": "应用现代化路径",
+     "en": "Application Modernization",
+     "l4": "容器化、无服务器化、绞杀者模式、领域拆分、接口化、技术债治理",
+     "desc": "现代化不是一次性重写，而是用绞杀者模式逐步把单体能力迁移到新服务，旧系统继续运行直到新实现稳定，再下线对应模块，从而控制风险并保持交付节奏。",
+     "l5": "常见路径是先外置会话与文件，再把无状态部分容器化，然后按领域边界拆服务。绞杀者模式通过网关或路由层把流量按路径逐步切到新实现。拆分要基于业务能力而非技术分层，避免分布式单体。现代化同时要处理数据拆分：共享库拆分会带来一致性问题，需用 Saga 或事件最终一致替代跨库事务。",
+     "terms": "Strangler Fig Pattern、Containerization、Serverless、Domain-Driven Design、API Gateway、Saga、Distributed Monolith",
+     "scenario": "十年历史的单体要支持每周发布，但无法停机重写。",
+     "exam_tip": "问逐步替换遗留系统且可回退选绞杀者模式；问拆分后仍强耦合要警惕分布式单体；问跨服务一致性选 Saga 或事件最终一致。",
+     "confusion": "现代化不等于重写，重写风险高；容器化只是手段，不解决领域边界问题。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "05_运营卓越与自动化",
+   "domain": "Domain 5：运营卓越与自动化",
+   "rows": [
+    {
+     "module": "基础设施即代码",
+     "concept": "CloudFormation 与多账户部署",
+     "en": "AWS CloudFormation",
+     "l4": "模板与栈、嵌套栈与模块、StackSets、变更集、漂移检测、Hooks",
+     "desc": "CloudFormation 用声明式模板描述资源与依赖，栈是部署与回滚的单位。StackSets 把同一模板推到多账户多区域，是 Landing Zone 规模化管理与账户基线自动化的基础，可用并发与容错策略控制推广节奏。",
+     "l5": "模板由参数、映射、条件、资源与输出构成，引用函数表达依赖并决定创建顺序。变更集在执行前预览增删改，避免盲改。漂移检测对比实际配置与模板，发现控制台手工改动。嵌套栈拆分大型模板，模块做跨团队复用。StackSets 支持服务托管权限或自管理权限，可配置并发与失败容忍度，配合组织单元自动部署到新账户。Hooks 在创建前校验，阻止不合规模板落地。",
+     "terms": "Template、Stack、Change Set、Nested Stack、Module、StackSets、Drift Detection、Service-Managed Permissions、CloudFormation Hooks",
+     "scenario": "新账户开通后要自动获得统一日志、告警与网络基线，且不能靠人工点击。",
+     "exam_tip": "问跨多账户多区域统一部署选 StackSets；问部署前预览影响选变更集；问发现手工改动选漂移检测；问资源创建前拦截选 Hooks；问模板复用选模块。",
+     "confusion": "StackSets 管多账户分发，嵌套栈管单栈内部拆分，二者解决的不是同一问题。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "基础设施即代码",
+     "concept": "CDK 与构造抽象",
+     "en": "AWS Cloud Development Kit",
+     "l4": "构造、三层抽象、合成模板、cdk-nag、CDK Pipelines、多语言支持",
+     "desc": "CDK 用编程语言定义基础设施，编译后合成 CloudFormation 模板。它把重复模式封装成构造，让平台团队用高层抽象分发符合规范的组件，降低模板复制粘贴的维护成本，并把合规检查前移。",
+     "l5": "构造分三层：第一层直接映射资源，第二层提供合理默认与便捷方法，第三层封装多资源模式。合成命令生成模板，差异命令对比变更，部署仍走 CloudFormation。cdk-nag 在合成阶段做合规断言，可把组织规则做成可复用切面。CDK Pipelines 用代码定义自更新的持续交付流水线，支持跨账户部署。团队可用私有构造库统一网络、日志与标签基线，把合规要求前置到开发阶段。",
+     "terms": "Construct、L1 L2 L3、cdk synth、cdk diff、cdk-nag、Aspect、CDK Pipelines、Construct Hub",
+     "scenario": "平台团队要把标准 VPC 与日志配置封装成组件，供 50 个应用团队直接引用。",
+     "exam_tip": "问用编程语言生成模板且可复用组件选 CDK；问合成阶段做合规检查选 cdk-nag；问流水线自更新并跨账户部署选 CDK Pipelines；问底层资源精确控制选第一层构造。",
+     "confusion": "CDK 最终仍生成 CloudFormation 模板并由其部署，不是另一套部署引擎。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "持续交付",
+     "concept": "CI/CD 流水线与制品管理",
+     "en": "CI/CD Pipeline",
+     "l4": "阶段与动作编排、构建、制品仓库、测试门禁、跨账户部署角色",
+     "desc": "流水线把源码到部署的步骤固化为可审计的阶段：源、构建、测试、部署，每阶段失败即停止。跨账户部署靠信任角色而非共享凭证，构建产物集中存放并保留版本。",
+     "l5": "流水线以阶段和动作编排，可接代码仓库或对象存储作为源，用构建服务执行编译与测试，产物存对象存储或制品仓库。质量门禁包括单元测试、镜像扫描、模板静态检查与人工审批。跨账户部署时流水线角色在目标账户扮演部署角色并做权限最小化。构建服务支持缓存与私网内构建，镜像应固定版本保证可重复。",
+     "terms": "AWS CodePipeline、Stage and Action、AWS CodeBuild、AWS CodeArtifact、Cross-Account Role、Manual Approval、Build Cache、Artifact Bucket",
+     "scenario": "三个团队共用一个发布流程，要求每次发布可追溯、可回滚、不能共享长期密钥。",
+     "exam_tip": "问编排构建与部署阶段选 CodePipeline；问编译测试与镜像构建选 CodeBuild；问私有包仓库选 CodeArtifact；问跨账户部署答信任角色加最小权限；制品版本要可追溯。",
+     "confusion": "CodePipeline 只编排不构建，CodeBuild 只执行构建，二者常一起用但不是同一服务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "持续交付",
+     "concept": "变更与发布策略",
+     "en": "Deployment and Release Strategies",
+     "l4": "蓝绿、金丝雀、线性、滚动、功能开关、自动回滚、流量比例",
+     "desc": "发布策略控制新版本暴露的流量比例与回滚速度：蓝绿两套环境整体切换，金丝雀先导小流量，滚动逐批替换，功能开关把发布与上线解耦，并配合指标自动回退。",
+     "l5": "部署服务对 EC2、ECS 与 Lambda 提供一次性、半数、滚动、蓝绿、金丝雀与线性等配置，Lambda 与 ECS 支持按流量比例逐步切换，并可用 CloudWatch 告警触发自动回滚。蓝绿需要双倍资源与数据兼容设计，切换快但成本高；金丝雀资源开销小但需要可靠指标判断。数据库变更要向前兼容：先加列、再改代码、最后删旧列，避免回滚时模式不兼容。功能开关适合与部署解耦的灰度。",
+     "terms": "Blue/Green、Canary、Linear、Rolling、CodeDeploy Deployment Config、Automatic Rollback、Feature Flag、Backward-Compatible Schema",
+     "scenario": "核心 API 每次发布影响百万用户，要求异常时 5 分钟内自动回退。",
+     "exam_tip": "问两套环境整体切换且快速回滚选蓝绿；问先导 5% 流量验证选金丝雀；问发布与上线解耦并按用户灰度选功能开关；问数据库如何配合，答向前兼容变更；问回滚失败先查模式兼容。",
+     "confusion": "蓝绿是环境级切换，金丝雀是流量级渐进；滚动更新回滚慢且中间状态混合多个版本。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可观测性",
+     "concept": "可观测性三支柱",
+     "en": "Observability: Metrics, Logs, Traces",
+     "l4": "CloudWatch 指标与告警、日志组与查询、嵌入式指标格式、仪表盘、日志保留与归档",
+     "desc": "可观测性由指标、日志、追踪三类信号构成。指标适合告警与趋势，日志适合定位细节，追踪适合跨服务定位瓶颈，三者要用统一维度如服务、环境与租户关联，避免各看各的。",
+     "l5": "CloudWatch 指标按命名空间与维度组织，自定义指标按接口调用计费，用嵌入式指标格式从日志中提取指标可降低成本。告警基于统计周期、阈值与缺失数据处理，支持复合告警减少噪声。日志组要设保留期并归档到 S3，高基数维度会推高成本。跨账户观测用集中日志账户与跨账户观测能力。仪表盘应围绕业务与服务目标组织，而不是堆砌所有指标。",
+     "terms": "CloudWatch Metrics、Dimension、Embedded Metric Format、Alarm、Composite Alarm、Logs Insights、Log Retention、Cross-Account Observability",
+     "scenario": "多账户多服务上线后告警泛滥，团队需要在 10 分钟内定位是哪个服务退化。",
+     "exam_tip": "问从日志提取自定义指标以降低成本选嵌入式指标格式；问减少告警噪声选复合告警；问跨账户统一观测选跨账户观测；问日志成本高，答设保留期并归档。",
+     "confusion": "指标是聚合数值不可回溯细节，日志保留原始事件但查询成本高，追踪记录请求链路而非全量日志。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可观测性",
+     "concept": "分布式追踪与 OpenTelemetry",
+     "en": "Distributed Tracing with X-Ray and OpenTelemetry",
+     "l4": "追踪标识传播、段与子段、采样、ADOT 采集器、服务地图、跨账户追踪",
+     "desc": "分布式追踪把一个请求经过的服务调用串成链路，用追踪标识贯穿。X-Ray 提供原生追踪与服务地图，OpenTelemetry 提供厂商中立的采集标准，二者可通过 ADOT 结合，便于渐进迁移。",
+     "l5": "请求进入时生成追踪标识并通过请求头或消息属性向下游传播，每个服务记录段与子段，包含耗时、状态与异常。采样策略按每秒固定请求加百分比，高流量下需调整以控制成本。ADOT 采集器采集开放遥测数据并转发到 X-Ray 或 CloudWatch。服务地图把依赖与错误率可视化，适合定位跨服务延迟与故障传播。异步链路要把上下文写入消息属性，否则链路断裂。",
+     "terms": "Trace ID、Segment、Subsegment、Sampling Rule、X-Ray Service Map、OpenTelemetry、ADOT Collector、Context Propagation",
+     "scenario": "一次下单请求跨 8 个服务，偶发超时无法从单服务日志定位。",
+     "exam_tip": "问跨服务链路与瓶颈定位选 X-Ray 或开放遥测追踪；问厂商中立且可迁移选 OpenTelemetry 加 ADOT；问异步链路追踪断裂，答在消息中传播上下文；服务地图用于定位依赖。",
+     "confusion": "追踪记录请求链路与耗时，指标是聚合数值；日志能看单点细节但拼不出完整调用路径。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "可观测性",
+     "concept": "SLO 与错误预算",
+     "en": "SLO and Error Budget",
+     "l4": "服务指标、目标、错误预算、症状型告警、燃烧率、多窗口告警",
+     "desc": "SLO 用可量化指标定义可靠性目标，错误预算是 1 减 SLO 的剩余额度。它把是否该停止发布从主观判断变成预算消耗判断，并用症状型告警替代原因型告警。",
+     "l5": "服务指标要贴近用户体验，如成功率、p99 时延与数据新鲜度，按有效请求为分母。错误预算等于 1 减 SLO，例如 99.9% 对应每月约 43 分钟不可用。燃烧率告警用长窗口看趋势、短窗口看突发，在预算快速消耗时提前告警，比固定阈值更少误报。预算耗尽时应冻结高风险变更，把工程投入转向可靠性。目标要定期复核，避免与实际业务重要性脱节。",
+     "terms": "SLI、SLO、SLA、Error Budget、Burn Rate、Multi-Window Alerting、Symptom-Based Alerting、CloudWatch Application Signals",
+     "scenario": "团队每月因偶发超时收到大量告警，需要区分真正影响用户的问题与噪声。",
+     "exam_tip": "问用剩余预算决定是否发布选错误预算；问减少告警噪声且贴近用户体验，选症状型告警加多窗口燃烧率；问目标与合同承诺的区别，答前者内部后者对外；目标要定期复核。",
+     "confusion": "服务等级协议是合同承诺含赔偿，SLO 是内部目标，SLI 是度量本身，三者不能混用。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "自动化运维",
+     "concept": "系统管理与补丁自动化",
+     "en": "AWS Systems Manager",
+     "l4": "自动化运行手册、补丁管理、会话管理、参数存储、清单、运维中心",
+     "desc": "Systems Manager 提供无需堡垒机的运维通道与批量自动化：会话管理做审计化登录，补丁管理管基线与维护窗口，自动化用运行手册编排跨资源操作，参数存储集中管理配置。",
+     "l5": "会话管理通过代理建立会话，无需开放远程端口与公网地址，会话日志可投递到 S3 与 CloudWatch。补丁管理用补丁基线定义批准规则与维护窗口，按标签选择实例并输出合规报告。自动化运行手册支持条件分支、审批与速率控制，常用于批量重启与事件自愈。参数存储分标准与高级层，安全字符串用 KMS 加密。运维中心汇总运维事件与相关资源。",
+     "terms": "Session Manager、Patch Baseline、Maintenance Window、Automation Runbook、Parameter Store、SecureString、Inventory、OpsCenter、SSM Agent",
+     "scenario": "安全团队要求禁用所有堡垒机与远程登录密钥，同时保留可审计的登录能力。",
+     "exam_tip": "问无公网无堡垒机登录选会话管理；问批量打补丁并出合规报告选补丁管理；问跨资源编排与审批选自动化；问配置与密钥集中管理选参数存储。",
+     "confusion": "会话管理是交互式会话审计，自动化是无人值守编排；参数存储不适合存超大配置或高频变更数据。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "自动化运维",
+     "concept": "事件响应自动化",
+     "en": "Automated Incident Response",
+     "l4": "事件规则触发、函数处置、自动化运行手册、事件管理器、升级计划、事后复盘",
+     "desc": "事件响应自动化把发现、定级、处置、通知与复盘固化为可执行流程，用事件总线触发处置动作，减少人工在压力下的误操作，并保留完整时间线便于复盘。",
+     "l5": "典型链路是 GuardDuty 或 CloudWatch 告警产生事件，EventBridge 规则按来源与严重度路由，Lambda 做轻量判断与富化，Systems Manager 自动化执行隔离实例、吊销凭证与封禁安全组等动作，事件管理器负责寻呼、升级与记录时间线。处置动作要幂等且可回滚，避免误封生产。高风险动作应保留人工审批。复盘要产出改进项并回灌到检测规则与运行手册，形成闭环。",
+     "terms": "EventBridge Rule、Lambda、SSM Automation、Incident Manager、Escalation Plan、Runbook、Post-Incident Review、Idempotent Remediation",
+     "scenario": "检测到实例向外连接矿池，要求在 3 分钟内隔离并保留内存与磁盘证据。",
+     "exam_tip": "问告警触发自动隔离，答 EventBridge 加 Lambda 加 Systems Manager 自动化；问寻呼与时间线记录选事件管理器；问取证优先，要先做快照与内存取证再隔离；处置动作要幂等。",
+     "confusion": "自动化处置不等于自动恢复业务，处置是止血，恢复要按灾难恢复流程执行。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "运营治理",
+     "concept": "治理自动化与持续改进",
+     "en": "Governance Automation and Continuous Improvement",
+     "l4": "控制塔防护栏、Config 规则、服务目录产品、架构评审、可信顾问、容量评审",
+     "desc": "治理自动化把标准产品化：用服务目录提供合规的自助式产品，用 Control Tower 与 Config 持续校验，用架构评审与可信顾问找改进项，并用容量评审把业务预测转成扩容计划。",
+     "l5": "服务目录把模板封装成产品，配合启动约束实现受控自助，例如只能使用特定角色与区域。Control Tower 的强制与检测防护栏提供账户级基线，Config 规则补充业务特定检查。架构工具按六大支柱做问卷式评审并跟踪改进项，适合季度复盘。可信顾问与计算优化器提供成本、性能与配额建议。容量评审要结合业务预测与弹性指标，而不是只看当前利用率。",
+     "terms": "Service Catalog、Portfolio、Launch Constraint、Control Tower Guardrail、AWS Config、Well-Architected Tool、Trusted Advisor、Compute Optimizer",
+     "scenario": "业务团队要自助申请标准数据库，但不能自选区域、实例族或跳过加密。",
+     "exam_tip": "问受控自助服务目录选服务目录加启动约束；问六大支柱评审与改进跟踪选架构工具；问配额与成本建议选可信顾问；问标准产品化要答组合方案。",
+     "confusion": "服务目录管能申请什么，Config 管实际是否合规，二者互补而非替代。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "comparisons": {
+  "sheet": "06_服务对比",
+  "rows": [
+   {
+    "topic": "Transit Gateway vs VPC Peering",
+    "diff": "TGW 是区域级中枢，支持附件汇聚、多张路由表分段与集中出网，按附件与流量计费；VPC Peering 是两两直连，无传递性、不支持重叠网段，按跨区流量计费。",
+    "judge": "VPC 数量多、需要分段与集中检查选 TGW；只有少量 VPC 且追求最低时延与成本选 Peering；跨区域汇聚用 TGW Peering。"
+   },
+   {
+    "topic": "PrivateLink vs VPC Lattice",
+    "diff": "PrivateLink 以接口端点把一个服务单向暴露给消费方，工作在四层，适合数据库与第三方 SaaS；Lattice 是应用层服务网络，提供跨 VPC 与账户的服务发现、路径路由、负载均衡与签名鉴权。",
+    "judge": "只需私有访问某个服务且不想改对端路由选 PrivateLink；多团队微服务互调、要按路径与方法路由选 Lattice。"
+   },
+   {
+    "topic": "Direct Connect vs Site-to-Site VPN",
+    "diff": "DX 走专用链路，带宽稳定、时延可预期、本身不加密，开通以周计；VPN 走公网、天然加密、小时级开通，但时延抖动、带宽受公网影响。",
+    "judge": "要求可预测时延与大带宽选 DX；要求快速开通、低成本或作为 DX 备份选 VPN；DX 高可用要双 Location 双设备。"
+   },
+   {
+    "topic": "SCP vs RCP",
+    "diff": "SCP 限制成员账户内主体可执行的操作，RCP 限制成员账户内资源可被哪些主体访问；二者都是组织级上限，按 OU 继承，都不授予权限。",
+    "judge": "封禁区域、服务或关闭日志的能力选 SCP；阻止资源被组织外主体访问、收敛资源策略风险选 RCP。"
+   },
+   {
+    "topic": "权限边界 vs SCP",
+    "diff": "权限边界附加在单个 IAM 实体上，限定该实体可拥有的最大权限；SCP 作用于整个成员账户内所有主体，按 OU 继承，且管理账户不受约束。",
+    "judge": "让开发者自建角色但不越权选权限边界；全账户封禁某服务或区域选 SCP；问管理账户为何不受限答其豁免。"
+   },
+   {
+    "topic": "KMS vs CloudHSM",
+    "diff": "KMS 是多租户托管密钥服务，集成广、按请求计费、支持密钥策略与自动轮换；CloudHSM 是单租户硬件模块，硬件级保护，AWS 无法访问密钥材料，需自行做高可用与备份。",
+    "judge": "一般加密与跨服务集成选 KMS；合规要求专用硬件与自主掌控密钥材料选 CloudHSM 或 KMS 自定义密钥库。"
+   },
+   {
+    "topic": "GuardDuty vs Security Hub vs Config",
+    "diff": "GuardDuty 检测威胁行为并产出安全事件；Security Hub 聚合各来源事件并按标准评估合规；Config 记录资源配置变更并按规则判定合规。",
+    "judge": "异常接口调用、挖矿、凭证泄露选 GuardDuty；跨账户统一视图与合规评分选 Security Hub；配置是否合规及变更历史选 Config。"
+   },
+   {
+    "topic": "Savings Plans vs Reserved Instances",
+    "diff": "SP 是每小时消费承诺，Compute SP 跨区域跨实例族覆盖 EC2、Fargate 与 Lambda；RI 是实例预留，标准 RI 折扣更高但绑定实例族与区域，可提供容量预留。",
+    "judge": "负载形态会变、要跨区域灵活选 Compute SP；实例族固定且要最大折扣或容量预留选 RI。"
+   },
+   {
+    "topic": "Spot vs On-Demand",
+    "diff": "Spot 用闲置容量，折扣大但可能两分钟内被中断；On-Demand 按秒计费无承诺、可随时启停，但无折扣、容量保障有限。",
+    "judge": "可中断可重跑的批处理、持续集成与渲染选 Spot；数据库、长事务与严格对外承诺的服务选 On-Demand 或预留。"
+   },
+   {
+    "topic": "Intelligent-Tiering vs 生命周期规则",
+    "diff": "智能分层按对象访问自动在频繁、不频繁与归档层间移动，收监控费但不收取回费；生命周期规则按时间与前缀显式转换或过期，可预测但有转换请求成本与最短存储期约束。",
+    "judge": "访问模式不可预测选智能分层；有明确保留与过期要求（如 90 天归档、7 年删除）选生命周期规则。"
+   },
+   {
+    "topic": "Multi-AZ vs Multi-Region",
+    "diff": "多可用区在同一区域内跨故障域部署，低时延、跨区流量计费，解决机房级故障；多区域跨地理区域，需数据复制与流量调度，解决区域级灾难与地理时延。",
+    "judge": "常规高可用与单区故障选多可用区；区域级灾难、数据驻留或全球低时延选多区域。"
+   },
+   {
+    "topic": "Pilot Light vs Warm Standby",
+    "diff": "指示灯只常备数据复制与最小核心组件，故障时再部署应用层；温备在另一区域运行缩小的完整栈，可直接切流后再扩容。",
+    "judge": "预算有限、恢复时间以小时计选指示灯；恢复时间数十分钟且要快速切流选温备；恢复时间近零选多活。"
+   },
+   {
+    "topic": "RTO vs RPO",
+    "diff": "RTO 是故障到恢复服务的目标时长，决定冗余与切换自动化程度；RPO 是可容忍的数据丢失时间窗口，决定复制方式与备份频率。",
+    "judge": "问多久能恢复是 RTO；问能丢多少数据是 RPO；异步复制决定 RPO，冗余与自动化决定 RTO。"
+   },
+   {
+    "topic": "DMS vs DataSync",
+    "diff": "DMS 迁移数据库，支持同构与异构、全量加载加持续复制；DataSync 迁移文件与对象，支持网络文件系统、对象存储之间增量同步与校验。",
+    "judge": "数据库搬家与最小停机切流选 DMS，异构配模式转换工具；文件服务器、网络存储与对象桶批量搬迁选 DataSync。"
+   },
+   {
+    "topic": "SQS vs SNS vs EventBridge",
+    "diff": "SQS 是拉取式队列，有缓冲与重试；SNS 是推送式发布订阅，一对多扇出但无缓冲；EventBridge 是事件总线，按内容路由、支持跨账户与 SaaS 事件、可归档重放。",
+    "judge": "削峰与解耦消费者选 SQS；简单扇出与移动推送选 SNS；按事件属性路由、跨账户集成与重放选 EventBridge。"
+   },
+   {
+    "topic": "蓝绿部署 vs 金丝雀发布",
+    "diff": "蓝绿维护两套完整环境，验证后整体切流，回滚是切回旧环境；金丝雀把少量流量导向新版本，按指标逐步放量，资源开销小但暴露时间长。",
+    "judge": "需要秒级整体回滚且能承担双倍资源选蓝绿；流量大、要按真实指标渐进验证选金丝雀。"
+   }
+  ]
+ },
+ "basics": {
+  "sheet": "07_基础概念",
+  "rows": [
+   {
+    "module": "组织治理",
+    "concept": "组织单元（OU）",
+    "definition": "组织中的账户分组容器，可多层嵌套，SCP 与 RCP 按 OU 继承，常用于按业务线、环境或合规等级分层。",
+    "formula": "关联：Organizations、SCP、RCP、Control Tower",
+    "exam": "题干要求按业务线或环境批量施加策略，答案通常是先设计 OU 层级而非逐账户配置。"
+   },
+   {
+    "module": "组织治理",
+    "concept": "SCP 继承与有效权限",
+    "definition": "SCP 从根到 OU 再到账户逐层继承，每层都生效，有效权限是所有层与 IAM 的交集，任一显式拒绝即失效。",
+    "formula": "有效权限 = IAM 允许 ∩ 各层 SCP（显式拒绝优先）",
+    "exam": "看到账户内主体被限制但 IAM 已允许，先查上层 SCP 与是否命中显式拒绝。"
+   },
+   {
+    "module": "网络",
+    "concept": "子网可用地址数",
+    "definition": "VPC 子网中 AWS 保留 5 个地址用于网络地址、路由器、DNS、预留与广播，实际可用地址需从总数扣除。",
+    "formula": "可用地址 = 2^(32−掩码) − 5",
+    "exam": "计算可容纳主机数时忘记扣 5 个保留地址是常见失分点。"
+   },
+   {
+    "module": "网络",
+    "concept": "数据传输计费边界",
+    "definition": "同一可用区内私网地址通信免费，跨可用区双向计费，跨区域按区域间传输计费；网关端点访问 S3 与 DynamoDB 不计 NAT 处理费。",
+    "formula": "关联：Cross-AZ、NAT Gateway、Gateway Endpoint、CloudFront",
+    "exam": "成本题问跨区调用为何昂贵，答案是指向跨可用区流量计费与 NAT 处理费。"
+   },
+   {
+    "module": "韧性",
+    "concept": "RTO 与 RPO",
+    "definition": "RTO 是恢复服务的目标时间，RPO 是可容忍的数据丢失时间窗口，两者共同决定灾难恢复策略与成本。",
+    "formula": "关联：Backup and Restore、Pilot Light、Warm Standby、Active/Active",
+    "exam": "问能丢多少数据对应 RPO，问多久恢复对应 RTO，二者不可互换。"
+   },
+   {
+    "module": "韧性",
+    "concept": "可用性计算",
+    "definition": "串联组件的可用性是各组件可用性相乘，并联冗余为 1 减去全部失效概率之积。",
+    "formula": "串联 A = A1×A2；并联 A = 1−(1−A1)(1−A2)",
+    "exam": "加冗余能提升可用性，但串联依赖仍是瓶颈，要先消除单点。"
+   },
+   {
+    "module": "韧性",
+    "concept": "错误预算",
+    "definition": "给定周期内允许的不达标时间或请求比例，等于 1 减 SLO；预算耗尽应冻结高风险变更并转向可靠性投入。",
+    "formula": "错误预算 = 1 − SLO；99.9% 月度约 43 分钟",
+    "exam": "题干问何时停止发布或加大可靠性投入，答案看错误预算消耗与燃烧率。"
+   },
+   {
+    "module": "成本",
+    "concept": "Savings Plans 计费",
+    "definition": "以每小时消费承诺换取折扣，承诺内用量按折扣价，超出部分按按需价，未用满的承诺仍计费。",
+    "formula": "账单 = 承诺覆盖用量×折扣价 + 超出用量×按需价",
+    "exam": "问承诺额如何定，答略低于稳定基线负载，避免为未使用容量付费。"
+   },
+   {
+    "module": "成本",
+    "concept": "单位成本",
+    "definition": "用业务量归一化的成本指标，如每次请求成本、每租户成本、每订单成本，比总额更能反映架构效率。",
+    "formula": "单位成本 = 期间总成本 ÷ 业务量",
+    "exam": "题干问业务增长但成本是否健康，应比较单位成本趋势而不是账单总额。"
+   },
+   {
+    "module": "成本",
+    "concept": "总拥有成本（TCO）",
+    "definition": "包含硬件、软件许可、机房、人力、迁移与云上运行成本的总和，用于迁移决策与方案比较。",
+    "formula": "TCO = 资本支出 + 运营支出 + 迁移成本（按 3–5 年折算）",
+    "exam": "迁移商业论证题要算多年 TCO，不能只比单月实例单价。"
+   },
+   {
+    "module": "安全",
+    "concept": "信封加密",
+    "definition": "用数据密钥加密数据，再用 KMS 中的客户管理密钥加密数据密钥，避免把大量数据交给密钥服务处理。",
+    "formula": "密文 = Encrypt(数据密钥, 明文)；数据密钥密文 = Encrypt(主密钥, 数据密钥)",
+    "exam": "问 KMS 如何加密大文件，答信封加密而非直接调用 KMS 加密数据本身。"
+   },
+   {
+    "module": "安全",
+    "concept": "最小权限",
+    "definition": "只授予完成任务所必需的权限，并用条件、资源范围与时效进一步收紧，定期用访问分析器清理未使用权限。",
+    "formula": "关联：IAM Policy、Permissions Boundary、Access Analyzer、条件键",
+    "exam": "看到长期管理员权限或通配符资源，正确选项通常是收敛范围并加条件。"
+   },
+   {
+    "module": "安全",
+    "concept": "密钥策略与 IAM 的判定",
+    "definition": "同账户内使用客户管理密钥需密钥策略允许且调用方 IAM 允许；跨账户需密钥策略允许对方账户或角色，且调用方 IAM 允许。",
+    "formula": "允许 = 密钥策略允许 ∩ 调用方 IAM 允许（无显式拒绝）",
+    "exam": "跨账户解密失败，优先检查密钥策略是否授权对方主体，而不只看 IAM。"
+   },
+   {
+    "module": "集成",
+    "concept": "消息投递语义",
+    "definition": "标准队列至少一次投递，可能重复与乱序；FIFO 队列保证分区内顺序并用去重标识；消费端必须幂等。",
+    "formula": "关联：At-Least-Once、Exactly-Once、Idempotency Key、Message Group",
+    "exam": "题干问重复扣款或重复下单，答案通常是消费端幂等而不是换队列类型。"
+   },
+   {
+    "module": "运营",
+    "concept": "不可变基础设施",
+    "definition": "变更通过替换实例或镜像完成，不在运行中的服务器上打补丁，保证环境可复现与回滚一致。",
+    "formula": "关联：Golden AMI、容器镜像、CodeDeploy、Auto Scaling",
+    "exam": "问如何保证环境一致与可回滚，答构建新镜像替换而非原地修改。"
+   },
+   {
+    "module": "运营",
+    "concept": "变更失败率",
+    "definition": "部署失败需回滚或热修的比例，是衡量交付能力的关键指标之一，需与部署频率、前置时间与恢复时间一起看。",
+    "formula": "变更失败率 = 失败部署数 ÷ 总部署数",
+    "exam": "问如何衡量 DevOps 效果，答案是多指标组合，不能只看部署频率。"
+   }
+  ]
+ },
+ "focus": {
+  "sheet": "08_考试重点",
+  "rows": [
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "多账户与 Landing Zone",
+    "know": "OU 分层与账户划分原则、Control Tower 三类防护栏、Account Factory 与 AFT、集中日志与安全账户、管理账户不承载业务负载。",
+    "priority": "高",
+    "trap": "把 Organizations 当成 Landing Zone；忽略管理账户不受 SCP 约束。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "网络互联与混合云",
+    "know": "TGW 附件与多路由表分段、共享 VPC 与集中出网、TGW Peering 不传递路由、PrivateLink 与 Lattice 的层次差别、DX 虚拟接口与双 Location 冗余。",
+    "priority": "高",
+    "trap": "用对等连接做全互联；认为 DX 自带加密。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "计算与集成选型",
+    "know": "Lambda 15 分钟上限与并发配额、Fargate 与 EKS 的运维边界、Graviton 性价比、SQS 缓冲与 SNS 扇出、EventBridge 内容路由与 Step Functions 编排。",
+    "priority": "高",
+    "trap": "用 Lambda 跑长任务；用 SNS 做削峰缓冲。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "数据与湖仓架构",
+    "know": "EBS 单区不可共享、EFS 与 FSx 的协议差异、S3 前缀并发与生命周期、Glue 数据目录、Iceberg 的 ACID 与时间旅行、Lake Formation 行级列级权限。",
+    "priority": "高",
+    "trap": "用 EBS 做多实例共享文件系统；把 S3 当可随机写的文件系统。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "多租户 SaaS 隔离",
+    "know": "Silo、Pool 与 Bridge 模型的成本隔离取舍、租户上下文从令牌到下游的传递、动态策略与会话标签、每租户限流与配额、按租户分摊成本。",
+    "priority": "中",
+    "trap": "共享表加租户字段就宣称满足物理隔离承诺。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "生成式 AI 架构",
+    "know": "Bedrock 模型调用、Knowledge Bases 的切分与召回、Agents 与 AgentCore 的工具调用、Guardrails 的过滤与脱敏、跨区域推理与 token 成本。",
+    "priority": "高",
+    "trap": "知识频繁更新却选择微调；把整篇文档塞进上下文导致成本失控。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "权限模型与身份",
+    "know": "策略评估顺序与显式拒绝、权限边界只封顶不授权、ABAC 标签条件、访问分析器的外部访问与未使用权限、Identity Center 权限集与 SCIM 同步。",
+    "priority": "高",
+    "trap": "认为附加权限边界就能获得权限；跨账户只改一边策略。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "组织防护栏 SCP 与 RCP",
+    "know": "拒绝列表与允许列表策略、逐层继承取交集、管理账户豁免、RCP 限制资源可被谁访问、与数据边界三要素的对应关系。",
+    "priority": "高",
+    "trap": "用 SCP 授予权限；认为 RCP 能限制账户内主体的出站调用。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "加密、密钥与后量子",
+    "know": "信封加密流程、密钥策略与授权的区别、多区域密钥的跨区解密、自动轮换不换密钥标识、CloudHSM 的合规定位、ML-KEM 与 ML-DSA 的分工与混合模式。",
+    "priority": "高",
+    "trap": "认为轮换后旧密文无法解密；把后量子签名算法用于密钥协商。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "取舍：安全强度 vs 可用性与成本",
+    "know": "多区域密钥与单区域密钥的成本差、集中检查 VPC 的固定开销与流量成本、WAF 拦截强度与误杀风险、Shield Advanced 的订阅成本、加密对性能与运维复杂度的影响。",
+    "priority": "高",
+    "trap": "为省成本放弃跨区域密钥导致灾备区域无法解密；把 WAF 规则一次性调到最严造成业务误杀。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "检测、合规与策略即代码",
+    "know": "GuardDuty 与 CloudTrail 与 Config 的分工、Security Hub 统一格式与跨区域聚合、Audit Manager 框架证据、Artifact 报告、Guard 与 Hooks 的部署前拦截。",
+    "priority": "高",
+    "trap": "用 Config 做威胁检测；只靠人工审计而不设强制防护栏。"
+   },
+   {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "成本可视化与分摊",
+    "know": "成本与用量报告的小时粒度与资源标识、Cost Explorer 的分组与预测、Budgets 四类预算、异常检测、标签策略与成本类别、showback 与 chargeback 的区别。",
+    "priority": "高",
+    "trap": "用 Cost Explorer 做资源级精确分摊；只打标签却不设必填校验。"
+   },
+   {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "承诺折扣与 Spot",
+    "know": "Compute SP 与 EC2 Instance SP 的覆盖差异、Database SP 的适用范围、预留实例的区域级与可用区级区别、Spot 中断通知与检查点、覆盖率与利用率。",
+    "priority": "高",
+    "trap": "承诺额按峰值购买导致大量浪费；把 Spot 用于数据库主节点。"
+   },
+   {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "存储、网络与 AI 成本",
+    "know": "S3 生命周期的最短存储期与转换请求费、智能分层的监控费、gp3 独立调性能、跨可用区与 NAT 计费、网关端点免费、Bedrock 输入输出 token 计价与预置吞吐。",
+    "priority": "高",
+    "trap": "忽略小文件频繁转层的请求成本；预置吞吐利用率不足反而更贵。"
+   },
+   {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "数据库与无服务器成本",
+    "know": "Aurora 标准模式与 I/O-Optimized 的盈亏平衡测算、DynamoDB 按需与预置加自动伸缩的选择、预留容量、Lambda 内存调优找拐点、预置并发只给关键路径、Fargate 与 EC2 加 Spot 的满载分界。",
+    "priority": "高",
+    "trap": "不测算就切 I/O-Optimized；给全部函数配预置并发。"
+   },
+   {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "取舍：成本 vs 性能与韧性",
+    "know": "规格调整依据利用率、弹性依据需求曲线、缓存换数据库压力、Graviton 的单位性价比、多可用区与跨区域复制的固定成本、单位成本而非账单总额。",
+    "priority": "高",
+    "trap": "直接缩容打穿峰值；为省小钱去掉跨区冗余导致恢复目标无法达成。"
+   },
+   {
+    "domain": "Domain 4：韧性、迁移与业务连续性",
+    "topic": "高可用与静态稳定性",
+    "know": "多可用区部署与隐藏单点、静态稳定性要求容量预先就位、不依赖故障时扩容、舱壁与熔断、单元化限制爆炸半径、Route 53 与 Global Accelerator 的切换差异。",
+    "priority": "高",
+    "trap": "答故障时自动扩容；忽略单 NAT 网关与单区缓存主节点。"
+   },
+   {
+    "domain": "Domain 4：韧性、迁移与业务连续性",
+    "topic": "取舍：韧性等级 vs 成本",
+    "know": "备份恢复、指示灯、温备与多活的成本阶梯、RTO 与 RPO 的分别决定因素、异步复制的数据丢失窗口、Aurora 全局数据库与 DynamoDB 全局表的适用场景。",
+    "priority": "高",
+    "trap": "把温备说成常态承载流量；用恢复时间目标去推导可丢失数据量。"
+   },
+   {
+    "domain": "Domain 4：韧性、迁移与业务连续性",
+    "topic": "迁移 7R、波次与数据迁移",
+    "know": "七种迁移策略的适用条件、按依赖聚类划分波次、应用发现与迁移中心的进度汇总、DMS 加模式转换工具的异构迁移、持续复制缩短停机、离线设备适用带宽不足。",
+    "priority": "高",
+    "trap": "按部门而非依赖分波；用文件同步工具迁数据库。"
+   },
+   {
+    "domain": "Domain 4：韧性、迁移与业务连续性",
+    "topic": "备份与韧性验证",
+    "know": "AWS Backup 跨区域跨账户副本、Vault Lock 合规模式不可撤销、恢复测试验证应用可用性、FIS 实验模板与停止条件、Resilience Hub 评分、ARC 路由控制与区域移位。",
+    "priority": "中",
+    "trap": "只看备份任务成功率就认为可恢复；演练不设停止条件。"
+   },
+   {
+    "domain": "Domain 5：运营卓越与自动化",
+    "topic": "IaC 与多账户部署",
+    "know": "CloudFormation 变更集与漂移检测、StackSets 的服务托管权限、CDK 三层构造与 cdk-nag、CDK Pipelines 自更新、模板与组织策略的版本化。",
+    "priority": "高",
+    "trap": "用控制台手工搭基线；把 CDK 当成独立于 CloudFormation 的部署引擎。"
+   },
+   {
+    "domain": "Domain 5：运营卓越与自动化",
+    "topic": "取舍：发布速度 vs 变更风险",
+    "know": "蓝绿的双倍资源与秒级回滚、金丝雀的渐进验证与指标要求、滚动更新的混合版本风险、功能开关解耦发布与上线、数据库向前兼容变更、自动回滚触发条件。",
+    "priority": "高",
+    "trap": "蓝绿不做数据库兼容导致回滚失败；金丝雀没有可靠指标却继续放量。"
+   },
+   {
+    "domain": "Domain 5：运营卓越与自动化",
+    "topic": "可观测性与 SLO",
+    "know": "指标日志追踪的分工、嵌入式指标格式降本、复合告警降噪、X-Ray 与开放遥测的上下文传播、错误预算与燃烧率、症状型告警优于原因型告警。",
+    "priority": "高",
+    "trap": "用原因型告警替代用户体验告警；异步链路不传播追踪上下文。"
+   },
+   {
+    "domain": "Domain 5：运营卓越与自动化",
+    "topic": "运维与事件响应自动化",
+    "know": "会话管理替代堡垒机、补丁基线与维护窗口、自动化运行手册的审批与速率控制、EventBridge 触发处置链路、事件管理器的寻呼与时间线、服务目录的启动约束。",
+    "priority": "高",
+    "trap": "自动化处置动作不幂等导致重复隔离；取证前先重启或终止实例。"
+   }
+  ]
+ },
+ "resources": {
+  "sheet": "09_范围与资料",
+  "rows": [
+   {
+    "category": "官方认证",
+    "name": "AWS Certified Solutions Architect – Professional 认证页与考试指南",
+    "url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+    "use": "下载 SAP-C03 考试指南，确认领域权重、题型、样题与预约方式，是备考第一入口。"
+   },
+   {
+    "category": "架构框架",
+    "name": "AWS Well-Architected Framework",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "use": "六大支柱的设计原则与最佳实践，是回答架构取舍类情景题的依据。"
+   },
+   {
+    "category": "官方白皮书",
+    "name": "Organizing Your AWS Environment Using Multiple Accounts",
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html",
+    "use": "账户划分、OU 设计、防护栏与集中服务的官方指引，对应 Domain 1 与 Domain 2。"
+   },
+   {
+    "category": "服务文档",
+    "name": "AWS Organizations",
+    "url": "https://aws.amazon.com/organizations/",
+    "use": "SCP、RCP、OU 继承、合并账单与账户管理的权威说明。"
+   },
+   {
+    "category": "服务文档",
+    "name": "AWS Control Tower",
+    "url": "https://aws.amazon.com/controltower/",
+    "use": "Landing Zone、Account Factory、防护栏类型与控制台限制的官方说明。"
+   },
+   {
+    "category": "架构参考",
+    "name": "AWS Architecture Center",
+    "url": "https://aws.amazon.com/architecture/",
+    "use": "参考架构与场景方案，用于补充网络、迁移、灾难恢复的落地细节。"
+   },
+   {
+    "category": "考试范围说明",
+    "name": "考试范围与版本说明",
+    "url": "",
+    "use": "本表按 SAP-C03 五领域（25/25/15/15/20）编写；SAP-C02 最后考试日为 2026-11-16，服务与功能以官方文档为准。"
+   }
+  ]
+ }
+}

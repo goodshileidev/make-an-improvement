@@ -1,0 +1,1407 @@
+{
+  "cert": "CISSP",
+  "title": "CISSP 知识体系与备考知识库",
+  "subtitle": "五层结构：考试领域 → 知识模块 → 安全概念/技术 → 子功能/组件 → 原理与考试场景",
+  "weight_note": "领域权重依据 ISC2 2024-04-15 起生效的 CISSP 考试大纲。",
+  "domains": [
+    {
+      "name": "Domain 1：安全与风险管理",
+      "weight": "16%",
+      "goal": "建立治理、风险、合规与业务连续性的整体视角",
+      "content": "安全治理与策略层级、风险管理与处置、BCP/DRP、法律法规、职业道德、安全意识、威胁建模、供应链风险"
+    },
+    {
+      "name": "Domain 2：资产安全",
+      "weight": "10%",
+      "goal": "掌握数据从产生到销毁全过程的分类、保护与合规",
+      "content": "分类分级、数据生命周期、数据角色、隐私技术、保留销毁、标记处理、DLP、数据位置与跨境"
+    },
+    {
+      "name": "Domain 3：安全架构与工程",
+      "weight": "13%",
+      "goal": "理解安全设计原则、形式化模型、密码学与物理/云架构",
+      "content": "架构原则、安全模型、密码学基础与应用、物理安全、站点设施、Common Criteria、虚拟化与云"
+    },
+    {
+      "name": "Domain 4：通信与网络安全",
+      "weight": "13%",
+      "goal": "掌握网络分层、攻击手法、防护设备与新型网络架构",
+      "content": "OSI/TCP-IP、协议端口、网络攻击、VPN、分段隔离、边界设备、无线安全、零信任与SDN"
+    },
+    {
+      "name": "Domain 5：身份与访问管理",
+      "weight": "13%",
+      "goal": "掌握身份生命周期、认证、授权与联邦身份体系",
+      "content": "IAM生命周期、认证因素与MFA、访问控制模型、授权与最小权限、SSO协议、联邦身份、PAM、生物识别"
+    },
+    {
+      "name": "Domain 6：安全评估与测试",
+      "weight": "12%",
+      "goal": "掌握评估策略、测试方法、审计与度量报告",
+      "content": "评估与审计、漏洞扫描、渗透测试、日志审查、抽样、SAST/DAST/IAST、报告度量、第三方评估"
+    },
+    {
+      "name": "Domain 7：安全运营",
+      "weight": "13%",
+      "goal": "掌握事件响应、取证、监控、DR运营与日常运维控制",
+      "content": "事件响应、数字取证、SIEM/SOC、DR演练、恶意软件与情报、变更配置、备份恢复、物理环境运营"
+    },
+    {
+      "name": "Domain 8：软件开发安全",
+      "weight": "10%",
+      "goal": "掌握安全开发生命周期、编码、流水线与软件供应链",
+      "content": "SDLC安全、安全编码与OWASP、DevSecOps、应用测试、软件供应链、数据库安全、AI安全、外包采购"
+    }
+  ],
+  "knowledge_sheets": [
+    {
+      "sheet": "01_安全与风险管理",
+      "domain": "Domain 1：安全与风险管理",
+      "rows": [
+        {
+          "module": "安全治理",
+          "concept": "安全治理与策略层级",
+          "en": "Security Governance & Policy Hierarchy",
+          "l4": "治理与管理区别、董事会问责、政策/标准/程序/指南/基线、治理框架",
+          "desc": "安全治理由董事会和高管层主导，确定安全如何支撑业务目标、谁对风险负责、资源如何分配。它通过一套自上而下的文档体系落地：政策定方向，标准定强制要求，基线定最低配置，程序定操作步骤，指南给出建议。",
+          "l5": "治理与管理不同：治理做决策与问责，管理做执行。政策是高层意图，违反即违纪；标准是强制技术规范；基线是标准在具体系统上的最小配置；程序是逐步操作说明；指南是非强制建议。常用框架有ISO/IEC 27001、NIST CSF与COBIT，治理还需通过审计与度量形成闭环。",
+          "terms": "Policy、Standard、Baseline、Guideline、Procedure、Due Care、Due Diligence、ISO/IEC 27001、NIST CSF、COBIT",
+          "scenario": "新CEO上任后要求明确安全投入的责任归属，统一全公司文档层次，避免各部门自行其是，并向董事会说明治理架构如何支撑业务目标。",
+          "exam_tip": "问谁对风险最终负责，选董事会或高管而不是CISO；问强制最低配置选基线；问非强制建议选指南；问分步骤操作选程序。due care是做了该做的事，due diligence是持续评估并留证。",
+          "confusion": "政策是方向性意图，标准是可审计的强制要求，基线是标准落到具体系统的最低值。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "风险管理",
+          "concept": "风险管理流程与处置",
+          "en": "Risk Management Process",
+          "l4": "资产识别、威胁与脆弱性、可能性与影响、处置四选项、剩余风险、监控",
+          "desc": "风险管理是持续循环：识别资产与威胁，评估脆弱性、可能性与影响，计算风险值，选择处置方式，监控剩余风险。核心是把有限的安全资源投到业务最痛处，并用业务语言沟通风险。",
+          "l5": "定量分析用SLE等于资产价值乘暴露因子，ALE等于SLE乘年发生率；定性分析用高中低矩阵。处置四选项为规避、转移、缓解、接受。风险值等于可能性乘影响，处置后剩余风险需复评直到落入风险容忍度，接受必须由业务所有者书面确认。",
+          "terms": "Risk Appetite、Risk Tolerance、SLE、ALE、ARO、EF、Residual Risk、FAIR、OCTAVE",
+          "scenario": "年度预算评审时，安全团队要用金额说明某核心系统风险，并在自建控制、购买保险与暂缓上线之间做出取舍。",
+          "exam_tip": "出现保险或外包合同选转移；出现停止业务或取消功能选规避；出现加控制或加固选缓解；出现书面接受并记录选接受。注意转移后组织仍承担声誉与合规责任。",
+          "confusion": "风险容忍度是能接受的程度，风险偏好是愿意主动追求的风险量；接受不是无视，而是有决策记录。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "业务连续性",
+          "concept": "BCP 与 DRP",
+          "en": "Business Continuity & Disaster Recovery Planning",
+          "l4": "BIA、RTO、RPO、MTD、恢复策略、备用站点、互惠协议、演练",
+          "desc": "BCP保证关键业务在灾难中持续或快速恢复，DRP专注IT系统与数据的恢复。两者都从业务影响分析出发，确定关键流程、最大可容忍中断时间与恢复目标，再选择技术与站点方案。",
+          "l5": "BIA识别关键业务并量化中断影响，得出MTD，再由MTD推导RTO；RPO决定数据可丢失的时间窗，直接决定备份频率与复制方式。恢复策略包括热站、温站、冷站、互惠协议与云灾备。BCP范围大于DRP，DRP是BCP的IT子集，计划必须通过演练验证并修正资源缺口。",
+          "terms": "BIA、MTD、RTO、RPO、Hot Site、Warm Site、Cold Site、Reciprocal Agreement、BCP、DRP",
+          "scenario": "核心交易系统要求中断后四小时内恢复、最多丢失十五分钟数据，需要设计备份频率、复制方式与备用站点方案。",
+          "exam_tip": "问业务能容忍多久不干活选MTD；问多久必须恢复选RTO；问能丢多少数据选RPO。热站最快最贵，冷站最慢最便宜，互惠协议成本低但可靠性差，需演练验证。",
+          "confusion": "RTO是恢复时间目标，RPO是数据丢失窗口；MTD是业务中断上限，通常RTO小于MTD。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "法律合规",
+          "concept": "法律监管与合规要求",
+          "en": "Legal, Regulatory & Compliance",
+          "l4": "GDPR、SOX、HIPAA、PCI DSS、跨境传输、证据开示、合同与知识产权",
+          "desc": "合规是把外部法律、监管与合同义务转成内部控制和证据。不同法规关注点不同：GDPR管个人数据与跨境传输，SOX管财务报告内控，HIPAA管医疗信息，PCI DSS管支付卡数据。",
+          "l5": "GDPR要求合法性基础、数据主体权利、泄露后72小时内通知、跨境传输机制如充分性认定与标准合同条款；SOX要求CEO与CFO对财报内控签字；HIPAA有隐私与安全规则；PCI DSS是合同性标准，由卡组织强制。合规不等于安全，需映射到控制并留证。",
+          "terms": "GDPR、SOX、HIPAA、PCI DSS、SCC、Data Subject Rights、Breach Notification、eDiscovery",
+          "scenario": "公司把欧盟客户数据迁到境外数据中心，法务要求评估跨境传输机制，并同步更新隐私声明与数据处理记录。",
+          "exam_tip": "医疗信息选HIPAA；支付卡选PCI DSS；上市公司财报内控选SOX；欧盟个人数据与跨境传输选GDPR。问违反后果时注意PCI DSS属于合同约束而不是法律，记住合规不等于安全。",
+          "confusion": "合规是满足外部要求的最低线，安全是管理真实风险；通过审计不代表没有风险。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "职业道德",
+          "concept": "ISC2 职业道德规范",
+          "en": "ISC2 Code of Ethics",
+          "l4": "四条准则、保护社会与公共信任、诚信履职、保护资产、专业能力",
+          "desc": "ISC2道德规范是持证人的行为底线，考试中常以情境题出现：发现雇主违法、被要求隐瞒泄露、或掌握超出职责的信息时该如何做。答题顺序是先保护公众与基础设施，再对雇主负责。",
+          "l5": "四条准则按序为：保护社会、公共信任与基础设施；以荣誉、诚信、公正、负责的方式行事；为利益相关方提供勤勉且胜任的服务；推动并保护职业发展。遇到冲突时公共安全优先于雇主利益，应先走内部渠道，必要时咨询法务。",
+          "terms": "Code of Ethics、Public Trust、Due Care、Conflict of Interest、Whistleblowing",
+          "scenario": "安全工程师发现公司隐瞒了影响客户的数据泄露，上级要求不得外传，他需要判断对内对外应当如何行动。",
+          "exam_tip": "情境题选先保护公众与用户、再向内部合规或法务报告的选项；不选立即公开到媒体，也不选服从上级隐瞒。四条准则的先后顺序与公共安全优先是常考点。",
+          "confusion": "职业道德要求高于雇主要求；但对雇主仍有保密义务，公开披露应是最后手段。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "安全意识",
+          "concept": "安全意识与培训",
+          "en": "Security Awareness, Training & Education",
+          "l4": "意识/培训/教育三层、钓鱼演练、完成率与举报率、角色化课程",
+          "desc": "安全意识项目改变员工行为，降低钓鱼、弱口令、数据误分享等人为风险。它分三层：意识面向全员态度，培训面向岗位技能，教育面向专业深造，并用演练与指标证明有效性。",
+          "l5": "有效项目按角色分层：全员做钓鱼识别与数据分类，开发做安全编码，高管做治理与决策。指标包括钓鱼演练点击率与举报率、培训完成率、事件中人为因素占比。内容需定期更新并记录，以满足审计与合规证据要求，不能只做一次年度考试。",
+          "terms": "Awareness、Training、Education、Phishing Simulation、Click Rate、Report Rate、Security Culture",
+          "scenario": "季度钓鱼演练点击率偏高，管理层要求设计分层培训，并用可量化指标证明改进效果与投入产出。",
+          "exam_tip": "问提高全员警觉选意识；问教会岗位具体操作选培训；问培养安全专家选教育。衡量效果选举报率上升与点击率下降，而不是培训时长或考试分数。",
+          "confusion": "意识是知道并重视，培训是会做，教育是深入理解原理，三者目标不同。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "威胁建模",
+          "concept": "威胁建模",
+          "en": "Threat Modeling",
+          "l4": "STRIDE、攻击树、数据流图、信任边界、威胁缓解映射",
+          "desc": "威胁建模是在设计阶段系统地找威胁：画数据流图，标出信任边界，按STRIDE分类列出威胁，评估风险并给出缓解措施。它比上线后再做渗透测试便宜得多，也更容易改设计。",
+          "l5": "STRIDE六类为假冒、篡改、抵赖、信息泄露、拒绝服务、提权。攻击树从攻击者目标反推可行路径。流程为建模、枚举威胁、评估、缓解、复查，需随架构变更迭代。隐私威胁可用LINDDUN，风险排序可用DREAD或PASTA，输出要能映射到具体控制与测试用例。",
+          "terms": "STRIDE、Attack Tree、DFD、Trust Boundary、PASTA、DREAD、LINDDUN",
+          "scenario": "新支付功能在设计评审阶段，架构师要求上线前识别身份伪造、数据篡改与越权风险，并给出缓解措施。",
+          "exam_tip": "看到设计阶段、数据流图与信任边界选威胁建模；看到六类威胁对应拼写选STRIDE。问隐私威胁选LINDDUN，问从目标反推攻击路径选攻击树。",
+          "confusion": "威胁建模找可能怎么被攻击，风险评估算值多少钱，渗透测试验实际能否攻破。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "供应链",
+          "concept": "第三方与供应链风险",
+          "en": "Supply Chain & Third-Party Risk",
+          "l4": "供应商尽调、合同条款、SLA、审计权、持续监控、第四方风险",
+          "desc": "组织把业务外包给供应商，但没有外包掉责任。供应链风险管理要评估供应商的安全能力，在合同中写入安全义务与审计权，并在合作期间持续监控，包括供应商的下游第四方。",
+          "l5": "流程为分类供应商与数据敏感度、尽调（问卷、证书、SOC 2报告）、合同控制（SLA、right-to-audit、泄露通知、数据删除）、上线后持续监控与定期复评、终止时安全退出与数据销毁。还需关注集中度风险、供应商锁定与第四方子处理者。",
+          "terms": "Due Diligence、Right to Audit、SLA、SOC 2、Fourth Party、Vendor Risk Tiering、Offboarding",
+          "scenario": "核心SaaS供应商发生泄露，需要评估合同中的通知义务、审计权与替换成本，并向管理层说明第四方风险。",
+          "exam_tip": "问外包后谁负责，选本组织仍负责；问确保可以检查供应商，选right-to-audit条款；问供应商的下游风险，选第四方。尽调报告不是一次性免责凭证。",
+          "confusion": "供应商评估是一次性尽调，供应链风险管理是持续过程；SLA管服务水平，安全条款管控制义务。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "sheet": "02_资产安全",
+      "domain": "Domain 2：资产安全",
+      "rows": [
+        {
+          "module": "分类分级",
+          "concept": "信息分类与分级",
+          "en": "Information Classification & Categorization",
+          "l4": "分类按类型、分级按敏感度、标签、分级标准、所有者定级",
+          "desc": "分类按数据用途与类型划分，如客户、财务、人事；分级按泄露造成的损害划分，如公开、内部、机密、绝密。分级决定后续的访问控制、加密、留存与销毁要求，是数据安全的基础。",
+          "l5": "分级由数据所有者即业务负责人决定，安全团队提供标准，保管者执行。政府常用绝密、秘密、机密、非密，企业常用公开、内部、保密、受限。分级要考虑法规要求、合同义务与业务影响，结果必须打标签才能被技术控制识别。",
+          "terms": "Classification、Categorization、Labeling、Data Owner、Sensitivity、Confidential、Restricted",
+          "scenario": "公司要把数据分级标准统一到多云环境，并让DLP能按标签自动拦截外发，需要先明确分级与标签规则。",
+          "exam_tip": "问谁负责定级选数据所有者；问分类与分级的区别，分类按类型、分级按敏感度。看到公开、内部、机密、绝密属于分级，不是分类。",
+          "confusion": "分类回答这是什么数据，分级回答泄露有多严重；标签是分级结果的技术表达。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "生命周期",
+          "concept": "数据生命周期管理",
+          "en": "Data Lifecycle",
+          "l4": "创建采集、存储、使用、共享、归档、销毁及各阶段控制",
+          "desc": "数据从创建到销毁经历采集、存储、使用、共享、归档、销毁六个阶段。每个阶段风险与控制不同：采集要合法最小化，存储要加密与备份，共享要授权与合同，销毁要不可恢复。",
+          "l5": "各阶段需绑定控制与责任人：采集确认合法性基础与最小化；存储做加密、访问控制与备份；使用做脱敏与审计；共享用合同与传输加密；归档满足留存要求；销毁按介质选择方法并留证。生命周期末端常被忽视，备份中的副本也要纳入销毁范围。",
+          "terms": "Data Lifecycle、Creation、Storage、Usage、Sharing、Archiving、Destruction、Data Minimization",
+          "scenario": "隐私办公室要求梳理客户数据从注册到注销的全流程，找出超期保存、违规共享与备份残留等问题。",
+          "exam_tip": "问哪个阶段最容易被忽视选归档与销毁；问采集阶段首要原则选最小化与合法性。看到数据仍留在备份中，要想到销毁并不彻底。",
+          "confusion": "生命周期是数据本身的时间轴，数据流是数据在系统间的移动路径。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "数据角色",
+          "concept": "数据角色与职责",
+          "en": "Data Roles & Responsibilities",
+          "l4": "Owner、Custodian、Steward、User、Controller、Processor",
+          "desc": "数据角色明确谁决策、谁执行、谁使用。所有者对数据定级与授权负责，保管者按所有者要求实施技术保护，管理员维护元数据与质量，用户遵守使用规则。隐私法规下还有控制者与处理者之分。",
+          "l5": "所有者是业务负责人，负责分级、批准访问、承担风险；保管者是IT或运维，负责备份、加密、访问控制的技术实现，不决定谁能访问；管理员负责数据质量与治理流程；用户遵守可接受使用政策。GDPR的控制者决定处理目的与方式，处理者受托处理。",
+          "terms": "Data Owner、Data Custodian、Data Steward、Data Subject、Controller、Processor、GDPR",
+          "scenario": "审计发现运维团队自行批准了数据库访问权限，需要澄清所有者、保管者与管理员的职责边界并整改流程。",
+          "exam_tip": "问谁批准访问或定级选Owner；问谁做备份与加密选Custodian；问谁决定处理目的选Controller。常见干扰项是把技术实施者当成决策者，数据所有者是业务角色。",
+          "confusion": "Owner决策并担责，Custodian执行保护；Steward管数据质量与标准，不管安全授权。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "隐私保护",
+          "concept": "隐私增强技术",
+          "en": "Privacy Enhancing Techniques",
+          "l4": "最小化、假名化、匿名化、脱敏、令牌化、聚合、差分隐私",
+          "desc": "隐私保护通过减少收集、去除可识别性、限制用途来降低合规与泄露风险。最小化只收必要数据；假名化用标识符替换直接标识；匿名化要让数据不可再识别，二者法律效果不同。",
+          "l5": "假名化保留可关联的映射表，仍属个人数据，可恢复；匿名化不可逆，超出GDPR适用范围，但需防重识别，例如结合准标识符推断。脱敏常用于测试环境，令牌化替换卡号，差分隐私加噪声，聚合降低数据粒度。",
+          "terms": "Data Minimization、Pseudonymization、Anonymization、Tokenization、Masking、Differential Privacy、k-Anonymity",
+          "scenario": "要把生产数据用于开发与数据分析，法务要求既保留分析价值，又不触犯隐私法规与跨境传输限制。",
+          "exam_tip": "看到可还原的映射表选假名化，仍属个人数据；看到不可逆、不再识别个人选匿名化。令牌化用于替换卡号，不属于加密，也不能替代分级。",
+          "confusion": "假名化可逆、仍受GDPR管；匿名化不可逆、不受GDPR管，但重识别风险要评估。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "保留销毁",
+          "concept": "数据保留与销毁",
+          "en": "Data Retention & Destruction",
+          "l4": "保留期限、法律保留、消磁、覆写、粉碎、加密擦除、销毁证明",
+          "desc": "保留策略规定每类数据存多久、依据是什么；销毁要确保数据不可恢复，并按介质选择方法。保留过长增加泄露与合规风险，过短则可能违反法定义务或影响诉讼。",
+          "l5": "销毁方法：消磁针对磁性介质，可破坏硬盘但对闪存效果有限；覆写按标准多次写入；物理粉碎适用于纸张与介质；加密擦除销毁密钥使密文不可读，适合云与SSD。销毁需留存证书，诉讼期间的legal hold要暂停销毁。",
+          "terms": "Retention Schedule、Legal Hold、Degaussing、Overwriting、Shredding、Crypto-Shredding、Certificate of Destruction",
+          "scenario": "退役一批含客户数据的SSD与备份磁带，需要选择既能合规销毁又能出具销毁证明的方式，并处理备份副本。",
+          "exam_tip": "问SSD最可靠销毁选加密擦除或物理粉碎，不是简单覆写；问磁带与机械硬盘选消磁；问诉讼期间选legal hold暂停销毁并保留证据，销毁要留证明。",
+          "confusion": "消磁破坏磁场，对闪存无效；加密擦除销毁的是密钥而非数据本身。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "标记处理",
+          "concept": "数据标记与处理",
+          "en": "Data Labeling & Handling",
+          "l4": "标签、元数据、处理矩阵、传输与存储要求、跨介质处理",
+          "desc": "标记把分级结果附着到数据上，如页眉、元数据、水印；处理规则规定各级数据在存储、传输、打印、共享时的具体要求。没有标记，技术控制无法自动识别敏感数据。",
+          "l5": "标签可以是物理的文件封面与资产标签，也可以是逻辑的元数据、敏感度标签与DRM。处理矩阵按级别定义是否加密、可否外发、是否允许打印、留存多久。云环境用敏感度标签驱动DLP与访问策略，标签错误会直接导致控制失效。",
+          "terms": "Labeling、Metadata、Handling Matrix、Watermark、Sensitivity Label、DRM、Marking",
+          "scenario": "咨询顾问要把机密文件发给客户，需要确认标签、加密、外发审批与接收方处理能力是否符合规则。",
+          "exam_tip": "问让DLP自动识别敏感数据的前提选打标签与元数据；问处理要求从哪里查选处理矩阵。标签是分级的下游动作，标错会导致控制失效。",
+          "confusion": "标记是给数据贴标签，处理是对不同标签规定动作；分类分级是决策，标记处理是执行。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "数据防泄漏",
+          "concept": "数据防泄漏",
+          "en": "Data Loss Prevention",
+          "l4": "网络DLP、端点DLP、存储DLP、指纹与精确匹配、告警阻断、误报调优",
+          "desc": "DLP通过内容识别与策略阻止敏感数据外泄，覆盖网络出口、终端和存储三条通道。它依赖分级标签或内容指纹判断何为敏感，再决定告警、阻断或加密，是数据安全的最后一道控制。",
+          "l5": "技术手段包括关键字、正则、文档指纹、精确数据匹配、机器学习分类。部署点分网络（邮件、网页、代理）、端点（剪贴板、U盘、打印）、存储（扫描静态数据）。策略应先从监控告警开始，调优误报后再阻断，否则会误伤业务。",
+          "terms": "DLP、EDM、Fingerprinting、Endpoint DLP、Network DLP、CASB、False Positive",
+          "scenario": "财务人员频繁把含客户信息的表格发到个人邮箱，需要在不大面积误伤业务的前提下控制外泄并留证。",
+          "exam_tip": "问防止通过邮件或U盘外泄选DLP；问DLP准确识别的前提选分类分级与标签；问上线初期策略选先告警后阻断，调优误报后再收紧。",
+          "confusion": "DLP防数据外泄，CASB管云服务使用，二者可联动但职责不同。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "数据位置",
+          "concept": "数据位置与跨境传输",
+          "en": "Data Location & Cross-Border Transfer",
+          "l4": "数据驻留、数据主权、跨境机制、充分性认定、标准合同条款、本地化",
+          "desc": "数据位置关注数据存放在哪个国家或区域、受哪国法律管辖。跨境传输需满足法规要求的合法机制，否则即使加密存储也可能违规。云的多区域复制会让数据位置变得复杂。",
+          "l5": "GDPR跨境机制包括充分性认定、标准合同条款、约束性公司规则与特定例外。数据主权要求数据受所在国法律管辖，可能要求本地化存储。云上需确认区域选择、备份副本位置与子处理者清单，加密不能替代合法传输机制。",
+          "terms": "Data Residency、Data Sovereignty、Adequacy Decision、SCC、BCR、Localization、Sub-processor",
+          "scenario": "跨国企业要把HR系统迁到公有云，需确认主数据、副本与备份都不落在未获充分性认定的国家，并留存评估记录。",
+          "exam_tip": "问欧盟数据传到第三国需要什么选充分性认定或标准合同条款；问数据受哪国法律管辖选数据主权；问云上最容易忽略的位置选备份与副本区域。",
+          "confusion": "数据驻留是存在哪，数据主权是归谁管；加密不能替代跨境合法机制。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "sheet": "03_安全架构与工程",
+      "domain": "Domain 3：安全架构与工程",
+      "rows": [
+        {
+          "module": "架构原则",
+          "concept": "安全架构原则",
+          "en": "Security Architecture Principles",
+          "l4": "最小权限、职责分离、纵深防御、失败安全、默认拒绝、关注点分离",
+          "desc": "安全架构原则是设计系统的通用约束：最小权限只给必需访问，职责分离让关键动作需多人协作，纵深防御要求多层控制，失败安全让系统出错时进入安全状态而非放开访问。",
+          "l5": "常见原则还包括默认拒绝即白名单、最小共享机制、心理可接受性、开放式设计、关注点分离，以及不依赖隐蔽。落地手段包括权限模型、审批链、分层网络、冗余控制与安全默认配置。原则之间可能冲突，需按业务风险取舍并记录。",
+          "terms": "Least Privilege、Separation of Duties、Defense in Depth、Fail-Safe、Fail-Open、Default Deny、Zero Trust",
+          "scenario": "设计新的运维平台时，要求任何生产变更都不能由单人完成，且系统故障时不得自动放开访问权限。",
+          "exam_tip": "看到多人审批或双人操作选职责分离；看到多层控制选纵深防御；看到故障时拒绝访问选fail-safe即fail-closed。fail-open通常被视为不安全设计，原则冲突时按风险取舍。",
+          "confusion": "最小权限管给多少，职责分离管谁能单独完成；纵深防御是层数，不是单点强度。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "安全模型",
+          "concept": "形式化安全模型",
+          "en": "Security Models",
+          "l4": "Bell-LaPadula、Biba、Clark-Wilson、Brewer-Nash、状态机、非干扰",
+          "desc": "安全模型用形式化规则描述访问控制目标。Bell-LaPadula保机密性，Biba保完整性，Clark-Wilson用良构事务保商业完整性，Brewer-Nash按冲突类防利益冲突，各自对应不同的业务场景与合规要求。",
+          "l5": "Bell-LaPadula的简单安全特性禁止上读，星特性禁止下写；Biba相反，禁止下读与上写。Clark-Wilson用CDI、UDI、TP与IVP保证事务完整性并落实职责分离。Brewer-Nash即中国墙，按访问历史动态调整，防止跨冲突类访问。状态机模型则验证系统始终处于安全状态。",
+          "terms": "Bell-LaPadula、Biba、Clark-Wilson、Brewer-Nash、Simple Security Property、Star Property、Chinese Wall",
+          "scenario": "医院系统要防止医生同时查看竞争对手患者的记录，需要选择合适模型并配置基于访问历史的动态限制。",
+          "exam_tip": "问保密性模型选Bell-LaPadula，记不住上读不下写；问完整性模型选Biba或Clark-Wilson；问利益冲突与动态隔离选Brewer-Nash。方向记反是最大陷阱。Clark-Wilson面向商业事务，模型选择要看保护目标。",
+          "confusion": "BLP管机密性、Biba管完整性，规则方向相反；Clark-Wilson面向商业事务，不是多级安全。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "密码学基础",
+          "concept": "对称与非对称加密",
+          "en": "Symmetric & Asymmetric Encryption",
+          "l4": "分组与流密码、AES、3DES、RSA、ECC、密钥交换、混合加密",
+          "desc": "对称加密用同一密钥加解密，速度快，适合批量数据；非对称加密用公私钥对，解决密钥分发与签名问题，但速度慢。实际系统采用混合加密：非对称协商密钥，对称加密数据。",
+          "l5": "对称算法有AES的128、192、256位，3DES已弃用，ChaCha20用于移动场景；模式中ECB不安全，CBC需随机IV，GCM带认证。非对称有RSA基于大数分解、ECC基于离散对数且密钥更短、Diffie-Hellman用于密钥交换。算法与密钥长度要匹配数据寿命，并考虑量子计算带来的长期风险。",
+          "terms": "AES、RSA、ECC、Diffie-Hellman、GCM、CBC、ECB、Key Exchange、Hybrid Encryption",
+          "scenario": "为移动端与后端设计加密通道，需要在性能、密钥分发、前向保密与合规要求之间做出取舍并说明理由。",
+          "exam_tip": "问大量数据加密用什么选对称；问密钥分发或数字签名选非对称；问ECB的问题选相同明文块产生相同密文。AES密钥长度是128、192与256位。",
+          "confusion": "对称快但密钥分发难，非对称慢但可公开公钥；混合加密两者都用，不是二选一。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "密码学应用",
+          "concept": "PKI 与应用加密",
+          "en": "PKI, TLS, IPsec & HSM",
+          "l4": "CA、证书链、CRL与OCSP、TLS握手、IPsec的AH与ESP、HSM、数字签名",
+          "desc": "PKI用受信CA签发证书绑定身份与公钥，支撑TLS、签名与邮件加密。TLS保护传输中的Web与应用流量，IPsec在网络层保护站点间通信，HSM保护密钥不被导出，是合规场景的常见要求。",
+          "l5": "证书链从根CA到中间CA再到终端实体，验证包括签名、有效期、吊销状态与用途。TLS 1.3用ECDHE提供前向保密。IPsec传输模式保护主机到主机，隧道模式保护网关到网关；AH只认证不加密，ESP加密加认证。HSM提供FIPS 140验证的密钥保护，并限制密钥导出。",
+          "terms": "CA、CRL、OCSP、TLS 1.3、ECDHE、IPsec、AH、ESP、IKE、HSM、FIPS 140-3",
+          "scenario": "对外门户要启用HTTPS并满足合规对密钥保护的要求，需要规划证书生命周期、吊销检查与密钥存储，并留存证据。",
+          "exam_tip": "问证书吊销状态选CRL或OCSP；问网络层加密选IPsec ESP；问只认证不加密选AH；问密钥不得导出选HSM。TLS在传输层之上，IPsec在网络层，证书链验证四要素要记全。",
+          "confusion": "TLS保护应用到应用，IPsec保护主机或网关到网关；AH无加密，ESP有加密。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "物理安全",
+          "concept": "物理安全控制",
+          "en": "Physical Security Controls",
+          "l4": "CPTED、门禁、生物识别、访客管理、监控、照明、围栏、双人规则",
+          "desc": "物理安全防止未授权人员接触设施、设备与介质。控制分为威慑、阻止、检测、延迟、响应几类，需与逻辑安全配合，因为能接触设备的人往往能绕过大多数技术控制。",
+          "l5": "外围控制包括围栏、照明、景观设计、车辆阻挡；入口控制包括门禁卡、生物识别、双人闸门、访客登记与陪同；内部包括分区、监控、报警与双人规则。控制目标是在入侵者到达资产前提供足够延迟，让响应力量及时到达。",
+          "terms": "CPTED、Mantrap、Access Card、Biometrics、CCTV、Visitor Log、Two-Person Rule、Perimeter",
+          "scenario": "数据中心要满足客户审计要求，需证明机房门禁、访客陪同、监控录像与报警联动都符合标准，并保留审计证据。",
+          "exam_tip": "问改善照明与视线、减少盲区选CPTED；问防尾随选mantrap；问高价值操作需两人在场选双人规则。还要区分预防、检测与威慑三类控制，物理控制常与逻辑控制配合。",
+          "confusion": "威慑让攻击者放弃，延迟拖慢攻击者，检测发现入侵；三者目的不同，考试常问组合。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "站点设施",
+          "concept": "站点与设施安全",
+          "en": "Site & Facility Security",
+          "l4": "站点选择、MDF与IDF、UPS、发电机、HVAC、灭火系统、抗震防洪、布线",
+          "desc": "站点与设施安全保证IT设备在电力、温度、湿度、火灾、水患等环境下持续运行。机房选址要避开洪水、地震带与犯罪高发区，内部要划分接入间与主配线区并控制访问。",
+          "l5": "电力方面UPS支撑短时切换，发电机支撑长时间停电，需定期带载测试与燃料检查。环境方面HVAC控制温湿度，精密空调需冗余。消防方面湿管有水损风险，机房多用预作用喷淋或洁净气体如FM-200、IG-541。布线要防火并分离强弱电。",
+          "terms": "UPS、Generator、HVAC、MDF、IDF、Pre-action Sprinkler、FM-200、Clean Agent、Redundancy",
+          "scenario": "新建机房要通过可用性审计，需说明供电冗余、灭火方式、温湿度控制与防水监测的具体方案，并形成验收记录。",
+          "exam_tip": "问机房灭火首选选洁净气体或预作用喷淋，不用湿管；问长时间停电靠什么选发电机；问UPS的作用选短时切换与稳压，不是长时间供电。",
+          "confusion": "UPS管分钟级，发电机管小时或天级；湿管喷水会损坏设备，机房多用气体灭火。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "评估标准",
+          "concept": "Common Criteria 与 EAL",
+          "en": "Common Criteria & EAL",
+          "l4": "TOE、保护轮廓、安全目标、EAL1至EAL7、认证与认可",
+          "desc": "Common Criteria即ISO/IEC 15408，是国际通用的IT产品安全评估标准，用保护轮廓描述一类产品的需求，用安全目标描述具体产品的实现，用EAL表示评估保证等级，用于采购与验收时比较产品的保证能力。",
+          "l5": "EAL1是功能测试，EAL7是形式化验证，等级越高文档与验证成本越高，但不代表产品更安全，只代表评估更深入。评估对象称TOE，保护轮廓定义一类产品的安全要求，安全目标描述具体实现。认证由评估机构出具，认可由使用方管理层批准上线。",
+          "terms": "Common Criteria、ISO/IEC 15408、TOE、Protection Profile、Security Target、EAL1-EAL7、Certification、Accreditation",
+          "scenario": "采购防火墙时招标要求提供CC认证与EAL等级，需要判断等级是否对应真实需求，避免为高等级多付费用。",
+          "exam_tip": "问评估保证等级选EAL；问一类产品的需求模板选PP；问具体产品的实现声明选ST。EAL高不等于更安全，只等于评估更深，这是常考干扰项。",
+          "confusion": "认证是评估机构对产品符合性的判定，认可是本组织管理层批准投入使用的决定。",
+          "priority": "低",
+          "note": "标准为ISO/IEC 15408，版本细节以现行标准为准"
+        },
+        {
+          "module": "云与虚拟化",
+          "concept": "虚拟化与云安全架构",
+          "en": "Virtualization & Cloud Security Architecture",
+          "l4": "Hypervisor、VM逃逸、容器隔离、CASB、SASE、共享责任模型、部署模型",
+          "desc": "虚拟化把计算资源抽象成共享池，带来隔离与多租户风险；云安全架构要明确共享责任边界，选择IaaS、PaaS、SaaS对应的控制归属，并保护管理平面与镜像供应链。",
+          "l5": "Type 1 hypervisor直接跑在硬件上，Type 2跑在宿主操作系统上。风险包括VM逃逸、快照泄露、镜像与模板污染、管理接口暴露。容器共享内核，隔离弱于虚拟机，需镜像扫描与运行时防护。云上客户管数据、身份与配置，提供商管物理与底层。",
+          "terms": "Hypervisor Type 1/2、VM Escape、Container、CASB、SASE、Shared Responsibility、IaaS/PaaS/SaaS",
+          "scenario": "把内部系统迁到IaaS，需要重新划分安全责任，并防止管理控制台、快照与镜像暴露在公网，并完成责任矩阵。",
+          "exam_tip": "问云上谁负责打补丁选取决于服务模型，IaaS客户管操作系统，PaaS提供商管运行时；问容器隔离弱于虚拟机的原因选共享内核；问VM逃逸选hypervisor层风险。",
+          "confusion": "虚拟化是技术，云是运营模式；共享责任模型随IaaS、PaaS、SaaS变化，不是固定分工。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "sheet": "04_通信与网络安全",
+      "domain": "Domain 4：通信与网络安全",
+      "rows": [
+        {
+          "module": "网络基础",
+          "concept": "OSI 与 TCP/IP 模型",
+          "en": "OSI & TCP/IP Models",
+          "l4": "七层与四层、封装、PDU、各层协议与设备、故障定位",
+          "desc": "OSI七层模型把通信分解为物理、数据链路、网络、传输、会话、表示、应用层；TCP/IP四层模型是实际实现。分层让故障定位与安全控制可以按层讨论，也决定设备的工作位置。",
+          "l5": "封装过程为应用数据加TCP或UDP头成段，加IP头成包，加帧头成帧，最后转成比特。各层设备为集线器与中继器在L1，交换机与网桥在L2，路由器在L3，防火墙在L3和L4，代理与WAF在L7。排障可逐层验证，先确认物理链路，再查地址、端口与应用响应。",
+          "terms": "OSI、TCP/IP、Encapsulation、PDU、Frame、Packet、Segment、Layer 2/3/7",
+          "scenario": "应用访问变慢，需要判断是链路丢包、路由环路还是应用层响应慢，并按分层模型逐段验证，并记录定位结论。",
+          "exam_tip": "问MAC地址在哪层选L2；问IP路由在哪层选L3；问端口号在哪层选L4；问HTTP与TLS在哪层选L7。设备与层的对应关系是高频题，封装顺序从应用到比特。",
+          "confusion": "OSI是参考模型，TCP/IP是实际协议栈；交换机主要看L2，路由器看L3。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "网络协议",
+          "concept": "常用协议与服务端口",
+          "en": "Core Protocols & Ports",
+          "l4": "TCP与UDP、IP、ICMP、DNS、DHCP、HTTP与HTTPS、SSH、SMTP、SNMP、NTP",
+          "desc": "考试要求识别核心协议的作用、端口与安全弱点。TCP面向连接可靠传输，UDP无连接开销小；DNS解析域名，DHCP分配地址，NTP同步时间，这些基础服务常成为攻击入口，需要加固与监控。",
+          "l5": "常见端口为HTTP 80、HTTPS 443、SSH 22、Telnet 23、SMTP 25与587、DNS 53、DHCP 67与68、SNMP 161与162、NTP 123、LDAP 389与636、RDP 3389。考试常把端口、协议、明文风险与加固手段对应起来，复习时按服务类别成组记忆，并注意TCP与UDP的差异与常见误用。还要理解明文协议为何危险，以及DNSSEC与SNMPv3分别解决什么问题，避免只背端口不会判断。",
+          "terms": "TCP、UDP、ICMP、DNS、DNSSEC、DHCP、SNMPv3、NTP、Port 443、Port 3389",
+          "scenario": "等保测评发现网络中存在明文Telnet与SNMPv1，需要评估暴露面并给出加密替代与访问控制方案，并形成整改清单。",
+          "exam_tip": "问无连接且开销小选UDP；问时间同步选NTP的123端口；问目录服务加密端口选LDAPS的636；问明文远程登录选Telnet的23，应替换为SSH的22，端口号是必背基础。",
+          "confusion": "TCP有三次握手与重传，UDP没有；DNS默认53端口UDP，大响应与区域传送用TCP。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "网络攻击",
+          "concept": "网络层攻击手法",
+          "en": "Network Attacks",
+          "l4": "嗅探、ARP欺骗、中间人、DDoS、DNS投毒、会话劫持、IP欺骗",
+          "desc": "网络攻击利用协议设计缺陷或配置错误：嗅探窃听明文流量，ARP欺骗把流量引到攻击者，中间人中途篡改，DDoS用海量流量耗尽资源，DNS投毒污染解析结果造成钓鱼跳转。",
+          "l5": "ARP欺骗通过伪造ARP响应实现同网段中间人，防御用动态ARP检测与端口安全。DDoS分流量型、协议型、应用型，缓解靠清洗中心、CDN与限速。DNS投毒可利用解析器缺陷或劫持注册商，防御用DNSSEC与解析器加固。会话劫持靠窃取Cookie或预测序列号。",
+          "terms": "Sniffing、ARP Spoofing、MITM、DDoS、DNS Poisoning、Session Hijacking、IP Spoofing、Ingress Filtering",
+          "scenario": "办公网出现用户访问银行网站被跳转到钓鱼页，怀疑同网段存在ARP欺骗，需要定位并阻断，并保留处置记录。",
+          "exam_tip": "问同网段流量被窃听选ARP欺骗或嗅探，防御用加密与动态ARP检测；问海量流量打满带宽选DDoS，缓解靠清洗；问解析结果被篡改选DNS投毒。",
+          "confusion": "DoS是单源耗尽资源，DDoS是分布式；嗅探是被动窃听，中间人是主动插入。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "VPN",
+          "concept": "VPN 与安全通道",
+          "en": "VPN & Secure Channels",
+          "l4": "IPsec、TLS VPN、SSH隧道、GRE、Split Tunneling、IKEv2、前向保密",
+          "desc": "VPN在不可信网络上建立加密隧道，让远程用户或分支机构安全接入。站点到站点VPN连接网关，远程访问VPN连接终端；协议选择影响性能、兼容性与安全强度。",
+          "l5": "IPsec用IKE协商安全联盟，AH提供完整性认证，ESP提供加密与认证；传输模式保留原IP头，隧道模式封装新IP头。TLS VPN常基于443端口，穿透性好。Split tunneling只让特定流量走隧道，节省带宽但扩大终端暴露面，需配合终端检测与访问策略，隧道模式还要看场景选择。",
+          "terms": "IPsec、IKEv2、ESP、AH、TLS VPN、Split Tunneling、Full Tunnel、Perfect Forward Secrecy",
+          "scenario": "员工居家办公需要访问内网应用，同时不希望个人流量占用公司出口带宽，还要保证终端安全，并评估终端合规。",
+          "exam_tip": "问站点到站点选IPsec隧道模式；问远程用户且需穿透防火墙选TLS VPN的443端口；问只让公司流量走VPN选split tunneling，但要注意终端暴露面，隧道模式隐藏内网地址。",
+          "confusion": "IPsec在网络层，TLS VPN在应用或传输层；split tunnel省带宽但削弱集中防护。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "分段隔离",
+          "concept": "网络分段与隔离",
+          "en": "Network Segmentation & Isolation",
+          "l4": "VLAN、子网、DMZ、微隔离、跳板机、ACL、安全域",
+          "desc": "分段把网络切成安全域，限制横向移动与广播域。DMZ放置对外服务，内网按敏感度分区，微隔离把控制细化到工作负载之间，是零信任落地的关键手段。",
+          "l5": "VLAN在L2隔离广播域，跨VLAN需L3路由与ACL；DMZ位于内外防火墙之间，对外服务器不直接访问内网数据库。微隔离用主机防火墙或SDN策略按标签控制东西向流量。分段需配合最小权限与日志，否则只是逻辑划分，无法阻止横向移动。",
+          "terms": "VLAN、DMZ、Microsegmentation、East-West Traffic、ACL、Jump Host、Network Zone",
+          "scenario": "勒索软件在内网快速横向传播，需要重新设计安全域，限制服务器之间的东西向访问，并保留审计日志。",
+          "exam_tip": "问对外服务器放哪选DMZ；问限制东西向流量选微隔离；问VLAN隔离靠什么实现选交换机与ACL。分段本身不等于加密，仍需身份与权限控制。",
+          "confusion": "VLAN是L2广播域隔离，子网是L3逻辑划分；微隔离粒度到工作负载，不只是网段。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "网络设备",
+          "concept": "边界与检测设备",
+          "en": "Firewall, IDS/IPS, WAF & NAC",
+          "l4": "包过滤、状态检测、NGFW、IDS与IPS、WAF、NAC、代理",
+          "desc": "边界设备控制流量并发现攻击：防火墙按规则放行，IDS只检测告警，IPS可阻断，WAF专防Web应用攻击，NAC在终端接入前检查合规性，代理则中介并检查应用流量，共同构成边界防线。",
+          "l5": "防火墙从包过滤演进到状态检测，再到NGFW，支持应用识别、IPS与TLS检查。IDS部署在旁路通过SPAN或TAP收流量，IPS串接在链路中。WAF基于签名与行为防SQL注入和XSS，分反向代理与透明模式。NAC用802.1X、MAC认证或客户端做准入，并可按合规状态隔离终端。",
+          "terms": "Packet Filter、Stateful Inspection、NGFW、IDS、IPS、WAF、NAC、802.1X、SPAN Port",
+          "scenario": "对外Web系统频繁遭SQL注入与XSS攻击，需要在边界增加能识别应用层攻击并实时阻断的设备，并验证阻断效果。",
+          "exam_tip": "问只告警不阻断选IDS；问串接链路并阻断选IPS；问防SQL注入与XSS选WAF；问终端准入合规检查选NAC。IDS旁路、IPS在线是常考点，三种设备职责不要混淆。",
+          "confusion": "防火墙管能不能过，IPS管是不是攻击，WAF只管HTTP与HTTPS应用层。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "无线安全",
+          "concept": "无线网络安全",
+          "en": "Wireless Security",
+          "l4": "WPA3、WPA2企业模式、802.1X与EAP、非法AP、WIPS、隐藏SSID的局限",
+          "desc": "无线信号在开放空间传播，必须靠强加密与身份认证保护。WPA3引入SAE抵抗离线字典攻击，企业模式用802.1X与EAP做个体认证，个人模式用预共享密钥，安全性明显较弱。",
+          "l5": "WPA3个人模式用SAE替代PSK握手，提供前向保密；企业模式支持192位套件。802.1X流程为终端到AP再到RADIUS，EAP方法有EAP-TLS用证书、PEAP用用户名密码加服务器证书。WIPS检测非法AP与仿冒热点。隐藏SSID、MAC过滤与WEP都不是有效控制，无线安全还需配合网络准入与分区。",
+          "terms": "WPA3、SAE、WPA2-Enterprise、802.1X、EAP-TLS、PEAP、RADIUS、Rogue AP、WIPS、Evil Twin",
+          "scenario": "总部要防止员工私自接入家用路由器，确保访客网络与内网隔离，并能发现仿冒企业热点的攻击。",
+          "exam_tip": "问抵抗离线字典攻击选WPA3的SAE；问企业级无线认证选802.1X与EAP；问检测非法AP选WIPS。隐藏SSID与MAC过滤都不是有效安全措施，企业模式必须用证书或凭据。",
+          "confusion": "WPA2个人用PSK，企业用802.1X；WPA3的SAE是握手改进，不是新加密算法。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "新型架构",
+          "concept": "零信任与 SDN 安全",
+          "en": "Zero Trust & SDN Security",
+          "l4": "PDP与PEP、持续验证、SDP、微隔离、SDN控制器、SASE、ZTNA",
+          "desc": "零信任不再假设内网可信，每次访问都要基于身份、设备与上下文做持续验证。SDN把控制平面与数据平面分离，让安全策略可以集中编排，并随工作负载动态下发。",
+          "l5": "零信任架构核心是策略决定点PDP与策略执行点PEP，配合身份、设备姿态与行为分析持续评估，NIST SP 800-207描述其部署模型。SDN控制器集中下发流表，风险是控制器成为单点，需保护南向与北向接口。SASE把网络与安全能力云化交付。",
+          "terms": "Zero Trust、PDP、PEP、NIST SP 800-207、SDP、ZTNA、SDN Controller、SASE、Continuous Verification",
+          "scenario": "混合办公下员工从任何地点访问云应用，需要取消基于网络位置的隐含信任，改为持续验证，并保留访问日志。",
+          "exam_tip": "看到永不信任、始终验证选零信任；问策略决策点选PDP，执行点选PEP；问SDN最大风险选控制器单点与南北向接口暴露，ZTNA是常见落地形态。",
+          "confusion": "零信任是架构理念，ZTNA是其远程访问实现；SDN是网络控制方式，不等于零信任。",
+          "priority": "中",
+          "note": "NIST SP 800-207为零信任参考架构"
+        }
+      ]
+    },
+    {
+      "sheet": "05_身份与访问管理",
+      "domain": "Domain 5：身份与访问管理",
+      "rows": [
+        {
+          "module": "生命周期",
+          "concept": "身份生命周期管理",
+          "en": "Identity Lifecycle Management",
+          "l4": "注册、开通、变更、复核、停用、删除、入职离职调岗、权限蔓延",
+          "desc": "身份生命周期覆盖人员从入职到离职的全过程：注册身份、按岗位授权、岗位变动时调整权限、定期复核、离职及时回收。失控的生命周期会造成权限蔓延和无人管理的幽灵账号。",
+          "l5": "流程为HR触发入职、创建身份与基础账号、按角色分配权限、定期访问复核、调岗时回收旧权限、离职当日禁用并撤销会话与令牌、保留审计记录后删除。关键指标包括离职回收时长与孤儿账号数，自动化可用SCIM对接。",
+          "terms": "Joiner-Mover-Leaver、Provisioning、Deprovisioning、Access Review、Orphan Account、Privilege Creep、SCIM",
+          "scenario": "审计发现离职员工的VPN账号仍可登录，需要梳理入职、调岗与离职流程，并明确权限回收时限，并保留审计记录。",
+          "exam_tip": "问离职最先做什么选立即禁用并撤销会话与令牌；问调岗风险选权限累积；问定期确认权限是否仍需要选访问复核。删除账号通常晚于禁用。",
+          "confusion": "停用可保留审计与邮箱，删除不可逆；离职应先禁用后删除。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "认证",
+          "concept": "认证因素与多因素认证",
+          "en": "Authentication Factors & MFA",
+          "l4": "知识、拥有、生物特征、上下文、多因素、OTP、FIDO2、抗钓鱼",
+          "desc": "认证证明你是谁。因素分知识即密码、拥有即令牌或手机、生物特征即指纹人脸、上下文即位置与行为。多因素要求组合不同类型，同类型两个因素不算多因素。",
+          "l5": "强度与抗攻击性不同：密码易被撞库与钓鱼；OTP易被实时钓鱼代理截获；FIDO2与WebAuthn用公钥绑定源站，抗钓鱼最强。NIST SP 800-63B建议长度优先于复杂度并检查泄露口令，同时要求认证失败处理、锁定阈值与凭证恢复流程，恢复流程往往是最薄弱环节。",
+          "terms": "MFA、OTP、TOTP、FIDO2、WebAuthn、Passkey、Knowledge/Ownership/Inherence、NIST SP 800-63B",
+          "scenario": "高管账号频繁成为钓鱼目标，需要在不明显牺牲体验的前提下提升认证强度并降低令牌被截获的风险。",
+          "exam_tip": "问密码加PIN是不是多因素，选不是，同属知识因素；问最强抗钓鱼选FIDO2与WebAuthn；问短信OTP的风险选SIM交换与实时钓鱼代理，同类型多步仍是单因素。",
+          "confusion": "多因素要求不同类型，多步骤仍是单因素；生物识别属于inherence因素。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "访问控制",
+          "concept": "访问控制模型",
+          "en": "Access Control Models",
+          "l4": "DAC、MAC、RBAC、ABAC、规则型、职责分离、能力表与ACL",
+          "desc": "访问控制模型决定谁能对什么做什么。DAC由资源所有者授权，MAC按安全标签由系统强制，RBAC按角色授权，ABAC按属性动态判断，适合细粒度与上下文相关场景，选择取决于规模、合规与动态性需求。",
+          "l5": "DAC灵活但难集中管控；MAC用标签与许可级别，常见于政府与军口；RBAC用角色继承与最小权限，易审计；ABAC用主体、资源与环境属性及策略评估，如XACML。规则型按规则判断，角色爆炸是RBAC的典型问题，ACL与能力表则分别以资源和主体为中心。",
+          "terms": "DAC、MAC、RBAC、ABAC、Rule-Based、XACML、Role Explosion、Least Privilege",
+          "scenario": "大型企业有上万员工和频繁调岗，需要可审计、易维护的授权方式，并能支持少量上下文相关场景。",
+          "exam_tip": "问所有者自行决定共享选DAC；问按安全标签强制选MAC；问按岗位角色选RBAC；问按部门、时间与设备属性选ABAC。角色爆炸是RBAC的典型问题，按场景选模型。",
+          "confusion": "RBAC看角色，ABAC看属性；MAC的标签由系统强制，DAC的所有者可自主授予。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "授权",
+          "concept": "授权与最小权限",
+          "en": "Authorization & Least Privilege",
+          "l4": "权限授予、职责分离、双人控制、即时提权、权限边界",
+          "desc": "授权在认证之后决定可执行的操作。最小权限只授予完成工作必需的权限，职责分离让敏感操作需要多人，即时提权在需要时临时授予并自动回收，减少常驻高权限带来的暴露。",
+          "l5": "实现手段包括RBAC角色设计、审批工作流、特权访问管理会话代理、sudo策略，以及云IAM策略条件如MFA、源IP与时间限制。常见缺陷是权限累积、通配符授权、服务账号长期高权限。审计要看实际使用而非仅看授予记录。",
+          "terms": "Authorization、Least Privilege、Separation of Duties、Two-Person Control、JIT Access、Sudo、IAM Policy、Wildcard",
+          "scenario": "云上运维需要偶发的高权限操作，安全团队要求不留常驻管理员权限，且每次提权都可追溯，并保留审批记录。",
+          "exam_tip": "问临时提权且用完回收选JIT；问单人不能完成付款审批选职责分离；问云IAM最小权限的常见错误选通配符星号授权，权限要定期复核。",
+          "confusion": "认证回答你是谁，授权回答你能做什么，审计回答你做过什么。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "单点登录",
+          "concept": "SSO 与联合身份协议",
+          "en": "SSO, SAML, OAuth 2.0, OIDC & Kerberos",
+          "l4": "SAML断言、OAuth2授权框架、OIDC身份层、Kerberos票据、IdP与SP",
+          "desc": "SSO让用户一次登录访问多个应用，减少口令疲劳与口令攻击面。SAML用XML断言做企业联邦，OAuth 2.0是授权委托框架，OIDC在其上增加身份层，Kerberos用票据在域内认证，四者常被混淆。",
+          "l5": "SAML流程为用户访问SP、重定向到IdP认证、IdP返回签名断言。OAuth2有四种授权类型，授权码加PKCE用于公共客户端，access token用于授权，ID token即OIDC用于证明身份。Kerberos由AS发TGT、TGS发服务票据，靠对称密钥与时间戳防重放，票据有有效期，协议选择要看场景与信任边界。",
+          "terms": "SSO、SAML 2.0、OAuth 2.0、OIDC、JWT、PKCE、Kerberos、TGT、IdP、SP",
+          "scenario": "公司要接入多个SaaS，要求员工用企业身份登录，并在离职时立即切断所有应用的访问，并验证注销同步。",
+          "exam_tip": "问企业联邦与XML断言选SAML；问授权委托与API访问令牌选OAuth 2.0；问在OAuth上增加身份认证选OIDC；问域内票据认证选KerberosSAML断言要验签与受众，受众与时钟偏差也常考。",
+          "confusion": "OAuth 2.0是授权不是认证，OIDC才是认证层；SAML面向企业SSO，OAuth面向API委托。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "联邦身份",
+          "concept": "联邦身份与信任",
+          "en": "Federated Identity",
+          "l4": "信任关系、元数据、身份提供者、属性映射、跨域、单点注销",
+          "desc": "联邦身份让不同安全域的用户用本地身份访问外部服务，靠预先建立的信任关系传递认证结果与属性。它减少账号复制，但信任配置错误会导致越权访问或断言被复用。",
+          "l5": "关键要素是IdP与SP交换元数据与证书、验证断言签名、把属性映射到本地角色。时钟偏差与证书轮换会影响可用性，跨域信任需明确谁承担认证责任。风险包括断言伪造、缺少受众限制导致断言可被其他SP复用、注销不同步。",
+          "terms": "Federation、Trust Relationship、Metadata、Assertion、Attribute Mapping、Audience Restriction、Single Logout",
+          "scenario": "集团与子公司各自有身份提供者，需要让子公司员工访问集团应用，同时避免复制账号与密码，并核对属性映射。",
+          "exam_tip": "问跨组织信任靠什么建立选元数据与证书交换；问断言被别的服务提供者复用选受众限制缺失；问注销不同步选single logout，信任关系要定期复审。",
+          "confusion": "SSO是同一域内一次登录，联邦是跨信任域的SSO；联邦不复制凭证，只传断言。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "特权账号",
+          "concept": "特权账号管理",
+          "en": "Privileged Access Management",
+          "l4": "凭证保险库、会话录制、密码轮换、跳板机、审批、服务账号、密钥管理",
+          "desc": "特权账号能绕过常规控制，是攻击者的首要目标。PAM把管理员凭证集中存入保险库，按需签出，全程录制会话，并自动轮换密码，减少凭证暴露与内部滥用。",
+          "l5": "核心能力包括凭证保险库、签出与归还工作流、审批与工单集成、会话代理与录像、命令级拦截、自动轮换、服务账号与密钥管理。部署分代理式与无代理式。审计要点是确认谁在何时用了哪个特权账号做了什么，而不只是记录登录成功。",
+          "terms": "PAM、Credential Vault、Session Recording、Checkout、Rotation、Jump Server、Service Account、Secrets Management",
+          "scenario": "外包运维需要访问生产数据库，要求可审批、可录像、密码对操作者不可见，并能随时收回权限，并保留操作录像。",
+          "exam_tip": "问管理员不知道实际密码选保险库代填；问追溯特权操作选会话录制；问服务账号硬编码密码选密钥管理。审计要看实际操作而非只记录登录成功。",
+          "confusion": "PAM管人的特权账号，密钥管理管应用与服务的凭证；二者常集成但对象不同。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "生物识别",
+          "concept": "生物识别与认证攻击",
+          "en": "Biometrics & Authentication Attacks",
+          "l4": "FAR、FRR、CER、注册与比对、活体检测、撞库、暴力破解、传递哈希",
+          "desc": "生物识别用生理或行为特征认证，衡量指标是误拒率、误认率与相等错误率。认证攻击还包括撞库、暴力破解、彩虹表、传递哈希与中间人钓鱼，防御要覆盖凭证存储与登录流程。",
+          "l5": "FAR是错误放行，FRR是错误拒绝，二者随阈值此消彼长，CER是二者相等点，用于比较算法，越低越好。生物特征不可撤销，泄露后无法更换，故多用于本地解锁并与第二因素结合。防御认证攻击需加盐哈希、账户锁定、MFA与异常登录检测。",
+          "terms": "FAR、FRR、CER、EER、Liveness Detection、Credential Stuffing、Brute Force、Pass-the-Hash、Rainbow Table",
+          "scenario": "选择指纹门禁方案时，需要比较不同算法在安全与便利之间的平衡点，并评估活体检测能力，并比较误识水平。",
+          "exam_tip": "问错误接受率选FAR，属于安全风险；问错误拒绝率选FRR，属于体验问题；问比较算法优劣选CER或EER，越低越好。生物特征不可撤销是常考点。",
+          "confusion": "FAR放行坏人，FRR拦住好人；提高阈值降低FAR但抬高FRR。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "sheet": "06_安全评估与测试",
+      "domain": "Domain 6：安全评估与测试",
+      "rows": [
+        {
+          "module": "评估策略",
+          "concept": "评估与审计策略",
+          "en": "Assessment & Audit Strategy",
+          "l4": "评估类型、审计独立性、范围与目标、合规审计、证据",
+          "desc": "评估回答控制是否有效，审计提供独立保证。评估可以是自评、第三方审计或认证审核；关键是明确范围、标准、证据与独立性，避免既做执行又被审，审计结论需可复现并支持整改跟踪。",
+          "l5": "审计独立性要求审计方不参与被审活动，报告直达管理层或审计委员会。类型包括内部审计、外部审计、认证审核如ISO/IEC 27001、合规检查。证据需可追溯，包括日志、配置、访谈与抽样记录。审计发现要分级并跟踪整改闭环。",
+          "terms": "Audit、Assessment、Independence、Scope、Evidence、ISO 19011、Finding、Remediation",
+          "scenario": "准备ISO/IEC 27001认证审核，需要整理控制证据、安排内部预审，并确保审计方独立于被审活动，并留存审计证据与整改记录。",
+          "exam_tip": "问如何保证独立性，选审计方不参与被审工作并直接向高层报告；问评估与审计的区别，评估可由内部执行，审计强调独立保证。",
+          "confusion": "评估是技术与管理检查，审计是独立的符合性验证；渗透测试是评估的一种手段。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "漏洞管理",
+          "concept": "漏洞评估与扫描",
+          "en": "Vulnerability Assessment & Scanning",
+          "l4": "认证与非认证扫描、误报漏报、CVSS、扫描窗口、资产发现、优先级",
+          "desc": "漏洞扫描发现已知弱点与配置错误，输出需经人工验证与优先级排序。扫描分认证与非认证，认证扫描能看到补丁与配置，非认证只看外部暴露，后者误报更多。",
+          "l5": "流程为资产发现、扫描、验证、按CVSS与业务上下文排序、修复、复扫。CVSS基础分反映技术严重性，环境分结合业务，EPSS预测利用概率。扫描要注意时间窗、限速与对生产的影响，并保留报告作为合规证据，不能只跑一次。",
+          "terms": "Authenticated Scan、CVSS、EPSS、False Positive、False Negative、CVE、Plugin、Scan Window",
+          "scenario": "季度合规扫描发现大量高危漏洞，业务要求先修哪些，需要可解释的排序依据与复扫验证，并验证修复结果。",
+          "exam_tip": "问扫描结果最需要人工确认选误报；问认证扫描的优势选更准确、能看到补丁状态；问优先级只看CVSS不够，需结合业务重要性与可利用性。",
+          "confusion": "漏洞扫描找已知弱点，渗透测试验证可利用性；扫描覆盖广，渗透深。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "渗透测试",
+          "concept": "渗透测试阶段与方法",
+          "en": "Penetration Testing",
+          "l4": "侦察、枚举、利用、提权、横向移动、报告、黑盒白盒灰盒、规则约定",
+          "desc": "渗透测试模拟真实攻击验证可利用性，按阶段推进：情报收集、扫描枚举、漏洞利用、权限提升、横向移动、留痕清理与报告。范围与规则必须在开工前书面约定。",
+          "l5": "类型分黑盒无信息、白盒全信息、灰盒部分信息。方法有外部、内部、Web、移动、社会工程与红队。Rules of Engagement规定目标、时间窗、禁止动作与应急联系。报告要含风险评级、复现步骤与修复建议，红队还评估蓝队检测与响应能力。",
+          "terms": "Reconnaissance、Enumeration、Exploitation、Privilege Escalation、Lateral Movement、Rules of Engagement、Red Team",
+          "scenario": "上线前对核心交易系统做授权渗透测试，需明确不能触碰生产数据与第三方系统，并约定时间窗。",
+          "exam_tip": "问开工前最重要的文件选Rules of Engagement与授权书；问黑盒测试特点选无内部信息；问红队与渗透测试的区别，红队更关注检测与响应能力。",
+          "confusion": "渗透测试证明能打穿，漏洞评估证明有弱点；红队还评估蓝队检测能力。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "日志审计",
+          "concept": "日志与审计审查",
+          "en": "Logging & Audit Review",
+          "l4": "日志源、集中采集、时间同步、留存、完整性、审查频率、SIEM关联",
+          "desc": "日志是事后追溯与合规证据的基础。有效日志管理要覆盖关键系统、统一时间、集中存储、防篡改并按期审查，否则海量日志只是存储负担，无法支撑调查。",
+          "l5": "关键日志源包括认证、网络设备、操作系统、数据库、应用与云审计。要求NTP同步、结构化格式、传输加密、WORM或哈希链防篡改、按法规留存，常见为6到12个月。审查用基线对比与异常检测，SIEM做关联告警，并定期验证日志是否缺失或被关闭。",
+          "terms": "Syslog、NTP、SIEM、Log Retention、WORM、CloudTrail、Correlation Rule、Log Integrity",
+          "scenario": "审计要求证明管理员操作可追溯，需要确认日志覆盖范围、留存期限、时间同步与防篡改措施，并验证日志完整性。",
+          "exam_tip": "问日志可作为证据的前提选时间同步与完整性；问集中关联分析选SIEM；问日志留存多久选按法规与业务要求，不是越长越好。",
+          "confusion": "日志记录事实，监控发现异常，SIEM关联两者；审计审查是定期复核。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "抽样度量",
+          "concept": "抽样与测试覆盖",
+          "en": "Sampling & Test Coverage",
+          "l4": "统计抽样、判断抽样、样本量、置信度、覆盖率、控制测试",
+          "desc": "无法全量检查时用抽样推断总体。统计抽样基于概率给出置信度，判断抽样靠专家经验；样本量影响结论可靠性，覆盖不足会漏掉例外，覆盖过宽则成本失控。",
+          "l5": "属性抽样用于是否符合的是否判断，变量抽样用于数值估计。样本量与置信水平、预期偏差率、可容忍偏差率相关。审计还需关注总体完整性、抽样随机性与例外处理。覆盖度指标包括控制覆盖率、资产覆盖率与代码覆盖率，需与风险匹配。",
+          "terms": "Statistical Sampling、Judgmental Sampling、Attribute Sampling、Confidence Level、Sample Size、Coverage、Exception",
+          "scenario": "审计五千条权限记录无法全查，需要设计样本量，并说明结论的置信度与可能存在的例外，并说明抽样局限。",
+          "exam_tip": "问用概率保证结论可靠选统计抽样；问小样本专家判断选判断抽样；问样本量越大选置信度越高但成本上升。还要关注总体完整性与例外处理。",
+          "confusion": "统计抽样可量化置信度，判断抽样不可；覆盖率衡量测了多少，抽样衡量代表多少。",
+          "priority": "低",
+          "note": ""
+        },
+        {
+          "module": "应用测试",
+          "concept": "SAST、DAST 与 IAST",
+          "en": "SAST, DAST & IAST",
+          "l4": "静态分析、动态分析、交互式、软件成分分析、误报、代码覆盖、左移",
+          "desc": "应用安全测试按是否运行代码分类：SAST读源码找缺陷，DAST对运行中的应用发请求，IAST在运行时插桩结合两者，SCA检查第三方依赖漏洞，四者覆盖不同层面，需按阶段组合使用。",
+          "l5": "SAST早期发现、覆盖全代码但误报高，难处理运行时配置；DAST贴近真实攻击但覆盖受限，需要部署环境；IAST需agent、误报较低但可能影响性能；SCA依赖SBOM与CVE库。实践中组合使用并接入CI/CD做门禁，设定基线只拦截新增高危问题。",
+          "terms": "SAST、DAST、IAST、SCA、SBOM、False Positive、Code Coverage、Shift Left",
+          "scenario": "研发团队要在CI中自动拦截高危漏洞，同时减少对发布速度的影响，并覆盖自研代码与第三方依赖。",
+          "exam_tip": "问不运行代码选SAST；问模拟攻击运行中的应用选DAST；问运行时插桩选IAST；问第三方库漏洞选SCA。SAST误报高是常考点。组合使用覆盖更全，误报需基线管理。",
+          "confusion": "SAST白盒看代码，DAST黑盒看行为，IAST灰盒结合两者；SCA只管依赖不管自研代码。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "报告度量",
+          "concept": "评估报告与安全度量",
+          "en": "Reporting & Security Metrics",
+          "l4": "风险评级、复现步骤、管理层摘要、KPI与KRI、MTTD与MTTR、趋势",
+          "desc": "报告要面向读者分层：给管理层结论与风险，给技术团队复现步骤与修复建议。度量用指标证明改进，如检测时间、修复时长、漏洞修复率与覆盖率，而不是堆砌数字。",
+          "l5": "好的度量需可重复、可比较、与目标挂钩。KPI反映结果如事件数下降，KRI反映风险前兆如未修补高危数。报告要素包括范围与方法、发现与证据、风险评级、修复优先级与复测结果。要报趋势与基线对比，不能只报数量。",
+          "terms": "KPI、KRI、MTTD、MTTR、Risk Rating、Executive Summary、Remediation SLA、Trend Analysis",
+          "scenario": "向董事会汇报年度安全状况，需要用少量指标说明风险趋势、控制改进与投入产出，而不是堆砌数字。",
+          "exam_tip": "问给高层的报告重点选风险与业务影响，不是技术细节；问发现威胁前兆的指标选KRI；问检测能力选MTTD，问修复能力选MTTR，指标要能对比趋势。",
+          "confusion": "KPI衡量绩效结果，KRI衡量风险状态；MTTD是发现时间，MTTR是修复或恢复时间。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "第三方评估",
+          "concept": "第三方与供应链评估",
+          "en": "Third-Party Assessment",
+          "l4": "SOC报告、渗透测试报告审阅、问卷、现场评估、持续监控、第四方",
+          "desc": "对供应商、云服务商与外包商的安全评估，靠审阅独立报告、问卷、现场走访与持续监控。重点确认其控制是否覆盖你的数据、系统范围与合规要求，而不只看证书。",
+          "l5": "SOC 1关注财务报告内控，SOC 2关注信任服务原则即安全、可用、保密、处理完整性与隐私，SOC 3是公开摘要。Type I是时点，Type II是期间。还需关注报告范围、例外事项、桥接函与carve-out，并确认子服务商是否在评估范围内，评估结论要落到合同与持续监控。",
+          "terms": "SOC 1、SOC 2 Type I/II、SOC 3、Trust Services Criteria、Bridge Letter、Carve-out、Questionnaire",
+          "scenario": "采购云服务前，供应商只提供SOC 2 Type II报告，需要判断其覆盖范围是否包含你的用例与子服务商，并核对报告范围。",
+          "exam_tip": "问期间内控制有效性选SOC 2 Type II；问时点快照选Type I；问公开摘要选SOC 3；问财报内控选SOC 1。还要看报告范围与carve-out。Type II覆盖期间更可信，范围与例外最容易被忽略。",
+          "confusion": "SOC 2是安全与可用性等信任原则，SOC 1是财务内控；Type II覆盖一段时间，Type I只是一个时点。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "sheet": "07_安全运营",
+      "domain": "Domain 7：安全运营",
+      "rows": [
+        {
+          "module": "事件响应",
+          "concept": "事件响应六阶段",
+          "en": "Incident Response Lifecycle",
+          "l4": "准备、识别、遏制、根除、恢复、总结、CSIRT、升级路径",
+          "desc": "事件响应按阶段推进：准备预案与工具，识别并确认是否为事件及分级，遏制限制扩散，根除清除根因，恢复回到生产，总结复盘改进。阶段顺序不能随意跳，否则会破坏证据或再次感染。",
+          "l5": "NIST SP 800-61的流程为准备、检测与分析、遏制根除恢复、事后活动。遏制分短期如隔离主机与长期如打补丁重建。分级依据影响范围与数据敏感度。复盘要产出改进项并跟踪闭环，同时更新playbook与检测规则，避免同类事件重复发生。",
+          "terms": "NIST SP 800-61、CSIRT、Containment、Eradication、Lessons Learned、Incident Classification、Playbook",
+          "scenario": "检测到一台服务器向外发起异常连接，需要判断是否隔离、如何取证、通知谁以及何时恢复业务，并保留时间线。",
+          "exam_tip": "问最先做选确认与遏制，不是直接重装系统；问根除与恢复的区别，根除清除原因、恢复回到业务；问事后改进选lessons learned并更新playbook，证据保全优先于恢复。",
+          "confusion": "遏制是止血，根除是除根，恢复是复业务；顺序颠倒会破坏证据或导致复发。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "数字取证",
+          "concept": "数字取证与证据链",
+          "en": "Digital Forensics & Chain of Custody",
+          "l4": "取证顺序、易失性、镜像、哈希校验、证据链、写保护、法律可采性",
+          "desc": "取证要在不改变原始证据的前提下提取、保全与分析数据，并记录完整证据链。顺序遵循易失性从高到低：寄存器与缓存、内存、网络连接、磁盘、备份与归档。",
+          "l5": "步骤为保护现场、拍照记录、采集易失数据、用写阻断器制作磁盘镜像、计算SHA-256哈希、分析副本、出具报告。证据链记录谁在何时接触、如何运输与存储。法律可采性要求连续性与完整性，任何断链都可能使证据失效。",
+          "terms": "Chain of Custody、Order of Volatility、Write Blocker、Forensic Image、SHA-256、Admissibility、Live Forensics",
+          "scenario": "怀疑内部人员窃取数据，法务要求取证过程能在劳动仲裁或诉讼中站得住，并保持证据链完整，并全程录像。",
+          "exam_tip": "问最先采集什么选最易失的数据即内存与网络连接；问保证镜像未被改动选哈希校验与写阻断；问证据链断裂选证据可能不可采。",
+          "confusion": "取证是保全与分析证据，事件响应是恢复业务；取证优先保证据，响应优先控损害，需协调。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "监控运营",
+          "concept": "SIEM 与 SOC 运营",
+          "en": "SIEM & SOC Operations",
+          "l4": "日志聚合、关联规则、用例、告警分级、误报调优、值班、SOAR、威胁狩猎",
+          "desc": "SOC通过SIEM汇聚日志、关联规则产生告警，再由分析师分级调查与响应。运营重点是减少误报、缩短检测与响应时间，并用威胁狩猎主动找出未触发告警的隐蔽活动。",
+          "l5": "SIEM能力包括采集、归一化、关联、告警、仪表盘与留存。用例覆盖认证异常、权限变更、数据外传、恶意进程。SOAR用剧本自动执行封禁、隔离与工单。指标包括告警量、误报率、MTTD与MTTR、用例覆盖率，需定期评审规则有效性并做红蓝对抗验证。",
+          "terms": "SIEM、SOC、Use Case、Correlation Rule、SOAR、Threat Hunting、Alert Triage、MTTD",
+          "scenario": "安全团队每天收到上千条告警，需要降低噪音、保证高危事件不被淹没，并缩短检测与响应时间，并复盘规则效果。",
+          "exam_tip": "问集中日志并关联告警选SIEM；问自动化响应剧本选SOAR；问主动搜索未触发告警的威胁选威胁狩猎。SOC是人、流程与工具的组合，告警要分级处置。",
+          "confusion": "SIEM负责收集与关联，SOAR负责自动处置，SOC是人、流程与工具的运营组织。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "DR运营",
+          "concept": "灾难恢复运营与演练",
+          "en": "DR Operations & Testing",
+          "l4": "桌面推演、模拟、并行、全中断、切换与回切、RTO验证、runbook、依赖",
+          "desc": "DR计划只有经过演练才可信。演练从桌面推演到全中断切换逐步升级，验证RTO与RPO是否可达，并暴露文档、人员与依赖问题，演练后必须更新计划并跟踪整改。",
+          "l5": "演练类型分桌面、模拟部分系统、并行备站同时运行、全中断真实切换。需验证DNS、身份、证书、依赖系统与数据一致性。回切常比切换更难，要单列步骤与验证标准。记录实际RTO与目标差距，并据此调整资源与架构。",
+          "terms": "Tabletop Exercise、Parallel Test、Full Interruption、Failover、Failback、Runbook、RTO Validation、Dependency Map",
+          "scenario": "年度DR演练要求真实切换核心系统，需要评估业务窗口、依赖系统、回切风险与人员分工，并记录实际恢复时间。",
+          "exam_tip": "问成本最低且干扰最小选桌面推演；问最接近真实但风险高选全中断切换；问演练后必做选更新计划与跟踪整改。回切不是自动成功。",
+          "confusion": "演练是验证计划，BCP与DRP是计划本身；failover是切到备站，failback是切回主站。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "恶意代码",
+          "concept": "恶意软件与威胁情报",
+          "en": "Malware & Threat Intelligence",
+          "l4": "病毒、蠕虫、木马、勒索、无文件、IOC、TTP、MITRE ATT&CK、情报分级、沙箱",
+          "desc": "恶意软件按传播与行为分类：病毒需宿主，蠕虫自我传播，木马伪装，勒索加密数据，无文件攻击驻留内存。威胁情报把IOC与TTP转化为可行动的检测规则与防御优先级。",
+          "l5": "情报层级分战略趋势、战术TTP、运营攻击活动、技术IOC。MITRE ATT&CK用战术与技术描述对手行为。来源分开源、商业与行业共享如ISAC。需评估置信度与时效，避免盲目封堵导致误伤，并把情报映射到现有检测用例与狩猎计划。",
+          "terms": "Virus、Worm、Trojan、Ransomware、Fileless Malware、IOC、TTP、MITRE ATT&CK、ISAC、Sandbox",
+          "scenario": "收到行业共享的勒索软件IOC，需要判断是否适用于本公司，并快速落地检测规则与阻断策略，并评估情报置信度。",
+          "exam_tip": "问自我复制且无需宿主选蠕虫；问伪装成正常软件选木马；问加密文件索要赎金选勒索软件；问对手行为战术库选MITRE ATT&CK，情报要能落地检测。",
+          "confusion": "IOC是具体痕迹如IP与哈希，TTP是行为模式；IOC易过期，TTP更持久。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "变更配置",
+          "concept": "变更与配置管理",
+          "en": "Change & Configuration Management",
+          "l4": "变更请求、CAB、影响分析、回滚、基线、CMDB、紧急变更、配置漂移",
+          "desc": "变更管理确保改动经过评估、授权、测试与回滚准备，降低修一个问题引入两个问题的风险。配置管理维护基线并检测漂移，二者共同保证环境可知可控。",
+          "l5": "流程为提交RFC、影响与风险分析、CAB审批、测试、实施、验证、回滚预案与记录。紧急变更可事后补审但必须留痕。配置基线用IaC与自动化扫描比对，CMDB记录资产与依赖关系。变更成功率与回滚率是重要度量，需定期分析失败根因。",
+          "terms": "RFC、CAB、Change Advisory Board、Rollback Plan、Baseline、CMDB、Configuration Drift、IaC",
+          "scenario": "生产环境频繁出现未经审批的配置修改，导致故障难以定位，需要建立基线、审批与漂移检测，并保留变更记录。",
+          "exam_tip": "问谁审批重大变更选CAB；问变更前必须准备什么选回滚方案与测试；问配置偏离标准选drift，用基线比对发现并纳入CMDB管理，紧急变更也要留痕。",
+          "confusion": "变更管理管改动过程，配置管理管当前状态；基线是配置管理的锚点。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "备份恢复",
+          "concept": "备份与恢复",
+          "en": "Backup & Recovery",
+          "l4": "全量、增量、差异、3-2-1、离线与不可变备份、恢复测试、加密、保留",
+          "desc": "备份是抵御勒索与灾难的最后防线。策略要在备份窗口、存储成本与恢复时间之间平衡，并确保备份本身不被加密或删除，定期做恢复演练而非只看备份成功日志。",
+          "l5": "全量备份完整但耗时；增量只备变化、恢复需链式依赖；差异备自上次全量后的变化，恢复只需全量加最新差异。3-2-1原则为3份副本、2种介质、1份异地。现代做法增加离线或不可变副本与气隙，并加密备份介质。",
+          "terms": "Full、Incremental、Differential、3-2-1 Rule、Immutable Backup、Air Gap、Restore Test、RPO",
+          "scenario": "勒索软件加密了生产文件服务器，需要确保备份未被波及，并能按RPO恢复且验证数据完整性，并做恢复演练。",
+          "exam_tip": "问恢复最快且存储最多选全量；问备份最快但恢复最慢选增量；问差异备份恢复需要什么选上次全量加最新差异。备份成功不等于可恢复。",
+          "confusion": "增量基于上次任意备份，差异基于上次全量；3-2-1是副本与介质原则，不是备份类型。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "物理运营",
+          "concept": "物理与环境运营",
+          "en": "Physical & Environmental Operations",
+          "l4": "环境监控、消防、电力、温湿度、介质处置、访客陪同、巡检、运维窗口",
+          "desc": "日常运营要保证机房环境稳定并留痕：监控温湿度、漏水与烟感，定期测试UPS与发电机，管理介质进出与销毁，访客全程陪同，巡检记录可审计并支持事故复盘。",
+          "l5": "环境参数通常温度18到27摄氏度、相对湿度40到60百分比，需避免静电与结露。消防用洁净气体或预作用喷淋，配手持灭火器与演练。电力做双路与冗余，定期带载测试。介质报废按数据分级销毁并登记，带出机房需审批。",
+          "terms": "HVAC、Leak Detection、Smoke Detector、UPS Load Test、Clean Agent、Media Disposal、Visitor Escort",
+          "scenario": "机房多次出现高温告警，需要完善环境监控、告警升级与巡检记录，并向审计说明整改闭环，并形成巡检记录。",
+          "exam_tip": "问机房湿度控制范围选约40到60百分比；问机房消防首选选气体灭火；问介质带出机房选登记与审批。环境监控属于检测类控制。",
+          "confusion": "环境监控是检测类控制，灭火与冗余供电是预防或纠正类；巡检是运营活动不是一次性项目。",
+          "priority": "低",
+          "note": "温湿度数值为常见机房实践范围，具体以设施标准为准"
+        }
+      ]
+    },
+    {
+      "sheet": "08_软件开发安全",
+      "domain": "Domain 8：软件开发安全",
+      "rows": [
+        {
+          "module": "SDLC",
+          "concept": "安全开发生命周期",
+          "en": "Secure SDLC",
+          "l4": "需求、设计、开发、测试、部署、运维各阶段安全活动、门禁、安全需求",
+          "desc": "安全SDLC把安全活动嵌入每个阶段：需求阶段定义安全与合规要求，设计阶段做威胁建模，开发阶段安全编码与评审，测试阶段做安全测试，部署与运维阶段做加固与监控。",
+          "l5": "阶段活动为需求产出滥用用例与合规要求，设计做威胁建模与架构评审，实现做编码规范、代码评审与SAST，验证做DAST与渗透测试，发布设安全门禁与签名，运维做监控与补丁。门禁把未达标项阻断在发布前，需明确豁免流程。",
+          "terms": "Secure SDLC、Security Requirements、Abuse Case、Gate、Threat Modeling、Code Review、Security Champions",
+          "scenario": "研发流程要满足客户的安全开发要求，需证明需求、设计、编码、测试与发布各阶段都有安全活动，并留存阶段证据。",
+          "exam_tip": "问最早引入安全选需求阶段；问设计阶段的安全活动选威胁建模；问发布前拦截选安全门禁。左移不是把所有测试挪到最前，而是每阶段都做。",
+          "confusion": "SDLC是开发流程，安全SDLC是在其中嵌入安全活动；门禁是决策点，不是工具。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "安全编码",
+          "concept": "安全编码与 OWASP Top 10",
+          "en": "Secure Coding & OWASP Top 10",
+          "l4": "注入、失效访问控制、加密失败、XSS、不安全反序列化、组件漏洞、日志监控不足",
+          "desc": "安全编码从源头消除常见缺陷。OWASP Top 10列出Web应用最高风险类别，如注入、失效的访问控制、加密失败、XSS、不安全反序列化与使用含漏洞组件，是开发安全的基础清单。",
+          "l5": "防御要点是用参数化查询防注入，用输出编码与CSP防XSS，服务端统一鉴权防越权，强加密与密钥管理防数据泄露，输入校验与白名单防反序列化与XXE，依赖扫描防组件漏洞。总原则是校验输入、编码输出、最小权限与失败安全。",
+          "terms": "OWASP Top 10、SQL Injection、XSS、CSRF、IDOR、Deserialization、CSP、Parameterized Query、SSRF",
+          "scenario": "代码审计发现订单查询直接把用户输入拼进SQL，需要修复漏洞并防止同类问题在其它模块复发，并补充回归测试。",
+          "exam_tip": "问拼接SQL导致注入选注入类漏洞，修复用参数化查询；问浏览器执行恶意脚本选XSS，修复用输出编码；问改URL参数看别人订单选IDOR，输入校验是共同前提。",
+          "confusion": "XSS在客户端执行，CSRF借用用户身份发请求，SQL注入在数据库执行；三者修复手段不同。",
+          "priority": "高",
+          "note": "OWASP Top 10版本以官方现行版本为准"
+        },
+        {
+          "module": "DevSecOps",
+          "concept": "DevSecOps 与 CI/CD 安全",
+          "en": "DevSecOps & CI/CD Security",
+          "l4": "流水线门禁、密钥管理、IaC扫描、镜像扫描、制品签名、环境隔离、最小权限",
+          "desc": "DevSecOps把安全自动化嵌入持续集成与交付流水线，让每次提交都经过依赖、代码、镜像与基础设施代码检查，并把密钥与权限管好，避免流水线成为最大攻击面。",
+          "l5": "关键控制包括提交前钩子与SAST、SCA，构建时镜像扫描与SBOM生成，制品签名与来源证明如SLSA，部署时IaC扫描与策略即代码，运行时监控。CI/CD凭证用短期令牌与OIDC联邦，禁止明文密钥入库，构建节点需隔离并限制出网，流水线本身也要做威胁建模。",
+          "terms": "CI/CD、Pipeline Gate、IaC Scanning、Image Scanning、SLSA、Sigstore、OIDC Federation、Secrets Scanning",
+          "scenario": "攻击者通过泄露的CI令牌向制品库推送恶意镜像，需要加固流水线身份、制品签名与部署验证，并验证签名链。",
+          "exam_tip": "问流水线自动拦截选策略即代码门禁；问防止恶意镜像上线选镜像签名与验证；问CI中的密钥管理选短期令牌或OIDC联邦，不落盘。",
+          "confusion": "DevOps关注交付速度，DevSecOps把安全做成自动化门禁；SAST在代码层，镜像扫描在制品层。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "应用测试",
+          "concept": "应用安全测试与代码评审",
+          "en": "Application Security Testing & Code Review",
+          "l4": "代码评审、SAST与DAST、模糊测试、滥用用例、安全测试用例、回归",
+          "desc": "应用安全测试在开发与运行阶段验证缺陷：代码评审与SAST看实现，DAST看运行行为，模糊测试找崩溃与异常处理缺陷，滥用用例验证业务逻辑绕过，四者互补。",
+          "l5": "代码评审关注鉴权、输入校验、密钥硬编码、错误处理与日志泄露；SAST需配置规则集并做基线；DAST需处理认证与会话；模糊测试用变异输入找内存与解析缺陷。测试结果要进缺陷跟踪并做回归验证，避免修复引入新问题。",
+          "terms": "Code Review、SAST、DAST、Fuzzing、Abuse Case、Security Test Case、Regression Test、Baseline",
+          "scenario": "支付接口上线前需要验证业务逻辑漏洞，如负数金额、重复提交、越权查询与异常参数处理，并保留测试证据。",
+          "exam_tip": "问业务逻辑绕过选滥用用例与手工测试，扫描器难以发现；问畸形输入导致崩溃选模糊测试；问漏洞发现后必须做选回归验证。",
+          "confusion": "SAST找代码缺陷，DAST找运行时行为；模糊测试是DAST的一种输入变异方法。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "软件供应链",
+          "concept": "软件供应链安全",
+          "en": "Software Supply Chain Security",
+          "l4": "SBOM、依赖扫描、制品签名、来源证明、仿冒包名、构建环境、第三方组件",
+          "desc": "现代应用大量依赖开源与第三方组件，供应链攻击通过污染依赖、构建环境或更新通道进入。防御要可见即SBOM、可验即签名与来源证明、可控即版本与来源策略。",
+          "l5": "SBOM用SPDX或CycloneDX列出组件与版本，配合CVE库持续监控。制品签名与SLSA证明构建来源，防止篡改。风险包括typosquatting、依赖混淆、维护者账号劫持与恶意更新。策略是锁定版本、使用私有镜像源、最小化依赖，并建立漏洞响应时限，SBOM需随版本持续更新。",
+          "terms": "SBOM、SPDX、CycloneDX、SLSA、Dependency Confusion、Typosquatting、Provenance、Private Registry",
+          "scenario": "开源组件爆出高危漏洞，需要快速判断哪些产品受影响、哪些版本可用，并向客户提供SBOM说明，并持续监控新漏洞。",
+          "exam_tip": "问快速定位受影响产品选SBOM；问验证制品来源选签名与provenance；问伪造相似包名选typosquatting；问内部包被外部同名包覆盖选依赖混淆，SBOM要持续更新。",
+          "confusion": "SBOM是清单提供可见性，签名保证真实性，SCA做漏洞匹配；三者互补不替代。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "数据库安全",
+          "concept": "数据库安全",
+          "en": "Database Security",
+          "l4": "最小权限、视图与存储过程、TDE与列级加密、审计、脱敏、注入防护、备份加密",
+          "desc": "数据库集中存储高价值数据，需控制谁能查什么、查到什么程度。手段包括账号最小权限、视图与存储过程限制列访问、传输与静态加密、审计敏感查询以及动态脱敏。",
+          "l5": "控制层次为网络隔离与访问白名单、数据库账号与角色、对象权限包括表列行级、视图与存储过程封装、TDE与列级加密、审计日志、动态脱敏。还要防聚合与推断攻击，低权限用户可通过多条合法查询组合推断敏感信息。",
+          "terms": "TDE、Column-Level Encryption、Row-Level Security、Dynamic Data Masking、Database Audit、Inference Attack",
+          "scenario": "客服系统只能看客户手机号后四位，需要在不改应用的前提下限制列级访问，并防止推断攻击，并审计敏感查询。",
+          "exam_tip": "问存储加密且对应用透明选TDE；问只让看部分列选视图、列权限或动态脱敏；问多条合法查询推出敏感结果选聚合或推断攻击。",
+          "confusion": "TDE保护静态文件，列级加密保护特定字段；脱敏改变显示，加密改变存储。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "AI安全",
+          "concept": "AI 与机器学习安全",
+          "en": "AI/ML Security",
+          "l4": "数据投毒、对抗样本、模型窃取、提示注入、模型反演、隐私泄露、AI治理",
+          "desc": "AI系统带来新的攻击面：训练数据被投毒会污染模型，对抗样本可误导推理，提示注入可劫持大模型行为，模型与训练数据也可能被窃取或反演出敏感信息。",
+          "l5": "风险分数据层的投毒与隐私泄露、模型层的窃取后门与对抗样本、应用层的提示注入越权工具调用与输出泄露。防御包括数据来源验证与清洗、对抗训练、输入输出过滤、最小工具权限、模型访问控制与水印、高风险输出人工复核。",
+          "terms": "Data Poisoning、Adversarial Example、Model Inversion、Prompt Injection、Model Theft、Guardrails、AI RMF",
+          "scenario": "内部知识库助手接入工单系统后，可能被恶意文档诱导调用高权限工具，需要设计防护与复核，并限制工具权限。",
+          "exam_tip": "问训练数据被植入恶意样本选投毒；问特制输入骗过模型选对抗样本；问大模型被文档内容劫持选提示注入。AI安全仍要回到最小权限与输入校验。",
+          "confusion": "投毒发生在训练阶段，对抗样本发生在推理阶段，提示注入发生在应用与交互层。",
+          "priority": "中",
+          "note": "AI治理框架可参考NIST AI RMF，具体控制以组织要求为准"
+        },
+        {
+          "module": "外包采购",
+          "concept": "外包与采购软件安全",
+          "en": "Outsourced & Acquired Software Security",
+          "l4": "采购安全要求、合同条款、代码所有权、验收测试、供应商SDLC评估、源码托管",
+          "desc": "外购或外包开发的软件同样要满足组织安全要求。采购阶段把安全需求写进合同，验收阶段做安全测试与代码审查，运行阶段确认补丁与漏洞通知义务，不能交付即免责。",
+          "l5": "合同条款包括安全开发要求、漏洞通知时限、修复SLA、审计权、源码与知识产权归属、源码托管、数据删除与退出。评估供应商的安全开发生命周期成熟度与SBOM提供能力。验收含渗透测试与合规检查，遗留风险需书面接受并纳入监控。",
+          "terms": "RFP Security Requirements、Right to Audit、Source Code Escrow、Acceptance Testing、Vulnerability Notification、Exit Clause",
+          "scenario": "定制开发供应商交付的系统存在未修复高危漏洞，需要依据合同推动整改并评估是否验收，并保留验收证据。",
+          "exam_tip": "问确保供应商及时修漏洞选合同中的通知时限与修复SLA；问供应商倒闭仍能维护选源码托管；问验收阶段做什么选安全测试与代码审查。",
+          "confusion": "采购关注合同与验收，外包关注开发过程控制；两者都要保留审计权与退出条款。",
+          "priority": "中",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "sheet": "09_概念对比",
+    "rows": [
+      {
+        "topic": "BCP vs DRP",
+        "diff": "BCP覆盖全部关键业务与人员流程，DRP只覆盖IT系统与数据的恢复；BCP范围更大，DRP是BCP的IT子集。",
+        "judge": "题干问业务持续与人员安排选BCP；问系统切换、备份恢复、备用站点选DRP。"
+      },
+      {
+        "topic": "风险规避 vs 风险转移",
+        "diff": "规避是停止产生风险的活动，风险消失；转移是把财务后果转给保险或合同方，风险本身仍在。",
+        "judge": "出现不上线、停止业务选规避；出现保险、外包、合同条款选转移。转移后组织仍担责。"
+      },
+      {
+        "topic": "政策 vs 标准 vs 程序",
+        "diff": "政策是高层意图与方向；标准是强制的技术或管理要求；程序是逐步操作说明；指南只是建议。",
+        "judge": "问强制要求选标准；问最低配置选基线；问操作步骤选程序；问非强制建议选指南。"
+      },
+      {
+        "topic": "假名化 vs 匿名化",
+        "diff": "假名化用映射表替换标识，可还原，仍属个人数据；匿名化不可逆，不再属于个人数据。",
+        "judge": "看到可还原映射表选假名化；看到不可逆、无法识别个人选匿名化。加密不等于匿名化。"
+      },
+      {
+        "topic": "消磁 vs 加密擦除",
+        "diff": "消磁用强磁场破坏磁性介质数据，对闪存基本无效；加密擦除销毁密钥，使密文不可读，适合SSD与云。",
+        "judge": "问磁带或机械硬盘选消磁；问SSD或云存储选加密擦除或物理粉碎。"
+      },
+      {
+        "topic": "Bell-LaPadula vs Biba",
+        "diff": "BLP保机密性，禁止上读与下写；Biba保完整性，禁止下读与上写，规则方向完全相反。",
+        "judge": "题干出现保密、泄露、多级安全选BLP；出现完整性、防篡改、数据可信选Biba。"
+      },
+      {
+        "topic": "RBAC vs ABAC",
+        "diff": "RBAC按角色授权，角色可继承，易审计但可能角色爆炸；ABAC按主体、资源与环境属性动态判断，更细粒度。",
+        "judge": "按岗位或角色授权选RBAC；按部门加时间加设备等条件选ABAC。"
+      },
+      {
+        "topic": "对称 vs 非对称加密",
+        "diff": "对称用同一密钥，速度快，适合批量数据但密钥分发难；非对称用公私钥，速度慢，适合密钥交换与签名。",
+        "judge": "问大数据量加密选对称；问密钥分发、数字签名、不可否认选非对称；实际系统用混合加密。"
+      },
+      {
+        "topic": "IDS vs IPS",
+        "diff": "IDS旁路部署，只检测告警不阻断；IPS串接在链路中，可实时阻断，但误报会中断业务。",
+        "judge": "问只告警选IDS；问阻断选IPS；问旁路镜像流量选IDS。"
+      },
+      {
+        "topic": "漏洞扫描 vs 渗透测试",
+        "diff": "漏洞扫描广覆盖找已知弱点，误报较多；渗透测试模拟攻击验证可利用性与业务影响，深度更高。",
+        "judge": "问合规巡检、覆盖资产选扫描；问验证能否打穿、复现攻击链选渗透测试。"
+      },
+      {
+        "topic": "SAST vs DAST",
+        "diff": "SAST读源码，在开发早期发现，误报高；DAST对运行中的应用发请求，贴近真实攻击，覆盖受限。",
+        "judge": "问不运行代码、看源码选SAST；问运行中应用、模拟攻击选DAST；两者结合选IAST。"
+      },
+      {
+        "topic": "RTO vs RPO",
+        "diff": "RTO是可容忍的恢复时间，决定恢复速度；RPO是可容忍的数据丢失时间窗，决定备份频率。",
+        "judge": "问多久必须恢复系统选RTO；问最多能丢多少数据选RPO；MTD通常大于RTO。"
+      },
+      {
+        "topic": "认证 vs 授权",
+        "diff": "认证证明身份是谁，发生在前面；授权决定能做什么，发生在后面；审计记录做过什么。",
+        "judge": "问验证身份选认证；问权限分配与最小权限选授权；问追溯行为选审计。"
+      },
+      {
+        "topic": "SOC 1 vs SOC 2",
+        "diff": "SOC 1针对财务报告相关的内部控制；SOC 2针对安全、可用、保密、处理完整性与隐私等信任原则。",
+        "judge": "问财报内控选SOC 1；问安全控制有效性选SOC 2；Type II覆盖期间，Type I只是时点。"
+      }
+    ]
+  },
+  "basics": {
+    "sheet": "10_基础概念",
+    "rows": [
+      {
+        "module": "安全基础",
+        "concept": "CIA 三元组",
+        "definition": "机密性保证只有授权者能读，完整性保证数据准确未被篡改，可用性保证授权者需要时能访问。",
+        "formula": "关联：机密性、完整性、可用性",
+        "exam": "问加密保护哪一性选机密性；问哈希与签名选完整性；问冗余与DDoS防护选可用性。"
+      },
+      {
+        "module": "风险管理",
+        "concept": "SLE 单次损失期望",
+        "definition": "单一资产在一次风险事件中的损失金额，等于资产价值乘以暴露因子。",
+        "formula": "SLE = 资产价值 × 暴露因子",
+        "exam": "题干给出资产价值与损失百分比，求单次损失选SLE。"
+      },
+      {
+        "module": "风险管理",
+        "concept": "ALE 年度损失期望",
+        "definition": "一年内该类风险造成的平均损失，用于比较控制投入与风险成本。",
+        "formula": "ALE = SLE × ARO",
+        "exam": "问年度预期损失选ALE；控制年成本低于ALE时通常值得投入。"
+      },
+      {
+        "module": "风险管理",
+        "concept": "风险值",
+        "definition": "风险大小的表达，定性用高中学矩阵，定量用可能性乘影响。",
+        "formula": "风险 = 可能性 × 影响",
+        "exam": "问风险排序依据选可能性与影响的乘积，不是单看影响。"
+      },
+      {
+        "module": "风险管理",
+        "concept": "剩余风险",
+        "definition": "实施控制后仍然存在的风险，需复评并确认落在风险容忍度内。",
+        "formula": "剩余风险 = 固有风险 − 控制效果",
+        "exam": "问控制上线后还需做什么选复评剩余风险并由业务接受。"
+      },
+      {
+        "module": "业务连续性",
+        "concept": "MTD 与 RTO",
+        "definition": "MTD是业务可容忍的最大中断时间，RTO是计划恢复所需时间，RTO必须小于MTD。",
+        "formula": "RTO ≤ MTD",
+        "exam": "问业务中断上限选MTD；问恢复目标选RTO；两者比较时RTO不能超过MTD。"
+      },
+      {
+        "module": "业务连续性",
+        "concept": "RPO 恢复点目标",
+        "definition": "灾难发生时允许丢失的数据时间窗，决定备份频率与复制方式。",
+        "formula": "关联：备份间隔、异步复制、日志传送",
+        "exam": "问最多丢15分钟数据选RPO为15分钟，备份间隔应不大于15分钟。"
+      },
+      {
+        "module": "密码学",
+        "concept": "密钥空间",
+        "definition": "暴力破解需要尝试的密钥总数，随密钥位数指数增长。",
+        "formula": "密钥空间 = 2^密钥位数",
+        "exam": "问128位密钥的暴力破解难度选2的128次方，不是128种。"
+      },
+      {
+        "module": "密码学",
+        "concept": "哈希函数特性",
+        "definition": "把任意长度输入映射为固定长度输出，具备单向性、雪崩效应与抗碰撞性。",
+        "formula": "关联：SHA-256、雪崩效应、抗碰撞、盐值",
+        "exam": "问验证完整性选哈希；问存储口令选加盐哈希；问哈希能否解密选不能。"
+      },
+      {
+        "module": "密码学",
+        "concept": "数字签名",
+        "definition": "用发送方私钥对摘要签名，接收方用公钥验证，提供完整性、身份认证与不可否认。",
+        "formula": "签名 = 私钥加密(摘要)；验证 = 公钥解密比对摘要",
+        "exam": "问不可否认选数字签名；问签名用谁的密钥选发送方私钥签、公钥验。"
+      },
+      {
+        "module": "身份认证",
+        "concept": "FAR、FRR 与 CER",
+        "definition": "FAR是错误接受率，FRR是错误拒绝率，CER是两者相等时的错误率，用于比较生物识别算法。",
+        "formula": "CER = FAR = FRR 时的错误率",
+        "exam": "问安全风险选FAR；问用户体验选FRR；问算法优劣选CER越低越好。"
+      },
+      {
+        "module": "网络基础",
+        "concept": "子网可用主机数",
+        "definition": "IPv4子网中可分配给主机的地址数量，需扣除网络地址与广播地址。",
+        "formula": "可用主机数 = 2^主机位 − 2",
+        "exam": "问斜杠24网段可用主机数选254；问斜杠30点对点链路选2。"
+      },
+      {
+        "module": "网络基础",
+        "concept": "TCP 三次握手",
+        "definition": "建立可靠连接的过程：客户端发SYN，服务端回SYN-ACK，客户端再回ACK。",
+        "formula": "关联：SYN、SYN-ACK、ACK、序列号",
+        "exam": "问连接建立过程选三次握手；问SYN泛洪攻击利用哪一步选半开连接。"
+      },
+      {
+        "module": "漏洞管理",
+        "concept": "CVSS 评分构成",
+        "definition": "通用漏洞评分系统由基础、时序与环境三组指标构成，输出0到10分。",
+        "formula": "关联：Base、Temporal、Environmental",
+        "exam": "问技术严重性选基础分；问结合本单位环境调整选环境分；9.0以上通常为严重。"
+      },
+      {
+        "module": "安全运营",
+        "concept": "MTTD 与 MTTR",
+        "definition": "MTTD是平均检测时间，MTTR是平均响应或修复时间，衡量检测与响应能力。",
+        "formula": "MTTD = 总检测耗时 / 事件数；MTTR = 总修复耗时 / 事件数",
+        "exam": "问检测能力选MTTD；问恢复能力选MTTR；两者都越小越好。"
+      },
+      {
+        "module": "备份恢复",
+        "concept": "备份类型恢复链",
+        "definition": "全量独立可恢复；增量依赖上次任意备份链；差异依赖上次全量加最新差异。",
+        "formula": "恢复 = 全量 + 全部增量；或 全量 + 最新差异",
+        "exam": "问恢复步骤最多选增量；问只需两份选差异；问恢复最快选全量。"
+      }
+    ]
+  },
+  "focus": {
+    "sheet": "11_考试重点",
+    "rows": [
+      {
+        "domain": "Domain 1：安全与风险管理",
+        "topic": "风险处置四选项",
+        "know": "规避停止活动，转移用保险或合同，缓解加控制，接受需书面确认并在容忍度内；剩余风险要复评。",
+        "priority": "高",
+        "trap": "转移后组织仍承担声誉与合规责任；接受不等于不作为。"
+      },
+      {
+        "domain": "Domain 1：安全与风险管理",
+        "topic": "策略文档层级",
+        "know": "政策定方向，标准是强制要求，基线是最低配置，程序是操作步骤，指南是建议。",
+        "priority": "高",
+        "trap": "基线不是标准本身，而是标准在具体系统上的取值；违反政策是违纪。"
+      },
+      {
+        "domain": "Domain 1：安全与风险管理",
+        "topic": "BCP 与 DR 指标",
+        "know": "BIA得出MTD，MTD推导RTO，RPO决定备份频率；热站最快最贵，冷站最慢最便宜。",
+        "priority": "高",
+        "trap": "RTO与RPO方向记反；互惠协议成本低但可靠性差。"
+      },
+      {
+        "domain": "Domain 1：安全与风险管理",
+        "topic": "职业道德四准则",
+        "know": "保护社会与公共信任优先，其次诚信履职、胜任服务、保护职业。",
+        "priority": "中",
+        "trap": "情境题不选立即媒体曝光，也不选盲目服从上级隐瞒。"
+      },
+      {
+        "domain": "Domain 2：资产安全",
+        "topic": "数据角色",
+        "know": "Owner定级并批准访问，Custodian实施技术保护，Steward管质量与治理，Controller决定处理目的。",
+        "priority": "高",
+        "trap": "Custodian不决定谁能访问；Owner是业务负责人不是IT。"
+      },
+      {
+        "domain": "Domain 2：资产安全",
+        "topic": "介质销毁方法",
+        "know": "消磁针对磁性介质，覆写按标准多次写入，粉碎用于物理破坏，加密擦除适合SSD与云。",
+        "priority": "高",
+        "trap": "SSD简单覆写不可靠；加密擦除销毁密钥而非数据；诉讼期要legal hold。"
+      },
+      {
+        "domain": "Domain 3：安全架构与工程",
+        "topic": "安全模型方向",
+        "know": "Bell-LaPadula不上读不下写保机密性；Biba不下读不上写保完整性；Clark-Wilson用良构事务。",
+        "priority": "高",
+        "trap": "BLP与Biba规则方向相反；Brewer-Nash用于利益冲突不是多级安全。"
+      },
+      {
+        "domain": "Domain 3：安全架构与工程",
+        "topic": "PKI 与证书验证",
+        "know": "证书链验证签名、有效期、吊销状态与用途；CRL与OCSP查吊销；TLS 1.3用ECDHE提供前向保密。",
+        "priority": "高",
+        "trap": "CRL是列表，OCSP是在线查询；HSM保护密钥不导出。"
+      },
+      {
+        "domain": "Domain 3：安全架构与工程",
+        "topic": "Common Criteria 与 EAL",
+        "know": "PP描述一类产品需求，ST描述具体产品实现，EAL表示评估保证等级从1到7。",
+        "priority": "低",
+        "trap": "EAL高不代表更安全，只代表评估更深；认证与认可是两件事。"
+      },
+      {
+        "domain": "Domain 4：通信与网络安全",
+        "topic": "设备与 OSI 层",
+        "know": "交换机在L2，路由器在L3，防火墙在L3与L4，WAF与代理在L7；IDS旁路，IPS串接。",
+        "priority": "高",
+        "trap": "IDS只告警，IPS可阻断；WAF只防HTTP与HTTPS。"
+      },
+      {
+        "domain": "Domain 4：通信与网络安全",
+        "topic": "VPN 与 IPsec",
+        "know": "传输模式保护主机到主机，隧道模式保护网关到网关；AH只认证，ESP加密加认证。",
+        "priority": "高",
+        "trap": "AH不含加密；TLS VPN常用443端口穿透性更好。"
+      },
+      {
+        "domain": "Domain 4：通信与网络安全",
+        "topic": "无线安全",
+        "know": "WPA3个人模式用SAE抗离线字典；企业模式用802.1X与EAP；WIPS检测非法AP。",
+        "priority": "中",
+        "trap": "隐藏SSID与MAC过滤不是有效控制；WEP与WPS都不安全。"
+      },
+      {
+        "domain": "Domain 5：身份与访问管理",
+        "topic": "访问控制模型选择",
+        "know": "DAC所有者自主，MAC按标签强制，RBAC按角色，ABAC按属性动态判断。",
+        "priority": "高",
+        "trap": "RBAC的问题是角色爆炸；ABAC更适合上下文相关与大规模环境。"
+      },
+      {
+        "domain": "Domain 5：身份与访问管理",
+        "topic": "SSO 协议区分",
+        "know": "SAML用XML断言做企业联邦，OAuth 2.0是授权框架，OIDC是身份层，Kerberos用票据。",
+        "priority": "高",
+        "trap": "OAuth 2.0不是认证协议；access token用于授权，ID token用于身份。"
+      },
+      {
+        "domain": "Domain 5：身份与访问管理",
+        "topic": "PAM 与特权操作",
+        "know": "凭证保险库代填、按需签出、会话录制、自动轮换、审批集成。",
+        "priority": "中",
+        "trap": "PAM管人的特权账号，密钥管理管应用凭证；审计要看实际操作。"
+      },
+      {
+        "domain": "Domain 6：安全评估与测试",
+        "topic": "扫描与渗透的区别",
+        "know": "扫描广覆盖找已知弱点，渗透测试验证可利用性与攻击链，需Rules of Engagement。",
+        "priority": "高",
+        "trap": "扫描误报需人工验证；渗透测试不能替代漏洞管理。"
+      },
+      {
+        "domain": "Domain 6：安全评估与测试",
+        "topic": "SOC 报告类型",
+        "know": "SOC 1管财报内控，SOC 2管信任服务原则，SOC 3是公开摘要；Type II覆盖期间。",
+        "priority": "中",
+        "trap": "Type I只是时点快照；要看报告范围与carve-out。"
+      },
+      {
+        "domain": "Domain 7：安全运营",
+        "topic": "事件响应阶段",
+        "know": "准备、识别、遏制、根除、恢复、总结；遏制分短期隔离与长期加固。",
+        "priority": "高",
+        "trap": "发现事件不要立即重装，先取证与遏制；根除后才恢复。"
+      },
+      {
+        "domain": "Domain 7：安全运营",
+        "topic": "取证易失性顺序",
+        "know": "先内存与网络连接，再磁盘，最后备份与归档；镜像要写阻断并计算哈希。",
+        "priority": "高",
+        "trap": "关机可能丢失内存证据；证据链断裂会导致不可采。"
+      },
+      {
+        "domain": "Domain 7：安全运营",
+        "topic": "备份类型与3-2-1",
+        "know": "增量恢复需全量加全部增量，差异只需全量加最新差异；3-2-1是副本与介质原则。",
+        "priority": "高",
+        "trap": "增量与差异的基准不同；备份成功不等于可恢复，必须演练。"
+      },
+      {
+        "domain": "Domain 8：软件开发安全",
+        "topic": "OWASP Top 10 防御",
+        "know": "参数化查询防注入，输出编码与CSP防XSS，服务端鉴权防越权，依赖扫描防组件漏洞。",
+        "priority": "高",
+        "trap": "XSS在客户端、SQL注入在数据库、CSRF借用会话；修复手段不同。"
+      },
+      {
+        "domain": "Domain 8：软件开发安全",
+        "topic": "软件供应链与 SBOM",
+        "know": "SBOM列出组件与版本用于快速定位受影响产品；签名与provenance验证来源；SCA匹配漏洞。",
+        "priority": "高",
+        "trap": "SBOM本身不防攻击；依赖混淆与typosquatting是常见攻击手法。"
+      }
+    ]
+  },
+  "resources": {
+    "sheet": "12_范围与资料",
+    "rows": [
+      {
+        "category": "官方认证",
+        "name": "ISC2 CISSP 认证主页",
+        "url": "https://www.isc2.org/certifications/cissp",
+        "use": "确认考试语言、报名流程、认证维持与CPE要求。"
+      },
+      {
+        "category": "官方考纲",
+        "name": "CISSP Exam Outline",
+        "url": "https://www.isc2.org/certifications/cissp/cissp-exam-outline",
+        "use": "核对八大领域权重与每个子域的考点表述，作为复习范围的唯一基准。"
+      },
+      {
+        "category": "框架参考",
+        "name": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework",
+        "use": "理解识别、保护、检测、响应、恢复的治理语言，用于Domain 1与Domain 7。"
+      },
+      {
+        "category": "控制参考",
+        "name": "NIST SP 800-53 Rev.5",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "use": "查阅访问控制、审计、事件响应等控制族的具体表述，支撑治理与运营题目。"
+      },
+      {
+        "category": "应用安全",
+        "name": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "use": "对照Domain 8的Web应用风险类别与防御要点，注意版本更新。"
+      },
+      {
+        "category": "标准参考",
+        "name": "ISO/IEC 27001",
+        "url": "https://www.iso.org/standard/27001",
+        "use": "了解信息安全管理体系与认证审核逻辑，支撑治理、审计与第三方评估题目。"
+      },
+      {
+        "category": "考试范围说明",
+        "name": "范围与使用说明",
+        "url": "",
+        "use": "本知识库按2024-04-15生效考纲整理，仅覆盖高频考点，不替代官方教材与练习题；标准与法规以现行版本为准。"
+      }
+    ]
+  },
+  "nav_notes": [
+    "五层结构从上到下读：考试领域决定权重，知识模块归类考点，概念/技术是复习单元，L4子功能告诉你这一行包含什么，L5原理与场景负责理解与做题。",
+    "每行先读功能说明建立“它是什么、解决什么问题”，再读考试判断点，把关键词与正确选项对应起来，最后用易混淆概念做区分。",
+    "用筛选器按知识模块、学习优先级或学习状态检索；学习状态与个人笔记由你自行更新，便于二轮只刷未掌握项。",
+    "领域权重依据ISC2 2024-04-15起生效的考试大纲，若官方发布新大纲，以ISC2当前公布的考试大纲为准。",
+    "标准编号、法规要求与产品能力会更新，答题与实务均以现行有效版本为准，不确定的条款不要死记具体编号。"
+  ]
+}

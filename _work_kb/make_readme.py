@@ -1,0 +1,53 @@
+import sys, json, os
+
+SPEC, OUTDIR = sys.argv[1], sys.argv[2]
+d = json.load(open(SPEC, encoding="utf-8"))
+total = sum(len(s["rows"]) for s in d["knowledge_sheets"])
+lines = []
+lines.append(f"{d['title']} 说明")
+lines.append("=" * 40)
+lines.append("")
+lines.append("一、结构")
+lines.append("-" * 12)
+concept_header = d.get("concept_header", "知识点/技术")
+exam_header = d.get("exam_header", f"{d['cert']} 考试判断点")
+lines.append(f"1. 本工作簿采用五层结构：考试领域 → 知识模块 → {concept_header} → "
+             f"L4 子功能/组件 → L5 技术原理与考试场景。")
+lines.append("2. `00_学习导航` 汇总各领域权重、学习目标与建议掌握内容，并可在各领域表之间切换。")
+lines.append("3. 每个领域一张工作表，16 列固定字段：")
+lines.append("   考试领域、领域权重、知识模块、" + concept_header + "、英文名称、L4 子功能/组件、")
+lines.append("   功能说明、L5 技术原理/关键知识、关键配置/术语、典型业务场景、")
+lines.append("   " + exam_header + "、易混淆概念/区别、学习优先级、范围/版本备注、学习状态、个人笔记。")
+lines.append("4. 辅助表：概念对比、基础概念（含公式/判定规则）、考试重点（自测与易错提醒）、范围与资料。")
+lines.append("5. 每张表已开启筛选并冻结首行；`学习状态` 初始为“未开始”，请自行更新为 学习中/已掌握/待复习。")
+lines.append("")
+lines.append("二、内容口径")
+lines.append("-" * 12)
+lines.append(f"1. {d['weight_note']}")
+lines.append(f"2. 共 {len(d['knowledge_sheets'])} 个领域、{total} 个知识点；"
+             f"对比 {len(d['comparisons']['rows'])} 条、基础概念 {len(d['basics']['rows'])} 条、"
+             f"考试重点 {len(d['focus']['rows'])} 条。")
+lines.append("3. 内容用于建立知识框架与做题判断，不是官方题库，也不保证覆盖全部考题。")
+lines.append("4. 标准、法规、产品功能会更新；答题以考试当次适用的官方大纲与官方文档为准。")
+lines.append("")
+lines.append("三、文件清单")
+lines.append("-" * 12)
+for s in d["knowledge_sheets"]:
+    lines.append(f"  {s['sheet']}：{len(s['rows'])} 个知识点")
+lines.append(f"  {d['comparisons']['sheet']}：{len(d['comparisons']['rows'])} 条对比")
+lines.append(f"  {d['basics']['sheet']}：{len(d['basics']['rows'])} 个基础概念")
+lines.append(f"  {d['focus']['sheet']}：{len(d['focus']['rows'])} 条考试重点")
+lines.append(f"  {d['resources']['sheet']}：{len(d['resources']['rows'])} 条资料")
+lines.append("")
+if os.path.isdir(os.path.join(OUTDIR, "知识库拆分")):
+    lines.append("四、拆分版本")
+    lines.append("-" * 12)
+    lines.append("`知识库拆分/` 按 MLA-C01 的方式，把每张工作表、每个知识点拆成独立 Excel：")
+    lines.append("一个领域文件 = 1 张 `目录` + N 个知识点工作表；`考试领域`、`领域权重`、`知识模块`")
+    lines.append("三列在明细中不再重复，只在每个知识点工作表顶部保留一次。")
+    lines.append("主工作簿仍是内容源；拆分版便于按知识点逐个学习、单独标记进度。")
+    lines.append("明细见 `知识库拆分/README.txt`。")
+    lines.append("")
+lines.append("生成日期：2026-11-14")
+open(os.path.join(OUTDIR, "README.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print("wrote", os.path.join(OUTDIR, "README.txt"))

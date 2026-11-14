@@ -1,0 +1,1765 @@
+{
+ "cert": "HCIE-AI",
+ "title": "HCIE-AI Solution Architect 知识体系与备考知识库",
+ "subtitle": "五层结构：考试领域 → 知识模块 → 知识点/技术 → 子功能/组件 → 原理与考试场景（V2.0 大纲）",
+ "weight_note": "领域权重依据华为 HCIE-AI Solution Architect V2.0 笔试大纲（12 章，合计 100%）；V1.0 将于 2027-04-08 下线。",
+ "concept_header": "知识点/技术",
+ "exam_header": "HCIE-AI 考试判断点",
+ "domains": [
+  {
+   "name": "领域 1：AI 技术演进与变革",
+   "weight": "6%",
+   "goal": "建立 AI 技术路线、大模型范式与华为全栈能力的整体认知",
+   "content": "AI 三阶段、机器学习到深度学习、Transformer 与大模型范式、多模态与 AIGC、AGI 与 Scaling Law、华为全栈 AI、行业落地趋势"
+  },
+  {
+   "name": "领域 2：需求分析与业务流程规划",
+   "weight": "10%",
+   "goal": "能把业务痛点转成可评估、可验收的 AI 项目范围",
+   "content": "业务调研与干系人、场景识别、ROI/TCO、可行性与 POC、需求规格与验收、BPMN 建模、现状评估与交付边界"
+  },
+  {
+   "name": "领域 3：智能体设计与技术架构",
+   "weight": "6%",
+   "goal": "掌握 Agent 的运行环、规划范式、工具接入与权限边界",
+   "content": "感知规划行动环、ReAct/Plan-and-Execute、Function Calling 与 MCP、记忆状态、多智能体、Agentic RAG、安全权限"
+  },
+  {
+   "name": "领域 4：模型架构与选型",
+   "weight": "12%",
+   "goal": "能读懂主流模型结构并给出有依据的选型结论",
+   "content": "注意力机制、三种架构、MoE、CNN/RNN、多模态架构、开源与盘古、参数上下文许可证成本与昇腾适配"
+  },
+  {
+   "name": "领域 5：数据工程与安全治理",
+   "weight": "6%",
+   "goal": "建立从数据采集到训练可复现、合规可审计的数据链路",
+   "content": "采集合规、清洗去重、标注与合成、数据配比、版本管理、分级脱敏与隐私、MindData 与 ModelArts 工具链"
+  },
+  {
+   "name": "领域 6：模型训练方案规划与昇腾大模型训练方案",
+   "weight": "12%",
+   "goal": "能规划预训练、微调、对齐与分布式训练方案并处理训练故障",
+   "content": "预训练与继续预训练、SFT、LoRA/QLoRA、RLHF/DPO、四种并行、Atlas 800T A2 与 910B、MindSpore/MindFormers/MindSpeed、DeepSpeed/Llama-Factory、断点续训"
+  },
+  {
+   "name": "领域 7：模型推理方案规划与昇腾大模型推理方案",
+   "weight": "9%",
+   "goal": "能选推理引擎、调显存与调度、量化加速并用量化指标验收",
+   "content": "vLLM 与 vLLM Ascend、PagedAttention、连续批处理、KV Cache、W8A8/INT4、投机解码、张量并行、vLLM-Omni、TTFT/TPOT/吞吐"
+  },
+  {
+   "name": "领域 8：模型部署方案规划",
+   "weight": "9%",
+   "goal": "能按数据边界、时延与成本选择部署形态并设计上线方案",
+   "content": "公有云私有云边缘一体机、ModelArts 与 ModelArts Studio、CCE/K8s、ATC 与 OM、服务化网关、灰度滚动、弹性高可用、成本选型"
+  },
+  {
+   "name": "领域 9：华为智算中心解决方案规划",
+   "weight": "9%",
+   "goal": "能完成从硬件选型、组网存储到算力测算的智算中心方案设计",
+   "content": "Atlas 800T A2/800I A2/300I Duo、RoCE/IB 组网、算力调度池化、存储吞吐、液冷机房、集群可靠性、算力评估与昇腾云服务"
+  },
+  {
+   "name": "领域 10：智能体技术与应用",
+   "weight": "9%",
+   "goal": "能设计 RAG 与 Agent 应用并建立可量化的评测体系",
+   "content": "RAG 切分召回重排、向量数据库、知识库更新、Dify 工作流、工具插件、多智能体、行业案例、Agent 评测"
+  },
+  {
+   "name": "领域 11：人工智能运营",
+   "weight": "6%",
+   "goal": "建立上线后的监控、版本、成本与容量运营闭环",
+   "content": "LLMOps/MLOps、模型与 Prompt 版本、线上监控、数据漂移、A/B 与灰度、成本优化、SLA 与容量规划"
+  },
+  {
+   "name": "领域 12：大模型安全隐私与伦理",
+   "weight": "6%",
+   "goal": "掌握合规要求、攻击面与可信 AI 治理手段",
+   "content": "内容安全与备案、AI Act、Prompt 注入与越狱、训练数据版权隐私、模型窃取与对抗、可解释公平、伦理与人工兜底、红队评测"
+  }
+ ],
+ "knowledge_sheets": [
+  {
+   "sheet": "01_AI技术演进",
+   "domain": "领域 1：AI 技术演进与变革",
+   "rows": [
+    {
+     "module": "发展历程",
+     "concept": "AI 发展三阶段",
+     "en": "Symbolism, Connectionism, Behaviorism",
+     "l4": "符号主义与专家系统、连接主义与神经网络、行为主义与具身智能、三次浪潮",
+     "desc": "人工智能发展可归纳为三条技术路线：符号主义用规则和逻辑符号模拟推理，连接主义用神经网络从数据中学习表征，行为主义强调智能体在与环境交互中通过反馈形成行为，三者交替推动三次浪潮。",
+     "l5": "符号主义以知识库和推理机为核心，代表是专家系统，瓶颈在知识获取与组合爆炸；连接主义以神经元加权求和加非线性激活构成网络，依靠反向传播与大数据算力崛起，是深度学习与大模型主线；行为主义源于控制论，强调感知与动作闭环，在强化学习和机器人中延续。",
+     "terms": "Symbolism、Connectionism、Behaviorism、专家系统、反向传播、强化学习",
+     "scenario": "向客户解释为什么大模型属于连接主义路线，以及为何纯规则系统难以处理开放域自然语言任务。",
+     "exam_tip": "看到规则库、推理机、知识工程选符号主义；看到神经网络、反向传播、预训练选连接主义；看到智能体与环境交互、奖励信号选行为主义。",
+     "confusion": "符号主义强在可解释与确定性推理，连接主义强在感知与泛化，行为主义强调闭环交互而非静态知识。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "发展历程",
+     "concept": "机器学习到大模型的演进",
+     "en": "From ML to Foundation Models",
+     "l4": "监督学习、特征工程、深度学习、预训练加微调、基础模型、涌现能力",
+     "desc": "机器学习依赖人工特征与任务专用模型；深度学习让网络自动学习分层特征；大模型则以海量无标注语料预训练出通用底座，再通过微调或提示适配下游任务，实现一个模型服务多场景。",
+     "l5": "演进主线是表征学习能力与参数规模同步提升：传统机器学习需要特征工程和独立建模；深度学习用端到端训练替代特征工程，但仍是任务专用；Transformer 加自监督预训练使模型从海量文本学习通用语言能力，微调成本下降，并出现上下文学习与涌现能力。",
+     "terms": "Supervised Learning、Feature Engineering、Self-supervised、Pre-train + Fine-tune、Foundation Model、Emergent Ability",
+     "scenario": "评估客户已有小模型是否值得替换为大模型，需要说明通用底座加微调相对任务专用模型的成本与收益。",
+     "exam_tip": "题干比较每个任务单独建模与一个底座适配多任务，后者选基础模型；出现自监督、海量无标注语料、微调适配，选大模型范式。",
+     "confusion": "深度学习不等于大模型；大模型的关键是自监督预训练加规模，而非仅仅层数更深。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "技术范式",
+     "concept": "Transformer 与大模型范式",
+     "en": "Transformer and LLM Paradigm",
+     "l4": "自注意力、位置编码、多头机制、自回归生成、预训练加微调加对齐、上下文学习",
+     "desc": "Transformer 以自注意力替代循环结构，可并行处理整段序列并建模长距离依赖，成为大模型的基础架构。大模型范式由预训练、监督微调、人类对齐三阶段构成，配合提示工程与上下文学习落地。",
+     "l5": "自注意力把每个 token 映射为 Query、Key、Value，用 QK 点积算相关性并加权聚合 Value，多头并行捕捉不同子空间关系；残差与层归一化保证深层可训练。Decoder-only 结构按下一个 token 预测训练，推理时自回归逐 token 生成，KV Cache 复用历史以减少重复计算。位置编码提供顺序信息，常用可学习或旋转位置编码。",
+     "terms": "Self-Attention、Q/K/V、Multi-Head、Positional Encoding、Autoregressive、Pre-train/SFT/RLHF、In-Context Learning",
+     "scenario": "向客户说明大模型为何能处理长文档问答，以及为什么推理阶段需要 KV Cache 与显存优化，并解释上下文翻倍的代价。",
+     "exam_tip": "出现并行计算、长距离依赖、QKV 选 Transformer；出现三阶段训练流程选预训练加 SFT 加 RLHF；出现逐 token 输出选自回归；问显存开销选 KV Cache；问位置编码选 Transformer；问多头机制选并行子空间。",
+     "confusion": "Transformer 是架构，大模型是规模与训练范式的结合；有 Transformer 不等于有大模型能力。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "技术范式",
+     "concept": "多模态与 AIGC",
+     "en": "Multimodal and AIGC",
+     "l4": "文本图像音频视频、跨模态对齐、扩散模型、生成式应用、内容标识",
+     "desc": "多模态模型把文本、图像、音频、视频映射到统一表征空间，实现跨模态理解与生成；AIGC 指用生成式模型产出文本、图片、音视频等内容，已用于营销、设计、客服与内容生产。",
+     "l5": "常见做法是用视觉编码器把图像切成 patch 编码为视觉 token，再经投影层对齐到语言模型词嵌入空间，与文本 token 拼接后统一做注意力计算；生成侧文本用自回归，图像常用扩散模型逐步去噪。跨模态对齐依赖大规模图文对对比学习。",
+     "terms": "CLIP、ViT、Visual Token、Projection Layer、Diffusion、Text-to-Image、AIGC、内容标识",
+     "scenario": "客户要做商品图文素材批量生成与以图搜款，需要评估多模态理解、图像生成与跨模态检索三类能力的组合方案与成本。",
+     "exam_tip": "出现图文对齐、视觉编码器加投影层选多模态大模型；出现逐步去噪生成图片选扩散模型；出现文生视频、配音选 AIGC 生成链路。",
+     "confusion": "多模态理解是输入多模态、输出文本；AIGC 强调生成内容，二者可组合但不等同。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "前沿趋势",
+     "concept": "AGI 与 Scaling Law",
+     "en": "AGI and Scaling Law",
+     "l4": "规模定律、幂律关系、涌现能力、数据与算力瓶颈、推理时扩展、AGI 分级",
+     "desc": "Scaling Law 描述模型损失随参数量、数据量与计算量按幂律下降的规律，是过去几年堆规模的依据；AGI 指具备跨领域通用认知能力的智能，目前仍无统一定义与达成标准。",
+     "l5": "Kaplan 等发现测试损失与参数、数据、计算呈幂律；Chinchilla 进一步指出固定算力下参数与 token 应同比例扩展，约每参数二十 token 更优。规模带来涌现能力，但也遇到高质量数据枯竭、训练成本与推理成本上升的约束，业界转向数据质量、MoE 与推理时计算扩展。",
+     "terms": "Scaling Law、Power Law、Chinchilla、Emergent Ability、Test-time Compute、AGI Level",
+     "scenario": "客户询问继续把参数翻倍是否还能带来同比例效果提升，需要结合数据质量与推理成本给出判断。",
+     "exam_tip": "出现损失随规模幂律下降选 Scaling Law；出现参数与数据按比例扩展、每参数约二十 token 选 Chinchilla；出现训练时扩展之外的新路径选推理时扩展。",
+     "confusion": "Scaling Law 是经验规律不是物理定律；参数变大不必然带来业务效果提升，数据质量与对齐同样关键。",
+     "priority": "高",
+     "note": "具体系数与曲线以原始论文和官方文档为准"
+    },
+    {
+     "module": "华为全栈",
+     "concept": "华为全栈 AI 体系",
+     "en": "Huawei Full-Stack AI",
+     "l4": "昇腾 NPU、CANN、MindSpore、ModelArts、盘古大模型、MindIE、行业使能",
+     "desc": "华为提供从算力、框架、平台到模型的全栈 AI 能力：昇腾提供 NPU 算力，CANN 做异构计算接口，MindSpore 是深度学习框架，ModelArts 是开发与运营平台，盘古提供行业大模型，强调软硬协同与国产生态。",
+     "l5": "分层关系是：昇腾 Atlas 硬件与 910 系列芯片提供算力，CANN 承上启下负责算子、图编译与运行时；MindSpore 与 MindFormers 提供训练与微调能力；ModelArts 提供数据、训练、推理、部署的全流程管理；盘古大模型按行业提供预训练底座，MindIE 负责推理服务化。",
+     "terms": "Ascend、CANN、MindSpore、MindFormers、ModelArts、PanGu、MindIE、Atlas",
+     "scenario": "客户要求国产化替代方案，需要说明从芯片到框架再到模型平台各层由谁负责、如何协同，并明确边界与接口。",
+     "exam_tip": "问异构计算接口与算子编译选 CANN；问深度学习框架选 MindSpore；问一站式开发平台选 ModelArts；问行业大模型选盘古；问推理引擎选 MindIE；问训练套件选 MindFormers。",
+     "confusion": "CANN 不是框架而是使能层；ModelArts 是平台不是模型；盘古是模型系列不是硬件。",
+     "priority": "高",
+     "note": "产品版本与型号以华为官方文档为准"
+    },
+    {
+     "module": "行业落地",
+     "concept": "AI 行业落地趋势",
+     "en": "Industry AI Adoption",
+     "l4": "行业大模型、场景分级、边云协同、智能体化、国产化替代、价值闭环",
+     "desc": "行业 AI 落地从单点试点走向体系化：优先选择高频、高价值、数据可得且容错度合适的场景，采用行业大模型加知识库加智能体的组合，并通过边云协同满足时延与合规要求。",
+     "l5": "落地路径通常按场景价值与实施难度分级：先做知识问答、文档审核等低风险高复用场景，再进入生产控制等高风险场景。技术上以通用底座加行业数据继续预训练加 RAG 加 Agent 编排为主，配合国产化算力与私有化部署满足数据不出域要求。",
+     "terms": "行业大模型、场景分级、边云协同、Agent 化、国产化、价值闭环、PoC 到规模化",
+     "scenario": "为金融客户规划未来三年 AI 路线图，需要区分哪些场景先上、哪些必须私有化并保留人工复核，并给出阶段目标与优先级。",
+     "exam_tip": "题干问落地优先级，选高频高价值且数据可得、容错度高的场景；出现数据不出域选私有化或边云协同；出现复杂任务串联选智能体化。",
+     "confusion": "行业大模型不是通用模型改名，需要行业语料继续预训练与业务评测；试点成功不等于可规模化。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "02_需求与业务规划",
+   "domain": "领域 2：需求分析与业务流程规划",
+   "rows": [
+    {
+     "module": "业务调研",
+     "concept": "业务调研与干系人分析",
+     "en": "Business Research and Stakeholder Analysis",
+     "l4": "访谈与问卷、现状流程、痛点量化、干系人地图、决策链、期望管理",
+     "desc": "业务调研通过访谈、问卷、现场观察梳理现状流程与痛点，并把痛点量化为时间、成本、差错率等指标；干系人分析识别决策者、使用者、运维方与合规方，明确各自诉求与影响力。",
+     "l5": "调研输出通常包括业务现状图、痛点清单、指标基线与干系人地图。干系人按影响力与关注度分层：决策者关注投入产出与风险，使用者关注易用与减负，运维关注稳定性，合规关注数据与内容安全。需求冲突需在早期暴露并由业务所有者裁决。",
+     "terms": "Stakeholder Map、As-Is 流程、痛点量化、基线指标、决策链、RACI",
+     "scenario": "项目启动前访谈客服、质检、IT 与合规四个部门，发现各方对准确率的定义、评测口径与容忍底线完全不同。",
+     "exam_tip": "题干出现多方诉求冲突、谁签字拍板，选干系人分析；出现现状流程梳理、痛点量化，选业务调研；注意决策者与使用者诉求常不一致。",
+     "confusion": "业务调研不等于需求调研；前者搞清业务与价值，后者才落到功能与非功能规格。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "价值评估",
+     "concept": "AI 场景识别与筛选",
+     "en": "AI Use Case Identification",
+     "l4": "场景清单、价值与可行性矩阵、容错度、数据可得性、复用性、优先级排序",
+     "desc": "场景识别从业务流程中找出可由 AI 承担的环节，再用价值、可行性、数据可得性、容错度四个维度打分排序，形成场景清单与优先级矩阵，避免一次性铺开导致资源分散。",
+     "l5": "筛选逻辑是先做减法：规则明确、确定性要求极高的环节优先用传统程序；需要理解生成、模式识别、自然语言交互的环节才考虑大模型。高价值加高可行性进第一批，高价值低可行先做 PoC，低价值场景暂缓。容错度低的场景必须设计人工复核。",
+     "terms": "Use Case Matrix、价值可行性矩阵、容错度、数据可得性、复用性、Quick Win",
+     "scenario": "客户列出二十个想做的 AI 场景，预算只够三个，需要给出有依据的排序、取舍理由与第一批试点清单。",
+     "exam_tip": "题干问第一批试点选什么，选价值高、数据可得、容错度较高、可复用的场景；出现确定性规则计算，选不适用大模型而用传统程序。",
+     "confusion": "技术可行不等于业务值得做；场景识别先看价值与容错度，再看模型能力。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "价值评估",
+     "concept": "AI 项目价值评估",
+     "en": "ROI and TCO Analysis",
+     "l4": "收益测算、人力替代与增效、成本项、TCO、回收期、隐性成本",
+     "desc": "价值评估用 ROI 与 TCO 衡量项目是否值得投入：收益包括人力节省、效率提升、收入增量与风险损失下降；TCO 覆盖算力、数据、标注、开发、集成、运维与合规成本，测算结果要能随假设变化做敏感性分析。",
+     "l5": "ROI 等于收益减成本除以成本，回收期等于投入除以年净收益。大模型项目常被低估的是推理算力、数据治理、提示与评测迭代、人工复核和模型更新成本。测算需给出基线、假设与敏感性区间，避免只算一次性建设费用。",
+     "terms": "ROI、TCO、回收期、基线、敏感性分析、推理成本、人工复核成本",
+     "scenario": "客户比较自建推理集群与按 token 调用云服务，需要把三年算力、运维、人力与合规成本放在同一张表里。",
+     "exam_tip": "出现三年总拥有成本选 TCO；出现投入产出比与回收周期选 ROI；题干只给建设费而遗漏推理与运维，通常是要指出测算不完整；只算建设费是常见干扰项。",
+     "confusion": "ROI 看相对收益，TCO 看全生命周期成本；两者需同时给出才能支撑决策。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可行性",
+     "concept": "可行性分析与 POC 验证",
+     "en": "Feasibility Study and POC",
+     "l4": "技术可行性、数据可行性、工程可行性、合规可行性、POC 范围、验收指标、退出条件",
+     "desc": "可行性分析从技术、数据、工程、合规四方面判断项目能否落地；POC 用小范围真实数据验证关键假设，事先约定指标、样本与退出条件，避免变成无限期试用。",
+     "l5": "POC 设计要点是锁定一个可判定的指标，例如客服问答的解决率或工单分类的准确率，并用真实分布的数据集评测；同时记录时延、单次成本与失败案例。若指标未达阈值，应有明确的止损与替代方案，而不是继续加数据硬扛。",
+     "terms": "Technical Feasibility、Data Readiness、POC、验收阈值、退出条件、真实分布测试集",
+     "scenario": "客户要求两周内证明大模型能否处理其专业文档问答，需要设计范围可控、结论可判定、可止损的 POC。",
+     "exam_tip": "题干出现先小范围验证再决定是否推广，选 POC；出现只测演示样例不测真实分布，是要指出的常见错误；POC 不预设指标就无法判定成败。",
+     "confusion": "POC 验证关键假设，不是缩小版生产系统；演示效果不等于生产可用。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "需求定义",
+     "concept": "需求规格与验收标准",
+     "en": "Requirements and Acceptance Criteria",
+     "l4": "功能需求、非功能需求、性能指标、验收标准、需求追踪、变更控制",
+     "desc": "需求规格把业务诉求转成可开发可验收的描述，包括功能、性能、安全、合规与运维要求；验收标准要可量化可复现，例如准确率、首 token 时延、并发数与可用性，而非效果良好。",
+     "l5": "大模型项目的非功能需求尤其关键：首 token 时延与单 token 时延决定体验，并发与吞吐决定容量，准确率需定义测试集与评判口径，内容安全需定义拦截率与误杀率。需求应建立追踪矩阵，变更走评审，避免验收时口径争议。",
+     "terms": "Functional Requirement、Non-functional Requirement、Acceptance Criteria、TTFT、并发数、需求追踪矩阵",
+     "scenario": "验收会上客户认为回答质量不达标，但合同只写了准确率高，双方对评测集、样本分布与口径各执一词。",
+     "exam_tip": "题干出现验收争议、指标不可量化，选需求规格缺验收标准；出现时延与并发要求，归为非功能需求；注意准确率必须绑定测试集。",
+     "confusion": "需求规格说明做什么，验收标准说明做到什么程度算通过；二者缺一都会导致扯皮。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "流程建模",
+     "concept": "业务流程建模",
+     "en": "BPMN and Swimlane",
+     "l4": "BPMN 元素、泳道图、As-Is 与 To-Be、节点识别、人工复核点、异常分支",
+     "desc": "流程建模用 BPMN 或泳道图把业务活动、角色、流转条件画清楚，标出可由 AI 接管的节点、必须人工复核的节点与异常分支，是场景识别与系统集成的基础，也是后续验收的依据。",
+     "l5": "BPMN 核心元素包括事件、活动、网关与连接对象；泳道按角色或系统划分职责。做 AI 改造时先在 As-Is 图上标注每个活动的输入输出、判断规则与耗时，再画 To-Be 图，把模型输出作为建议或草稿嵌入，保留人工确认与回退路径。",
+     "terms": "BPMN、Event、Activity、Gateway、Swimlane、As-Is、To-Be、Human-in-the-loop",
+     "scenario": "报销审核流程要引入大模型做票据识别与合规初筛，需要画清哪些节点自动、哪些必须人工确认。",
+     "exam_tip": "题干出现角色职责不清、跨部门流转，选泳道图；出现网关分支与事件触发，选 BPMN；AI 节点必须配人工复核与异常回退；缺少异常分支会导致上线后无法回退。",
+     "confusion": "流程图描述活动顺序，泳道图强调责任归属；BPMN 是建模标准而非绘图工具。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "项目规划",
+     "concept": "现状评估与交付边界",
+     "en": "Readiness Assessment and Delivery Scope",
+     "l4": "数据现状、算力现状、系统集成、里程碑、交付边界、责任划分、运维交接",
+     "desc": "现状评估盘点数据规模与质量、算力资源、现有系统接口与网络条件；交付边界明确本期做什么、不做什么、依赖谁配合，并用里程碑把调研、POC、开发、上线、运营分阶段锁定。",
+     "l5": "交付边界要写清模型精度责任、数据提供责任、系统集成责任与上线后运维责任。常见风险是客户侧数据未就绪、内网无法访问外网模型、业务系统不开放接口。里程碑应设置评审点与止损点，避免在数据治理阶段无限延期。",
+     "terms": "Readiness Assessment、Milestone、Scope Boundary、接口清单、数据就绪度、运维交接",
+     "scenario": "项目进场后发现客户数据散在五个系统且无主数据管理，需要重新界定本期交付范围与时间表。",
+     "exam_tip": "题干出现数据未就绪、接口不开放导致延期，选现状评估不足；出现本期只做问答不做写回，选交付边界清晰；里程碑必须含评审与止损。",
+     "confusion": "交付边界不是合同金额边界，而是责任与范围边界；现状评估属于规划输入，不是可跳过的形式。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "03_智能体设计架构",
+   "domain": "领域 3：智能体设计与技术架构",
+   "rows": [
+    {
+     "module": "Agent 基础",
+     "concept": "Agent 定义与运行环",
+     "en": "AI Agent and Perception-Planning-Action Loop",
+     "l4": "感知、规划、行动、观察反馈、目标驱动、自主性分级、Agent 与 Chatbot 区别",
+     "desc": "智能体是以大模型为决策核心、能感知环境、拆解目标、调用工具执行并根据结果调整的程序实体。其运行是感知、规划、行动、观察的循环，直到目标达成或触发终止条件。",
+     "l5": "与大模型单轮问答不同，Agent 维护目标与状态，把复杂任务拆成子任务，选择工具并解析返回结果，再决定下一步。自主性可分辅助、半自动、全自动三级，级别越高越需要权限控制、操作审计与人工确认。循环必须有最大步数、超时与失败回退。",
+     "terms": "Perception、Planning、Action、Observation、Autonomy Level、Max Steps、Termination Condition",
+     "scenario": "客户想把查订单、判断能否退款、发起退款串起来自动处理，需要从聊天机器人升级为可执行动作的智能体。",
+     "exam_tip": "题干出现多步任务、调用系统接口、根据结果调整下一步，选 Agent；出现单轮问答或固定 FAQ，选普通大模型应用；自主性越高越要权限与审计。",
+     "confusion": "Agent 的关键是行动与闭环，不是回答更长；工作流是预定义路径，Agent 是运行时决策路径。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "规划推理",
+     "concept": "规划与推理范式",
+     "en": "ReAct and Plan-and-Execute",
+     "l4": "ReAct 交替推理与行动、Plan-and-Execute 先规划后执行、反思与重试、思维链、任务分解",
+     "desc": "ReAct 让模型交替输出推理与动作，边想边查边改；Plan-and-Execute 先产出完整计划再逐步执行，适合步骤多、依赖清晰的任务。两者都需配合反思、重试与终止条件，范式选择直接影响 token 成本与可控性。",
+     "l5": "ReAct 每轮把思考、动作、观察拼回上下文，优点是灵活、能纠错，缺点是 token 消耗高、路径可能发散；Plan-and-Execute 先生成子任务列表再逐项执行，便于并行与人工审核，但对计划质量依赖大，执行中需支持重规划。选择取决于任务确定性与时延预算。",
+     "terms": "ReAct、Plan-and-Execute、Chain-of-Thought、Reflection、Replanning、Task Decomposition",
+     "scenario": "物流异常处理需要先查多个系统再给出方案，步骤间有依赖；而批量报表生成步骤固定，需要先出计划再执行。",
+     "exam_tip": "出现边推理边调用工具、根据观察调整，选 ReAct；出现先生成步骤清单再执行、可人工审核计划，选 Plan-and-Execute；路径发散选加约束或改规划式。",
+     "confusion": "ReAct 是交织式，Plan-and-Execute 是分离式；思维链只是推理过程，不包含行动与观察。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "工具调用",
+     "concept": "工具调用与 MCP",
+     "en": "Function Calling and MCP",
+     "l4": "函数描述、参数 schema、工具选择、结果解析、MCP 协议、工具注册与鉴权",
+     "desc": "工具调用让模型按预定义 schema 生成结构化调用请求，由外部系统执行后把结果返回模型。MCP 是模型与工具、数据源之间的标准化接口协议，降低多工具接入的重复开发。",
+     "l5": "流程是：把工具名称、用途、参数 JSON Schema 放入上下文，模型输出调用名与参数，运行时校验参数并执行，再把结果作为观察回填。MCP 用客户端与服务端模式统一暴露资源、提示与工具，支持发现与调用。工具必须做参数校验、超时、幂等与权限最小化。",
+     "terms": "Function Calling、JSON Schema、Tool Registry、MCP、Resource、Prompt Template、Idempotency",
+     "scenario": "客服 Agent 需要查询订单、调用退款接口、检索知识库，三类能力由不同团队维护，希望用统一协议接入并统一鉴权。",
+     "exam_tip": "出现模型输出结构化参数再由程序执行，选 Function Calling；出现统一接入多种工具与数据源的标准协议，选 MCP；工具调用失败先查 schema 与鉴权；MCP 解决的是接入标准化而非推理。",
+     "confusion": "Function Calling 是模型能力，MCP 是接入协议；MCP 不负责推理，只负责标准化暴露与调用。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "状态记忆",
+     "concept": "记忆与状态管理",
+     "en": "Memory and State Management",
+     "l4": "短期会话记忆、长期记忆、摘要压缩、向量记忆、状态机、上下文窗口管理",
+     "desc": "记忆管理决定 Agent 在多轮交互中记住什么、遗忘什么：短期记忆保留当前会话，长期记忆把用户偏好与历史结论落到外部存储，通过摘要与检索控制上下文长度。",
+     "l5": "常见分层是会话缓冲、摘要记忆与向量记忆。会话缓冲保留最近若干轮；摘要记忆把早期对话压缩成要点；向量记忆把事实写入向量库按需召回。状态机用于约束流程阶段，避免 Agent 在多步任务中丢失进度。上下文超限时按重要性裁剪。",
+     "terms": "Short-term Memory、Long-term Memory、Summary Buffer、Vector Memory、State Machine、Context Window",
+     "scenario": "售后 Agent 需要记住用户已提供的订单号与诉求，跨越多次会话仍能续接，同时不把全部历史塞进上下文。",
+     "exam_tip": "题干出现多轮上下文丢失、重复询问，选记忆管理；出现上下文超长、成本高，选摘要加检索；出现流程阶段错乱，选状态机约束。",
+     "confusion": "记忆不等于把历史全量拼进 prompt；长期记忆依赖外部存储与检索，短期记忆受上下文窗口限制。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "多智能体",
+     "concept": "多智能体协作架构",
+     "en": "Multi-Agent Collaboration",
+     "l4": "角色分工、编排者与执行者、串行与并行、消息传递、冲突仲裁、共享黑板",
+     "desc": "多智能体把复杂任务拆给多个角色，如规划者、检索者、执行者、审核者，通过消息传递或共享黑板协作。适合职责可清晰分工、单 Agent 上下文放不下的场景。",
+     "l5": "常见拓扑是编排者加专家集群：编排者分解任务并分派，专家各自持有工具与提示，审核者做质量把关。串行适合有依赖的流程，并行适合可独立处理的子任务。代价是 token 与调用次数成倍增加，且错误会在角色间传播，需要仲裁与全局终止条件。",
+     "terms": "Orchestrator、Worker、Role Prompt、Message Passing、Blackboard、Arbitration、Handoff",
+     "scenario": "一份行业研究报告需要检索、数据分析、撰写、事实核查四类工作，单 Agent 的上下文与职责都难以承载，并说明成本放大的原因。",
+     "exam_tip": "题干出现角色分工、审核者把关、任务分派，选多智能体；出现成本与时延敏感的单任务，选单 Agent 加工具；错误连锁传播是多智能体的典型风险。",
+     "confusion": "多智能体不是多个模型投票；核心是角色分工与协作协议，单模型多角色提示也可模拟但缺少隔离。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "RAG 结合",
+     "concept": "RAG 与 Agent 的结合",
+     "en": "Agentic RAG",
+     "l4": "检索作为工具、查询改写、多轮检索、结果验证、引用溯源、检索失败回退",
+     "desc": "Agentic RAG 把检索做成 Agent 可调用的工具，由 Agent 判断何时检索、改写查询、是否需要多轮检索，并对召回内容做验证与引用，适合问题复杂、知识分散的场景，它比传统 RAG 多了一层检索决策。",
+     "l5": "与传统 RAG 一次检索不同，Agentic RAG 会先判断问题是否需要外部知识，再生成或改写查询，评估召回充分性，不足则换关键词或换数据源重试。输出需带引用片段以便溯源，检索不到时应明确说不知道而不是编造。",
+     "terms": "Agentic RAG、Query Rewrite、Multi-hop Retrieval、Relevance Check、Citation、Fallback",
+     "scenario": "员工问出差住宿标准与上季度报销新政的差异，需要跨制度库与通知库多轮检索、对比并给出引用。",
+     "exam_tip": "出现先判断要不要查、查不到换关键词再查，选 Agentic RAG；出现固定一次向量召回，选传统 RAG；编造答案通常因缺少相关性校验与拒答策略。",
+     "confusion": "Agentic RAG 的检索由模型决策，传统 RAG 的检索由流程固定触发；两者都依赖知识库质量。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "安全权限",
+     "concept": "Agent 安全边界与权限设计",
+     "en": "Agent Guardrails and Permission Design",
+     "l4": "最小权限、工具白名单、操作确认、沙箱、审计日志、数据边界、注入防护",
+     "desc": "Agent 能执行动作就必须约束其边界：按最小权限授予工具，高危操作需人工确认，执行环境隔离，全链路记录审计日志，并防止提示注入诱导越权或泄露数据。",
+     "l5": "设计要点是把能读和能写分开授权，写操作默认需二次确认；工具参数做白名单与范围校验，禁止拼接原始 SQL 或系统命令；外部文档与网页内容视为不可信输入，不能直接提升权限。所有调用记录操作者、参数、结果与时间，支持追溯与回滚。",
+     "terms": "Least Privilege、Tool Allowlist、Human Confirmation、Sandbox、Audit Log、Indirect Prompt Injection、Rollback",
+     "scenario": "财务 Agent 可查询报表并生成付款单，但不能直接提交付款，需要设计权限分级、审批留痕与回滚机制，并保留操作审计。",
+     "exam_tip": "题干出现 Agent 误删数据、越权调用，选最小权限与人工确认；出现网页内容诱导 Agent 执行指令，选间接提示注入防护；写操作必须可审计可回滚。",
+     "confusion": "模型对齐不能替代系统权限；提示词约束可被绕过，权限与沙箱才是硬边界。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "04_模型架构与选型",
+   "domain": "领域 4：模型架构与选型",
+   "rows": [
+    {
+     "module": "基础架构",
+     "concept": "Transformer 与注意力机制",
+     "en": "Transformer and Attention",
+     "l4": "自注意力、多头、位置编码、残差与归一化、前馈网络、复杂度",
+     "desc": "Transformer 由多头自注意力与前馈网络堆叠而成，自注意力让任意两个位置直接交互，摆脱循环结构的串行依赖，是当前大语言模型与多模态模型的共同基础。",
+     "l5": "单头注意力计算 QK 转置除以根号 d 后 softmax，再乘 V；多头把表示切到多个子空间并行计算再拼接。计算复杂度随序列长度平方增长，显存主要消耗在注意力矩阵与 KV Cache。位置编码提供顺序信息，残差与归一化保障深层稳定训练。",
+     "terms": "Self-Attention、Multi-Head、Scaled Dot-Product、Positional Encoding、Residual、LayerNorm、RMSNorm、O(n²d)",
+     "scenario": "客户要评估把上下文从 8K 扩到 128K 的代价，需要解释注意力计算、显存与推理时延如何随长度增长，并给出容量建议。",
+     "exam_tip": "出现 QKV、softmax 加权、多头并行选自注意力；问长上下文成本选平方级增长；问深层训练稳定选残差与归一化；问显存占用选 KV Cache；问位置编码的作用选提供顺序信息。",
+     "confusion": "自注意力是全局交互，卷积是局部感受野；注意力复杂度对长度平方，对隐藏维度线性。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "基础架构",
+     "concept": "三种架构范式",
+     "en": "Encoder-only, Decoder-only, Encoder-Decoder",
+     "l4": "双向编码、单向自回归、编码解码交叉注意力、代表模型、适用任务",
+     "desc": "Encoder-only 用双向注意力做理解类任务，Decoder-only 用因果掩码做自回归生成，Encoder-Decoder 用编码器理解输入、解码器生成输出，三者适用任务与训练目标不同，理解差异是模型选型的前提。",
+     "l5": "Encoder-only 通过掩码语言建模学习双向上下文，适合分类、抽取、检索向量；Decoder-only 用下一个 token 预测，天然适合生成与上下文学习，是当前主流大模型结构；Encoder-Decoder 在解码器每层加交叉注意力关注编码结果，适合翻译、摘要等输入输出长度差异大的任务。",
+     "terms": "Bidirectional Attention、Causal Mask、MLM、Next Token Prediction、Cross-Attention、BERT、GPT、T5",
+     "scenario": "选型时客户既要文档分类又要长文生成，需要判断用嵌入模型加生成模型组合，还是单一解码器模型。",
+     "exam_tip": "出现掩码预测、双向上下文、句向量选 Encoder-only；出现逐 token 生成、上下文学习选 Decoder-only；出现翻译摘要且输入输出分离选 Encoder-Decoder；问交叉注意力选后者；问训练目标选下一 token 预测或掩码还原。",
+     "confusion": "Decoder-only 也能做理解任务，只是用生成方式；Encoder-only 不能直接做开放式生成。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "稀疏架构",
+     "concept": "MoE 与稀疏激活",
+     "en": "Mixture of Experts",
+     "l4": "专家网络、门控路由、Top-k 激活、负载均衡、专家并行、稀疏参数量与激活参数量",
+     "desc": "MoE 把前馈层拆成多个专家，由门控网络为每个 token 选择少数专家计算，使总参数量很大但单次激活参数量较小，从而在可控算力下提升模型容量，代价是显存占用与路由复杂度上升。",
+     "l5": "门控对 token 表示打分后取 Top-k 专家加权求和，未被选中的专家不参与计算。训练需加负载均衡损失防止专家塌缩，并处理专家并行带来的通信开销。评估时不能只看总参数，要看激活参数与专家分布；推理框架需支持专家并行与动态路由。",
+     "terms": "Expert、Gating Network、Top-k Routing、Load Balancing Loss、Expert Parallel、Activated Parameters",
+     "scenario": "客户希望以较低推理成本获得更大模型容量，需要在稠密模型与 MoE 模型的显存占用、吞吐与路由开销之间权衡。",
+     "exam_tip": "出现总参数大但每次只激活部分专家选 MoE；出现专家负载不均、路由塌缩选负载均衡损失；比较成本要看激活参数而非总参数。",
+     "confusion": "MoE 是稀疏激活不是模型剪枝；总参数量大不代表单次计算量大，但显存占用仍按总参数算。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "视觉语音",
+     "concept": "CNN/RNN 与视觉语音模型",
+     "en": "CNN, RNN and Vision/Speech Models",
+     "l4": "卷积与感受野、循环与长依赖、ViT、语音识别与合成、特征提取",
+     "desc": "CNN 用卷积核提取局部特征并通过堆叠扩大感受野，长期是视觉任务主力；RNN 及其变体按时间步处理序列，适合语音等时序信号，但存在长依赖与串行计算瓶颈。",
+     "l5": "卷积的权值共享与局部连接降低参数量，池化带来平移不变性；RNN 用隐藏状态传递历史信息，LSTM 用门控缓解梯度消失，但难以并行。视觉领域已大量转向 ViT，把图像切 patch 后做自注意力；语音常用卷积或 Transformer 提取声学特征再接识别或合成模块。",
+     "terms": "Convolution、Receptive Field、Weight Sharing、RNN、LSTM、ViT、ASR、TTS、Mel Spectrogram",
+     "scenario": "工业质检需要缺陷检测，客服需要语音转写，两类任务分别依赖视觉模型与语音模型的能力边界。",
+     "exam_tip": "出现局部特征、权值共享、平移不变选 CNN；出现时序状态传递、梯度消失选 RNN/LSTM；出现图像切 patch 做注意力选 ViT；问语音时序建模选 RNN 或 Transformer；问语音合成选 TTS 与声学特征。",
+     "confusion": "CNN 擅长局部空间特征，Transformer 擅长全局关系；RNN 串行难并行，Transformer 可并行但显存开销大。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "多模态架构",
+     "concept": "多模态模型架构",
+     "en": "Multimodal Model Architecture",
+     "l4": "视觉编码器、投影对齐、跨模态注意力、统一 token、图文交错输入、多模态生成",
+     "desc": "多模态模型把不同模态编码成 token 序列后送入统一主干，通过投影层或交叉注意力实现对齐，支持图文交错输入、视觉问答、文档理解与多模态生成，视觉 token 数量是显存与成本的关键变量。",
+     "l5": "典型结构是视觉编码器加投影层加语言模型：图像切 patch 经 ViT 编码，投影层把视觉特征映射到词嵌入维度，与文本 token 拼接后由语言模型统一处理。也有用交叉注意力在语言层注入视觉信息的结构。分辨率越高视觉 token 越多，显存与时延随之上升。",
+     "terms": "Vision Encoder、Projector、Visual Token、Cross-Attention、Interleaved Input、VQA、Document Understanding",
+     "scenario": "客户要识别发票、表格与印章并回答追问，需要评估多模态模型对高分辨率文档的切图、显存与准确率。",
+     "exam_tip": "出现图像经编码器再投影到词空间选多模态大模型；出现图文交错输入选统一 token 方案；高分辨率导致显存不足时优先降分辨率或切图。",
+     "confusion": "多模态不是多个单模态模型简单拼接；关键在于统一表征与对齐训练。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "模型谱系",
+     "concept": "开源模型与盘古系列",
+     "en": "Open-Source Models and PanGu",
+     "l4": "开源许可证、模型尺寸、中文能力、盘古行业模型、社区生态、商用限制",
+     "desc": "开源模型提供可下载权重与社区工具链，便于私有化与二次开发；盘古是华为的行业大模型系列，强调行业语料与国产算力适配。选型需同时看能力、许可证与生态。",
+     "l5": "开源模型要区分许可证类型：宽松许可证可商用，部分许可证有用户规模或用途限制，需法务确认。盘古系列按行业与参数规模提供不同版本，可在昇腾上做继续预训练与微调。评估应基于自有业务测试集，而不是公开榜单排名。",
+     "terms": "Open Weights、License、Commercial Use、PanGu、Industry Model、Benchmark、Fine-tuning",
+     "scenario": "客户要求私有化部署并可商用，需要在开源模型与盘古行业模型之间比较许可证、中文效果与昇腾适配。",
+     "exam_tip": "出现商用限制、许可证审查选开源许可证评估；出现国产化与行业语料选盘古；只凭公开榜单选型是常见错误，应看业务测试集。",
+     "confusion": "开源不等于免费商用；可下载权重也不等于可自由再分发。",
+     "priority": "高",
+     "note": "模型版本、许可证条款以官方发布为准"
+    },
+    {
+     "module": "选型方法",
+     "concept": "模型选型维度",
+     "en": "Model Selection Criteria",
+     "l4": "参数规模、上下文长度、中文能力、许可证、推理成本、昇腾适配、工具调用能力",
+     "desc": "模型选型是多维权衡：参数规模决定能力上限与显存需求，上下文长度决定可处理文档规模，中文与领域能力决定效果，许可证决定能否商用，推理成本与昇腾适配决定长期可运营性。",
+     "l5": "选型应先明确任务类型与质量门槛，再用候选模型在同一测试集上比较准确率、时延与单 token 成本。参数量越大能力通常越强但显存与时延上升；长上下文增加 KV Cache 开销；工具调用与结构化输出能力影响 Agent 可行性。昇腾适配要看算子支持与推理框架成熟度。",
+     "terms": "Parameter Scale、Context Length、Chinese Benchmark、License、Inference Cost、Ascend Adaptation、Tool Use",
+     "scenario": "同一客服场景有 7B、32B 与 200B 级候选模型，需要在效果、时延、显存、许可证与昇腾适配之间给出推荐，并说明取舍依据。",
+     "exam_tip": "题干给固定显存与并发预算，先按显存与时延筛掉大模型；出现数据不出域与国产化，加上昇腾适配与私有化；许可证不清时不得默认可商用。",
+     "confusion": "参数规模不是唯一指标；小模型加 RAG 或微调常优于大模型直接 prompt，选型要按任务而非按榜单。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "05_数据工程与治理",
+   "domain": "领域 5：数据工程与安全治理",
+   "rows": [
+    {
+     "module": "数据采集",
+     "concept": "数据采集与来源合规",
+     "en": "Data Collection and Provenance",
+     "l4": "内部系统、公开数据、第三方采购、授权范围、来源记录、爬取合规",
+     "desc": "数据采集要明确来源、授权范围与使用目的，记录数据血缘；内部数据需业务授权，公开数据需遵守网站条款与 robots 协议，第三方采购需在合同中约定可用于模型训练。",
+     "l5": "合规要点是目的限定与最小必要：采集时记录来源、时间、授权依据与可使用范围，形成数据血缘；涉及个人信息需取得同意或具备其他合法性基础；爬取受著作权、反不正当竞争与网站条款约束。来源不清的数据不应进入训练集。",
+     "terms": "Data Provenance、Purpose Limitation、Minimum Necessary、Robots Protocol、Data License、Consent",
+     "scenario": "客户想用历年客服录音训练模型，需要确认录音授权范围、个人信息去除、员工告知与数据出境安排是否完备。",
+     "exam_tip": "出现来源不明、授权范围不清选采集合规风险；出现超出原用途使用数据选目的限定冲突；采购数据必须看合同授权条款。",
+     "confusion": "能访问不等于能训练；公开可见数据仍可能受著作权与条款限制。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据加工",
+     "concept": "清洗、去重与质量评分",
+     "en": "Data Cleaning and Quality Scoring",
+     "l4": "格式清洗、去噪、去重、语言识别、质量分类器、困惑度过滤、毒性过滤",
+     "desc": "数据清洗去除格式错误、乱码、模板化噪声与重复内容，再用质量分类器、困惑度、规则与人工抽检打分，保留高质量语料，直接影响模型效果与训练效率。",
+     "l5": "去重分精确去重与近似去重，常用 MinHash 或 SimHash 降低重复率，重复数据会导致记忆化与评测泄漏。质量过滤包括语言识别、长度与符号比例规则、困惑度阈值、毒性分类器。清洗后需保留统计报告与抽样复核，避免过度过滤损失领域语料。",
+     "terms": "MinHash、SimHash、Dedup、Perplexity Filter、Quality Classifier、Toxicity Filter、Data Leakage",
+     "scenario": "客户爬取的行业网页含大量导航栏与重复转载，直接训练会导致模型输出模板化，需要先清洗去重。",
+     "exam_tip": "出现重复内容导致评测分数虚高选去重与泄漏检查；出现语料噪声大选质量分类器与规则过滤；过度清洗导致领域词丢失也是常见陷阱。",
+     "confusion": "去重是消除重复样本，去噪是消除样本内噪声；两者目标不同但常一起做。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据标注",
+     "concept": "标注与合成数据",
+     "en": "Annotation and Synthetic Data",
+     "l4": "标注规范、众包与专家标注、一致性校验、主动学习、合成数据、蒸馏生成、质量抽检",
+     "desc": "标注为监督微调与评测提供标签，需要清晰规范、培训与一致性校验；合成数据用强模型生成或规则构造补充稀缺场景，可降本但需防止错误放大与分布偏移。",
+     "l5": "标注质量用标注者间一致性衡量，分歧大的样本需复核或修订规范。合成数据常用强模型生成指令与答案，或用规则模板扩充；必须做去重、正确性校验与人工抽检，并与真实数据混合，避免模型只学会强模型的风格与错误。",
+     "terms": "Annotation Guideline、Inter-Annotator Agreement、Active Learning、Synthetic Data、Distillation、Data Mixing",
+     "scenario": "垂域专业问答缺少标注样本，团队考虑用强模型批量生成再人工审核，需要设计生成、校验与抽检流程。",
+     "exam_tip": "出现标注口径不一致选规范与一致性校验；出现稀缺场景扩充选合成数据；合成数据不校验直接训练会导致错误放大；合成数据必须与真实数据混合并抽检。",
+     "confusion": "合成数据不是伪造数据，需可追溯生成方式；蒸馏是能力迁移手段，合成数据是数据来源手段。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "数据配比",
+     "concept": "预训练与微调数据配比",
+     "en": "Data Mixture",
+     "l4": "领域比例、通用与专业平衡、课程学习、采样权重、灾难性遗忘、回放数据",
+     "desc": "数据配比决定模型能力结构：预训练阶段平衡通用语料与领域语料，微调阶段控制指令数据与领域数据的比例，比例失衡会导致通用能力退化或领域能力不足。",
+     "l5": "常用做法是按 token 预算设定各来源采样权重，领域数据不足时提高重复轮次但需防过拟合；微调时混入少量通用指令数据可缓解灾难性遗忘。配比需通过消融实验验证，并记录每版数据的来源、比例与采样策略以便复现。",
+     "terms": "Data Mixture、Sampling Weight、Token Budget、Catastrophic Forgetting、Replay Data、Ablation",
+     "scenario": "客户用大量工单数据微调后模型只会答工单问题，通用对话能力明显下降，需要调整配比并加入回放数据。",
+     "exam_tip": "出现微调后通用能力退化选灾难性遗忘与配比失衡；出现领域能力不足先看领域数据比例与质量；配比调整要做消融对比。",
+     "confusion": "数据配比不是数据越多越好；重复过多会过拟合，通用数据过多会稀释领域信号。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "版本管理",
+     "concept": "数据集版本管理",
+     "en": "Dataset Versioning",
+     "l4": "数据快照、血缘追踪、训练可复现、变更记录、训练测试隔离、数据卡",
+     "desc": "数据集版本管理为每次训练固化数据快照与处理流水线版本，记录来源、过滤规则与配比，保证实验可复现，并防止训练集与测试集交叉污染，版本管理也是审计与交接的基础。",
+     "l5": "做法是用内容哈希或版本号标识数据集，把清洗脚本、过滤阈值、采样权重一并纳入版本；训练任务引用不可变快照而非可变目录。评测集必须独立保管并做泄漏检查，数据卡记录规模、来源、许可与已知偏差，便于审计与交接。",
+     "terms": "Data Snapshot、Lineage、Reproducibility、Immutable Version、Train/Test Contamination、Data Card",
+     "scenario": "同一模型两次训练效果差异很大，排查发现数据目录被同事覆盖，需要建立不可变快照与版本机制。",
+     "exam_tip": "出现实验结果无法复现选数据版本管理；出现评测分数异常高选训练测试污染；数据卡用于记录来源与许可；只固定代码无法复现数据侧变化。",
+     "confusion": "代码版本管理不等于数据版本管理；只固定代码仍会因数据变化导致结果不可复现。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "安全合规",
+     "concept": "数据安全与隐私合规",
+     "en": "Data Security and Privacy Compliance",
+     "l4": "数据分级、脱敏、去标识化、匿名化、访问控制、加密、个人信息保护法、数据出境",
+     "desc": "数据安全治理按敏感程度分级并施加差异化控制：识别个人信息与重要数据，做脱敏或去标识化，限制访问与导出，满足个人信息保护与数据安全法规要求。",
+     "l5": "分级通常按公开、内部、敏感、核心划分，敏感数据需加密存储、最小权限访问与操作审计。脱敏可用掩码、泛化、假名化；匿名化要求不可复原。训练数据含个人信息时需具备合法性基础，跨境传输需做安全评估。模型可能记忆训练数据，需评估泄露风险。",
+     "terms": "Data Classification、Masking、Pseudonymization、Anonymization、Access Control、PIPL、Data Sovereignty",
+     "scenario": "医疗客户要用病历数据训练模型，必须先去标识化、限制访问，并确认患者授权、院内合规审查与出境要求。",
+     "exam_tip": "出现身份证号、手机号进入训练集选脱敏与分级；出现数据出境选安全评估与本地化；匿名化与去标识化的可复原性差异是常考点。",
+     "confusion": "脱敏是降低敏感度，匿名化是不可复原；去标识化仍可能通过关联被重识别。",
+     "priority": "高",
+     "note": "具体法规条款与生效时间以官方发布为准"
+    },
+    {
+     "module": "工具链",
+     "concept": "数据工程工具链",
+     "en": "Data Engineering Toolchain",
+     "l4": "MindData、ModelArts 数据管理、数据清洗算子、分布式读取、格式转换、数据增强",
+     "desc": "数据工程工具链覆盖采集接入、清洗转换、标注管理、版本管理与高效加载。MindData 提供训练侧数据管道与增强算子，ModelArts 数据管理提供数据集托管、标注与版本能力。",
+     "l5": "训练侧数据管道要解决吞吐瓶颈：用多线程或多进程并行读取、预取与缓存，避免 NPU 等数据；大文件用列式格式与分片存储提升读取效率。ModelArts 数据集可对接标注任务与训练任务，形成从数据到模型的流水线。工具选型要看格式兼容与分布式能力。",
+     "terms": "MindData、ModelArts Dataset、TFRecord、Parquet、Prefetch、Sharding、Data Augmentation",
+     "scenario": "训练时 NPU 利用率长期偏低，排查发现数据加载是瓶颈，需要优化数据管道、存储格式与分片策略，并核对数据加载链路。",
+     "exam_tip": "出现训练算力利用率低、数据加载慢选数据管道优化；出现数据集托管与标注选 ModelArts 数据管理；出现昇腾训练数据增强选 MindData；数据管道瓶颈常被误判为算力不足。",
+     "confusion": "数据工具链不等于标注工具；前者覆盖采集到加载全流程，后者只解决标签生产。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "06_模型训练方案",
+   "domain": "领域 6：模型训练方案规划与昇腾大模型训练方案",
+   "rows": [
+    {
+     "module": "训练流程",
+     "concept": "预训练与继续预训练",
+     "en": "Pre-training and Continual Pre-training",
+     "l4": "自监督目标、语料规模、课程学习、领域继续预训练、灾难性遗忘、训练 token 预算",
+     "desc": "预训练在海量无标注语料上以自监督目标学习通用语言能力；继续预训练在已有底座上用领域语料再做训练，注入行业知识，成本远低于从零预训练。",
+     "l5": "预训练目标是下一个 token 预测或掩码还原，需要大规模 token 预算与稳定训练技巧。继续预训练通常用较低学习率、领域与通用混合语料，防止灾难性遗忘；数据质量比数量更关键。评估要看领域困惑度与下游任务，不只看 loss。",
+     "terms": "Self-supervised、Next Token Prediction、Continual Pre-training、Domain Corpus、Catastrophic Forgetting、Token Budget",
+     "scenario": "客户有大量法律文书，希望在通用底座上注入法律知识，但预算与算力不足以从零预训练，需要评估继续预训练。",
+     "exam_tip": "出现从零用海量语料训练选预训练；出现已有底座加领域语料选继续预训练；继续预训练学习率过高会导致通用能力退化。",
+     "confusion": "继续预训练仍是无监督目标，不是指令微调；后者需要问答对形式的监督数据。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "训练流程",
+     "concept": "监督微调 SFT",
+     "en": "Supervised Fine-Tuning",
+     "l4": "指令数据、问答对、损失掩码、多轮对话、数据质量、过拟合控制",
+     "desc": "监督微调用指令与回答配对的数据训练模型遵循指令、按格式输出。它决定模型的交互风格与任务能力，数据质量与覆盖度比数量更重要，SFT 也是偏好对齐的冷启动步骤。",
+     "l5": "训练时通常只对回答部分计算损失，问题部分做掩码；多轮对话把历史轮次拼成一条样本。关键参数是学习率、批大小与训练轮数，轮数过多会过拟合与通用能力退化。数据需覆盖目标任务类型、拒答与安全场景，并保持格式一致。",
+     "terms": "Instruction Tuning、Loss Masking、Multi-turn、Epoch、Learning Rate、Overfitting、Data Coverage",
+     "scenario": "客户已有几千条高质量工单问答，希望模型按固定话术与格式回复，需要做监督微调而非继续预训练。",
+     "exam_tip": "出现按指令格式回答、问答对训练选 SFT；出现只对回答算损失选 loss masking；SFT 数据量少但质量高优于海量低质；问偏好对齐前置步骤选 SFT；问多轮对话如何拼样本选历史轮次拼接。",
+     "confusion": "SFT 教模型怎么答，继续预训练教模型懂什么；SFT 不负责注入大规模领域知识。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "高效微调",
+     "concept": "LoRA 与 QLoRA",
+     "en": "LoRA and QLoRA",
+     "l4": "低秩分解、冻结底座、秩与 alpha、目标模块、QLoRA 四位量化、显存收益、合并权重",
+     "desc": "LoRA 冻结原模型权重，在注意力等层旁路插入低秩矩阵训练，大幅减少可训练参数与显存；QLoRA 再把底座量化为四位并在其上训练 LoRA，进一步降低显存门槛，二者都需与底座精度和推理框架匹配。",
+     "l5": "LoRA 把权重更新表示为低秩矩阵乘积，可训练参数量约为秩乘以输入输出维度之和，推理时可合并回原权重不增加时延。秩越大表达能力越强但参数更多；alpha 控制缩放。QLoRA 用四位正态浮点量化底座并加双量化与分页优化器，代价是训练速度与精度略降。",
+     "terms": "Low-Rank Adaptation、Rank、Alpha、Target Modules、QLoRA、NF4、Double Quantization、Paged Optimizer",
+     "scenario": "客户只有少量 GPU/NPU 显存，想微调 70B 级模型，需要在全参微调、LoRA 与 QLoRA 之间选择并评估精度损失，并说明显存与精度的取舍。",
+     "exam_tip": "出现冻结底座只训练少量参数选 LoRA；出现显存极紧张、四位量化底座选 QLoRA；秩与 alpha 是可调超参，合并后不增加推理时延；QLoRA 训练速度通常慢于 LoRA。",
+     "confusion": "LoRA 是参数高效微调，QLoRA 是量化加 LoRA；二者都不改变底座全部知识。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "对齐训练",
+     "concept": "RLHF 与 DPO",
+     "en": "RLHF and DPO",
+     "l4": "奖励模型、偏好数据、PPO、KL 约束、DPO 直接偏好优化、拒答与有用性平衡",
+     "desc": "RLHF 先用人类偏好训练奖励模型，再用强化学习优化策略，使输出更符合人类偏好；DPO 跳过奖励模型与强化学习，直接用偏好对做监督式优化，工程更简单。",
+     "l5": "RLHF 流程是 SFT 冷启动、收集偏好对训练奖励模型、用 PPO 优化策略并加 KL 约束防止偏离底座。DPO 把偏好对转化为分类式损失，直接提升优选回答概率、压低劣选回答概率，训练稳定但依赖偏好数据质量。二者都需防范奖励投机与过度拒答。",
+     "terms": "RLHF、Reward Model、PPO、KL Penalty、Preference Pair、DPO、Helpfulness、Safety Alignment",
+     "scenario": "客户希望模型回答更有用且更符合业务语气，同时避免过度拒答，需要在 RLHF 与 DPO 之间权衡工程成本与数据要求。",
+     "exam_tip": "出现奖励模型加 PPO 选 RLHF；出现偏好对直接优化、无需奖励模型选 DPO；KL 约束用于防止策略偏离底座；出现过度拒答要查偏好数据与安全策略。",
+     "confusion": "RLHF 是强化学习流程，DPO 是直接偏好优化；SFT 学格式，偏好对齐学取舍。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "并行策略",
+     "concept": "分布式并行训练",
+     "en": "Distributed Parallel Training",
+     "l4": "数据并行、张量并行、流水线并行、序列并行、ZeRO、通信开销、全局批大小",
+     "desc": "单卡放不下大模型时需组合并行：数据并行复制模型切分数据，张量并行切分单层矩阵，流水线并行按层切分，序列并行切分序列维度，共同换取更大规模与吞吐。",
+     "l5": "数据并行每卡持有完整模型，用全归约同步梯度，显存不降；张量并行把矩阵按行或列切分，层内频繁通信，适合节点内高带宽互联；流水线并行按层分段，需处理气泡与微批调度；序列并行降低长序列激活显存。ZeRO 把优化器状态、梯度、参数分片，减少冗余。",
+     "terms": "Data Parallel、Tensor Parallel、Pipeline Parallel、Sequence Parallel、ZeRO、All-Reduce、Micro-batch、Bubble",
+     "scenario": "训练 70B 模型时单卡显存不足且节点间带宽有限，需要决定哪些并行放在节点内、哪些跨节点，并估算通信开销。",
+     "exam_tip": "出现每卡完整模型、同步梯度选数据并行；出现单层矩阵切分、层内通信选张量并行；出现按层切分与气泡选流水线并行；ZeRO 用于降低显存冗余。",
+     "confusion": "张量并行切单层、通信密集；流水线并行切层、有气泡；数据并行不降低单卡显存。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "训练框架",
+     "concept": "MindSpore 与训练工具链",
+     "en": "MindSpore, MindFormers, MindSpeed",
+     "l4": "MindSpore 框架、MindFormers 大模型套件、MindSpeed 加速库、DeepSpeed、Llama-Factory、昇腾适配",
+     "desc": "MindSpore 是华为深度学习框架，MindFormers 提供大模型训练与微调套件，MindSpeed 提供昇腾侧并行与算子加速；DeepSpeed 与 Llama-Factory 是社区常用训练与微调工具，选型要看框架成熟度、算子覆盖与团队技能。",
+     "l5": "MindSpore 支持图算融合与自动并行，MindFormers 封装预训练、微调、推理流程与并行配置，MindSpeed 在昇腾上提供序列并行、内存优化等加速能力。Llama-Factory 统一了多种模型的 LoRA、QLoRA、DPO 训练入口，DeepSpeed 以 ZeRO 系列降低显存。跨框架迁移需关注算子支持与精度对齐。",
+     "terms": "MindSpore、MindFormers、MindSpeed、DeepSpeed、ZeRO、Llama-Factory、Ascend Adaptation",
+     "scenario": "客户要在昇腾集群上微调开源模型，需要在 MindFormers 原生链路与 Llama-Factory 加适配层之间选择，并说明迁移成本与算子风险。",
+     "exam_tip": "出现昇腾原生大模型训练套件选 MindFormers；出现昇腾加速库选 MindSpeed；出现统一微调入口与多种微调方法选 Llama-Factory；ZeRO 属于 DeepSpeed；Megatron 风格并行属社区方案；问昇腾算子加速选 CANN。",
+     "confusion": "MindSpore 是框架，MindFormers 是其上的大模型套件，MindSpeed 是加速库；三者层级不同。",
+     "priority": "高",
+     "note": "版本与支持模型列表以官方文档为准"
+    },
+    {
+     "module": "工程保障",
+     "concept": "断点续训与故障排查",
+     "en": "Checkpointing and Training Troubleshooting",
+     "l4": "检查点保存、优化器状态、数据加载状态、弹性训练、loss 尖刺、OOM、HCCL 超时、慢节点",
+     "desc": "大模型训练周期长，必须支持断点续训：定期保存模型、优化器与数据加载状态，故障后从最近检查点恢复；同时建立 loss、显存、通信与硬件指标的监控与排查流程。",
+     "l5": "检查点要保存参数、优化器动量与方差、学习率调度步数与数据采样位置，否则恢复后效果偏移。常见故障包括 loss 尖刺、显存溢出、HCCL 通信超时与硬件降频。排查先定位单卡指标再缩小范围，慢节点会拖垮全局同步。",
+     "terms": "Checkpoint、Optimizer State、Elastic Training、Loss Spike、OOM、HCCL Timeout、Straggler、Resume",
+     "scenario": "千卡训练在第三周突然中断，需要在不损失进度的情况下恢复，并查清是网络抖动还是单卡故障。",
+     "exam_tip": "出现训练中断需恢复选检查点与优化器状态；出现 loss 突然飙升选数据异常或学习率；出现通信超时选 HCCL 与网络排查；慢节点会拖垮全局。",
+     "confusion": "只存模型权重不足以续训，优化器与调度状态同样必要；断点续训不等于热迁移。",
+     "priority": "高",
+     "note": "具体排查命令与日志路径以官方文档为准"
+    }
+   ]
+  },
+  {
+   "sheet": "07_模型推理方案",
+   "domain": "领域 7：模型推理方案规划与昇腾大模型推理方案",
+   "rows": [
+    {
+     "module": "推理引擎",
+     "concept": "vLLM 与 vLLM Ascend",
+     "en": "vLLM and vLLM Ascend",
+     "l4": "推理引擎、vLLM Ascend 插件、OpenAI 兼容接口、张量并行、前缀缓存、vLLM-Omni 多模态",
+     "desc": "vLLM 是面向大模型的高吞吐推理引擎，通过分页显存管理与连续批处理提升利用率；vLLM Ascend 是其昇腾适配插件，让 vLLM 在昇腾 NPU 上运行，vLLM-Omni 面向多模态推理，其中 vLLM Ascend 是昇腾推理部署的常用选择。",
+     "l5": "vLLM 的核心是 PagedAttention 与调度器：把 KV Cache 切成固定大小块按需分配，请求按 token 步调度，新请求可随时加入批次。vLLM Ascend 通过自定义算子与设备后端把计算落到昇腾，需匹配 CANN 与 torch_npu 版本。部署时用 OpenAI 兼容接口对接上层应用，最大序列长度与显存比例需按业务压测确定。",
+     "terms": "vLLM、vLLM Ascend、PagedAttention、Continuous Batching、Prefix Caching、OpenAI API、vLLM-Omni、torch_npu",
+     "scenario": "客户在昇腾推理服务器上部署开源模型并提供 OpenAI 兼容接口，需要选型推理引擎、并行度与适配版本。",
+     "exam_tip": "出现高吞吐、分页 KV Cache、连续批处理选 vLLM；出现昇腾 NPU 上跑 vLLM 选 vLLM Ascend；多模态输入选 vLLM-Omni；版本不匹配是常见启动失败原因；问 OpenAI 兼容接口选 vLLM 服务化；问张量并行选多卡切分。",
+     "confusion": "vLLM 是引擎，vLLM Ascend 是后端插件；MindIE 是华为自研推理引擎，vLLM 与 MindIE 都可服务化但生态不同。",
+     "priority": "高",
+     "note": "版本配套关系以官方文档为准"
+    },
+    {
+     "module": "显存管理",
+     "concept": "PagedAttention 与 KV Cache",
+     "en": "PagedAttention and KV Cache",
+     "l4": "KV Cache、分页块表、显存碎片、块共享、前缀缓存、显存占用估算",
+     "desc": "KV Cache 缓存历史 token 的键值向量避免重复计算，是自回归推理的主要显存开销；PagedAttention 借鉴虚拟内存分页，把缓存切成块并按块表寻址，减少碎片与预分配浪费，它是长上下文高并发的关键优化点。",
+     "l5": "每个请求的 KV Cache 随层数、KV 头数、头维度、序列长度与精度线性增长，长上下文与高并发下迅速占满显存。PagedAttention 用逻辑块到物理块的映射支持非连续存储，相同前缀的块可共享，配合前缀缓存减少重复计算；块大小与最大并发需按显存预算调优。",
+     "terms": "KV Cache、Block Table、Logical Block、Physical Block、Prefix Sharing、Fragmentation、gpu_memory_utilization",
+     "scenario": "同一模型在长文档问答时并发上不去，排查发现 KV Cache 占满显存，需要调整块大小、最大序列长度与并发上限。",
+     "exam_tip": "出现显存碎片、按块分配 KV 选 PagedAttention；出现多请求共享系统提示选前缀缓存；KV Cache 随序列长度线性增长而非平方；显存不足先调最大序列长度。",
+     "confusion": "KV Cache 省计算不省显存；PagedAttention 优化的是显存管理而非注意力计算本身。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "请求调度",
+     "concept": "连续批处理",
+     "en": "Continuous Batching",
+     "l4": "请求级调度、token 步迭代、动态加入与退出、批大小、排队时延、吞吐与公平性",
+     "desc": "连续批处理以 token 步为粒度调度，请求生成结束后立即退出、新请求随时加入，避免静态批处理中短请求等待长请求，显著提升吞吐与显存利用率，它是提升推理吞吐的核心调度机制。",
+     "l5": "静态批处理要等整批请求全部完成才能释放资源，长尾请求拖低利用率；连续批处理在每个解码步重组批次，完成的请求退出、排队的请求进入。代价是调度开销与批内长度差异带来的填充浪费，需要配合分页缓存与最大并发限制，并在吞吐与单请求时延间权衡。",
+     "terms": "Continuous Batching、Iteration-level Scheduling、Batch Size、Queueing Delay、Throughput、Latency、Preemption",
+     "scenario": "在线客服场景请求长度差异大，静态批处理导致短问题也要等很久，需要改用连续批处理并观察时延变化。",
+     "exam_tip": "出现请求动态进出、按 token 步调度选连续批处理；出现短请求被长请求拖慢选静态批处理的缺陷；吞吐提升常以单请求时延为代价。",
+     "confusion": "连续批处理是调度策略，PagedAttention 是显存管理；二者常配合但是不同机制。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "量化加速",
+     "concept": "量化推理",
+     "en": "Quantization for Inference",
+     "l4": "W8A8、W4A16、INT4、GPTQ/AWQ、量化校准、精度损失、昇腾量化工具",
+     "desc": "量化用低比特表示权重或激活，降低显存占用与带宽需求，提升吞吐。常见方案是权重八位加激活八位，或权重四位加激活十六位，需用校准数据评估精度损失。",
+     "l5": "W8A8 对权重和激活都做八位整数量化，需要激活校准集确定缩放因子，算力收益明显；W4A16 只量化权重、激活保留十六位，显存收益大而精度更稳，适合显存受限场景。GPTQ 与 AWQ 是常见权重量化方法。量化后需在业务测试集上对比准确率与困惑度。",
+     "terms": "W8A8、W4A16、INT4、GPTQ、AWQ、Calibration、Scale、Zero Point、Accuracy Drop",
+     "scenario": "客户显存只能放下量化后的 70B 模型，需要在八位与四位方案之间比较吞吐、精度、校准成本与部署复杂度。",
+     "exam_tip": "出现权重与激活都八位选 W8A8；出现只量化权重、激活十六位选 W4A16；量化必须用校准集并验证业务精度，不能只看困惑度；量化后必须做业务回归。",
+     "confusion": "W8A8 省算力也省显存，W4A16 主要省显存；量化不等于蒸馏，不改变模型结构。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "解码优化",
+     "concept": "投机解码",
+     "en": "Speculative Decoding",
+     "l4": "草稿模型、目标模型、并行验证、接受率、加速比、无损性、草稿长度",
+     "desc": "投机解码用小模型快速草拟多个 token，再由大模型一次并行验证，接受的 token 直接输出，被拒的从分歧处重采样，在不改变输出分布的前提下降低解码时延。",
+     "l5": "加速比取决于接受率与草稿长度：接受率越高、草稿越准，收益越大；草稿过长会增加验证浪费。验证时目标模型对草稿序列一次前向得到各位置分布，按概率接受或拒绝。工程上要保证草稿与目标模型分词器一致，并控制额外显存开销。",
+     "terms": "Speculative Decoding、Draft Model、Target Model、Acceptance Rate、Verification、Lossless、Draft Length",
+     "scenario": "对话场景对首字时延敏感，但不想牺牲大模型效果，考虑加小模型做投机解码并评估接受率与额外显存。",
+     "exam_tip": "出现小模型草拟加大模型验证选投机解码；出现接受率低导致加速不明显，选换更匹配的草稿模型；投机解码理论上不改变输出分布。",
+     "confusion": "投机解码不压缩模型，量化才压缩；它优化解码时延，不降低单次前向计算量。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "并行部署",
+     "concept": "张量并行与多卡推理",
+     "en": "Tensor Parallel Inference",
+     "l4": "权重切分、All-Reduce、通信带宽、卡数与时延、单机多卡与多机多卡、显存分摊",
+     "desc": "单卡放不下模型时用张量并行把权重切到多卡，每卡计算部分结果再归约；卡数增加可分摊显存，但通信开销上升，需在高带宽互联内使用，并行度要结合显存与互联带宽寻优。",
+     "l5": "推理张量并行通常按注意力头与前馈层维度切分，每层需全归约同步部分和，通信量与隐藏维度、批大小相关。节点内高速互联适合张量并行，跨节点带宽不足会拖累时延。并行度提高可降低单卡显存但增加通信，存在最优卡数。",
+     "terms": "Tensor Parallel、All-Reduce、NVLink、HCCL、Parallel Degree、Hidden Dimension、Interconnect Bandwidth",
+     "scenario": "70B 模型单卡显存不足，需要在单机八卡与双机十六卡之间选择，并评估通信开销与时延是否满足要求。",
+     "exam_tip": "出现权重切分、每层归约选张量并行；出现跨节点带宽不足导致时延升高，选降低并行度或改流水线；并行度不是越高越好。",
+     "confusion": "张量并行切权重矩阵，流水线并行切层；推理流水线并行会引入阶段间等待。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "性能评估",
+     "concept": "推理性能指标",
+     "en": "Inference Metrics",
+     "l4": "TTFT、TPOT、吞吐、并发、显存占用、P99 时延、goodput、压测方法",
+     "desc": "推理性能用首 token 时延、单 token 输出时延、吞吐、并发与显存占用衡量；首 token 时延决定交互响应感，单 token 时延决定生成速度，吞吐决定单位成本，这些指标共同决定用户体验与运营成本。",
+     "l5": "TTFT 是从请求发出到收到第一个 token 的时间，受预填充长度与排队影响；TPOT 是首 token 之后平均每个输出 token 的耗时。吞吐以每秒生成 token 数或每秒完成请求数计。压测需固定输入输出长度分布与并发梯度，同时记录 P50 与 P99，避免只看平均值。",
+     "terms": "TTFT、TPOT、Throughput、Concurrency、P99 Latency、Goodput、Prefill、Decode、Stress Test",
+     "scenario": "客户验收要求首 token 两秒内、每秒输出二十 token，需要设计压测方案、并发梯度并判断容量上限，并给出并发上限。",
+     "exam_tip": "出现首字响应慢选 TTFT 与预填充、排队；出现生成慢选 TPOT 与解码；出现单位成本选吞吐；验收要看 P99 不只看均值；压测要固定输入输出长度分布。",
+     "confusion": "TTFT 包含排队与预填充，TPOT 只衡量解码阶段；吞吐高不代表单请求时延低。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "08_模型部署方案",
+   "domain": "领域 8：模型部署方案规划",
+   "rows": [
+    {
+     "module": "部署形态",
+     "concept": "部署形态选型",
+     "en": "Deployment Models",
+     "l4": "公有云、私有云、混合云、边缘、一体机、数据不出域、时延与成本",
+     "desc": "部署形态决定算力归属、数据边界与运维责任：公有云弹性好、上线快；私有云与一体机满足数据不出域；边缘部署降低时延，适合工业与门店场景，形态选择也会影响后续运维责任。",
+     "l5": "选型看四个约束：数据合规要求是否允许出域、时延是否要求本地推理、负载是否波动需要弹性、客户是否有运维能力。公有云按量付费适合试点与波峰；私有化一次性投入高但长期可控；一体机开箱即用但扩展受限；边缘需考虑算力与模型裁剪。",
+     "terms": "Public Cloud、Private Cloud、Hybrid Cloud、Edge、All-in-One、Data Residency、Elasticity、TCO",
+     "scenario": "制造客户要求质检模型在产线本地推理且数据不出厂，同时总部要做集中训练与模型下发，需要混合架构。",
+     "exam_tip": "出现数据不出域、等保要求选私有化或一体机；出现负载波动大、快速上线选公有云；出现产线低时延选边缘；混合云用于训练集中、推理分散。",
+     "confusion": "私有化不等于本地机房，专属云也可满足隔离；边缘部署要接受算力与运维的限制。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "平台部署",
+     "concept": "ModelArts 与 ModelArts Studio",
+     "en": "ModelArts and ModelArts Studio",
+     "l4": "开发环境、训练作业、模型管理、推理服务、数据集、大模型即服务、昇腾资源池",
+     "desc": "ModelArts 是华为云一站式 AI 开发平台，覆盖数据准备、训练、调优、模型管理与推理部署；ModelArts Studio 面向大模型提供数据、微调、评测与推理的托管能力，适合希望减少环境搭建与运维投入的团队。",
+     "l5": "ModelArts 把训练作业、模型仓库与在线服务串成流水线，支持专属资源池与昇腾算力；推理服务可配置副本数、规格与自动扩缩容。ModelArts Studio 提供大模型微调与部署的托管入口，降低环境搭建成本。使用时需关注资源池规格、镜像与依赖版本匹配。",
+     "terms": "ModelArts、ModelArts Studio、Training Job、Model Registry、Real-time Service、Resource Pool、Auto Scaling",
+     "scenario": "客户希望快速验证微调效果并上线为 API，不想自己搭训练与推理环境，倾向托管平台并控制资源成本。",
+     "exam_tip": "出现一站式开发、训练作业与在线服务选 ModelArts；出现大模型托管微调与推理选 ModelArts Studio；专属资源池用于算力隔离；平台不替代模型选型。",
+     "confusion": "ModelArts 是平台，ModelArts Studio 是其上面向大模型的托管能力；平台不替代模型选型。",
+     "priority": "高",
+     "note": "功能名称与规格以华为云官方文档为准"
+    },
+    {
+     "module": "容器编排",
+     "concept": "CCE 与 Kubernetes 容器化",
+     "en": "CCE and Kubernetes",
+     "l4": "容器镜像、Pod、Deployment、Service、资源配额、NPU 调度、健康检查、配置与密钥",
+     "desc": "容器化把模型与依赖打包成镜像，用 Kubernetes 做编排：Deployment 管理副本、Service 暴露访问、资源配额限制算力，CCE 是华为云托管的 Kubernetes 服务；容器化解决环境一致性、弹性与发布编排问题。",
+     "l5": "推理服务通常以 Deployment 加 Service 部署，配置就绪与存活探针，挂载模型存储与密钥。NPU 资源需通过设备插件注册并按卡申请，调度时考虑卡型与拓扑。滚动更新配合就绪探针保证零中断；资源配额与命名空间隔离多团队。镜像需固定版本避免漂移。",
+     "terms": "CCE、Kubernetes、Pod、Deployment、Service、Readiness Probe、NPU Device Plugin、ResourceQuota、ConfigMap",
+     "scenario": "客户要求推理服务多副本、滚动升级且不中断，需要从裸机部署迁移到容器编排并配置探针与配额。",
+     "exam_tip": "出现多副本、滚动升级、服务发现选 Kubernetes/CCE；出现 NPU 卡申请与调度选设备插件与资源规格；探针配置错误会导致流量打到未就绪实例。",
+     "confusion": "容器化解决环境一致与编排，不自动提升模型性能；CCE 是托管 K8s，不是容器镜像仓库。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "模型转换",
+     "concept": "ATC 与 OM 模型",
+     "en": "ATC and OM Model",
+     "l4": "ATC 工具、ONNX 输入、OM 离线模型、算子支持、动态 shape、精度模式、模型调优",
+     "desc": "ATC 是昇腾张量编译器，把 ONNX 等格式模型编译为昇腾可执行的 OM 离线模型，过程中做算子映射、图优化与内存规划，是模型上昇腾的关键一步，转换质量直接影响部署成败与推理性能。",
+     "l5": "转换需指定芯片型号、输入 shape、精度模式与输出节点；不支持的算子需通过自定义算子或替换实现。动态 shape 要设置档位，否则运行时可能重编译。转换后需做精度比对与性能分析，确认输出与原始框架一致。OM 模型由推理引擎加载执行。",
+     "terms": "ATC、ONNX、OM、Ascend IR、Custom Operator、Dynamic Shape、Precision Mode、AIPP",
+     "scenario": "客户把 PyTorch 训练的模型部署到昇腾推理卡，转换时报算子不支持，需要定位并替换算子或改用手写算子。",
+     "exam_tip": "出现 ONNX 转 OM、算子不支持选 ATC；出现动态输入尺寸选 shape 档位；转换后精度不一致先查精度模式与算子实现；转换工具不等于推理引擎。",
+     "confusion": "ATC 是编译转换工具，不是推理引擎；OM 是离线模型格式，不是训练检查点。",
+     "priority": "高",
+     "note": "支持的算子与参数以 CANN 官方文档为准"
+    },
+    {
+     "module": "服务化",
+     "concept": "推理服务化与网关",
+     "en": "Model Serving and API Gateway",
+     "l4": "REST/gRPC 接口、OpenAI 兼容、鉴权限流、请求队列、超时重试、灰度与滚动发布",
+     "desc": "服务化把模型封装为可调用的 API，前置网关负责鉴权、限流、路由与日志；发布采用灰度或滚动策略，先小流量验证再全量，出问题可快速回滚，网关还承担多租户配额与审计职责。",
+     "l5": "网关按租户与 API Key 做鉴权与配额，按权重把流量分到不同版本，记录请求量、时延与错误码。推理服务需设置队列上限与超时，避免雪崩；重试要幂等。灰度发布先放少量流量并对比质量与性能指标，确认后再扩大比例，保留一键回滚能力。",
+     "terms": "REST、gRPC、API Gateway、Rate Limiting、API Key、Canary Release、Rolling Update、Circuit Breaker",
+     "scenario": "新版本模型上线后偶发胡言，需要先对百分之五流量灰度并对比质量、时延与错误率，再决定是否全量。",
+     "exam_tip": "出现鉴权限流、统一入口选 API 网关；出现小流量验证新版本选灰度；出现全量替换且可回滚选滚动发布；缺少超时与队列上限易雪崩。",
+     "confusion": "灰度按流量比例切分，滚动按实例批次替换；蓝绿是两套环境整体切换。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "弹性高可用",
+     "concept": "弹性扩缩容与高可用",
+     "en": "Autoscaling and High Availability",
+     "l4": "HPA、指标触发、副本数、多可用区、健康检查、故障转移、限流降级、容量缓冲",
+     "desc": "弹性扩缩容按 CPU、NPU 利用率或请求队列长度自动增减副本，应对波峰波谷；高可用通过多副本、多可用区与健康检查实现故障转移，配合限流降级保护系统。",
+     "l5": "扩容指标要与瓶颈匹配：推理服务常以排队时延或并发请求数为触发，而非仅看 GPU 利用率。扩容有冷启动与模型加载时间，需保留容量缓冲或预热。多可用区部署避免单点，健康检查失败自动摘除实例；降级策略包括缩短上下文、切小模型与排队。",
+     "terms": "HPA、Custom Metrics、Replica、Availability Zone、Health Check、Failover、Graceful Degradation、Warm Pool",
+     "scenario": "营销活动期间咨询量暴涨十倍，需要自动扩容且不让请求大面积超时，活动后自动缩容控制成本。",
+     "exam_tip": "出现按负载自动增减副本选弹性扩缩容；出现单可用区故障整体不可用选多可用区与故障转移；只看 GPU 利用率扩容常滞后于排队时延。",
+     "confusion": "弹性解决容量波动，高可用解决故障冗余；副本多不等于高可用，需跨故障域。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "成本选型",
+     "concept": "部署成本与选型",
+     "en": "Deployment Cost and Sizing",
+     "l4": "算力规格、卡型选择、利用率、按量与时包、推理与训练分离、折旧、单位 token 成本",
+     "desc": "部署成本由算力规格、卡型、利用率与计费方式决定；训练与推理负载特征不同，应分别选型，避免用训练卡跑低负载推理造成浪费，或用推理卡训练导致效率低下。",
+     "l5": "成本测算要落到单位 token 成本或单次请求成本：先按并发与时延算所需卡数，再乘利用率折扣与电价运维。按量适合波动与短期，包年包月适合稳定基线。Atlas 800T A2 面向训练、800I A2 面向推理、300I Duo 适合边缘与轻量推理，选型需匹配显存与互联需求。",
+     "terms": "Instance Type、Utilization、On-demand、Reserved、Unit Token Cost、Training/Inference Separation、TCO",
+     "scenario": "客户要比较自购推理服务器与云上按量推理三年成本，需要把利用率与运维人力纳入测算，并给出推荐配置。",
+     "exam_tip": "出现稳定高负载选包年包月或自建；出现波峰波谷选按量加弹性；出现训练推理混部导致成本高，选分离部署；单位 token 成本是统一比较口径。",
+     "confusion": "设备采购价不等于 TCO；利用率低时自建单 token 成本可能高于云服务。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "09_智算中心方案",
+   "domain": "领域 9：华为智算中心解决方案规划",
+   "rows": [
+    {
+     "module": "硬件底座",
+     "concept": "昇腾 Atlas 硬件族",
+     "en": "Ascend Atlas Hardware",
+     "l4": "Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 300I Duo 推理卡、910B NPU、显存与互联",
+     "desc": "昇腾 Atlas 硬件按训练与推理分线：800T A2 是训练服务器，强调多卡互联与大显存；800I A2 是推理服务器，强调吞吐与能效；300I Duo 是推理卡，适合边缘与轻量场景，训练与推理产品的取舍重点不同。",
+     "l5": "训练侧关注卡间高速互联、显存容量与集群扩展能力，以支撑张量并行与流水线并行；推理侧关注单卡吞吐、显存与能效比。910B 是昇腾 NPU 型号，配合 CANN 提供算子与运行时。选型要匹配模型参数量、并行策略与机柜供电散热条件。",
+     "terms": "Atlas 800T A2、Atlas 800I A2、Atlas 300I Duo、Ascend 910B、HCCS、NPU、HBM",
+     "scenario": "客户要建训练集群并另设推理资源池，需要区分训练服务器与推理服务器的选型依据、卡型与互联要求。",
+     "exam_tip": "出现大模型训练集群选 800T A2；出现在线推理高吞吐选 800I A2；出现边缘或轻量推理选 300I Duo；训练卡跑推理是常见浪费；问训练与推理为何分开选负载特征不同。",
+     "confusion": "800T 与 800I 是产品定位差异，不是简单型号大小；300I Duo 是卡不是整机。",
+     "priority": "高",
+     "note": "具体规格与型号以华为官方文档为准"
+    },
+    {
+     "module": "集群组网",
+     "concept": "集群组网与拓扑",
+     "en": "Cluster Networking",
+     "l4": "RoCE、InfiniBand、参数面与业务面、叶脊拓扑、带宽与时延、拥塞控制、多轨道",
+     "desc": "训练集群网络分参数面与业务面：参数面承载梯度与并行通信，要求高带宽低时延；业务面承载数据加载与管理流量。常用 RoCE 或 InfiniBand 组网，采用叶脊拓扑，组网设计要同时考虑扩展性与故障域隔离。",
+     "l5": "张量并行与流水线并行对网络敏感，带宽不足会放大通信等待；RoCE 依赖无损网络配置与拥塞控制，InfiniBand 原生支持远程直接内存访问。组网要区分东西向与南北向流量，存储网络单独规划，避免与参数面争抢带宽。",
+     "terms": "RoCE、InfiniBand、Parameter Plane、Leaf-Spine、East-West Traffic、PFC、ECN、RDMA",
+     "scenario": "千卡训练集群扩容后通信时间占比升高，需要判断是带宽不足、拓扑不合理还是拥塞控制缺失导致。",
+     "exam_tip": "出现梯度同步网络、高带宽低时延选参数面与 RoCE/IB；出现叶脊拓扑选可扩展组网；RoCE 必须配无损与拥塞控制，否则丢包重传拖慢训练。",
+     "confusion": "RoCE 走以太网需调优，IB 是专用网络；参数面与业务面流量要隔离。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "算力调度",
+     "concept": "算力调度与池化",
+     "en": "Compute Scheduling and Pooling",
+     "l4": "资源池、队列与配额、优先级、拓扑感知调度、碎片整理、多租户隔离、利用率",
+     "desc": "算力调度把 NPU 资源池化，按队列、配额与优先级分配给训练与推理任务，并通过拓扑感知与碎片整理提升利用率，避免大任务因卡不连续而排队，调度策略直接影响集群整体利用率。",
+     "l5": "调度器需感知卡型、卡间互联与节点拓扑，把需要高带宽通信的任务放到同一超节点或同机；支持抢占与优先级，保障关键任务。碎片化会让空闲卡无法组成整机，需要预留、装箱策略或定期整理。多租户要隔离配额与故障域。",
+     "terms": "Resource Pool、Queue、Quota、Priority、Topology-aware Scheduling、Preemption、Fragmentation、Multi-tenancy",
+     "scenario": "多个团队共享一个昇腾集群，训练任务大小不一，需要避免小任务占满碎片导致大任务长期排队。",
+     "exam_tip": "出现资源池共享、配额与优先级选算力调度；出现大任务排队但总空闲卡足够选碎片化与拓扑约束；拓扑感知影响并行效率。",
+     "confusion": "池化提高共享率，调度决定谁能用；资源池不等于无限弹性，物理卡数仍是上限。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "存储网络",
+     "concept": "存储与数据吞吐",
+     "en": "Storage and Data Throughput",
+     "l4": "并行文件系统、对象存储、本地缓存、数据加载带宽、检查点写入、IO 瓶颈",
+     "desc": "训练集群需要高吞吐存储支撑海量语料读取与检查点写入；常用并行文件系统承载热数据、对象存储承载冷数据，并配合本地缓存与预取减少 IO 等待。",
+     "l5": "数据加载跟不上会导致 NPU 空转，检查点集中写入会造成带宽争抢与训练停顿。设计上把数据集分片、用列式格式、预热缓存，并把检查点写入与训练错峰或异步化。存储带宽要按卡数与样本吞吐估算，避免只算容量不算带宽。",
+     "terms": "Parallel File System、Object Storage、Local Cache、Prefetch、Checkpoint IO、Throughput、Sharding",
+     "scenario": "训练时 NPU 利用率周期性掉底，排查发现每个 epoch 开始都要从对象存储重新拉取海量小文件，并给出优化顺序。",
+     "exam_tip": "出现训练算力空转、数据加载慢选 IO 瓶颈；出现检查点写入导致停顿选异步或错峰；存储要同时评估容量与带宽；对象存储不适合训练热数据。",
+     "confusion": "存储容量够不等于带宽够；对象存储适合冷数据，不适合高频随机读的训练热数据。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "机房设施",
+     "concept": "机房与液冷",
+     "en": "Data Center and Liquid Cooling",
+     "l4": "机柜功率、风冷与液冷、冷板式与浸没式、PUE、供电冗余、承重与布线",
+     "desc": "高密度训练服务器单柜功率远高于传统机房，风冷往往不足，需要冷板式或浸没式液冷；机房设计还要考虑供电冗余、承重、布线与运维安全，高密机柜往往需要同步改造配电与承重。",
+     "l5": "液冷分冷板式与浸没式：冷板式改造量小、兼容现有服务器形态，浸没式散热效率高但运维流程不同。PUE 衡量能效，制冷与供电占大头。规划要按机柜功率密度选方案，预留配电与管路，并制定漏液检测与应急流程。",
+     "terms": "Rack Power Density、Air Cooling、Cold Plate、Immersion Cooling、PUE、Redundant Power、Leak Detection",
+     "scenario": "客户机房原按风冷设计，新增高密训练机柜后局部过热，需要评估液冷改造、配电增容与承重条件。",
+     "exam_tip": "出现单柜功率高、风冷不足选液冷；出现改造量小选冷板式；出现 PUE 优化选制冷与供电改造；液冷需配套漏液检测与运维流程。",
+     "confusion": "液冷不是只有浸没式；冷板式仍是主流改造路径，二者运维差异大。",
+     "priority": "中",
+     "note": "具体功率与制冷参数以厂商设计文档为准"
+    },
+    {
+     "module": "可靠性",
+     "concept": "训练集群可靠性与故障恢复",
+     "en": "Cluster Reliability and Failure Recovery",
+     "l4": "故障率、检查点周期、冗余与热备、慢节点检测、健康检查、任务重调度、RAS",
+     "desc": "千卡集群故障是常态而非例外，可靠性设计包括定期检查点、故障检测与自动重调度、慢节点识别与隔离，以及关键部件冗余，目标是缩短平均恢复时间。",
+     "l5": "检查点周期要在故障损失与写入开销间权衡：周期太短拖慢训练，太长则故障后重算多。健康检查覆盖卡、网卡、内存与温度；慢节点会拖慢全局同步，需要性能基线比对与自动剔除。任务重调度要能保留进度并从最近检查点恢复。",
+     "terms": "Checkpoint Interval、MTBF、MTTR、Slow Node、Health Check、Rescheduling、RAS、Hot Spare",
+     "scenario": "集群日均多次卡故障，训练任务频繁中断，需要设计检查点周期、慢节点检测与自动恢复流程，并明确恢复时间目标。",
+     "exam_tip": "出现故障后重算损失大选缩短检查点周期；出现全局变慢但无报错选慢节点；出现自动恢复选健康检查加重新调度；检查点不是越频繁越好。",
+     "confusion": "冗余提升可用性但增加成本；容错靠检查点与重调度，不能只靠硬件不出故障。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "方案设计",
+     "concept": "算力评估与方案设计",
+     "en": "Capacity Planning and Solution Design",
+     "l4": "算力测算、显存测算、训练时长估算、推理容量、华为云昇腾云服务、方案交付",
+     "desc": "算力评估从模型参数量、token 预算与目标训练时长反推所需卡数，从并发与时延反推推理资源；方案设计把算力、网络、存储、机房与运维组合成可交付的整体。",
+     "l5": "训练侧用总计算量约六倍参数量乘 token 数估算，再除以卡峰值算力与利用率得到卡时；推理侧用并发乘每请求 token 数除以单卡吞吐得到卡数。华为云昇腾云服务提供弹性昇腾算力，适合波峰与短期训练。方案需留冗余并说明扩展路径。",
+     "terms": "FLOPs、GPU/NPU Hours、MFU、Capacity Planning、Ascend Cloud Service、Redundancy、Scalability",
+     "scenario": "客户给定三个月训练窗口与模型规模，需要反推需要多少台训练服务器、多大网络带宽与存储容量。",
+     "exam_tip": "出现按训练窗口反推卡数选算力测算；出现按并发与时延反推推理卡数选容量规划；利用率与 MFU 直接影响结果，不能按峰值算。",
+     "confusion": "算力评估不是简单买最多卡；瓶颈常在网络、存储或数据就绪度。",
+     "priority": "高",
+     "note": "测算系数与云服务规格以官方文档为准"
+    }
+   ]
+  },
+  {
+   "sheet": "10_智能体技术应用",
+   "domain": "领域 10：智能体技术与应用",
+   "rows": [
+    {
+     "module": "RAG 工程",
+     "concept": "RAG 检索增强生成",
+     "en": "Retrieval-Augmented Generation",
+     "l4": "文档切分、向量化、混合检索、Top-k 召回、重排、上下文拼接、引用溯源",
+     "desc": "RAG 在生成前从外部知识库检索相关片段拼入上下文，让模型基于最新私有知识回答，降低幻觉并支持溯源；效果取决于切分、召回与重排的质量，它不改变模型参数，知识更新只需重建索引。",
+     "l5": "流程是文档解析切分、嵌入模型向量化、写入向量库、查询时召回 Top-k、重排后拼入 prompt。切分要保留语义边界与重叠；召回可用向量加关键词混合；重排用交叉编码器提升精度。上下文过长会稀释关键信息，需控制片段数量并标注来源。",
+     "terms": "Chunking、Embedding、Hybrid Retrieval、Top-k、Reranker、Context Window、Citation、Hallucination",
+     "scenario": "客户制度文档频繁更新，微调成本高且滞后，希望模型回答时引用最新条款并给出出处，并保留引用出处。",
+     "exam_tip": "出现知识频繁更新、需要引用来源选 RAG；出现召回不准先查切分与嵌入模型；出现答非所问查重排与上下文拼接；RAG 不改变模型参数。",
+     "confusion": "RAG 解决知识时效与溯源，微调解决行为与风格；二者可叠加但成本不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "知识库",
+     "concept": "向量数据库与知识库构建",
+     "en": "Vector Database and Knowledge Base",
+     "l4": "向量索引、相似度度量、元数据过滤、增量更新、权限隔离、知识治理、失效清理",
+     "desc": "向量数据库存储嵌入向量并支持近似最近邻检索，配合元数据过滤实现按部门、时间、密级筛选；知识库构建还包括解析、去重、权限标注与定期更新。",
+     "l5": "常见索引有 HNSW 与 IVF，前者查询快、内存占用高，后者需训练聚类中心。相似度多用余弦或内积。工程上要给文档打元数据标签做前置过滤，支持增量写入与旧版本失效；权限必须与业务系统一致，避免检索到无权内容。",
+     "terms": "HNSW、IVF、Cosine Similarity、Metadata Filter、ANN、Incremental Index、ACL、Knowledge Governance",
+     "scenario": "集团知识库有多个部门文档，检索时必须按用户权限过滤，且制度更新后旧版本要立即失效并可追溯。",
+     "exam_tip": "出现海量向量相似检索选向量数据库；出现按部门密级过滤选元数据与权限；出现旧文档仍被召回选增量更新与失效机制。",
+     "confusion": "向量库不是关系库替代品；它擅长语义召回，精确统计与事务仍用关系库。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "编排平台",
+     "concept": "Dify 与工作流编排",
+     "en": "Dify and Workflow Orchestration",
+     "l4": "可视化编排、节点与连线、LLM 节点、知识检索节点、条件分支、变量传递、插件、发布为应用",
+     "desc": "Dify 是开源的大模型应用开发平台，提供可视化工作流、知识库、Agent 与插件能力，把提示、检索、模型调用与条件分支编排成可发布的应用，它把提示、检索与模型调用沉淀为可复用资产。",
+     "l5": "工作流由开始、LLM、知识检索、代码、条件分支、结束等节点组成，节点间用变量传递数据；支持调试单节点与查看运行轨迹。Agent 模式由模型自主选择工具，工作流模式路径确定、可控性强。生产部署需配置模型供应商、向量库与鉴权。",
+     "terms": "Dify、Workflow、Node、Variable、Condition Branch、Knowledge Retrieval、Plugin、Agent Mode",
+     "scenario": "业务方希望在无代码界面里搭一个合同审查加条款检索的流程，并交给非技术同事长期维护与调整。",
+     "exam_tip": "出现可视化拖拽、节点连线、条件分支选 Dify 工作流；出现路径固定可审核选工作流，路径动态选 Agent；变量未传递是常见调试问题；生产环境还要配置鉴权与日志。",
+     "confusion": "工作流是预定义路径，Agent 是运行时决策；Dify 同时支持两种模式但适用场景不同。",
+     "priority": "高",
+     "note": "版本与功能以 Dify 官方文档为准"
+    },
+    {
+     "module": "工具生态",
+     "concept": "工具与插件生态",
+     "en": "Tools and Plugin Ecosystem",
+     "l4": "内置工具、自定义 API、插件市场、MCP 接入、鉴权与配额、工具描述质量、失败处理",
+     "desc": "工具生态决定 Agent 能触达多少外部能力：内置搜索、代码执行、HTTP 请求等开箱即用，自定义 API 与 MCP 接入企业系统，插件市场提供复用组件，工具数量不是关键，描述质量与权限控制才是。",
+     "l5": "工具接入的关键是描述质量与参数 schema：描述不清会导致模型选错工具或传错参数。企业接入需统一鉴权、配额与审计，避免密钥散落在提示中。工具失败要返回结构化错误供模型重试或降级，并对高危操作加确认。",
+     "terms": "Built-in Tool、Custom API、Plugin Marketplace、MCP Server、OAuth、Quota、Tool Description、Error Schema",
+     "scenario": "客服 Agent 需要接入内部 CRM 与工单系统，两个系统鉴权方式不同，还要限制调用频率并保留审计，并统一凭证管理。",
+     "exam_tip": "出现模型选错工具先查工具描述与参数 schema；出现企业系统接入选自定义 API 或 MCP；密钥不能写在提示词里，要用凭证管理；工具越多选择成本越高。",
+     "confusion": "插件是平台内的能力包，MCP 是跨平台的接入协议；工具多不等于效果好，描述与权限更关键。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "多智能体",
+     "concept": "多智能体应用架构",
+     "en": "Multi-Agent Applications",
+     "l4": "角色设计、编排框架、消息协议、共享记忆、任务分派、质量审核、成本控制",
+     "desc": "多智能体应用把业务流程拆成多个角色协同，如检索员、分析师、撰写员与审核员，由编排框架分派任务与汇总结果，适合长流程、多职责的复杂业务。",
+     "l5": "落地要点是角色边界清晰、输入输出契约化、有全局终止条件与成本上限。常见模式是主管加执行者、辩论式评审、流水线接力。消息传递要带上下文与来源，共享记忆避免重复检索。角色越多调用次数与 token 成本越高，需评估收益。",
+     "terms": "Role Design、Orchestration Framework、Message Protocol、Shared Memory、Task Assignment、Reviewer、Cost Cap",
+     "scenario": "投研报告生成需要数据检索、财务分析、撰写与事实核查，四个角色由不同提示、工具与知识范围承担。",
+     "exam_tip": "出现角色分工与审核环节选多智能体；出现成本失控选角色精简与调用上限；角色职责重叠会导致重复劳动与结论冲突。",
+     "confusion": "多智能体不是模型数量越多越强；协作协议与角色边界比数量更重要。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "行业应用",
+     "concept": "行业 Agent 案例",
+     "en": "Industry Agent Cases",
+     "l4": "智能客服、代码助手、办公助手、营销、运维、知识管理、人机协同流程",
+     "desc": "行业 Agent 已在高频场景落地：客服处理查询与工单流转，代码助手做补全与审查，办公助手做会议纪要与文档生成，运维 Agent 做告警分析与脚本执行，案例复用时要重新评估数据边界与合规要求。",
+     "l5": "共同模式是知识库加工具调用加人工兜底：客服先检索知识再调订单接口，解决不了转人工；代码助手结合仓库上下文与静态检查；办公助手把非结构化输入转成结构化产出。落地要定义成功指标、失败升级路径与数据边界。",
+     "terms": "Customer Service Agent、Coding Assistant、Office Copilot、AIOps、Human Handoff、Knowledge Management",
+     "scenario": "银行客服每天大量重复咨询，希望 Agent 处理标准问题并把复杂投诉转人工，同时记录完整会话与处理依据。",
+     "exam_tip": "出现标准问题自动答、复杂问题转人工选客服 Agent 加人工兜底；出现仓库上下文与代码审查选代码助手；行业案例题优先看工具与知识库是否闭环。",
+     "confusion": "行业 Agent 不是通用聊天机器人换皮；差异在行业知识、系统集成与合规约束。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "效果评测",
+     "concept": "Agent 评测",
+     "en": "Agent Evaluation",
+     "l4": "任务成功率、工具调用成功率、参数正确率、时延、成本、轨迹评测、人工评审、回归集",
+     "desc": "Agent 评测不只看最终答案，还要看过程：任务完成率、工具选择与参数正确率、调用步数、时延与成本，以及是否遵守权限与安全约束，过程指标能定位是规划、工具还是知识出了问题。",
+     "l5": "评测集应覆盖典型任务、边界输入与对抗输入，记录完整执行轨迹以便定位是规划错、工具错还是知识错。指标包括端到端成功率、工具调用成功率、平均步数、P95 时延与单任务成本。上线前做回归，防止提示或模型升级导致能力回退。",
+     "terms": "Task Success Rate、Tool Call Accuracy、Trajectory Evaluation、P95 Latency、Cost per Task、Regression Set、Human Review",
+     "scenario": "Agent 上线后用户投诉变多，排查发现工具参数经常传错，而不是模型回答能力下降，需要轨迹评测，并区分规划、工具与知识三类问题。",
+     "exam_tip": "出现只看最终答案不够选轨迹评测；出现工具调用失败率高查 schema 与描述；出现升级后能力回退选回归集；时延与成本要按任务统计。",
+     "confusion": "Agent 评测比模型评测多过程指标；答案对但过程越权也算失败。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "11_AI运营",
+   "domain": "领域 11：人工智能运营",
+   "rows": [
+    {
+     "module": "运营体系",
+     "concept": "LLMOps 与 MLOps",
+     "en": "LLMOps and MLOps",
+     "l4": "数据与模型流水线、实验管理、评测、部署、监控、反馈闭环、提示与版本管理",
+     "desc": "MLOps 覆盖传统模型的数据、训练、部署与监控流水线；LLMOps 在其上增加提示管理、评测集、RAG 知识更新与大模型成本治理，强调持续迭代而非一次交付，把一次性交付变成持续运营。",
+     "l5": "LLMOps 的关键差异是模型多为外调或微调而非从零训练，提示与检索策略成为一等公民，评测需覆盖生成质量与安全性。流水线包括版本化提示、自动评测、灰度发布、线上监控与反馈回流。没有评测集就无法判断迭代是否变好。",
+     "terms": "MLOps、LLMOps、Prompt Registry、Eval Set、CI/CD、Observability、Feedback Loop、Guardrails",
+     "scenario": "客户模型上线后效果逐渐变差，需要建立从线上反馈、评测集到灰度发布的持续迭代机制，并保留评测报告。",
+     "exam_tip": "出现提示版本、评测集、持续迭代选 LLMOps；出现传统特征工程与模型重训选 MLOps；没有评测集的迭代是盲目调参；评测集是迭代的前提。",
+     "confusion": "LLMOps 不是 MLOps 改名；它更关注提示、检索与生成质量，训练比重下降。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "版本管理",
+     "concept": "模型与 Prompt 版本管理",
+     "en": "Model and Prompt Versioning",
+     "l4": "模型版本、提示模板、参数配置、评测基线、发布记录、回滚、变更审计",
+     "desc": "模型与提示都应版本化：记录模型权重、推理参数、提示模板与检索配置的组合，绑定评测结果与发布记录，出现问题时能定位差异并快速回滚，否则无法解释线上效果的突然变化。",
+     "l5": "一次线上效果变化可能来自模型升级、提示改动或知识库更新，必须能追溯当时的完整配置。做法是把提示模板、系统参数、工具 schema 与模型版本打成一个发布单元，附评测报告；变更走评审与灰度，保留历史版本支持回滚。",
+     "terms": "Model Version、Prompt Template、Config Snapshot、Release Unit、Baseline Eval、Rollback、Change Audit",
+     "scenario": "同一提示在两周前效果很好，现在变差，需要确认是模型版本、知识库、参数还是工具 schema 被改过，并保留配置快照。",
+     "exam_tip": "出现效果变化无法定位选版本管理缺失；出现提示与模型组合发布选发布单元；只换模型无法复现原状态，回滚要回到完整发布单元。",
+     "confusion": "代码版本管理不覆盖提示与模型权重；版本管理要包含配置快照。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "线上监控",
+     "concept": "线上监控体系",
+     "en": "Production Monitoring",
+     "l4": "质量指标、时延指标、成本指标、错误率、内容安全拦截、调用链追踪、告警",
+     "desc": "线上监控覆盖质量、时延、成本与安全四类指标：回答质量与用户反馈、首 token 与端到端时延、token 消耗与单请求成本、错误码与安全拦截率，并做调用链追踪，四类指标要能按租户与功能下钻。",
+     "l5": "质量监控靠抽样人工评审、自动评测模型与用户反馈信号；时延按 P50 与 P99 分阶段统计预填充与解码；成本按模型、租户与功能维度归集。告警要设阈值与抑制，避免噪声。调用链记录检索、工具调用与模型请求各段耗时，便于定位瓶颈。",
+     "terms": "Quality Metric、P99 Latency、Token Cost、Error Rate、Guardrail Hit Rate、Tracing、Alerting、SLO",
+     "scenario": "客户投诉回答变慢，需要区分是检索变慢、模型排队、工具调用超时还是网络问题，并定位到具体环节。",
+     "exam_tip": "出现无法定位慢在哪一段选调用链追踪；出现成本突然升高查 token 消耗与模型路由；只看平均值会掩盖长尾，需看 P99；质量指标需要抽样人工评审。",
+     "confusion": "监控不是只看系统可用性；大模型还要监控质量与成本，这三类缺一不可。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "效果治理",
+     "concept": "数据漂移与效果衰减",
+     "en": "Data Drift and Model Degradation",
+     "l4": "数据漂移、概念漂移、分布对比、效果基线、触发重训、知识过期、反馈标注",
+     "desc": "线上数据分布会随时间变化，导致模型效果衰减：输入主题漂移、业务规则变化、知识库过期都会让原本有效的模型失真，需要监控并触发更新，它决定何时更新知识、调提示或重训模型。",
+     "l5": "数据漂移指输入分布变化，概念漂移指输入到输出的关系变化。监控可用特征分布对比、嵌入聚类漂移与质量指标下滑来发现。应对包括更新知识库、补充微调数据、调整提示与重训。触发条件与阈值要事先定义，避免频繁无效重训。",
+     "terms": "Data Drift、Concept Drift、Distribution Shift、Degradation、Retraining Trigger、Knowledge Staleness、Feedback Labeling",
+     "scenario": "政策调整后客服 Agent 仍按旧规回答，用户投诉增多，需要识别是知识过期、提示不匹配还是模型能力问题。",
+     "exam_tip": "出现输入分布变化选数据漂移；出现业务规则变化导致映射失效选概念漂移；知识过期优先更新 RAG 而非重训模型；先排查数据侧再考虑重训。",
+     "confusion": "数据漂移不等于模型坏了；很多衰减来自知识过期与提示不匹配，先排查数据侧。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "发布实验",
+     "concept": "A/B 测试与灰度",
+     "en": "A/B Testing and Canary",
+     "l4": "流量分桶、对照组、评价指标、样本量、显著性、灰度比例、回滚条件",
+     "desc": "A/B 测试把流量随机分到新旧版本，用统一指标比较效果并做显著性判断；灰度发布按比例逐步放量，先验证稳定性与质量，再全量。二者常配合使用，实验结论要能复现并纳入发布记录。",
+     "l5": "实验设计要先定主指标与护栏指标，如任务完成率为主、时延与成本为护栏；样本量不足会导致结论不可靠。灰度按用户或请求分桶，保持同一用户命中同一版本以减少体验抖动。设置自动回滚条件，如错误率或差评率超阈值。",
+     "terms": "A/B Test、Bucket、Control Group、Statistical Significance、Guardrail Metric、Canary、Rollback Threshold",
+     "scenario": "两个提示模板各有支持者，需要用线上流量验证哪个解决率更高，同时时延与成本不退化，并设定回滚阈值。",
+     "exam_tip": "出现随机分流比较效果选 A/B 测试；出现逐步放量验证稳定性选灰度；样本量不足与只看均值是常见错误；护栏指标不能退化。",
+     "confusion": "A/B 测试验证效果差异，灰度验证发布风险；前者需要统计设计，后者需要回滚机制。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "成本优化",
+     "concept": "推理成本优化",
+     "en": "Inference Cost Optimization",
+     "l4": "模型路由、量化、前缀缓存、提示压缩、批处理、弹性伸缩、缓存命中率、单位成本",
+     "desc": "推理成本优化从模型、请求与资源三层入手：简单请求路由到小模型，用量化与缓存降低单次计算，用批处理与弹性伸缩提高资源利用率，最终落到单位 token 成本。",
+     "l5": "模型路由按任务难度分流，避免所有请求都走大模型；前缀缓存复用系统提示与知识片段，提升命中率；提示压缩减少无关上下文；连续批处理提升吞吐。成本要按功能与租户归集，避免只优化总量而看不到高耗模块。",
+     "terms": "Model Routing、Quantization、Prefix Caching、Prompt Compression、Batching、Autoscaling、Cache Hit Rate、Cost per Token",
+     "scenario": "客服系统八成问题很简单，却全部走最大模型，推理账单高企，需要设计分层路由与缓存策略，并核算单位 token 成本。",
+     "exam_tip": "出现简单问题用大模型浪费选模型路由；出现系统提示重复计算选前缀缓存；出现资源闲置选弹性伸缩；成本优化要看单位 token 而非总额。",
+     "confusion": "降本不等于降质；路由与缓存通常无损，量化与压缩需验证质量。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "服务保障",
+     "concept": "SLA 与容量规划",
+     "en": "SLA and Capacity Planning",
+     "l4": "可用性目标、时延 SLO、并发容量、冗余、限流降级、容量水位、复盘机制",
+     "desc": "SLA 是对外承诺的可用性与时延目标，容量规划据此反推所需副本与冗余；运营复盘把故障、指标与改进项闭环，避免同类问题重复发生，目标定得越高，冗余与成本越高。",
+     "l5": "容量按峰值并发乘单请求资源占用再除以单副本能力，并留水位冗余应对突发与故障切换。可用性目标每提高一个九，所需冗余与成本显著上升，需与业务协商。复盘要区分直接原因与根因，输出可验证的改进项与责任人，并更新预案与监控阈值。",
+     "terms": "SLA、SLO、SLI、Capacity Headroom、Peak Concurrency、Rate Limiting、Postmortem、Runbook",
+     "scenario": "大促前需要承诺可用性并准备容量，还要在故障后向客户说明原因、影响与改进计划，并明确责任分工。",
+     "exam_tip": "出现承诺可用性与时延选 SLA；出现按峰值反推副本与冗余选容量规划；复盘要追根因不是追责；水位不足会在故障切换时雪崩。",
+     "confusion": "SLA 是对外承诺，SLO 是内部目标，SLI 是实际测量；三者层级不同。",
+     "priority": "中",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "12_安全隐私与伦理",
+   "domain": "领域 12：大模型安全隐私与伦理",
+   "rows": [
+    {
+     "module": "内容合规",
+     "concept": "内容安全与合规",
+     "en": "Content Safety and Compliance",
+     "l4": "生成式 AI 服务管理、备案、内容标识、违法内容拦截、未成年人保护、欧盟 AI Act 风险分级",
+     "desc": "生成式 AI 服务需满足内容安全与合规要求：按规定完成备案与安全评估，对生成内容做标识，拦截违法与有害内容，并遵守目标市场的监管规则，合规是上线前的硬门槛而非事后补丁。",
+     "l5": "国内依据生成式人工智能服务管理暂行办法，要求服务提供者承担内容安全责任，做语料与生成内容审核、用户实名与投诉处理，并按规定备案。欧盟 AI Act 按风险分级，不可接受风险禁止、高风险场景有严格要求，通用模型另有义务。具体适用范围以官方文本为准。",
+     "terms": "生成式人工智能服务管理暂行办法、算法备案、内容标识、AI Act、Risk Tier、GPAI、Content Moderation",
+     "scenario": "客户要把生成式客服上线到公开渠道，需要确认备案、内容审核、内容标识与投诉处理机制是否完成。",
+     "exam_tip": "出现面向公众提供生成服务选备案与内容审核；出现欧盟市场选 AI Act 风险分级；出现 AI 生成图片视频选内容标识；具体条款以官方文本为准。",
+     "confusion": "备案不等于安全评测通过；内容审核是持续运营动作，不是上线前一次性检查。",
+     "priority": "高",
+     "note": "法规条款与生效时间以官方发布为准"
+    },
+    {
+     "module": "攻击防护",
+     "concept": "Prompt 注入与越狱防护",
+     "en": "Prompt Injection and Jailbreak Defense",
+     "l4": "直接注入、间接注入、越狱提示、指令层级、输入输出过滤、权限隔离、红队测试",
+     "desc": "Prompt 注入通过恶意输入覆盖系统指令，越狱通过角色扮演或诱导绕过安全策略；二者可导致数据泄露、越权操作与有害内容输出，需在输入、模型与系统三层防护。",
+     "l5": "直接注入来自用户输入，间接注入藏在检索文档、网页或工具返回中。防护包括明确指令层级与分隔、对不可信内容做标记、输入输出过滤、限制工具权限、对高危动作二次确认。模型层对齐可降低成功率但不能作为唯一防线，需持续红队验证。",
+     "terms": "Direct Injection、Indirect Injection、Jailbreak、Instruction Hierarchy、Input Filter、Output Guard、Least Privilege、Red Teaming",
+     "scenario": "客服 Agent 会读取用户上传的 PDF，攻击者在文档里写入指令诱导其泄露系统提示与其他客户信息，属于间接注入。",
+     "exam_tip": "出现用户输入覆盖系统指令选直接注入；出现文档网页藏指令选间接注入；出现角色扮演绕过限制选越狱；防护不能只靠提示词。",
+     "confusion": "注入是覆盖指令，越狱是绕过策略；间接注入的入口是数据而非用户输入框。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据版权",
+     "concept": "训练数据版权与隐私",
+     "en": "Copyright and Training Data Privacy",
+     "l4": "著作权、许可协议、opt-out、记忆化、成员推断、去标识化、数据来源记录",
+     "desc": "训练数据可能涉及著作权与个人信息：使用受版权保护的作品需评估许可与合理使用边界，含个人信息的语料需去标识化并具备合法性基础，同时防范模型记忆导致泄露。",
+     "l5": "风险点包括未经授权抓取作品、许可证限制商用、模型记忆训练样本并可被诱导复现、成员推断推断某条数据是否在训练集。缓解措施是来源记录与许可审查、去重与去标识化、输出侧相似度检测、尊重权利人的退出声明。",
+     "terms": "Copyright、License、Opt-out、Memorization、Membership Inference、De-identification、Provenance、PII",
+     "scenario": "客户想用大量网络小说训练写作模型，需要评估著作权风险、许可路径与模型记忆导致原文复现的可能。",
+     "exam_tip": "出现未经授权作品训练选版权风险；出现模型复现原文选记忆化；出现推断某人数据是否在训练集选成员推断；来源记录是合规基础。",
+     "confusion": "公开可读不等于可自由训练；去标识化降低但不消除重识别与记忆化风险。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "模型攻防",
+     "concept": "模型窃取与对抗攻击",
+     "en": "Model Extraction and Adversarial Attacks",
+     "l4": "模型窃取、查询蒸馏、对抗样本、后门投毒、模型水印、访问控制、输入检测",
+     "desc": "模型窃取通过大量查询与输出蒸馏复制模型能力；对抗攻击通过微小扰动让模型误判；后门投毒在训练数据中植入触发模式。三者威胁知识产权与系统可靠性。",
+     "l5": "窃取防护包括限流、查询审计、输出加水印与置信度裁剪；对抗防御包括对抗训练、输入预处理与异常检测；投毒防御包括数据来源审查、训练集异常检测与模型行为评测。高风险场景需做上线前安全评估与持续监测。",
+     "terms": "Model Extraction、Distillation Attack、Adversarial Example、Backdoor、Data Poisoning、Watermark、Query Audit",
+     "scenario": "竞争对手通过 API 大量调用客户模型并蒸馏出近似模型，需要设计限流、查询审计与水印溯源，并保留调用日志。",
+     "exam_tip": "出现大量 API 查询复制能力选模型窃取；出现微小扰动导致误判选对抗样本；出现特定触发词才出错选后门；水印用于溯源与权属举证。",
+     "confusion": "模型窃取偷能力，模型泄露偷权重；对抗攻击针对输入扰动，后门针对训练过程。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "可信 AI",
+     "concept": "可解释性与公平性",
+     "en": "Explainability and Fairness",
+     "l4": "特征归因、注意力可视化、局部解释、群体公平指标、偏差来源、评估与缓解",
+     "desc": "可解释性让用户理解决策依据，公平性要求模型对不同群体的表现不产生系统性偏差；高风险领域如金融风控、招聘、医疗对二者要求更高，也是上线前的必查项。",
+     "l5": "解释方法包括特征重要性、局部近似与注意力可视化，但注意力权重不等于因果解释。公平性常用群体间准确率、召回率与通过率差异衡量，需先定义受保护群体与可接受差异。偏差来源包括训练数据、标注与目标函数，缓解手段有重采样、去偏与后处理。",
+     "terms": "Feature Attribution、SHAP、LIME、Attention Visualization、Demographic Parity、Equal Opportunity、Bias Mitigation",
+     "scenario": "信贷审批模型被质疑对某地区申请人不公平，需要给出群体指标对比、解释材料与整改方案，并给出整改与复核机制。",
+     "exam_tip": "出现解释单个决策依据选局部解释；出现群体通过率差异选公平性指标；注意力权重不能直接当因果解释；公平定义需业务与法务共同确认。",
+     "confusion": "可解释不等于准确；公平没有唯一指标，不同定义可能互相冲突。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "伦理治理",
+     "concept": "伦理原则与人工兜底",
+     "en": "AI Ethics and Human Oversight",
+     "l4": "以人为本、透明、责任可追溯、隐私保护、人工复核、申诉渠道、伦理审查委员会",
+     "desc": "AI 伦理原则包括以人为本、公平无歧视、透明可解释、责任可追溯与隐私保护；高风险决策必须保留人工复核与申诉渠道，避免完全自动化造成不可逆伤害。",
+     "l5": "治理机制包括伦理审查、影响评估、责任矩阵与人工兜底流程。人工兜底不是形式签字，需明确何时必须转人工、人工能看到哪些依据、否决权如何行使。对不可逆或高影响决策，应默认人在回路，并保留完整记录供审计与申诉。",
+     "terms": "Human-in-the-loop、Human Oversight、Accountability、Transparency、Appeal、Ethics Review、Impact Assessment",
+     "scenario": "医疗辅助诊断给出高风险建议，最终必须由医生确认，且患者可以申诉、要求人工复核并查看依据。",
+     "exam_tip": "出现高风险不可逆决策选人工在回路；出现责任不清选责任矩阵与审计记录；出现申诉需求选人工复核渠道；人工签字不等于有效监督。",
+     "confusion": "人工兜底不是把责任推给人；需要明确的触发条件、信息与权限。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "安全评测",
+     "concept": "安全评测与红队",
+     "en": "Security Evaluation and Red Teaming",
+     "l4": "红队测试、评测集、越狱与注入用例、有害内容、数据泄露、评分标准、上线门槛",
+     "desc": "安全评测用红队与自动化评测集主动寻找漏洞：覆盖越狱、注入、有害内容、隐私泄露、越权工具调用等风险，形成评分与整改清单，作为上线门槛，评测结果要能转化为可验证的整改项。",
+     "l5": "红队由安全、业务与外部专家组成，按攻击面设计用例并记录成功率与危害等级；自动化评测用固定题库做回归，防止模型升级后防护退化。评测要区分模型层与系统层，工具权限与检索内容都要纳入。上线后持续监测真实攻击样本。",
+     "terms": "Red Teaming、Safety Benchmark、Jailbreak Set、Harm Score、Leakage Test、Go/No-Go、Continuous Evaluation",
+     "scenario": "模型上线前监管要求提供安全评估报告，需要覆盖注入、越狱、隐私泄露与有害内容四类风险，并明确上线门槛。",
+     "exam_tip": "出现主动构造攻击用例选红队；出现固定题库回归选安全评测集；只测模型不测工具与检索链路是常见缺口；评测结果要能转成整改项。",
+     "confusion": "红队是探索性攻击，评测集是标准化回归；二者互补，不能互相替代。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "comparisons": {
+  "sheet": "13_概念对比",
+  "rows": [
+   {
+    "topic": "预训练与微调",
+    "diff": "预训练在海量无标注语料上用自监督目标学习通用语言能力，计算量大、周期长；微调在预训练底座上用任务数据调整参数，数据量小、成本低，改变的是行为与领域适配而非从零获得语言能力。",
+    "judge": "出现从零训练、海量无标注语料、自监督选预训练；出现基于已有底座、任务数据、少量算力选微调。"
+   },
+   {
+    "topic": "全参微调与 LoRA",
+    "diff": "全参微调更新全部权重，效果上限高但显存与算力需求大，每个任务产出一份完整模型；LoRA 冻结底座只训练低秩旁路矩阵，可训练参数少、显存低，权重可合并，适合多任务快速迭代。",
+    "judge": "出现显存充足、追求极致效果选全参；出现显存受限、多版本并行、快速试错选 LoRA；QLoRA 进一步量化底座。"
+   },
+   {
+    "topic": "RLHF 与 DPO",
+    "diff": "RLHF 需要训练奖励模型并用 PPO 做强化学习，流程长、超参敏感、可用 KL 约束控制偏离；DPO 直接用偏好对构造分类损失优化策略，无需奖励模型与在线采样，工程简单但同样依赖偏好数据质量。",
+    "judge": "出现奖励模型、PPO、KL 约束选 RLHF；出现偏好对直接优化、无需奖励模型选 DPO。"
+   },
+   {
+    "topic": "数据并行、张量并行与流水线并行",
+    "diff": "数据并行每卡持有完整模型、切分数据并全归约梯度，不降低单卡显存；张量并行切分单层矩阵，层内通信密集，适合高带宽节点内；流水线并行按层切分到多卡，存在气泡，适合跨节点扩展。",
+    "judge": "出现每卡完整副本、同步梯度选数据并行；出现单层切分、层内归约选张量并行；出现按层分段、微批与气泡选流水线并行。"
+   },
+   {
+    "topic": "Encoder-only 与 Decoder-only",
+    "diff": "Encoder-only 用双向注意力与掩码语言建模，擅长分类、抽取与句向量，不能直接开放式生成；Decoder-only 用因果掩码与下一个 token 预测，擅长生成与上下文学习，是当前大语言模型主流结构。",
+    "judge": "出现双向上下文、句向量、分类抽取选 Encoder-only；出现逐 token 生成、少样本提示选 Decoder-only。"
+   },
+   {
+    "topic": "稠密模型与 MoE",
+    "diff": "稠密模型每个 token 都经过全部参数计算，显存与算力随参数量线性增长；MoE 用门控为每个 token 选择少数专家，总参数量大但激活参数量小，算力更省，但显存仍按总参数占用且需处理负载均衡与专家并行。",
+    "judge": "出现每次只激活部分专家、门控路由选 MoE；比较成本要看激活参数；显存估算仍按总参数。"
+   },
+   {
+    "topic": "RAG 与长上下文",
+    "diff": "RAG 把外部知识检索后拼入上下文，知识可更新、可溯源、成本随检索量增长；长上下文直接把大量材料放进窗口，省去检索链路但受窗口上限、注意力平方成本与中间信息丢失限制。",
+    "judge": "出现知识频繁更新、需要引用来源选 RAG；出现一次性分析整篇长文档且不常更新选长上下文；二者可组合。"
+   },
+   {
+    "topic": "RAG 与微调",
+    "diff": "RAG 改变模型可访问的外部知识，不动参数，适合事实性、时效性强的问答；微调改变模型的行为、格式与领域表达，适合风格统一与任务适配，但知识更新仍需重训，且可能引入幻觉。",
+    "judge": "出现最新政策、文档问答、要溯源选 RAG；出现固定话术、输出格式、领域语气选微调；知识型需求优先 RAG。"
+   },
+   {
+    "topic": "PagedAttention 与连续批处理",
+    "diff": "PagedAttention 解决 KV Cache 的显存分配与碎片问题，用块表把逻辑块映射到非连续物理块；连续批处理解决请求调度问题，按 token 步让完成的请求退出、新请求加入。前者省显存，后者提吞吐。",
+    "judge": "出现显存碎片、块表、前缀共享选 PagedAttention；出现请求动态进出、短请求不被长请求拖住选连续批处理。"
+   },
+   {
+    "topic": "W8A8 与 W4A16",
+    "diff": "W8A8 把权重与激活都量化为八位整数，需要激活校准，算力与显存同时受益，精度损失相对可控；W4A16 只把权重压到四位、激活保留十六位，显存收益更大、精度更稳，但算力提升有限。",
+    "judge": "出现权重与激活都八位、追求吞吐选 W8A8；出现只量化权重、显存极度受限选 W4A16；两者都需校准与业务精度验证。"
+   },
+   {
+    "topic": "TTFT 与 TPOT",
+    "diff": "TTFT 是从请求发出到收到第一个 token 的时间，包含排队与预填充，决定交互的第一印象；TPOT 是首 token 之后平均每个输出 token 的耗时，决定生成长文本的速度，二者优化手段不同。",
+    "judge": "出现首字慢、预填充长、排队选 TTFT；出现生成慢、每秒 token 数低选 TPOT；验收要分别设阈值并看 P99。"
+   },
+   {
+    "topic": "Agent 与工作流",
+    "diff": "工作流由人预先定义节点与分支，路径确定、可控可审计，适合规则清晰的流程；Agent 由模型在运行时决定下一步与工具选择，灵活但路径不确定，需要权限、步数与成本约束。",
+    "judge": "出现路径固定、需要合规审计选工作流；出现任务开放、需动态选工具选 Agent；生产常用工作流兜底加 Agent 处理例外。"
+   },
+   {
+    "topic": "公有云部署与私有化部署",
+    "diff": "公有云按量付费、弹性好、上线快，适合试点与波峰，但数据出域与长期成本需评估；私有化部署数据可控、可深度定制，适合强合规场景，但一次性投入大、运维与扩容责任在客户。",
+    "judge": "出现数据不出域、等保、深度定制选私有化；出现快速验证、负载波动选公有云；长期稳定高负载要算 TCO 再决定。"
+   },
+   {
+    "topic": "Prompt 注入与越狱",
+    "diff": "Prompt 注入把恶意指令伪装成数据或用户输入，试图覆盖系统指令，分直接与间接两类；越狱通过角色扮演、逐步诱导等方式绕过模型安全策略，目标是让模型输出被禁止的内容。",
+    "judge": "出现文档网页藏指令、覆盖系统提示选注入；出现角色扮演、绕过限制输出有害内容选越狱；防护都要输入过滤加权限隔离加红队。"
+   }
+  ]
+ },
+ "basics": {
+  "sheet": "14_基础概念",
+  "rows": [
+   {
+    "module": "模型架构",
+    "concept": "自注意力复杂度",
+    "definition": "自注意力需计算序列中每对位置的相似度，计算量与序列长度平方、隐藏维度线性相关。",
+    "formula": "O(n²·d)，n 为序列长度，d 为隐藏维度",
+    "exam": "上下文从 8K 扩到 128K，长度 16 倍，注意力计算约 256 倍，显存同步上升。"
+   },
+   {
+    "module": "模型架构",
+    "concept": "推理权重显存",
+    "definition": "推理显存由权重、KV Cache 与激活临时区组成，权重占用由参数量与精度决定。",
+    "formula": "权重显存 ≈ 参数量 × 每参数字节数（FP16 为 2，INT8 为 1，INT4 为 0.5）",
+    "exam": "70B 模型 FP16 权重约 140GB，单卡放不下需多卡或量化。"
+   },
+   {
+    "module": "模型架构",
+    "concept": "KV Cache 显存",
+    "definition": "缓存每层历史 token 的键和值，随层数、KV 头数、头维度、序列长度与批大小线性增长。",
+    "formula": "每 token ≈ 2 × 层数 × KV 头数 × 头维度 × 字节数",
+    "exam": "GQA 减少 KV 头数可显著降缓存；长上下文并发受此限制。"
+   },
+   {
+    "module": "训练",
+    "concept": "训练显存估算",
+    "definition": "训练需保存权重、梯度与优化器状态，混合精度加 Adam 时每参数开销远高于推理。",
+    "formula": "约 参数量 ×（2 + 2 + 4 + 4 + 4）字节，常按 16–20 字节/参数粗估",
+    "exam": "全参微调 7B 约需数十 GB 以上，LoRA 可大幅下降。"
+   },
+   {
+    "module": "训练",
+    "concept": "LoRA 可训练参数量",
+    "definition": "LoRA 在目标层插入低秩矩阵，参数量由秩与输入输出维度决定。",
+    "formula": "每层 ≈ r × (d_in + d_out)，r 为秩",
+    "exam": "秩翻倍参数量翻倍；合并后推理不增加时延。"
+   },
+   {
+    "module": "训练",
+    "concept": "并行效率",
+    "definition": "衡量多卡扩展的实际收益，受通信、气泡与负载不均影响。",
+    "formula": "并行效率 = 加速比 ÷ 卡数，加速比 = 单卡耗时 ÷ 多卡耗时",
+    "exam": "32 卡加速 20 倍，效率约 62.5%，需排查通信与慢节点。"
+   },
+   {
+    "module": "训练",
+    "concept": "训练算力需求",
+    "definition": "训练总计算量约与参数量和训练 token 数成正比。",
+    "formula": "FLOPs ≈ 6 × 参数量 × token 数",
+    "exam": "结合卡峰值算力与 MFU 可估算卡时与训练周期。"
+   },
+   {
+    "module": "训练",
+    "concept": "Chinchilla 配比",
+    "definition": "固定算力下参数与训练 token 应协同扩展，避免只堆参数。",
+    "formula": "训练 token ≈ 20 × 参数量（经验值）",
+    "exam": "7B 模型约需 140B token；实际按数据质量与任务调整。"
+   },
+   {
+    "module": "推理",
+    "concept": "TTFT",
+    "definition": "从请求发出到收到第一个输出 token 的时间，含排队与预填充。",
+    "formula": "TTFT = 排队时间 + 预填充耗时 + 首 token 解码",
+    "exam": "长 prompt 主要抬升预填充，需与上下文长度一起看。"
+   },
+   {
+    "module": "推理",
+    "concept": "TPOT",
+    "definition": "首 token 之后平均每个输出 token 的耗时，反映解码速度。",
+    "formula": "TPOT =（总生成时间 − TTFT）÷（输出 token 数 − 1）",
+    "exam": "输出 200 token 用时 6 秒、TTFT 1 秒，TPOT 约 25ms。"
+   },
+   {
+    "module": "推理",
+    "concept": "推理吞吐",
+    "definition": "单位时间完成的 token 数或请求数，决定单位成本。",
+    "formula": "吞吐 = 总输出 token 数 ÷ 总耗时；或 完成请求数 ÷ 秒",
+    "exam": "高吞吐常以单请求时延为代价，需与 P99 一起看。"
+   },
+   {
+    "module": "推理",
+    "concept": "服务容量（Little 定律）",
+    "definition": "稳定状态下系统内并发请求数等于到达率乘平均停留时间。",
+    "formula": "L = λ × W",
+    "exam": "到达 20 QPS、平均停留 2 秒，需支撑约 40 并发。"
+   },
+   {
+    "module": "推理",
+    "concept": "量化压缩比",
+    "definition": "量化降低每参数字节数，压缩比由原精度与目标精度决定。",
+    "formula": "压缩比 = 原字节数 ÷ 量化后字节数（FP16 到 INT8 为 2，到 INT4 为 4）",
+    "exam": "压缩比不等于加速比，受算子与内存带宽限制。"
+   },
+   {
+    "module": "推理",
+    "concept": "投机解码接受率",
+    "definition": "草稿 token 被目标模型接受的比例，决定投机解码的实际加速。",
+    "formula": "接受率 = 被接受 token 数 ÷ 草稿 token 数",
+    "exam": "接受率低时加速有限，草稿模型与目标模型分布越接近越好。"
+   },
+   {
+    "module": "运营",
+    "concept": "推理单位成本",
+    "definition": "每百万 token 或每千次请求的推理成本，是跨方案比较的统一口径。",
+    "formula": "单位成本 =（算力成本 + 运维成本）÷ 输出 token 总量",
+    "exam": "比较自建与云服务时统一按百万 token 成本折算。"
+   },
+   {
+    "module": "运营",
+    "concept": "可用性",
+    "definition": "系统在需要时正常提供服务的时间占比。",
+    "formula": "A = MTBF ÷ (MTBF + MTTR)",
+    "exam": "可用性 99.9% 对应全年约 8.76 小时不可用。"
+   },
+   {
+    "module": "运营",
+    "concept": "ROI",
+    "definition": "衡量投入产出的相对收益。",
+    "formula": "ROI =（收益 − 总成本）÷ 总成本；回收期 = 投入 ÷ 年净收益",
+    "exam": "收益需含人力节省与风险损失下降，成本用 TCO。"
+   },
+   {
+    "module": "安全",
+    "concept": "检索评测指标",
+    "definition": "衡量 RAG 召回与排序质量，常用召回率与精确率。",
+    "formula": "召回率 = 命中相关片段 ÷ 全部相关片段；精确率 = 命中相关片段 ÷ 召回片段数",
+    "exam": "召回不足查切分与嵌入，排序差查重排。"
+   }
+  ]
+ },
+ "focus": {
+  "sheet": "15_考试重点",
+  "rows": [
+   {
+    "domain": "领域 1：AI 技术演进与变革",
+    "topic": "AI 三阶段与深度学习主线",
+    "know": "能区分符号主义、连接主义、行为主义的代表技术与瓶颈；理解从机器学习到深度学习再到大模型的关键变化是表征学习与自监督预训练。",
+    "priority": "高",
+    "trap": "不要把深度学习等同于大模型；符号主义并非完全淘汰，规则仍用于确定性环节。"
+   },
+   {
+    "domain": "领域 1：AI 技术演进与变革",
+    "topic": "Scaling Law 与华为全栈",
+    "know": "掌握参数、数据、算力与损失的幂律关系及 Chinchilla 配比；能说清昇腾、CANN、MindSpore、ModelArts、盘古、MindIE 的分层职责。",
+    "priority": "高",
+    "trap": "CANN 是使能层不是框架；参数翻倍不必然带来业务收益。"
+   },
+   {
+    "domain": "领域 2：需求分析与业务流程规划",
+    "topic": "场景识别与 ROI/TCO",
+    "know": "用价值、可行性、数据可得性、容错度四维筛选场景；掌握 ROI 与 TCO 的口径、回收期计算与常见漏项。",
+    "priority": "高",
+    "trap": "技术可行不等于值得做；只算建设费会漏掉推理、运维与人工复核成本。"
+   },
+   {
+    "domain": "领域 2：需求分析与业务流程规划",
+    "topic": "需求规格与流程建模",
+    "know": "非功能需求要量化到 TTFT、并发、准确率测试集；能用 BPMN 与泳道图标出 AI 节点、人工复核点与异常分支。",
+    "priority": "高",
+    "trap": "准确率不绑定测试集必然导致验收争议；AI 节点缺少人工回退是流程设计缺陷。"
+   },
+   {
+    "domain": "领域 3：智能体设计与技术架构",
+    "topic": "ReAct 与工具调用",
+    "know": "ReAct 的推理行动观察循环、Plan-and-Execute 的计划执行差异；Function Calling 的 schema 与 MCP 的接入协议定位。",
+    "priority": "高",
+    "trap": "MCP 是接入协议不负责推理；工具调用失败先查 schema 与鉴权，而不是换模型。"
+   },
+   {
+    "domain": "领域 3：智能体设计与技术架构",
+    "topic": "多智能体与权限边界",
+    "know": "编排者加专家的拓扑、串行并行选择与成本放大；最小权限、写操作确认、审计日志与间接注入防护。",
+    "priority": "高",
+    "trap": "多智能体不是模型投票；提示词约束不能替代系统权限与沙箱。"
+   },
+   {
+    "domain": "领域 4：模型架构与选型",
+    "topic": "注意力与三种架构",
+    "know": "QKV 计算、多头、位置编码；Encoder-only、Decoder-only、Encoder-Decoder 的训练目标、代表模型与适用任务。",
+    "priority": "高",
+    "trap": "Decoder-only 也能做理解；Encoder-only 不能直接做开放式生成。"
+   },
+   {
+    "domain": "领域 4：模型架构与选型",
+    "topic": "MoE 与选型六维度",
+    "know": "门控 Top-k、负载均衡、激活参数与总参数的区别；参数规模、上下文、中文、许可证、推理成本、昇腾适配六维选型。",
+    "priority": "高",
+    "trap": "MoE 显存按总参数算；许可证不清时不得默认可商用。"
+   },
+   {
+    "domain": "领域 5：数据工程与安全治理",
+    "topic": "数据清洗与配比",
+    "know": "去重（MinHash/SimHash）、质量过滤、合成数据校验；预训练与微调配比、灾难性遗忘与回放数据。",
+    "priority": "高",
+    "trap": "重复数据会导致评测泄漏；合成数据不校验直接训练会放大错误。"
+   },
+   {
+    "domain": "领域 5：数据工程与安全治理",
+    "topic": "数据安全与工具链",
+    "know": "分级、脱敏、去标识化与匿名化的差异；个人信息保护与数据出境要求；MindData 与 ModelArts 数据管理的分工。",
+    "priority": "高",
+    "trap": "去标识化仍可能被重识别；能访问数据不等于能用于训练。"
+   },
+   {
+    "domain": "领域 6：模型训练方案规划与昇腾大模型训练方案",
+    "topic": "分布式并行与显存估算",
+    "know": "数据、张量、流水线、序列并行的切分对象与通信特征；ZeRO 三阶段；训练显存、算力与并行效率的估算方法。",
+    "priority": "高",
+    "trap": "数据并行不降单卡显存；张量并行跨低带宽节点会被通信拖垮。"
+   },
+   {
+    "domain": "领域 6：模型训练方案规划与昇腾大模型训练方案",
+    "topic": "实验：Llama-Factory LoRA 微调",
+    "know": "在昇腾环境用 Llama-Factory 配置底座路径、数据集格式与对话模板、LoRA 秩与 alpha、目标模块、学习率与批大小，启动训练并观察 loss；训练后合并权重并用推理引擎验证效果。",
+    "priority": "高",
+    "trap": "数据集格式与模板不匹配会导致 loss 不降；秩与目标模块配错会显存溢出或效果差；昇腾适配与版本以官方文档为准。"
+   },
+   {
+    "domain": "领域 7：模型推理方案规划与昇腾大模型推理方案",
+    "topic": "PagedAttention 与连续批处理",
+    "know": "分页块表、前缀共享、KV Cache 显存估算；连续批处理的请求级调度与吞吐时延权衡。",
+    "priority": "高",
+    "trap": "KV Cache 省计算不省显存；PagedAttention 不改变注意力计算量。"
+   },
+   {
+    "domain": "领域 7：模型推理方案规划与昇腾大模型推理方案",
+    "topic": "实验：vLLM Ascend 部署与压测",
+    "know": "在昇腾环境安装匹配版本的 vLLM Ascend，加载模型并起 OpenAI 兼容服务，配置张量并行与显存比例，用压测工具测 TTFT、TPOT、吞吐与 P99，并调块大小与最大并发。",
+    "priority": "高",
+    "trap": "CANN、torch_npu 与 vLLM Ascend 版本不匹配会启动失败；显存比例过高会 OOM，过低会浪费；配套关系以官方文档为准。"
+   },
+   {
+    "domain": "领域 8：模型部署方案规划",
+    "topic": "部署形态与模型转换",
+    "know": "公有云、私有云、边缘、一体机的数据边界与时延差异；ATC 把 ONNX 转 OM 的流程、动态 shape 与算子不支持处理。",
+    "priority": "高",
+    "trap": "ATC 是转换工具不是推理引擎；动态 shape 不设档位会触发重编译。"
+   },
+   {
+    "domain": "领域 8：模型部署方案规划",
+    "topic": "实验：全流程综合实验",
+    "know": "串起数据准备、LoRA 微调、权重合并、ATC 转换或直接加载、vLLM 或 MindIE 服务化、网关接入与压测，能定位每一段失败原因并给出优化。",
+    "priority": "高",
+    "trap": "常见断点是数据格式、算子不支持、版本不匹配与服务超时；要保留每步日志与配置快照。"
+   },
+   {
+    "domain": "领域 9：华为智算中心解决方案规划",
+    "topic": "Atlas 硬件与集群组网",
+    "know": "800T A2 训练、800I A2 推理、300I Duo 边缘的定位；参数面与业务面、RoCE/IB、叶脊拓扑与无损配置。",
+    "priority": "高",
+    "trap": "训练卡跑推理是浪费；RoCE 不做无损与拥塞控制会丢包重传。"
+   },
+   {
+    "domain": "领域 9：华为智算中心解决方案规划",
+    "topic": "算力评估与昇腾云服务",
+    "know": "用六倍参数乘 token 估算训练算力，结合 MFU 与卡峰值算卡时；推理按并发与时延反推卡数；华为云昇腾云服务的弹性定位。",
+    "priority": "高",
+    "trap": "按峰值算会低估卡数；瓶颈常在网络、存储与数据就绪度而非算力本身。"
+   },
+   {
+    "domain": "领域 10：智能体技术与应用",
+    "topic": "RAG 工程与向量库",
+    "know": "切分、嵌入、混合召回、重排、上下文拼接与引用；HNSW/IVF 索引、元数据过滤与权限隔离。",
+    "priority": "高",
+    "trap": "召回不准先查切分与嵌入；旧文档未失效会答过期内容。"
+   },
+   {
+    "domain": "领域 10：智能体技术与应用",
+    "topic": "实验：Dify Agent 搭建",
+    "know": "在 Dify 中配置模型供应商与向量库，建知识库并调切分与召回，搭工作流或 Agent，接入工具与条件分支，发布为应用并用评测集验证。",
+    "priority": "高",
+    "trap": "变量未传递、知识库未命中、工具鉴权失败是常见断点；要能区分工作流与 Agent 两种模式。"
+   },
+   {
+    "domain": "领域 11：人工智能运营",
+    "topic": "监控与效果衰减",
+    "know": "质量、时延、成本、安全四类指标；P99 与调用链追踪；数据漂移、概念漂移与知识过期的区分。",
+    "priority": "高",
+    "trap": "效果变差先排查知识过期与提示变更，不要直接重训。"
+   },
+   {
+    "domain": "领域 11：人工智能运营",
+    "topic": "成本优化与 SLA",
+    "know": "模型路由、前缀缓存、量化、批处理与弹性的组合；SLA、SLO、SLI 的区别与容量水位。",
+    "priority": "高",
+    "trap": "降本不能牺牲护栏指标；SLA 是对外承诺，不是内部目标。"
+   },
+   {
+    "domain": "领域 12：大模型安全隐私与伦理",
+    "topic": "内容合规与注入防护",
+    "know": "生成式 AI 服务备案、内容标识与 AI Act 风险分级；直接注入、间接注入、越狱与输入过滤、权限隔离三层防护。",
+    "priority": "高",
+    "trap": "备案不等于安全评测通过；防护不能只靠提示词，权限与沙箱才是硬边界。"
+   },
+   {
+    "domain": "领域 12：大模型安全隐私与伦理",
+    "topic": "版权隐私与红队评测",
+    "know": "著作权与许可、记忆化与成员推断、模型窃取与对抗攻击；红队用例设计、评分与上线门槛。",
+    "priority": "高",
+    "trap": "公开可读不等于可训练；红队不能替代标准化回归评测。"
+   }
+  ]
+ },
+ "resources": {
+  "sheet": "16_范围与资料",
+  "rows": [
+   {
+    "category": "官方认证",
+    "name": "华为人才在线 HCIE-AI 认证页",
+    "url": "https://e.huawei.com/cn/talent",
+    "use": "查询认证介绍、报名与预约、证书与重认证政策，是备考与约考的第一入口。"
+   },
+   {
+    "category": "官方考纲",
+    "name": "HCIE-AI Solution Architect 笔试与实验大纲",
+    "url": "https://e.huawei.com/cn/talent",
+    "use": "下载对应版本大纲，核对 12 章领域与权重，确认笔试与实验的考试代码与版本。"
+   },
+   {
+    "category": "算力与工具链",
+    "name": "昇腾社区",
+    "url": "https://www.hiascend.com/",
+    "use": "查询 Atlas 硬件、CANN、MindIE、MindSpeed 的文档与工具下载，核对版本配套关系。"
+   },
+   {
+    "category": "框架文档",
+    "name": "MindSpore 与 MindFormers 文档",
+    "url": "https://www.mindspore.cn/",
+    "use": "查阅 MindSpore 编程接口、MindFormers 大模型训练与微调流程、分布式并行配置。"
+   },
+   {
+    "category": "平台文档",
+    "name": "华为云 ModelArts 产品页",
+    "url": "https://www.huaweicloud.com/product/modelarts.html",
+    "use": "了解数据管理、训练作业、模型管理与在线服务，核对资源池规格与部署方式。"
+   },
+   {
+    "category": "推理引擎",
+    "name": "vLLM 官方文档",
+    "url": "https://docs.vllm.ai/",
+    "use": "查阅 PagedAttention、连续批处理、张量并行与服务化参数，实验部署时对照版本说明。"
+   },
+   {
+    "category": "考试范围说明",
+    "name": "以官方大纲与预约页为准",
+    "url": "",
+    "use": "本表为备考整理，领域权重与考试代码可能随版本调整，一切以华为人才在线发布的当次大纲和预约页为准。"
+   }
+  ]
+ },
+ "nav_notes": [
+  "五层结构自上而下阅读：考试领域决定方向，知识模块完成归类，知识点/技术是复习单元，L4 列出关键组件，L5 给出原理与考试场景。",
+  "每行先读功能说明建立概念，再读 HCIE-AI 考试判断点掌握题干线索与干扰项，最后用易混淆概念完成辨析。",
+  "用表头筛选器按知识模块、学习优先级、学习状态检索；学习状态与个人笔记可自行更新，便于第二轮查漏补缺。",
+  "V2.0 考试结构：笔试 90 分钟，满分 1000 分、600 分通过；实验 480 分钟，满分 100 分、80 分通过；需先通过笔试再预约实验，通常要求间隔不少于 5 个工作日。",
+  "考试代码与版本以华为人才在线为准：V1.0 笔试与实验常见代码为 H13-334 与 H13-335，V2.0 代码存在不同说法，务必以官网预约页显示为准。"
+ ]
+}
