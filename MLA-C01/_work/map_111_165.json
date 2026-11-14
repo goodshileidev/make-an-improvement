@@ -1,0 +1,389 @@
+{
+  "mappings": [
+    {
+      "q": 111,
+      "sheet": "01_数据准备",
+      "row": 21,
+      "title": "Amazon Macie",
+      "confidence": "low"
+    },
+    {
+      "q": 112,
+      "sheet": "02_模型开发",
+      "row": 2,
+      "title": "Amazon SageMaker AI",
+      "confidence": "low"
+    },
+    {
+      "q": 113,
+      "sheet": "01_数据准备",
+      "row": 12,
+      "title": "Amazon Managed Service for Apache Flink",
+      "confidence": "high"
+    },
+    {
+      "q": 114,
+      "sheet": "01_数据准备",
+      "row": 21,
+      "title": "Amazon Macie",
+      "confidence": "low"
+    },
+    {
+      "q": 115,
+      "sheet": "02_模型开发",
+      "row": 13,
+      "title": "Amazon ECR",
+      "confidence": "high"
+    },
+    {
+      "q": 116,
+      "sheet": "04_监控与安全",
+      "row": 2,
+      "title": "SageMaker Model Monitor",
+      "confidence": "high"
+    },
+    {
+      "q": 117,
+      "sheet": "01_数据准备",
+      "row": 2,
+      "title": "Amazon S3",
+      "confidence": "medium"
+    },
+    {
+      "q": 118,
+      "sheet": "03_部署与编排",
+      "row": 2,
+      "title": "SageMaker Real-time Inference",
+      "confidence": "low"
+    },
+    {
+      "q": 119,
+      "sheet": "02_模型开发",
+      "row": 5,
+      "title": "SageMaker Training Jobs",
+      "confidence": "medium"
+    },
+    {
+      "q": 120,
+      "sheet": "04_监控与安全",
+      "row": 12,
+      "title": "AWS PrivateLink / VPC Endpoints",
+      "confidence": "high"
+    },
+    {
+      "q": 121,
+      "sheet": "02_模型开发",
+      "row": 10,
+      "title": "SageMaker Clarify",
+      "confidence": "medium"
+    },
+    {
+      "q": 122,
+      "sheet": "02_模型开发",
+      "row": 4,
+      "title": "SageMaker JumpStart",
+      "confidence": "high"
+    },
+    {
+      "q": 123,
+      "sheet": "01_数据准备",
+      "row": 10,
+      "title": "Amazon Kinesis Data Streams",
+      "confidence": "medium"
+    },
+    {
+      "q": 124,
+      "sheet": "04_监控与安全",
+      "row": 13,
+      "title": "AWS KMS",
+      "confidence": "medium"
+    },
+    {
+      "q": 125,
+      "sheet": "01_数据准备",
+      "row": 18,
+      "title": "SageMaker Feature Store",
+      "confidence": "high"
+    },
+    {
+      "q": 126,
+      "sheet": "03_部署与编排",
+      "row": 2,
+      "title": "SageMaker Real-time Inference",
+      "confidence": "high"
+    },
+    {
+      "q": 127,
+      "sheet": "01_数据准备",
+      "row": 18,
+      "title": "SageMaker Feature Store",
+      "confidence": "high"
+    },
+    {
+      "q": 128,
+      "sheet": "03_部署与编排",
+      "row": 7,
+      "title": "Multi-Container Endpoint",
+      "confidence": "high"
+    },
+    {
+      "q": 129,
+      "sheet": "02_模型开发",
+      "row": 2,
+      "title": "Amazon SageMaker AI",
+      "confidence": "low"
+    },
+    {
+      "q": 130,
+      "sheet": "01_数据准备",
+      "row": 19,
+      "title": "SageMaker Ground Truth",
+      "confidence": "high"
+    },
+    {
+      "q": 131,
+      "sheet": "03_部署与编排",
+      "row": 3,
+      "title": "SageMaker Serverless Inference",
+      "confidence": "high"
+    },
+    {
+      "q": 132,
+      "sheet": "01_数据准备",
+      "row": 19,
+      "title": "SageMaker Ground Truth",
+      "confidence": "high"
+    },
+    {
+      "q": 133,
+      "sheet": "01_数据准备",
+      "row": 7,
+      "title": "AWS Glue",
+      "confidence": "low"
+    },
+    {
+      "q": 134,
+      "sheet": "01_数据准备",
+      "row": 7,
+      "title": "AWS Glue",
+      "confidence": "high"
+    },
+    {
+      "q": 135,
+      "sheet": "02_模型开发",
+      "row": 11,
+      "title": "SageMaker Experiments",
+      "confidence": "high"
+    },
+    {
+      "q": 136,
+      "sheet": "02_模型开发",
+      "row": 4,
+      "title": "SageMaker JumpStart",
+      "confidence": "low"
+    },
+    {
+      "q": 137,
+      "sheet": "03_部署与编排",
+      "row": 4,
+      "title": "SageMaker Asynchronous Inference",
+      "confidence": "high"
+    },
+    {
+      "q": 138,
+      "sheet": "06_ML基础",
+      "row": 21,
+      "title": "One-Hot Encoding",
+      "confidence": "low"
+    },
+    {
+      "q": 139,
+      "sheet": "02_模型开发",
+      "row": 3,
+      "title": "SageMaker Built-in Algorithms",
+      "confidence": "high"
+    },
+    {
+      "q": 140,
+      "sheet": "02_模型开发",
+      "row": 3,
+      "title": "SageMaker Built-in Algorithms",
+      "confidence": "low"
+    },
+    {
+      "q": 141,
+      "sheet": "02_模型开发",
+      "row": 12,
+      "title": "SageMaker Model Registry",
+      "confidence": "medium"
+    },
+    {
+      "q": 142,
+      "sheet": "02_模型开发",
+      "row": 5,
+      "title": "SageMaker Training Jobs",
+      "confidence": "low"
+    },
+    {
+      "q": 143,
+      "sheet": "03_部署与编排",
+      "row": 2,
+      "title": "SageMaker Real-time Inference",
+      "confidence": "low"
+    },
+    {
+      "q": 144,
+      "sheet": "02_模型开发",
+      "row": 2,
+      "title": "Amazon SageMaker AI",
+      "confidence": "medium"
+    },
+    {
+      "q": 145,
+      "sheet": "02_模型开发",
+      "row": 10,
+      "title": "SageMaker Clarify",
+      "confidence": "medium"
+    },
+    {
+      "q": 146,
+      "sheet": "02_模型开发",
+      "row": 5,
+      "title": "SageMaker Training Jobs",
+      "confidence": "low"
+    },
+    {
+      "q": 147,
+      "sheet": "04_监控与安全",
+      "row": 2,
+      "title": "SageMaker Model Monitor",
+      "confidence": "high"
+    },
+    {
+      "q": 148,
+      "sheet": "02_模型开发",
+      "row": 18,
+      "title": "DeepAR",
+      "confidence": "high"
+    },
+    {
+      "q": 149,
+      "sheet": "01_数据准备",
+      "row": 7,
+      "title": "AWS Glue",
+      "confidence": "high"
+    },
+    {
+      "q": 150,
+      "sheet": "02_模型开发",
+      "row": 10,
+      "title": "SageMaker Clarify",
+      "confidence": "high"
+    },
+    {
+      "q": 151,
+      "sheet": "03_部署与编排",
+      "row": 6,
+      "title": "Multi-Model Endpoint",
+      "confidence": "high"
+    },
+    {
+      "q": 152,
+      "sheet": "01_数据准备",
+      "row": 19,
+      "title": "SageMaker Ground Truth",
+      "confidence": "low"
+    },
+    {
+      "q": 153,
+      "sheet": "04_监控与安全",
+      "row": 3,
+      "title": "SageMaker Clarify",
+      "confidence": "high"
+    },
+    {
+      "q": 154,
+      "sheet": "02_模型开发",
+      "row": 4,
+      "title": "SageMaker JumpStart",
+      "confidence": "low"
+    },
+    {
+      "q": 155,
+      "sheet": "03_部署与编排",
+      "row": 19,
+      "title": "AWS CDK",
+      "confidence": "medium"
+    },
+    {
+      "q": 156,
+      "sheet": "06_ML基础",
+      "row": 15,
+      "title": "Overfitting",
+      "confidence": "high"
+    },
+    {
+      "q": 157,
+      "sheet": "03_部署与编排",
+      "row": 2,
+      "title": "SageMaker Real-time Inference",
+      "confidence": "low"
+    },
+    {
+      "q": 158,
+      "sheet": "01_数据准备",
+      "row": 7,
+      "title": "AWS Glue",
+      "confidence": "high"
+    },
+    {
+      "q": 159,
+      "sheet": "01_数据准备",
+      "row": 13,
+      "title": "Amazon Athena",
+      "confidence": "high"
+    },
+    {
+      "q": 160,
+      "sheet": "03_部署与编排",
+      "row": 10,
+      "title": "Application Auto Scaling",
+      "confidence": "high"
+    },
+    {
+      "q": 161,
+      "sheet": "04_监控与安全",
+      "row": 12,
+      "title": "AWS PrivateLink / VPC Endpoints",
+      "confidence": "high"
+    },
+    {
+      "q": 162,
+      "sheet": "02_模型开发",
+      "row": 14,
+      "title": "XGBoost",
+      "confidence": "high"
+    },
+    {
+      "q": 163,
+      "sheet": "04_监控与安全",
+      "row": 2,
+      "title": "SageMaker Model Monitor",
+      "confidence": "high"
+    },
+    {
+      "q": 164,
+      "sheet": "03_部署与编排",
+      "row": 9,
+      "title": "SageMaker Inference Recommender",
+      "confidence": "medium"
+    },
+    {
+      "q": 165,
+      "sheet": "06_ML基础",
+      "row": 15,
+      "title": "Overfitting",
+      "confidence": "high"
+    }
+  ]
+}

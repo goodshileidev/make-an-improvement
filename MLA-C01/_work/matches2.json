@@ -1,0 +1,6212 @@
+[
+ {
+  "q": 1,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 29.1,
+  "margin": 4.1,
+  "alt": [
+   [
+    24.9,
+    "Amazon ECR"
+   ],
+   [
+    10.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.2,
+    "Security Groups"
+   ]
+  ],
+  "correct": "C. Use the SageMaker Model Registry and model groups to catalog the models."
+ },
+ {
+  "q": 2,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 15.7,
+  "margin": 3.8,
+  "alt": [
+   [
+    11.9,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    9.4,
+    "SageMaker Distributed Training"
+   ],
+   [
+    8.3,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "B. Use SageMaker managed warm pools."
+ },
+ {
+  "q": 3,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 32.0,
+  "margin": 4.2,
+  "alt": [
+   [
+    27.8,
+    "SageMaker Pipelines"
+   ],
+   [
+    15.9,
+    "AWS CodePipeline"
+   ],
+   [
+    13.5,
+    "AWS Secrets Manager"
+   ]
+  ],
+  "correct": "D. Use SageMaker Pipelines. When a model version is registered, use the AWS SDK to change the approval status to \"Approved.\""
+ },
+ {
+  "q": 4,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 50.5,
+  "margin": 16.6,
+  "alt": [
+   [
+    33.9,
+    "SageMaker Clarify"
+   ],
+   [
+    31.9,
+    "SageMaker Clarify"
+   ],
+   [
+    16.2,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "A. Configure the application to invoke an AWS Lambda function that runs a SageMaker Clarify job."
+ },
+ {
+  "q": 5,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 46.3,
+  "margin": 31.3,
+  "alt": [
+   [
+    14.9,
+    "Amazon S3"
+   ],
+   [
+    8.9,
+    "SageMaker Feature Store"
+   ],
+   [
+    7.7,
+    "SageMaker Batch Transform"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 6,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 10.6,
+  "margin": 0.0,
+  "alt": [
+   [
+    10.6,
+    "Amazon RDS"
+   ],
+   [
+    6.1,
+    "Network ACL"
+   ],
+   [
+    4.8,
+    "SageMaker Data Wrangler"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 7,
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "title": "AWS CodePipeline",
+  "score": 9.3,
+  "margin": 1.4,
+  "alt": [
+   [
+    7.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    6.5,
+    "Amazon S3"
+   ],
+   [
+    6.4,
+    "SageMaker Pipelines"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 8,
+  "sheet": "01_数据准备",
+  "row": 15,
+  "title": "Amazon RDS",
+  "score": 8.0,
+  "margin": 3.5,
+  "alt": [
+   [
+    4.5,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    2.5,
+    "SageMaker Ground Truth"
+   ],
+   [
+    2.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 9,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 13.9,
+  "margin": 9.2,
+  "alt": [
+   [
+    4.7,
+    "Amazon Data Firehose"
+   ],
+   [
+    4.5,
+    "Linear Learner"
+   ],
+   [
+    4.5,
+    "SageMaker Batch Transform"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 10,
+  "sheet": "01_数据准备",
+  "row": 3,
+  "title": "AWS Lake Formation",
+  "score": 40.8,
+  "margin": 34.4,
+  "alt": [
+   [
+    6.4,
+    "Amazon EMR"
+   ],
+   [
+    6.4,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    6.2,
+    "Amazon DynamoDB"
+   ]
+  ],
+  "correct": "D. AWS Lake Formation"
+ },
+ {
+  "q": 11,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 47.6,
+  "margin": 38.0,
+  "alt": [
+   [
+    9.6,
+    "SageMaker Feature Store"
+   ],
+   [
+    8.6,
+    "Amazon Redshift"
+   ],
+   [
+    7.5,
+    "SageMaker Built-in Algorithms"
+   ]
+  ],
+  "correct": "C. Use Amazon SageMaker Data Wrangler to automatically detect the anomalies and to visualize the result."
+ },
+ {
+  "q": 12,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 55.6,
+  "margin": 44.1,
+  "alt": [
+   [
+    11.4,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    11.1,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    9.6,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": "C. Use Amazon SageMaker Data Wrangler to transform the categorical data into numerical data."
+ },
+ {
+  "q": 13,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 43.6,
+  "margin": 31.9,
+  "alt": [
+   [
+    11.7,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    9.8,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    9.8,
+    "SageMaker JumpStart"
+   ]
+  ],
+  "correct": "D. Use the Amazon SageMaker Data Wrangler balance data operation to oversample the minority class."
+ },
+ {
+  "q": 14,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 12.0,
+  "margin": 5.7,
+  "alt": [
+   [
+    6.3,
+    "Linear Learner"
+   ],
+   [
+    6.2,
+    "K-Means"
+   ],
+   [
+    5.3,
+    "Clustering"
+   ]
+  ],
+  "correct": "A. LightGBM"
+ },
+ {
+  "q": 15,
+  "sheet": "06_ML基础",
+  "row": 9,
+  "title": "F1 Score",
+  "score": 14.5,
+  "margin": 1.3,
+  "alt": [
+   [
+    13.2,
+    "SageMaker Model Monitor"
+   ],
+   [
+    11.1,
+    "SageMaker Clarify"
+   ],
+   [
+    7.9,
+    "XGBoost"
+   ]
+  ],
+  "correct": "A. Concept drift occurred in the underlying customer data that was used for predictions."
+ },
+ {
+  "q": 16,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 48.6,
+  "margin": 31.0,
+  "alt": [
+   [
+    17.6,
+    "AWS STS"
+   ],
+   [
+    14.3,
+    "Amazon ECR"
+   ],
+   [
+    12.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "A. Create a single IAM role that has the necessary permissions. Attach the role to each notebook instance that the team uses."
+ },
+ {
+  "q": 17,
+  "sheet": "06_ML基础",
+  "row": 11,
+  "title": "MAE",
+  "score": 34.5,
+  "margin": 21.5,
+  "alt": [
+   [
+    13.1,
+    "Classification"
+   ],
+   [
+    12.9,
+    "Regression"
+   ],
+   [
+    7.5,
+    "F1 Score"
+   ]
+  ],
+  "correct": "D. Mean absolute error (MAE)"
+ },
+ {
+  "q": 18,
+  "sheet": "06_ML基础",
+  "row": 14,
+  "title": "Learning Rate",
+  "score": 30.8,
+  "margin": 12.8,
+  "alt": [
+   [
+    18.0,
+    "Amazon ECR"
+   ],
+   [
+    11.1,
+    "XGBoost"
+   ],
+   [
+    8.8,
+    "Linear Learner"
+   ]
+  ],
+  "correct": "D. Decrease the learning rate."
+ },
+ {
+  "q": 19,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 60.8,
+  "margin": 45.0,
+  "alt": [
+   [
+    15.8,
+    "AWS Glue"
+   ],
+   [
+    13.3,
+    "Amazon S3"
+   ],
+   [
+    9.1,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "A. Use an Amazon Athena CREATE TABLE AS SELECT (CTAS) statement to create a table based on the transaction date from data in the central S3 bucket. Query the ob"
+ },
+ {
+  "q": 20,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 47.5,
+  "margin": 33.8,
+  "alt": [
+   [
+    13.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    6.9,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    6.9,
+    "SageMaker Asynchronous Inference"
+   ]
+  ],
+  "correct": "D. Use the AWS Glue FindMatches transform to detect duplicates."
+ },
+ {
+  "q": 21,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 18.3,
+  "margin": 10.3,
+  "alt": [
+   [
+    8.0,
+    "AWS STS"
+   ],
+   [
+    6.8,
+    "SageMaker Savings Plans"
+   ],
+   [
+    6.1,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "A. Spot Instances"
+ },
+ {
+  "q": 22,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 39.3,
+  "margin": 26.6,
+  "alt": [
+   [
+    12.7,
+    "AWS KMS"
+   ],
+   [
+    12.7,
+    "AWS KMS"
+   ],
+   [
+    12.5,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "B. Create a resource-based IAM policy. Use the Amazon Comprehend ImportModel API operation to copy the model to Account B."
+ },
+ {
+  "q": 23,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 38.9,
+  "margin": 31.5,
+  "alt": [
+   [
+    7.4,
+    "AWS Lambda"
+   ],
+   [
+    4.5,
+    "Network ACL"
+   ],
+   [
+    2.5,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. Enable early stopping on the model. B. Increase dropout in the layers."
+ },
+ {
+  "q": 24,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 14.9,
+  "margin": 5.5,
+  "alt": [
+   [
+    9.4,
+    "Amazon Athena"
+   ],
+   [
+    7.5,
+    "AWS Glue"
+   ],
+   [
+    7.2,
+    "SageMaker Data Wrangler"
+   ]
+  ],
+  "correct": "C. Use the Amazon Kendra S3 connector to ingest the documents from the S3 bucket into Amazon Kendra. Query Amazon Kendra to perform the semantic searches."
+ },
+ {
+  "q": 25,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 10.2,
+  "margin": 1.0,
+  "alt": [
+   [
+    9.2,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    9.0,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    8.8,
+    "Managed Spot Training"
+   ]
+  ],
+  "correct": "A. Create a new model by using Amazon SageMaker Autopilot. Report the model's achieved performance."
+ },
+ {
+  "q": 26,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 16.3,
+  "margin": 4.8,
+  "alt": [
+   [
+    11.5,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    8.3,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    7.4,
+    "Linear Learner"
+   ]
+  ],
+  "correct": "D. One-hot encode the color categories to transform the color scheme feature into a binary matrix."
+ },
+ {
+  "q": 27,
+  "sheet": "01_数据准备",
+  "row": 21,
+  "title": "Amazon Macie",
+  "score": 52.3,
+  "margin": 5.3,
+  "alt": [
+   [
+    47.0,
+    "AWS Lambda"
+   ],
+   [
+    16.5,
+    "Amazon ECS"
+   ],
+   [
+    12.0,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": "C. Use Amazon Macie to identify the sensitive data. Create a set of AWS Lambda functions to remove the sensitive data."
+ },
+ {
+  "q": 28,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 43.8,
+  "margin": 29.1,
+  "alt": [
+   [
+    14.7,
+    "AWS Step Functions"
+   ],
+   [
+    11.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.8,
+    "SageMaker Pipelines"
+   ]
+  ],
+  "correct": "B. Use AWS Glue to create the data ingestion pipelines. Use Amazon SageMaker Studio Classic to create the model deployment pipelines."
+ },
+ {
+  "q": 29,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 10.6,
+  "margin": 0.6,
+  "alt": [
+   [
+    9.9,
+    "Security Groups"
+   ],
+   [
+    9.4,
+    "Amazon ECR"
+   ],
+   [
+    8.9,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Create a Model Registry collection for each of the three categories. Move the existing model groups into the collections."
+ },
+ {
+  "q": 30,
+  "sheet": "04_监控与安全",
+  "row": 11,
+  "title": "Network ACL",
+  "score": 72.8,
+  "margin": 35.6,
+  "alt": [
+   [
+    37.2,
+    "Security Groups"
+   ],
+   [
+    23.5,
+    "Amazon VPC"
+   ],
+   [
+    15.1,
+    "SageMaker Inference Recommender"
+   ]
+  ],
+  "correct": "B. Create a network ACL inbound rule to deny traffic from the specific IP address. Assign the rule to the default network Ad for the subnet where the domain is "
+ },
+ {
+  "q": 31,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 8.3,
+  "margin": 2.8,
+  "alt": [
+   [
+    5.5,
+    "SageMaker JumpStart"
+   ],
+   [
+    3.4,
+    "AWS Step Functions"
+   ],
+   [
+    3.4,
+    "AWS IAM"
+   ]
+  ],
+  "correct": "B. Use Amazon Transcribe and Amazon Translate to convert the data into English text. Use Amazon Bedrock with the Jurassic model to summarize the text."
+ },
+ {
+  "q": 32,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 67.2,
+  "margin": 15.8,
+  "alt": [
+   [
+    51.4,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    27.8,
+    "AWS Lambda"
+   ],
+   [
+    14.8,
+    "XGBoost"
+   ]
+  ],
+  "correct": "A. Ingest real-time data into Amazon Kinesis data streams. Use the built-in RANDOM_CUT_FOREST function in Amazon Managed Service for Apache Flink to process the"
+ },
+ {
+  "q": 33,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 7.0,
+  "margin": 0.5,
+  "alt": [
+   [
+    6.6,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    6.0,
+    "SageMaker Feature Store"
+   ],
+   [
+    5.7,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "C. Use Amazon Comprehend to analyze sentiments of the chat conversations."
+ },
+ {
+  "q": 34,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 19.0,
+  "margin": 12.7,
+  "alt": [
+   [
+    6.3,
+    "Amazon RDS"
+   ],
+   [
+    6.3,
+    "SageMaker Pipelines"
+   ],
+   [
+    6.3,
+    "AWS Secrets Manager"
+   ]
+  ],
+  "correct": "D. Decrease the temperature parameter and the top_k parameter."
+ },
+ {
+  "q": 35,
+  "sheet": "06_ML基础",
+  "row": 7,
+  "title": "Precision",
+  "score": 31.3,
+  "margin": 9.1,
+  "alt": [
+   [
+    22.2,
+    "Linear Learner"
+   ],
+   [
+    11.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    10.0,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "C. Increase the value of the target_precision hyperparameter."
+ },
+ {
+  "q": 36,
+  "sheet": "01_数据准备",
+  "row": 11,
+  "title": "Amazon Data Firehose",
+  "score": 42.9,
+  "margin": 22.6,
+  "alt": [
+   [
+    20.3,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    10.2,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    9.0,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "A. Use zero buffering in the Firehose stream. Tune the batch size that is used in the PutRecordBatch operation."
+ },
+ {
+  "q": 37,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 36.5,
+  "margin": 12.5,
+  "alt": [
+   [
+    24.1,
+    "Application Auto Scaling"
+   ],
+   [
+    19.3,
+    "Amazon EKS"
+   ],
+   [
+    19.2,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "A. Create a SageMaker real-time inference endpoint. Configure auto scaling. Configure the endpoint to present the existing model."
+ },
+ {
+  "q": 38,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 20.9,
+  "margin": 6.8,
+  "alt": [
+   [
+    14.1,
+    "Amazon EMR"
+   ],
+   [
+    9.4,
+    "Amazon EKS"
+   ],
+   [
+    8.8,
+    "Amazon ECS"
+   ]
+  ],
+  "correct": "D. Run the primary node and core nodes on On-Demand Instances. Run the task nodes on Spot Instances."
+ },
+ {
+  "q": 39,
+  "sheet": "02_模型开发",
+  "row": 9,
+  "title": "SageMaker Debugger",
+  "score": 27.2,
+  "margin": 10.3,
+  "alt": [
+   [
+    16.9,
+    "SageMaker Training Jobs"
+   ],
+   [
+    15.2,
+    "Managed Spot Training"
+   ],
+   [
+    13.0,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "A. Use Amazon SageMaker Debugger to stop training jobs when non-converging conditions are detected. D. Use AWS Trainium instances for training."
+ },
+ {
+  "q": 40,
+  "sheet": "03_部署与编排",
+  "row": 11,
+  "title": "SageMaker Pipelines",
+  "score": 64.2,
+  "margin": 13.4,
+  "alt": [
+   [
+    50.8,
+    "Amazon EventBridge"
+   ],
+   [
+    25.1,
+    "AWS Step Functions"
+   ],
+   [
+    15.2,
+    "AWS CodePipeline"
+   ]
+  ],
+  "correct": "D. Use Amazon SageMaker Pipelines to create a pipeline of data processing steps. Automate the pipeline by using Amazon EventBridge."
+ },
+ {
+  "q": 41,
+  "sheet": "03_部署与编排",
+  "row": 18,
+  "title": "AWS CloudFormation",
+  "score": 18.5,
+  "margin": 11.3,
+  "alt": [
+   [
+    7.2,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    6.4,
+    "Amazon SageMaker AI"
+   ],
+   [
+    6.3,
+    "Multi-Container Endpoint"
+   ]
+  ],
+  "correct": "A. AWS::SageMaker::Model"
+ },
+ {
+  "q": 42,
+  "sheet": "01_数据准备",
+  "row": 3,
+  "title": "AWS Lake Formation",
+  "score": 68.5,
+  "margin": 30.8,
+  "alt": [
+   [
+    37.8,
+    "AWS Glue"
+   ],
+   [
+    14.0,
+    "AWS Step Functions"
+   ],
+   [
+    13.0,
+    "Amazon Athena"
+   ]
+  ],
+  "correct": "C. Use Lake Formation to authorize AWS Glue to access the S3 bucket. Configure Lake Formation tags to map ML engineers to their campaigns."
+ },
+ {
+  "q": 43,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 11.1,
+  "margin": 1.9,
+  "alt": [
+   [
+    9.2,
+    "Amazon MWAA"
+   ],
+   [
+    7.4,
+    "Amazon Athena"
+   ],
+   [
+    5.1,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": "D. Apache Parquet files"
+ },
+ {
+  "q": 44,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 8.5,
+  "margin": 0.0,
+  "alt": [
+   [
+    8.5,
+    "F1 Score"
+   ],
+   [
+    6.3,
+    "Recall / Sensitivity"
+   ],
+   [
+    4.1,
+    "Precision"
+   ]
+  ],
+  "correct": "D. High recall"
+ },
+ {
+  "q": 45,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 90.3,
+  "margin": 33.3,
+  "alt": [
+   [
+    56.9,
+    "AWS CloudTrail"
+   ],
+   [
+    18.3,
+    "SageMaker Model Monitor"
+   ],
+   [
+    18.0,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "C. Log all the endpoint invocation API events by using AWS CloudTrail. Use an Amazon CloudWatch dashboard for monitoring. Set up a CloudWatch alarm to provide n"
+ },
+ {
+  "q": 46,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 111.3,
+  "margin": 61.1,
+  "alt": [
+   [
+    50.3,
+    "SageMaker Pipelines"
+   ],
+   [
+    22.3,
+    "AWS Step Functions"
+   ],
+   [
+    12.1,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "C. Use Callback steps in SageMaker Pipelines to start the AWS Glue workflow and to stop the pipelines until the AWS Glue jobs finish running."
+ },
+ {
+  "q": 47,
+  "sheet": "01_数据准备",
+  "row": 14,
+  "title": "Amazon Redshift",
+  "score": 23.0,
+  "margin": 9.5,
+  "alt": [
+   [
+    13.5,
+    "Amazon Athena"
+   ],
+   [
+    9.6,
+    "AWS KMS"
+   ],
+   [
+    9.4,
+    "Network ACL"
+   ]
+  ],
+  "correct": "A. Configure dynamic data masking policies to control how sensitive data is shared with the data scientist at query time."
+ },
+ {
+  "q": 48,
+  "sheet": "02_模型开发",
+  "row": 9,
+  "title": "SageMaker Debugger",
+  "score": 45.2,
+  "margin": 28.2,
+  "alt": [
+   [
+    17.0,
+    "SageMaker JumpStart"
+   ],
+   [
+    15.4,
+    "SageMaker Training Jobs"
+   ],
+   [
+    15.2,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Use SageMaker Debugger built-in rules to monitor the training job. Configure the rules to initiate the predefined actions."
+ },
+ {
+  "q": 49,
+  "sheet": "03_部署与编排",
+  "row": 18,
+  "title": "AWS CloudFormation",
+  "score": 8.3,
+  "margin": 1.8,
+  "alt": [
+   [
+    6.5,
+    "SageMaker Debugger"
+   ],
+   [
+    4.8,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    4.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Set up shadow testing with a shadow variant of the new model."
+ },
+ {
+  "q": 50,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 17.2,
+  "margin": 0.3,
+  "alt": [
+   [
+    16.9,
+    "Amazon Athena"
+   ],
+   [
+    11.1,
+    "Amazon EventBridge"
+   ],
+   [
+    9.4,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "C. Organize the time-series data into partitions by date prefix in the S3 bucket. Apply S3 Lifecycle policies to archive partitions that are older than 30 days "
+ },
+ {
+  "q": 51,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 37.7,
+  "margin": 4.6,
+  "alt": [
+   [
+    33.2,
+    "SageMaker Model Monitor"
+   ],
+   [
+    27.8,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    17.7,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "A. Use SageMaker real-time inference for inference. Use SageMaker Model Monitor for notifications about model quality."
+ },
+ {
+  "q": 52,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 46.3,
+  "margin": 14.3,
+  "alt": [
+   [
+    32.0,
+    "Application Auto Scaling"
+   ],
+   [
+    14.6,
+    "Amazon ECS"
+   ],
+   [
+    14.6,
+    "AWS STS"
+   ]
+  ],
+  "correct": "D. Deploy the model to an Amazon SageMaker endpoint. Create SageMaker endpoint auto scaling policies that are based on Amazon CloudWatch metrics to adjust the n"
+ },
+ {
+  "q": 53,
+  "sheet": "04_监控与安全",
+  "row": 16,
+  "title": "AWS Budgets",
+  "score": 61.2,
+  "margin": 11.0,
+  "alt": [
+   [
+    50.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.3,
+    "AWS Cost Explorer"
+   ],
+   [
+    18.3,
+    "AWS STS"
+   ]
+  ],
+  "correct": "B. Add resource tagging by editing the SageMaker AI user profile in the SageMaker AI domain. Configure AWS Budgets to send an alert when the threshold is reache"
+ },
+ {
+  "q": 54,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 42.4,
+  "margin": 30.8,
+  "alt": [
+   [
+    11.7,
+    "Amazon EMR"
+   ],
+   [
+    11.5,
+    "SageMaker Feature Store"
+   ],
+   [
+    10.5,
+    "SageMaker Batch Transform"
+   ]
+  ],
+  "correct": "D. Create a data flow in SageMaker Data Wrangler. Configure a transform step."
+ },
+ {
+  "q": 55,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 2.5,
+  "margin": 0.0,
+  "alt": [
+   [
+    2.5,
+    "XGBoost"
+   ],
+   [
+    2.5,
+    "AWS CodeDeploy"
+   ],
+   [
+    2.3,
+    "Amazon Managed Service for Apache Flink"
+   ]
+  ],
+  "correct": "A. Configure the competitor's name as a blocked phrase in Amazon Q Business."
+ },
+ {
+  "q": 56,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 38.9,
+  "margin": 29.3,
+  "alt": [
+   [
+    9.6,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    8.7,
+    "Amazon SageMaker AI"
+   ],
+   [
+    7.1,
+    "Managed Spot Training"
+   ]
+  ],
+  "correct": "D. Use SageMaker Autopilot to fine-tune an LLM that is deployed by SageMaker JumpStart."
+ },
+ {
+  "q": 57,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 21.7,
+  "margin": 0.1,
+  "alt": [
+   [
+    21.6,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    15.6,
+    "Multi-Container Endpoint"
+   ],
+   [
+    12.2,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "D. Use a serverless inference endpoint. Set the MaxConcurrency parameter to 1."
+ },
+ {
+  "q": 58,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 22.7,
+  "margin": 4.0,
+  "alt": [
+   [
+    18.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    10.0,
+    "SageMaker Feature Store"
+   ],
+   [
+    7.9,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Recreate the training dataset by using the Data Wrangler corrupt image transform. Specify the impulse noise option."
+ },
+ {
+  "q": 59,
+  "sheet": "04_监控与安全",
+  "row": 14,
+  "title": "AWS Secrets Manager",
+  "score": 74.5,
+  "margin": 29.9,
+  "alt": [
+   [
+    44.7,
+    "AWS Lambda"
+   ],
+   [
+    34.1,
+    "AWS KMS"
+   ],
+   [
+    34.1,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "A. Store the tokens in AWS Secrets Manager. Create an AWS Lambda function to perform the rotation."
+ },
+ {
+  "q": 60,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 43.6,
+  "margin": 32.3,
+  "alt": [
+   [
+    11.3,
+    "SageMaker Ground Truth"
+   ],
+   [
+    9.6,
+    "SageMaker Feature Store"
+   ],
+   [
+    6.8,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "A. Use Amazon SageMaker Data Wrangler to import the datasets and to consolidate them into a single data frame. Use the cleansing and enrichment functionalities "
+ },
+ {
+  "q": 61,
+  "sheet": "06_ML基础",
+  "row": 3,
+  "title": "Regression",
+  "score": 26.5,
+  "margin": 6.5,
+  "alt": [
+   [
+    20.0,
+    "Linear Learner"
+   ],
+   [
+    19.4,
+    "Classification"
+   ],
+   [
+    2.5,
+    "SageMaker Savings Plans"
+   ]
+  ],
+  "correct": "C. Logistic regression"
+ },
+ {
+  "q": 62,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 26.5,
+  "margin": 3.6,
+  "alt": [
+   [
+    22.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    16.2,
+    "AWS IAM"
+   ],
+   [
+    15.8,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "B. The Canvas user must have permissions to access the S3 bucket where the model artifacts are stored. C. The model must be registered in the SageMaker Model Re"
+ },
+ {
+  "q": 63,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 19.4,
+  "margin": 14.4,
+  "alt": [
+   [
+    5.1,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    4.9,
+    "SageMaker Pipelines"
+   ],
+   [
+    4.6,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "A. Hyperband"
+ },
+ {
+  "q": 64,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 70.8,
+  "margin": 6.4,
+  "alt": [
+   [
+    64.4,
+    "Amazon Redshift"
+   ],
+   [
+    39.8,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    32.2,
+    "AWS IAM"
+   ]
+  ],
+  "correct": "D. Provision a Redshift cluster and Amazon SageMaker Studio in a VPC in the primary account. Create an S3 gateway endpoint. Update the S3 bucket policy to allow"
+ },
+ {
+  "q": 65,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 85.4,
+  "margin": 54.7,
+  "alt": [
+   [
+    30.7,
+    "AWS Lambda"
+   ],
+   [
+    13.2,
+    "AWS CloudTrail"
+   ],
+   [
+    12.3,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "C. Log the metrics from the Lambda function to Amazon CloudWatch. Configure a CloudWatch alarm to send the email message."
+ },
+ {
+  "q": 66,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 18.9,
+  "margin": 3.4,
+  "alt": [
+   [
+    15.5,
+    "AWS Glue Data Quality"
+   ],
+   [
+    13.3,
+    "SageMaker Clarify"
+   ],
+   [
+    7.3,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "C. Create a new baseline from the latest dataset. Update Model Monitor to use the new baseline for evaluations."
+ },
+ {
+  "q": 67,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 43.7,
+  "margin": 21.7,
+  "alt": [
+   [
+    22.0,
+    "Application Auto Scaling"
+   ],
+   [
+    18.5,
+    "Amazon ECR"
+   ],
+   [
+    16.8,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "B. Create an Amazon SageMaker Asynchronous Inference endpoint and a scaling policy. Run a script to make an inference request for each image."
+ },
+ {
+  "q": 68,
+  "sheet": "01_数据准备",
+  "row": 15,
+  "title": "Amazon RDS",
+  "score": 23.0,
+  "margin": 12.5,
+  "alt": [
+   [
+    10.5,
+    "AWS IAM"
+   ],
+   [
+    10.3,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    9.5,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "D. Use Amazon Comprehend custom entity recognition and key phrase extraction to identify and extract relevant keywords."
+ },
+ {
+  "q": 69,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 63.1,
+  "margin": 49.8,
+  "alt": [
+   [
+    13.3,
+    "Amazon S3"
+   ],
+   [
+    12.7,
+    "AWS KMS"
+   ],
+   [
+    8.4,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "D. Create IAM policies. Attach the policies to IAM users or IAM roles."
+ },
+ {
+  "q": 70,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 44.5,
+  "margin": 26.5,
+  "alt": [
+   [
+    18.0,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    16.9,
+    "Amazon EKS"
+   ],
+   [
+    14.8,
+    "Amazon Redshift"
+   ]
+  ],
+  "correct": "C. Use Amazon SageMaker Serverless Inference with provisioned concurrency."
+ },
+ {
+  "q": 71,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 29.7,
+  "margin": 2.0,
+  "alt": [
+   [
+    27.7,
+    "SageMaker Clarify"
+   ],
+   [
+    9.5,
+    "SageMaker Model Monitor"
+   ],
+   [
+    8.8,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "B. Use SageMaker Clarify on the deployed model."
+ },
+ {
+  "q": 72,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 33.4,
+  "margin": 23.4,
+  "alt": [
+   [
+    10.0,
+    "Managed Spot Training"
+   ],
+   [
+    9.2,
+    "Security Groups"
+   ],
+   [
+    6.9,
+    "SageMaker Data Wrangler"
+   ]
+  ],
+  "correct": "C. Place the instances in the same VPC subnet. Store the data in the same AWS Region and Availability Zone where the instances are deployed."
+ },
+ {
+  "q": 73,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 17.5,
+  "margin": 1.6,
+  "alt": [
+   [
+    15.9,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    11.4,
+    "Multi-Container Endpoint"
+   ],
+   [
+    11.4,
+    "AWS CodeBuild"
+   ]
+  ],
+  "correct": "B. Use SageMaker AI script mode and premade images for ML frameworks."
+ },
+ {
+  "q": 74,
+  "sheet": "01_数据准备",
+  "row": 6,
+  "title": "Amazon FSx",
+  "score": 56.5,
+  "margin": 27.2,
+  "alt": [
+   [
+    29.3,
+    "Amazon EFS"
+   ],
+   [
+    20.1,
+    "Amazon S3"
+   ],
+   [
+    11.0,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Create an Amazon FSx for Lustre file system. Link the file system to the existing S3 bucket. Adjust the training job to read from the file system."
+ },
+ {
+  "q": 75,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 43.3,
+  "margin": 33.7,
+  "alt": [
+   [
+    9.6,
+    "Amazon EMR"
+   ],
+   [
+    7.6,
+    "AWS Lambda"
+   ],
+   [
+    5.5,
+    "AWS Lake Formation"
+   ]
+  ],
+  "correct": "B. Prepare the data by using AWS Glue DataBrew."
+ },
+ {
+  "q": 76,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 36.5,
+  "margin": 4.6,
+  "alt": [
+   [
+    31.8,
+    "SageMaker Batch Transform"
+   ],
+   [
+    21.3,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    18.8,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "D. Deploy the models by using Amazon SageMaker batch transform. Use SageMaker Model Monitor to monitor the data quality and to send alerts."
+ },
+ {
+  "q": 77,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 9.6,
+  "margin": 2.3,
+  "alt": [
+   [
+    7.4,
+    "AWS CloudFormation"
+   ],
+   [
+    7.4,
+    "Min-Max Scaling"
+   ],
+   [
+    7.0,
+    "Epoch / Batch / Step"
+   ]
+  ],
+  "correct": "B. Keep the min-max normalization statistics from the training set. Use these values to normalize the production samples."
+ },
+ {
+  "q": 78,
+  "sheet": "01_数据准备",
+  "row": 6,
+  "title": "Amazon FSx",
+  "score": 50.5,
+  "margin": 20.6,
+  "alt": [
+   [
+    29.9,
+    "Amazon EFS"
+   ],
+   [
+    21.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    16.1,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. Mount the FSx for ONTAP file system as a volume to the SageMaker AI Instance."
+ },
+ {
+  "q": 79,
+  "sheet": "03_部署与编排",
+  "row": 13,
+  "title": "Amazon EventBridge",
+  "score": 72.6,
+  "margin": 58.1,
+  "alt": [
+   [
+    14.5,
+    "Amazon MWAA"
+   ],
+   [
+    13.9,
+    "Amazon S3"
+   ],
+   [
+    13.2,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "C. Create an Amazon EventBridge rule that has an event pattern that matches the S3 upload. Configure the pipeline as the target of the rule."
+ },
+ {
+  "q": 80,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 23.3,
+  "margin": 5.3,
+  "alt": [
+   [
+    17.9,
+    "Amazon ECR"
+   ],
+   [
+    10.5,
+    "Overfitting"
+   ],
+   [
+    10.0,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "D. Decrease the value of the max_depth hyperparameter."
+ },
+ {
+  "q": 81,
+  "sheet": "06_ML基础",
+  "row": 6,
+  "title": "Accuracy",
+  "score": 23.8,
+  "margin": 9.5,
+  "alt": [
+   [
+    14.3,
+    "Classification"
+   ],
+   [
+    7.1,
+    "Precision"
+   ],
+   [
+    4.7,
+    "Linear Learner"
+   ]
+  ],
+  "correct": "A. Accuracy"
+ },
+ {
+  "q": 82,
+  "sheet": "03_部署与编排",
+  "row": 11,
+  "title": "SageMaker Pipelines",
+  "score": 28.8,
+  "margin": 8.4,
+  "alt": [
+   [
+    20.4,
+    "SageMaker Experiments"
+   ],
+   [
+    15.4,
+    "AWS CodePipeline"
+   ],
+   [
+    14.2,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "C. Use SageMaker Pipelines and its integration with SageMaker Studio to manage the entire ML workflows. Use SageMaker ML Lineage Tracking for the running histor"
+ },
+ {
+  "q": 83,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 63.9,
+  "margin": 40.3,
+  "alt": [
+   [
+    23.6,
+    "Amazon EBS"
+   ],
+   [
+    19.2,
+    "Amazon ECS"
+   ],
+   [
+    13.9,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "D. Run AWS Compute Optimizer."
+ },
+ {
+  "q": 84,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 69.0,
+  "margin": 4.3,
+  "alt": [
+   [
+    64.7,
+    "SageMaker Model Registry"
+   ],
+   [
+    22.8,
+    "AWS IAM"
+   ],
+   [
+    15.1,
+    "AWS Glue"
+   ]
+  ],
+  "correct": "C. Use the Amazon SageMaker Model Registry to create a model group for models hosted in Amazon ECR. Create a new AWS account. In the new account, use the SageMa"
+ },
+ {
+  "q": 85,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 50.6,
+  "margin": 33.2,
+  "alt": [
+   [
+    17.4,
+    "AWS CloudTrail"
+   ],
+   [
+    16.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    15.4,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "A. Use production variants to add the new model to the existing SageMaker endpoint. Set the variant weight to 0.1 for the new model. Monitor the number of invoc"
+ },
+ {
+  "q": 86,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 8.3,
+  "margin": 2.9,
+  "alt": [
+   [
+    5.4,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    5.3,
+    "Classification"
+   ],
+   [
+    3.4,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": "C. Object detection"
+ },
+ {
+  "q": 87,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 25.8,
+  "margin": 13.8,
+  "alt": [
+   [
+    12.0,
+    "Amazon EBS"
+   ],
+   [
+    10.9,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    8.3,
+    "SageMaker Data Wrangler"
+   ]
+  ],
+  "correct": "C. Separate the data into a different folder for each file type. Use DataBrew to process each folder individually. Store the output in Apache Parquet format."
+ },
+ {
+  "q": 88,
+  "sheet": "06_ML基础",
+  "row": 9,
+  "title": "F1 Score",
+  "score": 37.1,
+  "margin": 9.7,
+  "alt": [
+   [
+    27.3,
+    "Precision"
+   ],
+   [
+    25.7,
+    "Classification"
+   ],
+   [
+    23.8,
+    "Accuracy"
+   ]
+  ],
+  "correct": "A. Precision and recall C. Accuracy and F1 score"
+ },
+ {
+  "q": 89,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 24.3,
+  "margin": 8.3,
+  "alt": [
+   [
+    16.0,
+    "AWS KMS"
+   ],
+   [
+    12.6,
+    "SageMaker Training Jobs"
+   ],
+   [
+    10.2,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Encrypt communication between nodes in a training cluster."
+ },
+ {
+  "q": 90,
+  "sheet": "06_ML基础",
+  "row": 12,
+  "title": "MSE / RMSE",
+  "score": 13.5,
+  "margin": 6.2,
+  "alt": [
+   [
+    7.4,
+    "Linear Learner"
+   ],
+   [
+    7.2,
+    "DeepAR"
+   ],
+   [
+    6.8,
+    "Regression"
+   ]
+  ],
+  "correct": "C. Root mean square error (RMSE) E. Average weighted quantile loss (wQL)"
+ },
+ {
+  "q": 91,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 26.9,
+  "margin": 1.9,
+  "alt": [
+   [
+    25.0,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    17.7,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    15.3,
+    "AWS IAM"
+   ]
+  ],
+  "correct": "C. Create a SageMaker endpoint. Create an inference component for each model. In the inference component settings, specify the newly created endpoint. Create an"
+ },
+ {
+  "q": 92,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 115.7,
+  "margin": 13.2,
+  "alt": [
+   [
+    102.4,
+    "AWS KMS"
+   ],
+   [
+    59.2,
+    "AWS IAM"
+   ],
+   [
+    38.7,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "C. Update the IAM policy that is attached to the execution role for the training jobs. Include the kms:Encrypt and kms:Decrypt permissions."
+ },
+ {
+  "q": 93,
+  "sheet": "04_监控与安全",
+  "row": 18,
+  "title": "SageMaker Savings Plans",
+  "score": 34.7,
+  "margin": 19.3,
+  "alt": [
+   [
+    15.4,
+    "SageMaker Training Jobs"
+   ],
+   [
+    14.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    13.3,
+    "AWS Budgets"
+   ]
+  ],
+  "correct": "D. Opt in to a SageMaker Savings Plan with a 1-year term and an All Upfront payment. Run a SageMaker Training job on the instance."
+ },
+ {
+  "q": 94,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 25.8,
+  "margin": 1.3,
+  "alt": [
+   [
+    24.5,
+    "Amazon Athena"
+   ],
+   [
+    17.1,
+    "Amazon S3"
+   ],
+   [
+    6.6,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 95,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 63.5,
+  "margin": 46.5,
+  "alt": [
+   [
+    17.0,
+    "SageMaker Clarify"
+   ],
+   [
+    16.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    12.9,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "C. Schedule a monitoring job in SageMaker Model Monitor. Use the job to detect drift by analyzing the live data against a baseline of the training data statisti"
+ },
+ {
+  "q": 96,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 37.8,
+  "margin": 4.0,
+  "alt": [
+   [
+    33.8,
+    "SageMaker Clarify"
+   ],
+   [
+    20.8,
+    "Accuracy"
+   ],
+   [
+    12.7,
+    "SageMaker Model Monitor"
+   ]
+  ],
+  "correct": "C. Use SageMaker Clarify to evaluate the model and training data for underlying patterns that might affect accuracy."
+ },
+ {
+  "q": 97,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 10.3,
+  "margin": 0.8,
+  "alt": [
+   [
+    9.4,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    9.3,
+    "AWS CodeDeploy"
+   ],
+   [
+    8.7,
+    "SageMaker Asynchronous Inference"
+   ]
+  ],
+  "correct": "D. Configure a rolling deployment with a rolling batch size of 1."
+ },
+ {
+  "q": 98,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 56.0,
+  "margin": 40.4,
+  "alt": [
+   [
+    15.6,
+    "Amazon S3"
+   ],
+   [
+    15.0,
+    "AWS CloudTrail"
+   ],
+   [
+    14.9,
+    "SageMaker Model Monitor"
+   ]
+  ],
+  "correct": "B. Use Amazon CloudWatch to monitor performance metrics. Use Amazon Simple Notification Service (Amazon SNS) for message delivery."
+ },
+ {
+  "q": 99,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 44.8,
+  "margin": 19.4,
+  "alt": [
+   [
+    25.4,
+    "AWS KMS"
+   ],
+   [
+    18.4,
+    "AWS KMS"
+   ],
+   [
+    16.6,
+    "AWS STS"
+   ]
+  ],
+  "correct": "A. Use IAM condition keys to stop deployments of SageMaker notebook instances that allow root access."
+ },
+ {
+  "q": 100,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 70.1,
+  "margin": 35.9,
+  "alt": [
+   [
+    34.2,
+    "SageMaker Training Jobs"
+   ],
+   [
+    28.4,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    26.5,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "B. Run the SageMaker training jobs in private subnets. Create an S3 gateway VPC endpoint. Route traffic for training through the S3 gateway VPC endpoint."
+ },
+ {
+  "q": 101,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 49.8,
+  "margin": 27.9,
+  "alt": [
+   [
+    21.9,
+    "Amazon ECR"
+   ],
+   [
+    10.8,
+    "SageMaker Experiments"
+   ],
+   [
+    10.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Amazon SageMaker Model Registry"
+ },
+ {
+  "q": 102,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 14.9,
+  "margin": 1.4,
+  "alt": [
+   [
+    13.5,
+    "AWS CodePipeline"
+   ],
+   [
+    11.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    8.1,
+    "AWS CloudTrail"
+   ]
+  ],
+  "correct": "D. Create a knowledge base for Amazon Bedrock. Configure a data source that references the S3 bucket. Use the Amazon Bedrock API to perform RAG queries."
+ },
+ {
+  "q": 103,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 23.9,
+  "margin": 8.0,
+  "alt": [
+   [
+    15.9,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    13.0,
+    "AWS STS"
+   ],
+   [
+    12.6,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "B. Asynchronous inference"
+ },
+ {
+  "q": 104,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 12.1,
+  "margin": 4.7,
+  "alt": [
+   [
+    7.4,
+    "XGBoost"
+   ],
+   [
+    4.7,
+    "Linear Learner"
+   ],
+   [
+    4.1,
+    "Managed Spot Training"
+   ]
+  ],
+  "correct": "C. Apply random oversampling on the dataset."
+ },
+ {
+  "q": 105,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 91.4,
+  "margin": 72.0,
+  "alt": [
+   [
+    19.4,
+    "Amazon Macie"
+   ],
+   [
+    16.1,
+    "Amazon EMR"
+   ],
+   [
+    7.6,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "B. Create Apache Spark code to run on an AWS Glue job. Use the Sensitive Data Detection functionality in AWS Glue to find and mask sensitive data."
+ },
+ {
+  "q": 106,
+  "sheet": "01_数据准备",
+  "row": 15,
+  "title": "Amazon RDS",
+  "score": 6.6,
+  "margin": 0.5,
+  "alt": [
+   [
+    6.1,
+    "AWS KMS"
+   ],
+   [
+    5.4,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    5.2,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "B. Use Amazon Comprehend Medical to summarize the data."
+ },
+ {
+  "q": 107,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 20.9,
+  "margin": 9.8,
+  "alt": [
+   [
+    11.1,
+    "SageMaker Feature Store"
+   ],
+   [
+    9.4,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    8.3,
+    "SageMaker Asynchronous Inference"
+   ]
+  ],
+  "correct": "C. Use Amazon Textract to extract the entities. Use Amazon Comprehend to convert the entities to text. Store the output in Amazon S3."
+ },
+ {
+  "q": 108,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 37.7,
+  "margin": 2.1,
+  "alt": [
+   [
+    35.6,
+    "Amazon VPC"
+   ],
+   [
+    19.6,
+    "AWS CloudFormation"
+   ],
+   [
+    13.7,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Set up Studio client VPC validation by using the aws:sourceVpc IAM policy condition."
+ },
+ {
+  "q": 109,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 79.4,
+  "margin": 55.3,
+  "alt": [
+   [
+    24.1,
+    "Amazon EMR"
+   ],
+   [
+    18.9,
+    "AWS Lambda"
+   ],
+   [
+    14.4,
+    "Amazon Managed Service for Apache Flink"
+   ]
+  ],
+  "correct": "B. Create a weekly AWS Glue job that uses the Apache Spark engine. Use DynamicFrame native operations to merge and transform the data."
+ },
+ {
+  "q": 110,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 62.7,
+  "margin": 43.9,
+  "alt": [
+   [
+    18.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    13.0,
+    "AWS Compute Optimizer"
+   ],
+   [
+    12.9,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "D. Enable Amazon CloudWatch metrics. Observe the ModelLoadingWaitTime metric in the SageMaker namespace."
+ },
+ {
+  "q": 111,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 30.2,
+  "margin": 5.2,
+  "alt": [
+   [
+    25.0,
+    "Amazon EFS"
+   ],
+   [
+    15.2,
+    "Managed Spot Training"
+   ],
+   [
+    14.2,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "A. Use the Amazon Comprehend DetectPiiEntities API call to redact the PII from the data. Store the data in an Amazon S3 bucket. Access the S3 bucket from the Sa"
+ },
+ {
+  "q": 112,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 28.2,
+  "margin": 9.2,
+  "alt": [
+   [
+    19.0,
+    "AWS CodeDeploy"
+   ],
+   [
+    12.8,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    10.8,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. Create a lifecycle configuration script to install the custom script when a new SageMaker notebook is created. Attach the lifecycle configuration to every ne"
+ },
+ {
+  "q": 113,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 69.3,
+  "margin": 57.0,
+  "alt": [
+   [
+    12.3,
+    "Amazon MWAA"
+   ],
+   [
+    12.3,
+    "Amazon Data Firehose"
+   ],
+   [
+    10.7,
+    "Amazon Kinesis Data Streams"
+   ]
+  ],
+  "correct": "D. Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to ingest the data. Use Amazon Managed Service for Apache Flink to process the data. Use the built"
+ },
+ {
+  "q": 114,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 9.1,
+  "margin": 1.8,
+  "alt": [
+   [
+    7.2,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    6.9,
+    "Amazon S3"
+   ],
+   [
+    6.8,
+    "Managed Spot Training"
+   ]
+  ],
+  "correct": "C. Use Amazon Comprehend to detect and mask the PII before the data is used for model training. Use Amazon Comprehend Medical to detect and mask the PHI before "
+ },
+ {
+  "q": 115,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 99.2,
+  "margin": 70.8,
+  "alt": [
+   [
+    28.4,
+    "AWS CodeBuild"
+   ],
+   [
+    19.5,
+    "SageMaker Training Jobs"
+   ],
+   [
+    19.4,
+    "Amazon ECS"
+   ]
+  ],
+  "correct": "B. Build a custom Docker container that includes the required libraries. Host the container in Amazon Elastic Container Registry (Amazon ECR). Use the ECR image"
+ },
+ {
+  "q": 116,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 51.5,
+  "margin": 5.7,
+  "alt": [
+   [
+    45.7,
+    "SageMaker Model Monitor"
+   ],
+   [
+    14.4,
+    "AWS Budgets"
+   ],
+   [
+    12.2,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "C. Configure a monitoring job in SageMaker Model Monitor. Integrate Model Monitor with Amazon CloudWatch to provide alerts."
+ },
+ {
+  "q": 117,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 26.5,
+  "margin": 2.3,
+  "alt": [
+   [
+    24.2,
+    "Amazon EFS"
+   ],
+   [
+    15.4,
+    "Amazon FSx"
+   ],
+   [
+    13.2,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": "D. Amazon S3 in fast file mode without using S3 Express One Zone"
+ },
+ {
+  "q": 118,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 17.1,
+  "margin": 4.9,
+  "alt": [
+   [
+    12.2,
+    "Amazon VPC"
+   ],
+   [
+    9.7,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    7.5,
+    "AWS CodeDeploy"
+   ]
+  ],
+  "correct": "C. Deploy the new model as a shadow variant on the same endpoint as the current model. Route a portion of live traffic to the shadow model for evaluation."
+ },
+ {
+  "q": 119,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 17.7,
+  "margin": 3.4,
+  "alt": [
+   [
+    14.3,
+    "AWS KMS"
+   ],
+   [
+    13.5,
+    "SageMaker Training Jobs"
+   ],
+   [
+    13.5,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "A. Opt out of metadata tracking for any training job that is submitted."
+ },
+ {
+  "q": 120,
+  "sheet": "04_监控与安全",
+  "row": 12,
+  "title": "AWS PrivateLink / VPC Endpoints",
+  "score": 46.5,
+  "margin": 2.8,
+  "alt": [
+   [
+    43.6,
+    "Amazon VPC"
+   ],
+   [
+    16.6,
+    "Network ACL"
+   ],
+   [
+    14.1,
+    "Security Groups"
+   ]
+  ],
+  "correct": "B. Use AWS PrivateLink to access Amazon Bedrock through an interface VPC endpoint."
+ },
+ {
+  "q": 121,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 11.3,
+  "margin": 4.5,
+  "alt": [
+   [
+    6.7,
+    "AWS Glue Data Quality"
+   ],
+   [
+    5.9,
+    "SageMaker JumpStart"
+   ],
+   [
+    4.9,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 122,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 49.9,
+  "margin": 6.8,
+  "alt": [
+   [
+    43.2,
+    "AWS Lambda"
+   ],
+   [
+    18.8,
+    "Amazon EBS"
+   ],
+   [
+    16.3,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": "A. Use Amazon SageMaker JumpStart to deploy the LLM. C. Create a frontend HTML interface that uses an Amazon API Gateway WebSocket API with AWS Lambda functions"
+ },
+ {
+  "q": 123,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 70.0,
+  "margin": 21.0,
+  "alt": [
+   [
+    48.9,
+    "Amazon DynamoDB"
+   ],
+   [
+    47.1,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    15.4,
+    "Amazon RDS"
+   ]
+  ],
+  "correct": "D. Use Amazon Kinesis Data Streams to ingest the social media data. Use Amazon Managed Service for Apache Flink to transform the data. Store the transformed dat"
+ },
+ {
+  "q": 124,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 108.2,
+  "margin": 4.9,
+  "alt": [
+   [
+    103.2,
+    "AWS KMS"
+   ],
+   [
+    29.5,
+    "AWS IAM"
+   ],
+   [
+    15.8,
+    "AWS STS"
+   ]
+  ],
+  "correct": "D. Create a new AWS Key Management Service (AWS KMS) key. Use the AWS Encryption CLI with a reference to the new KMS key to encrypt the file."
+ },
+ {
+  "q": 125,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 39.1,
+  "margin": 22.7,
+  "alt": [
+   [
+    16.3,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    15.9,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    14.4,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "A. Use Amazon SageMaker Feature Processing to process and ingest the data. Use SageMaker Feature Store to manage and store the features."
+ },
+ {
+  "q": 126,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 23.7,
+  "margin": 8.8,
+  "alt": [
+   [
+    14.8,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    12.5,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    10.9,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Configure a real-time inference endpoint."
+ },
+ {
+  "q": 127,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 35.1,
+  "margin": 16.2,
+  "alt": [
+   [
+    18.9,
+    "Amazon EMR"
+   ],
+   [
+    12.5,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    8.9,
+    "AWS Glue"
+   ]
+  ],
+  "correct": "C. Use the Feature Store Spark connector to ingest the data as Spark DataFrames with the online store and offline store enabled."
+ },
+ {
+  "q": 128,
+  "sheet": "03_部署与编排",
+  "row": 7,
+  "title": "Multi-Container Endpoint",
+  "score": 54.3,
+  "margin": 33.7,
+  "alt": [
+   [
+    20.6,
+    "Multi-Model Endpoint"
+   ],
+   [
+    11.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    9.9,
+    "AWS CodeDeploy"
+   ]
+  ],
+  "correct": "B. Create a SageMaker multi-container endpoint."
+ },
+ {
+  "q": 129,
+  "sheet": "03_部署与编排",
+  "row": 17,
+  "title": "AWS CodeDeploy",
+  "score": 18.3,
+  "margin": 3.8,
+  "alt": [
+   [
+    14.5,
+    "Amazon CloudWatch"
+   ],
+   [
+    12.3,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    10.5,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "A. Create a lifecycle configuration in SageMaker. Copy the auto-stop-idle script from GitHub to the Start Notebook section."
+ },
+ {
+  "q": 130,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 61.1,
+  "margin": 46.3,
+  "alt": [
+   [
+    14.8,
+    "SageMaker Clarify"
+   ],
+   [
+    14.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    14.8,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "B. Create and use an internal workforce in Amazon SageMaker Ground Truth."
+ },
+ {
+  "q": 131,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 46.8,
+  "margin": 25.7,
+  "alt": [
+   [
+    21.0,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    14.1,
+    "Application Auto Scaling"
+   ],
+   [
+    13.0,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "B. Deploy the model to a SageMaker Serverless Inference endpoint. Configure increased provisioned concurrency during business hours."
+ },
+ {
+  "q": 132,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 96.7,
+  "margin": 81.9,
+  "alt": [
+   [
+    14.8,
+    "SageMaker Clarify"
+   ],
+   [
+    14.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    14.8,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "C. Use Amazon SageMaker Ground Truth to create an annotation job that specifies the labeling task and requirements. D. Set up workforce teams to access a privat"
+ },
+ {
+  "q": 133,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 9.0,
+  "margin": 1.4,
+  "alt": [
+   [
+    7.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    7.6,
+    "SageMaker Training Jobs"
+   ],
+   [
+    5.1,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "B. Create a DataBrew dataset by using the S3 path. Clean and normalize the data by using a DataBrew recipe job."
+ },
+ {
+  "q": 134,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 51.0,
+  "margin": 36.2,
+  "alt": [
+   [
+    14.8,
+    "AWS Lambda"
+   ],
+   [
+    11.6,
+    "Amazon EMR"
+   ],
+   [
+    11.1,
+    "SageMaker Batch Transform"
+   ]
+  ],
+  "correct": "A. Create an AWS Glue PySpark job that uses the Relationalize transform to convert the files."
+ },
+ {
+  "q": 135,
+  "sheet": "02_模型开发",
+  "row": 11,
+  "title": "SageMaker Experiments",
+  "score": 33.1,
+  "margin": 20.5,
+  "alt": [
+   [
+    12.6,
+    "SageMaker Model Registry"
+   ],
+   [
+    10.6,
+    "Amazon CloudWatch"
+   ],
+   [
+    9.4,
+    "AWS CloudTrail"
+   ]
+  ],
+  "correct": "D. Use SageMaker Experiments to track the characteristics and results of each iteration."
+ },
+ {
+  "q": 136,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 45.0,
+  "margin": 19.7,
+  "alt": [
+   [
+    25.3,
+    "Amazon S3"
+   ],
+   [
+    16.8,
+    "AWS Secrets Manager"
+   ],
+   [
+    15.0,
+    "SageMaker JumpStart"
+   ]
+  ],
+  "correct": "A. Set up Amazon Bedrock with the Anthropic Claude foundation model. D. Use AWS Lambda functions with Amazon API Gateway to invoke the model API. E. Use an Amaz"
+ },
+ {
+  "q": 137,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 34.6,
+  "margin": 18.4,
+  "alt": [
+   [
+    16.2,
+    "Amazon ECS"
+   ],
+   [
+    15.3,
+    "AWS CodeDeploy"
+   ],
+   [
+    15.0,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "C. Deploy the model to an Amazon SageMaker Asynchronous Inference endpoint."
+ },
+ {
+  "q": 138,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 14.8,
+  "margin": 7.5,
+  "alt": [
+   [
+    7.4,
+    "Linear Learner"
+   ],
+   [
+    4.3,
+    "XGBoost"
+   ],
+   [
+    2.5,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "A. Binary encoding B. Label encoding"
+ },
+ {
+  "q": 139,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 5.7,
+  "margin": 0.0,
+  "alt": [
+   [
+    5.7,
+    "Amazon ECR"
+   ],
+   [
+    4.9,
+    "XGBoost"
+   ],
+   [
+    3.4,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 140,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 20.2,
+  "margin": 9.2,
+  "alt": [
+   [
+    11.0,
+    "PCA"
+   ],
+   [
+    3.4,
+    "AWS Step Functions"
+   ],
+   [
+    3.4,
+    "AWS Compute Optimizer"
+   ]
+  ],
+  "correct": "B. Factorization Machines"
+ },
+ {
+  "q": 141,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 28.8,
+  "margin": 18.1,
+  "alt": [
+   [
+    10.7,
+    "Amazon ECR"
+   ],
+   [
+    9.3,
+    "AWS IAM"
+   ],
+   [
+    8.8,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Import the Python-based models into SageMaker. Rebuild the scikit-learn and TensorFlow models in SageMaker. Register all the models in the SageMaker Model Re"
+ },
+ {
+  "q": 142,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 38.3,
+  "margin": 21.6,
+  "alt": [
+   [
+    16.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    15.4,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    14.7,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "A. Use SageMaker Training Compiler to train the LLM. Deploy the LLM by using SageMaker real-time inference."
+ },
+ {
+  "q": 143,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 23.3,
+  "margin": 7.6,
+  "alt": [
+   [
+    15.7,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    13.0,
+    "AWS STS"
+   ],
+   [
+    12.2,
+    "SageMaker JumpStart"
+   ]
+  ],
+  "correct": "D. Deploy v2 into a shadow variant that samples 100% of the inference requests. Collect all the output in an Amazon S3 bucket. If v2 performs as expected, promo"
+ },
+ {
+  "q": 144,
+  "sheet": "02_模型开发",
+  "row": 5,
+  "title": "SageMaker Training Jobs",
+  "score": 22.2,
+  "margin": 3.3,
+  "alt": [
+   [
+    18.9,
+    "AWS IAM"
+   ],
+   [
+    17.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    14.8,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "C. Turn off the setting in the SageMaker domain to share metadata for console jobs. Opt out of metadata collection for each training job that is submitted throu"
+ },
+ {
+  "q": 145,
+  "sheet": "04_监控与安全",
+  "row": 10,
+  "title": "Security Groups",
+  "score": 7.4,
+  "margin": 0.6,
+  "alt": [
+   [
+    6.8,
+    "Amazon S3"
+   ],
+   [
+    6.8,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    4.1,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "B. Undersample the positive class for the age range of 40 to 45."
+ },
+ {
+  "q": 146,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 12.3,
+  "margin": 1.6,
+  "alt": [
+   [
+    10.7,
+    "Security Groups"
+   ],
+   [
+    9.7,
+    "AWS KMS"
+   ],
+   [
+    7.0,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "C. Enable inter-container traffic encryption."
+ },
+ {
+  "q": 147,
+  "sheet": "01_数据准备",
+  "row": 14,
+  "title": "Amazon Redshift",
+  "score": 7.4,
+  "margin": 2.5,
+  "alt": [
+   [
+    4.9,
+    "SageMaker Model Monitor"
+   ],
+   [
+    4.3,
+    "AWS Compute Optimizer"
+   ],
+   [
+    4.1,
+    "Amazon CloudWatch"
+   ]
+  ],
+  "correct": "B. Drift in production data distribution"
+ },
+ {
+  "q": 148,
+  "sheet": "02_模型开发",
+  "row": 18,
+  "title": "DeepAR",
+  "score": 20.4,
+  "margin": 8.5,
+  "alt": [
+   [
+    11.8,
+    "AWS Glue"
+   ],
+   [
+    9.6,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    9.1,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "D. Use gzip to convert the files to Apache Parquet and to compress the files."
+ },
+ {
+  "q": 149,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 54.5,
+  "margin": 34.9,
+  "alt": [
+   [
+    19.6,
+    "AWS Lambda"
+   ],
+   [
+    17.4,
+    "Amazon EMR"
+   ],
+   [
+    15.6,
+    "SageMaker Batch Transform"
+   ]
+  ],
+  "correct": "C. Configure an AWS Glue extract, transform, and load (ETL) job to convert the .csv files to Apache Parquet format."
+ },
+ {
+  "q": 150,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 4.6,
+  "margin": 0.1,
+  "alt": [
+   [
+    4.5,
+    "MSE / RMSE"
+   ],
+   [
+    4.1,
+    "SageMaker Distributed Training"
+   ],
+   [
+    3.8,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ],
+  "correct": "B. Difference in proportions of labels (DPL)"
+ },
+ {
+  "q": 151,
+  "sheet": "03_部署与编排",
+  "row": 7,
+  "title": "Multi-Container Endpoint",
+  "score": 24.8,
+  "margin": 7.6,
+  "alt": [
+   [
+    17.3,
+    "Multi-Model Endpoint"
+   ],
+   [
+    12.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.9,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "B. Create a multi-model inference endpoint for all the models."
+ },
+ {
+  "q": 152,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 23.2,
+  "margin": 14.1,
+  "alt": [
+   [
+    9.1,
+    "SageMaker JumpStart"
+   ],
+   [
+    7.4,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    5.5,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": "D. Use the labeling interface of Amazon Augmented AI (Amazon A2I) with Amazon Rekognition to label the video frames."
+ },
+ {
+  "q": 153,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 71.0,
+  "margin": 6.0,
+  "alt": [
+   [
+    65.0,
+    "SageMaker Clarify"
+   ],
+   [
+    31.0,
+    "SageMaker Model Monitor"
+   ],
+   [
+    17.1,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "D. Use Amazon SageMaker Clarify to monitor model and feature attribution bias to inform model re- training."
+ },
+ {
+  "q": 154,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 9.4,
+  "margin": 2.0,
+  "alt": [
+   [
+    7.4,
+    "Amazon EMR"
+   ],
+   [
+    6.9,
+    "SageMaker Debugger"
+   ],
+   [
+    6.9,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "A. Use Amazon Rekognition eye gaze direction detection to monitor driver behavior and identify distractions."
+ },
+ {
+  "q": 155,
+  "sheet": "03_部署与编排",
+  "row": 21,
+  "title": "Amazon EKS",
+  "score": 101.5,
+  "margin": 11.7,
+  "alt": [
+   [
+    89.8,
+    "Amazon ECR"
+   ],
+   [
+    79.8,
+    "AWS CDK"
+   ],
+   [
+    37.0,
+    "Amazon ECS"
+   ]
+  ],
+  "correct": "C. Use the AWS Cloud Development Kit (AWS CDK) to provision an Amazon Elastic Kubernetes Service (Amazon EKS) cluster. Store the image in an Amazon Elastic Cont"
+ },
+ {
+  "q": 156,
+  "sheet": "02_模型开发",
+  "row": 11,
+  "title": "SageMaker Experiments",
+  "score": 41.6,
+  "margin": 26.8,
+  "alt": [
+   [
+    14.8,
+    "SageMaker Clarify"
+   ],
+   [
+    13.2,
+    "Overfitting"
+   ],
+   [
+    11.8,
+    "SageMaker Model Registry"
+   ]
+  ],
+  "correct": "B. Apply ML techniques such as cross-validation and regularization. Use Amazon SageMaker Experiments to track and compare different model versions and their per"
+ },
+ {
+  "q": 157,
+  "sheet": "06_ML基础",
+  "row": 6,
+  "title": "Accuracy",
+  "score": 7.3,
+  "margin": 0.4,
+  "alt": [
+   [
+    6.8,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    6.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    5.5,
+    "SageMaker Serverless Inference"
+   ]
+  ],
+  "correct": "D. Perform shadow testing with a traffic sampling percentage of 100%."
+ },
+ {
+  "q": 158,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 100.5,
+  "margin": 80.5,
+  "alt": [
+   [
+    20.0,
+    "AWS Lake Formation"
+   ],
+   [
+    15.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    14.9,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "A. Use AWS Glue to run the ETL job. Use the job to discover the schema and to store the associated metadata in the AWS Glue Data Catalog."
+ },
+ {
+  "q": 159,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 21.8,
+  "margin": 10.7,
+  "alt": [
+   [
+    11.1,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    7.7,
+    "SageMaker Pipelines"
+   ],
+   [
+    7.4,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Apache Parquet"
+ },
+ {
+  "q": 160,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 13.6,
+  "margin": 4.4,
+  "alt": [
+   [
+    9.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    8.6,
+    "AWS CodeDeploy"
+   ],
+   [
+    7.3,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "D. Increase the cooldown period after scale-out activities."
+ },
+ {
+  "q": 161,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 58.6,
+  "margin": 28.9,
+  "alt": [
+   [
+    29.7,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    20.9,
+    "Amazon S3"
+   ],
+   [
+    18.9,
+    "Network ACL"
+   ]
+  ],
+  "correct": "B. Create a gateway VPC endpoint. Configure an endpoint policy that restricts access to the S3 bucket. Configure route tables to redirect any traffic to the S3 "
+ },
+ {
+  "q": 162,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 23.0,
+  "margin": 7.3,
+  "alt": [
+   [
+    15.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    13.0,
+    "PCA"
+   ],
+   [
+    8.2,
+    "K-Means"
+   ]
+  ],
+  "correct": "A. XGBoost"
+ },
+ {
+  "q": 163,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 56.1,
+  "margin": 28.2,
+  "alt": [
+   [
+    27.9,
+    "SageMaker Model Monitor"
+   ],
+   [
+    22.3,
+    "AWS Glue"
+   ],
+   [
+    17.6,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": "C. Use SageMaker Model Monitor to detect data drift. Use an AWS Lambda function to automate the re- training job."
+ },
+ {
+  "q": 164,
+  "sheet": "03_部署与编排",
+  "row": 9,
+  "title": "SageMaker Inference Recommender",
+  "score": 35.8,
+  "margin": 6.4,
+  "alt": [
+   [
+    29.4,
+    "AWS Compute Optimizer"
+   ],
+   [
+    29.1,
+    "SageMaker Model Registry"
+   ],
+   [
+    22.7,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "C. Register the model in the SageMaker Model Registry. Use SageMaker Inference Recommender for recommendations about instance types."
+ },
+ {
+  "q": 165,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 25.5,
+  "margin": 12.3,
+  "alt": [
+   [
+    13.2,
+    "PCA"
+   ],
+   [
+    12.3,
+    "K-Fold Cross Validation"
+   ],
+   [
+    9.3,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "B. Implement dropout layers. Use L1 or L2 regularization. Perform k-fold cross-validation."
+ },
+ {
+  "q": 166,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 136.2,
+  "margin": 90.3,
+  "alt": [
+   [
+    45.8,
+    "AWS Glue Data Quality"
+   ],
+   [
+    16.6,
+    "AWS Lambda"
+   ],
+   [
+    15.7,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. Run an AWS Glue crawler every month to update the AWS Glue Data Catalog. Use AWS Glue Data Quality rules to check the data quality."
+ },
+ {
+  "q": 167,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 63.7,
+  "margin": 7.0,
+  "alt": [
+   [
+    56.7,
+    "SageMaker Model Monitor"
+   ],
+   [
+    23.0,
+    "SageMaker Clarify"
+   ],
+   [
+    16.7,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "A. Configure SageMaker Model Monitor. Establish a data quality baseline. Ensure that the emit_metrics option is enabled in the baseline constraints file. Config"
+ },
+ {
+  "q": 168,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 23.2,
+  "margin": 5.9,
+  "alt": [
+   [
+    17.3,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    14.3,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    13.4,
+    "Multi-Container Endpoint"
+   ]
+  ],
+  "correct": "D. Serverless inference endpoint"
+ },
+ {
+  "q": 169,
+  "sheet": "04_监控与安全",
+  "row": 11,
+  "title": "Network ACL",
+  "score": 76.9,
+  "margin": 44.1,
+  "alt": [
+   [
+    32.8,
+    "Security Groups"
+   ],
+   [
+    23.5,
+    "Amazon VPC"
+   ],
+   [
+    15.1,
+    "SageMaker Inference Recommender"
+   ]
+  ],
+  "correct": "B. Create a network ACL inbound rule to deny traffic from the specific IP address. Assign the rule to the default network ACL for the subnet where the domain is"
+ },
+ {
+  "q": 170,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 34.2,
+  "margin": 29.5,
+  "alt": [
+   [
+    4.7,
+    "Linear Learner"
+   ],
+   [
+    4.3,
+    "XGBoost"
+   ],
+   [
+    3.3,
+    "Classification"
+   ]
+  ],
+  "correct": "C. One-hot encoding"
+ },
+ {
+  "q": 171,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 29.8,
+  "margin": 17.1,
+  "alt": [
+   [
+    12.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    9.6,
+    "SageMaker Feature Store"
+   ],
+   [
+    8.8,
+    "Multi-Container Endpoint"
+   ]
+  ],
+  "correct": "D. Use SageMaker Data Wrangler to impute categorical features with the mode value."
+ },
+ {
+  "q": 172,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 41.2,
+  "margin": 5.2,
+  "alt": [
+   [
+    36.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.4,
+    "Amazon S3"
+   ],
+   [
+    16.7,
+    "Application Auto Scaling"
+   ]
+  ],
+  "correct": "B. Set up a VPC endpoint for the S3 bucket. Set the SageMaker AI OPT_OUT_TRACKING environment variable to 1 in the training job."
+ },
+ {
+  "q": 173,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 46.4,
+  "margin": 28.8,
+  "alt": [
+   [
+    17.6,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    15.2,
+    "Amazon S3"
+   ],
+   [
+    13.0,
+    "AWS Lake Formation"
+   ]
+  ],
+  "correct": "A. Ingest data into SageMaker Feature Store from the S3 bucket. Apply tags and indexes."
+ },
+ {
+  "q": 174,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 65.5,
+  "margin": 52.6,
+  "alt": [
+   [
+    12.9,
+    "SageMaker Clarify"
+   ],
+   [
+    12.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    12.3,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "A. Schedule a monitoring job in Amazon SageMaker Model Monitor. Generate the monitoring results for the model and data."
+ },
+ {
+  "q": 175,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 20.5,
+  "margin": 4.4,
+  "alt": [
+   [
+    16.1,
+    "AWS Glue"
+   ],
+   [
+    12.1,
+    "Amazon Redshift"
+   ],
+   [
+    8.7,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "B. Use cataloged connections to import data from the data sources into Data Wrangler."
+ },
+ {
+  "q": 176,
+  "sheet": "06_ML基础",
+  "row": 12,
+  "title": "MSE / RMSE",
+  "score": 13.5,
+  "margin": 0.7,
+  "alt": [
+   [
+    12.9,
+    "Regression"
+   ],
+   [
+    7.4,
+    "ROC-AUC"
+   ],
+   [
+    6.8,
+    "Classification"
+   ]
+  ],
+  "correct": "D. Root mean square error (RMSE)"
+ },
+ {
+  "q": 177,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 24.6,
+  "margin": 9.1,
+  "alt": [
+   [
+    15.4,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    13.0,
+    "SageMaker Batch Transform"
+   ],
+   [
+    10.0,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "C. Host Model A with a real-time endpoint. Use batch transform for Model B."
+ },
+ {
+  "q": 178,
+  "sheet": "02_模型开发",
+  "row": 15,
+  "title": "Linear Learner",
+  "score": 35.1,
+  "margin": 7.1,
+  "alt": [
+   [
+    28.0,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    6.3,
+    "Regression"
+   ],
+   [
+    3.9,
+    "K-Means"
+   ]
+  ],
+  "correct": "B. Train the model by using the linear learner algorithm."
+ },
+ {
+  "q": 179,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 36.2,
+  "margin": 2.0,
+  "alt": [
+   [
+    34.2,
+    "SageMaker Clarify"
+   ],
+   [
+    26.6,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    20.5,
+    "SageMaker Model Monitor"
+   ]
+  ],
+  "correct": "B. Use SageMaker Data Wrangler to create data quality rules. Use SageMaker Clarify to detect bias."
+ },
+ {
+  "q": 180,
+  "sheet": "01_数据准备",
+  "row": 11,
+  "title": "Amazon Data Firehose",
+  "score": 7.4,
+  "margin": 0.0,
+  "alt": [
+   [
+    7.4,
+    "Amazon CloudWatch"
+   ],
+   [
+    6.9,
+    "One-Hot Encoding"
+   ],
+   [
+    2.5,
+    "Amazon Redshift"
+   ]
+  ],
+  "correct": "A. Remove the outliers and perform a log transformation on the Square Meters variable."
+ },
+ {
+  "q": 181,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 52.7,
+  "margin": 15.7,
+  "alt": [
+   [
+    37.0,
+    "SageMaker Clarify"
+   ],
+   [
+    28.9,
+    "SageMaker Clarify"
+   ],
+   [
+    16.9,
+    "SageMaker Model Monitor"
+   ]
+  ],
+  "correct": "B. Capture Amazon CloudWatch metrics from SageMaker Clarify."
+ },
+ {
+  "q": 182,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 19.2,
+  "margin": 3.9,
+  "alt": [
+   [
+    15.3,
+    "SageMaker Clarify"
+   ],
+   [
+    12.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.4,
+    "SageMaker Debugger"
+   ]
+  ],
+  "correct": "C. Retrain the model with new training data. Use the new baseline in Model Monitor."
+ },
+ {
+  "q": 183,
+  "sheet": "06_ML基础",
+  "row": 9,
+  "title": "F1 Score",
+  "score": 11.9,
+  "margin": 1.0,
+  "alt": [
+   [
+    10.9,
+    "Classification"
+   ],
+   [
+    7.4,
+    "ROC-AUC"
+   ],
+   [
+    6.3,
+    "Recall / Sensitivity"
+   ]
+  ],
+  "correct": "D. Recall"
+ },
+ {
+  "q": 184,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 32.6,
+  "margin": 10.8,
+  "alt": [
+   [
+    21.8,
+    "Application Auto Scaling"
+   ],
+   [
+    9.4,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    9.4,
+    "Multi-Container Endpoint"
+   ]
+  ],
+  "correct": "A. Configure auto scaling on the SageMaker AI endpoint."
+ },
+ {
+  "q": 185,
+  "sheet": "06_ML基础",
+  "row": 3,
+  "title": "Regression",
+  "score": 8.2,
+  "margin": 1.0,
+  "alt": [
+   [
+    7.2,
+    "Overfitting"
+   ],
+   [
+    4.2,
+    "Linear Learner"
+   ],
+   [
+    4.1,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 186,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 15.2,
+  "margin": 6.6,
+  "alt": [
+   [
+    8.6,
+    "XGBoost"
+   ],
+   [
+    7.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    5.9,
+    "SageMaker Built-in Algorithms"
+   ]
+  ],
+  "correct": "B. Apply L1 regularization to the training data. Retrain the model."
+ },
+ {
+  "q": 187,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 10.8,
+  "margin": 0.1,
+  "alt": [
+   [
+    10.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    8.7,
+    "SageMaker Feature Store"
+   ],
+   [
+    8.0,
+    "XGBoost"
+   ]
+  ],
+  "correct": "B. Perform similarity encoding to represent categories of the feature."
+ },
+ {
+  "q": 188,
+  "sheet": "06_ML基础",
+  "row": 14,
+  "title": "Learning Rate",
+  "score": 26.3,
+  "margin": 5.4,
+  "alt": [
+   [
+    20.9,
+    "Amazon ECR"
+   ],
+   [
+    9.7,
+    "Linear Learner"
+   ],
+   [
+    8.6,
+    "XGBoost"
+   ]
+  ],
+  "correct": "C. Decrease the learning rate and increase the mini-batch size."
+ },
+ {
+  "q": 189,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 82.4,
+  "margin": 55.0,
+  "alt": [
+   [
+    27.4,
+    "Amazon EBS"
+   ],
+   [
+    22.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    21.6,
+    "Amazon FSx"
+   ]
+  ],
+  "correct": "B. Use an Amazon Elastic File System (Amazon EFS) file system to store the data. Mount the file system to the on-premises servers and the SageMaker AI notebooks"
+ },
+ {
+  "q": 190,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 58.8,
+  "margin": 20.6,
+  "alt": [
+   [
+    38.2,
+    "One-Hot Encoding"
+   ],
+   [
+    17.6,
+    "Amazon Redshift"
+   ],
+   [
+    16.4,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. Configure an AWS Glue DataBrew project that connects to the data. Use the DataBrew interactive interface to create a recipe that performs the one-hot encodin"
+ },
+ {
+  "q": 191,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 27.2,
+  "margin": 7.5,
+  "alt": [
+   [
+    19.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    10.6,
+    "SageMaker JumpStart"
+   ],
+   [
+    10.5,
+    "Multi-Container Endpoint"
+   ]
+  ],
+  "correct": "D. SageMaker AI script mode"
+ },
+ {
+  "q": 192,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 10.1,
+  "margin": 2.7,
+  "alt": [
+   [
+    7.4,
+    "AWS CloudTrail"
+   ],
+   [
+    4.5,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    4.3,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": "C. Use a vertical bar chart to visualize the outliers. Use a calculated field in QuickSight to square the outlier prices to generate the chart. Use QuickSight a"
+ },
+ {
+  "q": 193,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 28.0,
+  "margin": 21.7,
+  "alt": [
+   [
+    6.3,
+    "Classification"
+   ],
+   [
+    6.3,
+    "Recall / Sensitivity"
+   ],
+   [
+    6.3,
+    "F1 Score"
+   ]
+  ],
+  "correct": "B. Decreased anomaly identification frequency and decreased recall"
+ },
+ {
+  "q": 194,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 86.6,
+  "margin": 31.1,
+  "alt": [
+   [
+    55.5,
+    "Amazon EKS"
+   ],
+   [
+    33.8,
+    "Amazon ECS"
+   ],
+   [
+    17.9,
+    "Amazon EMR"
+   ]
+  ],
+  "correct": "B. Upload the Docker images to an Amazon Elastic Container Registry (Amazon ECR) repository. Configure a deployment pipeline to deploy the images to the EKS clu"
+ },
+ {
+  "q": 195,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 19.0,
+  "margin": 2.7,
+  "alt": [
+   [
+    16.3,
+    "SageMaker Savings Plans"
+   ],
+   [
+    9.2,
+    "AWS Budgets"
+   ],
+   [
+    7.7,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "D. Purchase Spot Instances that use automated checkpoints."
+ },
+ {
+  "q": 196,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 16.2,
+  "margin": 9.6,
+  "alt": [
+   [
+    6.6,
+    "SageMaker Pipelines"
+   ],
+   [
+    5.9,
+    "Amazon ECR"
+   ],
+   [
+    5.9,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 197,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 12.7,
+  "margin": 1.1,
+  "alt": [
+   [
+    11.6,
+    "Amazon ECR"
+   ],
+   [
+    11.5,
+    "AWS IAM"
+   ],
+   [
+    7.7,
+    "SageMaker Asynchronous Inference"
+   ]
+  ],
+  "correct": "A. Allow the bedrock:InvokeModel action for the Amazon Titan Image Generator resource. C. Allow the sqs:ReceiveMessage action and the sqs:DeleteMessage action f"
+ },
+ {
+  "q": 198,
+  "sheet": "04_监控与安全",
+  "row": 10,
+  "title": "Security Groups",
+  "score": 4.6,
+  "margin": 2.1,
+  "alt": [
+   [
+    2.5,
+    "SageMaker JumpStart"
+   ],
+   [
+    2.5,
+    "AWS X-Ray"
+   ],
+   [
+    2.3,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "A. Use Amazon Q Business to develop the responses. Configure a document attribute filter so that responses about prices use only the documents from the past mon"
+ },
+ {
+  "q": 199,
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "title": "AWS CodePipeline",
+  "score": 28.1,
+  "margin": 5.7,
+  "alt": [
+   [
+    22.5,
+    "SageMaker Pipelines"
+   ],
+   [
+    21.0,
+    "AWS CodeBuild"
+   ],
+   [
+    6.8,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 200,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 9.6,
+  "margin": 0.7,
+  "alt": [
+   [
+    8.9,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    6.9,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    6.6,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 201,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 53.8,
+  "margin": 31.4,
+  "alt": [
+   [
+    22.4,
+    "SageMaker Model Registry"
+   ],
+   [
+    10.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    7.4,
+    "AWS IAM"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 202,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 31.9,
+  "margin": 20.1,
+  "alt": [
+   [
+    11.8,
+    "Security Groups"
+   ],
+   [
+    9.9,
+    "One-Hot Encoding"
+   ],
+   [
+    6.8,
+    "Amazon Data Firehose"
+   ]
+  ],
+  "correct": "C. Use the Factorization Machines algorithm to recommend the next airport destination."
+ },
+ {
+  "q": 203,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 61.3,
+  "margin": 27.7,
+  "alt": [
+   [
+    33.6,
+    "Application Auto Scaling"
+   ],
+   [
+    14.0,
+    "AWS IAM"
+   ],
+   [
+    13.2,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Apply a step scaling policy that scales based on an Amazon CloudWatch alarm. Apply a second CloudWatch alarm and scaling policy to scale the minimum number o"
+ },
+ {
+  "q": 204,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 20.6,
+  "margin": 5.8,
+  "alt": [
+   [
+    14.8,
+    "SageMaker Distributed Training"
+   ],
+   [
+    14.5,
+    "SageMaker Debugger"
+   ],
+   [
+    10.0,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Add SageMaker Profiler annotations to the training script. Run the script and generate a report from the results."
+ },
+ {
+  "q": 205,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 17.8,
+  "margin": 8.8,
+  "alt": [
+   [
+    9.0,
+    "SageMaker Clarify"
+   ],
+   [
+    8.3,
+    "AWS Glue Data Quality"
+   ],
+   [
+    7.0,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "A. Determine whether there is drift in the data quality."
+ },
+ {
+  "q": 206,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 47.3,
+  "margin": 12.4,
+  "alt": [
+   [
+    34.9,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    30.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    16.4,
+    "AWS Budgets"
+   ]
+  ],
+  "correct": "B. Store the images in an Amazon S3 bucket. Deploy the model on SageMaker AI. Use an asynchronous inference strategy for model inference. Use an Amazon Simple N"
+ },
+ {
+  "q": 207,
+  "sheet": "06_ML基础",
+  "row": 7,
+  "title": "Precision",
+  "score": 8.1,
+  "margin": 1.6,
+  "alt": [
+   [
+    6.5,
+    "Classification"
+   ],
+   [
+    5.7,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    4.8,
+    "AWS CodeDeploy"
+   ]
+  ],
+  "correct": "A. Promote the shadow variant to full production."
+ },
+ {
+  "q": 208,
+  "sheet": "04_监控与安全",
+  "row": 14,
+  "title": "AWS Secrets Manager",
+  "score": 4.7,
+  "margin": 1.5,
+  "alt": [
+   [
+    3.2,
+    "SageMaker Feature Store"
+   ],
+   [
+    3.2,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    3.2,
+    "SageMaker Model Registry"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 209,
+  "sheet": "01_数据准备",
+  "row": 14,
+  "title": "Amazon Redshift",
+  "score": 54.1,
+  "margin": 28.2,
+  "alt": [
+   [
+    25.9,
+    "AWS IAM"
+   ],
+   [
+    24.6,
+    "AWS Glue"
+   ],
+   [
+    7.6,
+    "Amazon EMR"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 210,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 30.4,
+  "margin": 20.2,
+  "alt": [
+   [
+    10.2,
+    "SageMaker Inference Recommender"
+   ],
+   [
+    10.2,
+    "AWS CloudFormation"
+   ],
+   [
+    10.2,
+    "AWS Compute Optimizer"
+   ]
+  ],
+  "correct": "D. Configure auto scaling based on the SageMaker InvocationsPerInstance metric. Configure high- resolution 10-second intervals, and set the default 300-second s"
+ },
+ {
+  "q": 211,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 27.6,
+  "margin": 0.8,
+  "alt": [
+   [
+    26.8,
+    "SageMaker Clarify"
+   ],
+   [
+    26.8,
+    "SageMaker Clarify"
+   ],
+   [
+    24.0,
+    "Oversampling / Undersampling / Class Weights"
+   ]
+  ],
+  "correct": "B. Use SageMaker Clarify to check for class imbalance (CI). If the value is greater than 0, then use synthetic minority oversampling technique (SMOTE) in SageMa"
+ },
+ {
+  "q": 212,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 32.8,
+  "margin": 25.7,
+  "alt": [
+   [
+    7.1,
+    "Regression"
+   ],
+   [
+    5.1,
+    "AWS Glue"
+   ],
+   [
+    5.1,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "B. Apply one-hot encoding to location. Apply ordinal encoding to job_seniority_level"
+ },
+ {
+  "q": 213,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 8.1,
+  "margin": 0.2,
+  "alt": [
+   [
+    7.9,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    7.3,
+    "Classification"
+   ],
+   [
+    5.2,
+    "SageMaker Feature Store"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 214,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 47.1,
+  "margin": 23.0,
+  "alt": [
+   [
+    24.1,
+    "Application Auto Scaling"
+   ],
+   [
+    15.6,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    11.6,
+    "SageMaker JumpStart"
+   ]
+  ],
+  "correct": "C. Deploy an Amazon SageMaker AI endpoint. Configure auto scaling for the endpoint."
+ },
+ {
+  "q": 215,
+  "sheet": "06_ML基础",
+  "row": 25,
+  "title": "Data Parallelism",
+  "score": 12.0,
+  "margin": 2.0,
+  "alt": [
+   [
+    10.0,
+    "Managed Spot Training"
+   ],
+   [
+    9.0,
+    "Network ACL"
+   ],
+   [
+    6.8,
+    "Amazon Kinesis Data Streams"
+   ]
+  ],
+  "correct": "D. Increase the number of instances."
+ },
+ {
+  "q": 216,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 17.8,
+  "margin": 10.6,
+  "alt": [
+   [
+    7.1,
+    "Regression"
+   ],
+   [
+    4.9,
+    "XGBoost"
+   ],
+   [
+    3.4,
+    "SageMaker Built-in Algorithms"
+   ]
+  ],
+  "correct": "C. Bayesian optimization"
+ },
+ {
+  "q": 217,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 36.5,
+  "margin": 6.6,
+  "alt": [
+   [
+    29.9,
+    "XGBoost"
+   ],
+   [
+    18.1,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    13.5,
+    "DeepAR"
+   ]
+  ],
+  "correct": "D. Use the Amazon SageMaker AI Random Cut Forest (RCF) algorithm. Set num_trees to greater than 100."
+ },
+ {
+  "q": 218,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 26.8,
+  "margin": 0.0,
+  "alt": [
+   [
+    26.8,
+    "SageMaker Clarify"
+   ],
+   [
+    9.6,
+    "Amazon S3"
+   ],
+   [
+    8.8,
+    "SageMaker Ground Truth"
+   ]
+  ],
+  "correct": "B. Use SageMaker Clarify to check for class imbalance (CI). If the value is close to 0, then the dataset is balanced."
+ },
+ {
+  "q": 219,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 21.2,
+  "margin": 18.8,
+  "alt": [
+   [
+    2.5,
+    "AWS Lambda"
+   ],
+   [
+    2.5,
+    "SageMaker JumpStart"
+   ],
+   [
+    2.5,
+    "PCA"
+   ]
+  ],
+  "correct": "B. Implement early stopping."
+ },
+ {
+  "q": 220,
+  "sheet": "06_ML基础",
+  "row": 9,
+  "title": "F1 Score",
+  "score": 25.6,
+  "margin": 15.9,
+  "alt": [
+   [
+    9.7,
+    "Classification"
+   ],
+   [
+    8.3,
+    "Accuracy"
+   ],
+   [
+    7.2,
+    "Oversampling / Undersampling / Class Weights"
+   ]
+  ],
+  "correct": "B. Optimize for F1 score. Use image augmentation on the less common images to generate new samples."
+ },
+ {
+  "q": 221,
+  "sheet": "02_模型开发",
+  "row": 16,
+  "title": "K-Means",
+  "score": 45.6,
+  "margin": 15.8,
+  "alt": [
+   [
+    29.8,
+    "Clustering"
+   ],
+   [
+    24.6,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    12.6,
+    "XGBoost"
+   ]
+  ],
+  "correct": "B. Use the Amazon SageMaker k-means clustering algorithm. Set k to specify the number of clusters."
+ },
+ {
+  "q": 222,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 5.9,
+  "margin": 1.7,
+  "alt": [
+   [
+    4.3,
+    "AWS Secrets Manager"
+   ],
+   [
+    2.5,
+    "SageMaker Ground Truth"
+   ],
+   [
+    2.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "D. Use Cohere Embed Multilingual to perform document embedding."
+ },
+ {
+  "q": 223,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 53.7,
+  "margin": 38.0,
+  "alt": [
+   [
+    15.7,
+    "Amazon EMR"
+   ],
+   [
+    14.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    13.0,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "A. Use the Apache Spark-based serverless engine from AWS Glue interactive sessions. Use the Detect PII transform feature to identify and remove the PII data."
+ },
+ {
+  "q": 224,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 46.4,
+  "margin": 1.9,
+  "alt": [
+   [
+    44.6,
+    "SageMaker Clarify"
+   ],
+   [
+    36.6,
+    "SageMaker Clarify"
+   ],
+   [
+    18.6,
+    "Amazon CloudWatch"
+   ]
+  ],
+  "correct": "A. Use SageMaker Clarify to analyze changes in feature distribution. Configure SageMaker Model Monitor for near real-time input validation."
+ },
+ {
+  "q": 225,
+  "sheet": "06_ML基础",
+  "row": 23,
+  "title": "K-Fold Cross Validation",
+  "score": 9.8,
+  "margin": 1.5,
+  "alt": [
+   [
+    8.3,
+    "SageMaker Batch Transform"
+   ],
+   [
+    7.3,
+    "Accuracy"
+   ],
+   [
+    6.5,
+    "Classification"
+   ]
+  ],
+  "correct": "B. Use a stratified split on the month and sales region features."
+ },
+ {
+  "q": 226,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 4.7,
+  "margin": 1.5,
+  "alt": [
+   [
+    3.3,
+    "Amazon S3"
+   ],
+   [
+    2.5,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    1.7,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "C. Oversample the 200 images in which the most common defects are visible."
+ },
+ {
+  "q": 227,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 32.7,
+  "margin": 13.3,
+  "alt": [
+   [
+    19.4,
+    "Amazon Athena"
+   ],
+   [
+    14.4,
+    "SageMaker Feature Store"
+   ],
+   [
+    9.2,
+    "AWS CodePipeline"
+   ]
+  ],
+  "correct": "D. Use SageMaker Data Wrangler to query and import the data."
+ },
+ {
+  "q": 228,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 16.7,
+  "margin": 4.5,
+  "alt": [
+   [
+    12.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    12.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.0,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "B. Use the SKLearnProcessor class within the SageMaker Python SDK to run the custom script."
+ },
+ {
+  "q": 229,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 8.5,
+  "margin": 1.3,
+  "alt": [
+   [
+    7.2,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    6.0,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    4.7,
+    "Linear Learner"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 230,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 34.9,
+  "margin": 1.7,
+  "alt": [
+   [
+    33.1,
+    "SageMaker Pipelines"
+   ],
+   [
+    19.8,
+    "AWS CodePipeline"
+   ],
+   [
+    16.8,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Use SageMaker Pipelines with the SageMaker Model Registry to orchestrate model training and version tracking."
+ },
+ {
+  "q": 231,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 30.0,
+  "margin": 5.1,
+  "alt": [
+   [
+    24.9,
+    "SageMaker Clarify"
+   ],
+   [
+    23.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    20.9,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 232,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 3.4,
+  "margin": 0.2,
+  "alt": [
+   [
+    3.2,
+    "Amazon ECR"
+   ],
+   [
+    2.5,
+    "AWS CodeBuild"
+   ],
+   [
+    2.3,
+    "Amazon FSx"
+   ]
+  ],
+  "correct": "A. Run the !git pull origin master command."
+ },
+ {
+  "q": 233,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 12.1,
+  "margin": 4.7,
+  "alt": [
+   [
+    7.4,
+    "XGBoost"
+   ],
+   [
+    7.4,
+    "F1 Score"
+   ],
+   [
+    7.1,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "C. Use random oversampling to reduce the DPL score."
+ },
+ {
+  "q": 234,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 13.2,
+  "margin": 4.3,
+  "alt": [
+   [
+    8.9,
+    "SageMaker Pipelines"
+   ],
+   [
+    8.9,
+    "XGBoost"
+   ],
+   [
+    6.3,
+    "Amazon RDS"
+   ]
+  ],
+  "correct": "C. Increase the L2 regularization parameter"
+ },
+ {
+  "q": 235,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 21.9,
+  "margin": 3.7,
+  "alt": [
+   [
+    18.2,
+    "SageMaker Pipelines"
+   ],
+   [
+    13.7,
+    "AWS Secrets Manager"
+   ],
+   [
+    12.6,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "B. Set the resource limit for the MaxParallelTrainingJobs parameter to 5 in the hyperparameter tuning job."
+ },
+ {
+  "q": 236,
+  "sheet": "02_模型开发",
+  "row": 18,
+  "title": "DeepAR",
+  "score": 55.9,
+  "margin": 15.1,
+  "alt": [
+   [
+    40.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    28.4,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    10.4,
+    "XGBoost"
+   ]
+  ],
+  "correct": "C. Use the Amazon SageMaker AI DeepAR algorithm with matching context_length and prediction_length hyperparameters."
+ },
+ {
+  "q": 237,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 16.4,
+  "margin": 2.3,
+  "alt": [
+   [
+    14.1,
+    "Amazon EMR"
+   ],
+   [
+    9.0,
+    "AWS Step Functions"
+   ],
+   [
+    8.8,
+    "Amazon ECS"
+   ]
+  ],
+  "correct": "C. Use Spot Instances to increase the number of task nodes."
+ },
+ {
+  "q": 238,
+  "sheet": "03_部署与编排",
+  "row": 13,
+  "title": "Amazon EventBridge",
+  "score": 55.6,
+  "margin": 17.8,
+  "alt": [
+   [
+    37.7,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    32.1,
+    "Application Auto Scaling"
+   ],
+   [
+    28.3,
+    "AWS Lambda"
+   ]
+  ],
+  "correct": "A. Use Amazon SageMaker real-time inference endpoints. Configure the endpoints to scale automatically based on a target tracking scaling policy that uses the me"
+ },
+ {
+  "q": 239,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 22.3,
+  "margin": 5.6,
+  "alt": [
+   [
+    16.7,
+    "Overfitting"
+   ],
+   [
+    12.1,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    11.1,
+    "XGBoost"
+   ]
+  ],
+  "correct": "D. Increase the value of the lambda hyperparameter."
+ },
+ {
+  "q": 240,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 63.2,
+  "margin": 30.5,
+  "alt": [
+   [
+    32.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    17.8,
+    "AWS KMS"
+   ],
+   [
+    16.3,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "B. Create the S3 bucket policy in Account A. Attach the IAM policy to an IAM role that SageMaker AI uses in Account B."
+ },
+ {
+  "q": 241,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 6.4,
+  "margin": 2.5,
+  "alt": [
+   [
+    4.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    3.3,
+    "Accuracy"
+   ],
+   [
+    2.5,
+    "AWS CodePipeline"
+   ]
+  ],
+  "correct": "A. The conversion rates between the two versions of the model"
+ },
+ {
+  "q": 242,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 38.6,
+  "margin": 0.5,
+  "alt": [
+   [
+    38.2,
+    "SageMaker Clarify"
+   ],
+   [
+    20.5,
+    "SageMaker Model Monitor"
+   ],
+   [
+    10.8,
+    "Amazon CloudWatch"
+   ]
+  ],
+  "correct": "A. Use SageMaker Clarify to generate a bias report. Send the report to the auditor."
+ },
+ {
+  "q": 243,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 39.3,
+  "margin": 30.6,
+  "alt": [
+   [
+    8.7,
+    "AWS Step Functions"
+   ],
+   [
+    7.7,
+    "Amazon ECR"
+   ],
+   [
+    6.8,
+    "AWS CodeBuild"
+   ]
+  ],
+  "correct": "A. Use Amazon Rekognition and AWS Lambda to extract and analyze the metadata from the videos’ image frames."
+ },
+ {
+  "q": 244,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 45.5,
+  "margin": 28.9,
+  "alt": [
+   [
+    16.6,
+    "XGBoost"
+   ],
+   [
+    10.6,
+    "AWS Step Functions"
+   ],
+   [
+    9.0,
+    "SageMaker Data Wrangler"
+   ]
+  ],
+  "correct": "B. Use AWS Glue DataBrew with the impute missing values transformation to replace the missing values."
+ },
+ {
+  "q": 245,
+  "sheet": "04_监控与安全",
+  "row": 13,
+  "title": "AWS KMS",
+  "score": 95.0,
+  "margin": 7.0,
+  "alt": [
+   [
+    88.0,
+    "AWS KMS"
+   ],
+   [
+    49.0,
+    "AWS IAM"
+   ],
+   [
+    22.5,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "A. Use SageMaker AI IAM roles and policies to control access. Use AWS Key Management Service (AWS KMS) for encryption."
+ },
+ {
+  "q": 246,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 41.9,
+  "margin": 21.1,
+  "alt": [
+   [
+    20.8,
+    "Amazon ECS"
+   ],
+   [
+    17.1,
+    "Amazon EKS"
+   ],
+   [
+    14.7,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "B. Deploy the model to Amazon SageMaker AI real-time inference endpoints."
+ },
+ {
+  "q": 247,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 52.1,
+  "margin": 20.8,
+  "alt": [
+   [
+    31.3,
+    "AWS Lambda"
+   ],
+   [
+    19.1,
+    "AWS IAM"
+   ],
+   [
+    17.3,
+    "Amazon SageMaker AI"
+   ]
+  ],
+  "correct": "B. Configure Amazon CloudWatch dashboards with AWS Lambda log processors."
+ },
+ {
+  "q": 248,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 28.6,
+  "margin": 9.1,
+  "alt": [
+   [
+    19.5,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    13.4,
+    "SageMaker JumpStart"
+   ],
+   [
+    11.4,
+    "SageMaker Built-in Algorithms"
+   ]
+  ],
+  "correct": "C. Use Synthetic Minority Oversampling Technique (SMOTE) in SageMaker Data Wrangler to generate synthetic minority samples. Retrain the model."
+ },
+ {
+  "q": 249,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 19.6,
+  "margin": 2.5,
+  "alt": [
+   [
+    17.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    10.0,
+    "Amazon ECR"
+   ],
+   [
+    7.8,
+    "SageMaker Inference Recommender"
+   ]
+  ],
+  "correct": "B. Convert the model to a quantized format. Import the quantized model after conversion. E. In the import job, provide the complete Amazon S3 URI that points to"
+ },
+ {
+  "q": 250,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 63.2,
+  "margin": 33.0,
+  "alt": [
+   [
+    30.2,
+    "Amazon S3"
+   ],
+   [
+    23.1,
+    "AWS STS"
+   ],
+   [
+    19.5,
+    "Network ACL"
+   ]
+  ],
+  "correct": "A. Store the new data in an encrypted Amazon S3 bucket. Create an IAM role for the data science team. Use IAM policies to allow access only by using the new IAM"
+ },
+ {
+  "q": 251,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 8.3,
+  "margin": 1.5,
+  "alt": [
+   [
+    6.8,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    4.4,
+    "AWS CDK"
+   ],
+   [
+    4.3,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "A. fit method"
+ },
+ {
+  "q": 252,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 22.1,
+  "margin": 5.1,
+  "alt": [
+   [
+    17.0,
+    "Amazon RDS"
+   ],
+   [
+    15.6,
+    "Amazon EFS"
+   ],
+   [
+    7.4,
+    "K-Fold Cross Validation"
+   ]
+  ],
+  "correct": "B. Perform data validation to check for missing or invalid values. Encode the categorical features. Scale the numeric features. Select a random sample of record"
+ },
+ {
+  "q": 253,
+  "sheet": "06_ML基础",
+  "row": 14,
+  "title": "Learning Rate",
+  "score": 30.8,
+  "margin": 21.1,
+  "alt": [
+   [
+    9.7,
+    "Linear Learner"
+   ],
+   [
+    8.6,
+    "XGBoost"
+   ],
+   [
+    7.9,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "A. Increase the initial learning rate."
+ },
+ {
+  "q": 254,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 9.6,
+  "margin": 0.0,
+  "alt": [
+   [
+    9.6,
+    "DeepAR"
+   ],
+   [
+    9.6,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    7.4,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "D. Upload all the text files to an Amazon Bedrock knowledge base. Use the knowledge base to provide context when the chat interface makes calls to Amazon Bedroc"
+ },
+ {
+  "q": 255,
+  "sheet": "03_部署与编排",
+  "row": 20,
+  "title": "Amazon ECS",
+  "score": 39.6,
+  "margin": 8.4,
+  "alt": [
+   [
+    31.2,
+    "AWS CodeDeploy"
+   ],
+   [
+    7.7,
+    "Amazon EKS"
+   ],
+   [
+    6.0,
+    "AWS Compute Optimizer"
+   ]
+  ],
+  "correct": "C. CodeDeployDefault.ECSCanary10Percent15Minutes"
+ },
+ {
+  "q": 256,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 44.2,
+  "margin": 24.2,
+  "alt": [
+   [
+    20.0,
+    "SageMaker Clarify"
+   ],
+   [
+    16.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    14.0,
+    "SageMaker Clarify"
+   ]
+  ],
+  "correct": "B. Create a baseline from the training dataset. Then create a monitoring job in SageMaker Model Monitor."
+ },
+ {
+  "q": 257,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 86.2,
+  "margin": 43.6,
+  "alt": [
+   [
+    42.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.8,
+    "AWS CodeBuild"
+   ],
+   [
+    21.7,
+    "SageMaker Training Jobs"
+   ]
+  ],
+  "correct": "B. Use Amazon SageMaker AI processing jobs with a custom Docker image stored in Amazon Elastic Container Registry (Amazon ECR)."
+ },
+ {
+  "q": 258,
+  "sheet": "01_数据准备",
+  "row": 8,
+  "title": "Amazon EMR",
+  "score": 49.0,
+  "margin": 29.9,
+  "alt": [
+   [
+    19.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    18.2,
+    "AWS Glue"
+   ],
+   [
+    16.8,
+    "Amazon EBS"
+   ]
+  ],
+  "correct": "B. Repartition the Parquet files by using Apache Spark on Amazon EMR. Use the repartitioned files for the training job."
+ },
+ {
+  "q": 259,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 30.3,
+  "margin": 3.9,
+  "alt": [
+   [
+    26.4,
+    "SageMaker Pipelines"
+   ],
+   [
+    18.4,
+    "AWS Step Functions"
+   ],
+   [
+    13.1,
+    "AWS CodePipeline"
+   ]
+  ],
+  "correct": "D. Use a SageMaker AI pipeline with the SageMaker pipeline definition JSON schema."
+ },
+ {
+  "q": 260,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 14.8,
+  "margin": 3.7,
+  "alt": [
+   [
+    11.1,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    7.3,
+    "Accuracy"
+   ],
+   [
+    6.0,
+    "SageMaker Pipelines"
+   ]
+  ],
+  "correct": "B. Bayesian optimization with early stopping"
+ },
+ {
+  "q": 261,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 49.1,
+  "margin": 39.4,
+  "alt": [
+   [
+    9.8,
+    "AWS Step Functions"
+   ],
+   [
+    9.5,
+    "AWS Lake Formation"
+   ],
+   [
+    9.3,
+    "Amazon S3"
+   ]
+  ],
+  "correct": "A. The AWS Glue service quotas have been reached."
+ },
+ {
+  "q": 262,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 51.6,
+  "margin": 32.0,
+  "alt": [
+   [
+    19.6,
+    "Amazon RDS"
+   ],
+   [
+    14.8,
+    "XGBoost"
+   ],
+   [
+    13.8,
+    "Amazon EMR"
+   ]
+  ],
+  "correct": "A. Use AWS Glue DataBrew to delete duplicate records, fill missing values with medians, and replace extreme values with values in a normal range."
+ },
+ {
+  "q": 263,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 7.2,
+  "margin": 1.1,
+  "alt": [
+   [
+    6.1,
+    "AWS Glue"
+   ],
+   [
+    4.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    4.3,
+    "Amazon RDS"
+   ]
+  ],
+  "correct": "A. Use Amazon Kendra Experience Builder."
+ },
+ {
+  "q": 264,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 116.5,
+  "margin": 14.8,
+  "alt": [
+   [
+    101.7,
+    "AWS KMS"
+   ],
+   [
+    78.8,
+    "AWS Secrets Manager"
+   ],
+   [
+    62.6,
+    "Amazon ECR"
+   ]
+  ],
+  "correct": "A. Create a data source by using the Amazon Kendra Confluence connector V2.0. Configure OAuth 2.0 credentials by using AWS Secrets Manager. B. Encrypt the AWS S"
+ },
+ {
+  "q": 265,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 78.7,
+  "margin": 63.9,
+  "alt": [
+   [
+    14.7,
+    "Amazon MWAA"
+   ],
+   [
+    10.3,
+    "AWS KMS"
+   ],
+   [
+    10.3,
+    "AWS KMS"
+   ]
+  ],
+  "correct": "A. Use Amazon Managed Service for Apache Flink with the system rollback capability enabled to build the data analytics application."
+ },
+ {
+  "q": 266,
+  "sheet": "02_模型开发",
+  "row": 17,
+  "title": "PCA",
+  "score": 73.9,
+  "margin": 31.1,
+  "alt": [
+   [
+    42.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.5,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    14.5,
+    "Dimensionality Reduction"
+   ]
+  ],
+  "correct": "A. Use the principal component analysis (PCA) algorithm in Amazon SageMaker AI."
+ },
+ {
+  "q": 267,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 10.0,
+  "margin": 0.5,
+  "alt": [
+   [
+    9.4,
+    "Epoch / Batch / Step"
+   ],
+   [
+    7.5,
+    "Underfitting"
+   ],
+   [
+    6.9,
+    "SageMaker Real-time Inference"
+   ]
+  ],
+  "correct": "D. Reduce the batch size."
+ },
+ {
+  "q": 268,
+  "sheet": "04_监控与安全",
+  "row": 8,
+  "title": "AWS STS",
+  "score": 9.0,
+  "margin": 1.7,
+  "alt": [
+   [
+    7.3,
+    "AWS CodeDeploy"
+   ],
+   [
+    5.1,
+    "SageMaker Pipelines"
+   ],
+   [
+    5.1,
+    "AWS Step Functions"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 269,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 12.3,
+  "margin": 5.7,
+  "alt": [
+   [
+    6.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    6.1,
+    "Amazon CloudWatch"
+   ],
+   [
+    5.5,
+    "AWS STS"
+   ]
+  ],
+  "correct": ""
+ },
+ {
+  "q": 270,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 11.3,
+  "margin": 1.3,
+  "alt": [
+   [
+    10.0,
+    "SageMaker Distributed Training"
+   ],
+   [
+    9.1,
+    "Managed Spot Training"
+   ],
+   [
+    7.3,
+    "Data Parallelism"
+   ]
+  ],
+  "correct": ""
+ }
+]

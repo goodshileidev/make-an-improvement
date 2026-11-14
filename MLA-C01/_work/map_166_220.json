@@ -1,0 +1,389 @@
+{
+ "mappings": [
+  {
+   "q": 166,
+   "sheet": "01_数据准备",
+   "row": 20,
+   "title": "AWS Glue Data Quality",
+   "confidence": "high"
+  },
+  {
+   "q": 167,
+   "sheet": "04_监控与安全",
+   "row": 2,
+   "title": "SageMaker Model Monitor",
+   "confidence": "high"
+  },
+  {
+   "q": 168,
+   "sheet": "03_部署与编排",
+   "row": 3,
+   "title": "SageMaker Serverless Inference",
+   "confidence": "high"
+  },
+  {
+   "q": 169,
+   "sheet": "04_监控与安全",
+   "row": 11,
+   "title": "Network ACL",
+   "confidence": "high"
+  },
+  {
+   "q": 170,
+   "sheet": "06_ML基础",
+   "row": 21,
+   "title": "One-Hot Encoding",
+   "confidence": "high"
+  },
+  {
+   "q": 171,
+   "sheet": "01_数据准备",
+   "row": 17,
+   "title": "SageMaker Data Wrangler",
+   "confidence": "high"
+  },
+  {
+   "q": 172,
+   "sheet": "04_监控与安全",
+   "row": 12,
+   "title": "AWS PrivateLink / VPC Endpoints",
+   "confidence": "high"
+  },
+  {
+   "q": 173,
+   "sheet": "01_数据准备",
+   "row": 18,
+   "title": "SageMaker Feature Store",
+   "confidence": "high"
+  },
+  {
+   "q": 174,
+   "sheet": "04_监控与安全",
+   "row": 2,
+   "title": "SageMaker Model Monitor",
+   "confidence": "high"
+  },
+  {
+   "q": 175,
+   "sheet": "01_数据准备",
+   "row": 17,
+   "title": "SageMaker Data Wrangler",
+   "confidence": "high"
+  },
+  {
+   "q": 176,
+   "sheet": "06_ML基础",
+   "row": 12,
+   "title": "MSE / RMSE",
+   "confidence": "high"
+  },
+  {
+   "q": 177,
+   "sheet": "03_部署与编排",
+   "row": 5,
+   "title": "SageMaker Batch Transform",
+   "confidence": "medium"
+  },
+  {
+   "q": 178,
+   "sheet": "02_模型开发",
+   "row": 15,
+   "title": "Linear Learner",
+   "confidence": "high"
+  },
+  {
+   "q": 179,
+   "sheet": "01_数据准备",
+   "row": 17,
+   "title": "SageMaker Data Wrangler",
+   "confidence": "medium"
+  },
+  {
+   "q": 180,
+   "sheet": "06_ML基础",
+   "row": 19,
+   "title": "Standardization",
+   "confidence": "low"
+  },
+  {
+   "q": 181,
+   "sheet": "04_监控与安全",
+   "row": 3,
+   "title": "SageMaker Clarify",
+   "confidence": "medium"
+  },
+  {
+   "q": 182,
+   "sheet": "04_监控与安全",
+   "row": 2,
+   "title": "SageMaker Model Monitor",
+   "confidence": "high"
+  },
+  {
+   "q": 183,
+   "sheet": "06_ML基础",
+   "row": 8,
+   "title": "Recall / Sensitivity",
+   "confidence": "high"
+  },
+  {
+   "q": 184,
+   "sheet": "03_部署与编排",
+   "row": 10,
+   "title": "Application Auto Scaling",
+   "confidence": "high"
+  },
+  {
+   "q": 185,
+   "sheet": "06_ML基础",
+   "row": 17,
+   "title": "L1",
+   "confidence": "medium"
+  },
+  {
+   "q": 186,
+   "sheet": "06_ML基础",
+   "row": 17,
+   "title": "L1",
+   "confidence": "high"
+  },
+  {
+   "q": 187,
+   "sheet": "06_ML基础",
+   "row": 21,
+   "title": "One-Hot Encoding",
+   "confidence": "low"
+  },
+  {
+   "q": 188,
+   "sheet": "06_ML基础",
+   "row": 14,
+   "title": "Learning Rate",
+   "confidence": "high"
+  },
+  {
+   "q": 189,
+   "sheet": "01_数据准备",
+   "row": 5,
+   "title": "Amazon EFS",
+   "confidence": "high"
+  },
+  {
+   "q": 190,
+   "sheet": "01_数据准备",
+   "row": 7,
+   "title": "AWS Glue",
+   "confidence": "low"
+  },
+  {
+   "q": 191,
+   "sheet": "02_模型开发",
+   "row": 2,
+   "title": "Amazon SageMaker AI",
+   "confidence": "medium"
+  },
+  {
+   "q": 192,
+   "sheet": "04_监控与安全",
+   "row": 4,
+   "title": "Amazon CloudWatch",
+   "confidence": "low"
+  },
+  {
+   "q": 193,
+   "sheet": "06_ML基础",
+   "row": 8,
+   "title": "Recall / Sensitivity",
+   "confidence": "low"
+  },
+  {
+   "q": 194,
+   "sheet": "02_模型开发",
+   "row": 13,
+   "title": "Amazon ECR",
+   "confidence": "medium"
+  },
+  {
+   "q": 195,
+   "sheet": "02_模型开发",
+   "row": 6,
+   "title": "Managed Spot Training",
+   "confidence": "high"
+  },
+  {
+   "q": 196,
+   "sheet": "02_模型开发",
+   "row": 8,
+   "title": "SageMaker Automatic Model Tuning",
+   "confidence": "high"
+  },
+  {
+   "q": 197,
+   "sheet": "04_监控与安全",
+   "row": 7,
+   "title": "AWS IAM",
+   "confidence": "high"
+  },
+  {
+   "q": 198,
+   "sheet": "02_模型开发",
+   "row": 4,
+   "title": "SageMaker JumpStart",
+   "confidence": "low"
+  },
+  {
+   "q": 199,
+   "sheet": "03_部署与编排",
+   "row": 15,
+   "title": "AWS CodePipeline",
+   "confidence": "high"
+  },
+  {
+   "q": 200,
+   "sheet": "03_部署与编排",
+   "row": 2,
+   "title": "SageMaker Real-time Inference",
+   "confidence": "medium"
+  },
+  {
+   "q": 201,
+   "sheet": "02_模型开发",
+   "row": 12,
+   "title": "SageMaker Model Registry",
+   "confidence": "medium"
+  },
+  {
+   "q": 202,
+   "sheet": "02_模型开发",
+   "row": 3,
+   "title": "SageMaker Built-in Algorithms",
+   "confidence": "medium"
+  },
+  {
+   "q": 203,
+   "sheet": "03_部署与编排",
+   "row": 10,
+   "title": "Application Auto Scaling",
+   "confidence": "high"
+  },
+  {
+   "q": 204,
+   "sheet": "02_模型开发",
+   "row": 9,
+   "title": "SageMaker Debugger",
+   "confidence": "medium"
+  },
+  {
+   "q": 205,
+   "sheet": "04_监控与安全",
+   "row": 2,
+   "title": "SageMaker Model Monitor",
+   "confidence": "high"
+  },
+  {
+   "q": 206,
+   "sheet": "03_部署与编排",
+   "row": 4,
+   "title": "SageMaker Asynchronous Inference",
+   "confidence": "high"
+  },
+  {
+   "q": 207,
+   "sheet": "06_ML基础",
+   "row": 8,
+   "title": "Recall / Sensitivity",
+   "confidence": "low"
+  },
+  {
+   "q": 208,
+   "sheet": "03_部署与编排",
+   "row": 2,
+   "title": "SageMaker Real-time Inference",
+   "confidence": "low"
+  },
+  {
+   "q": 209,
+   "sheet": "01_数据准备",
+   "row": 14,
+   "title": "Amazon Redshift",
+   "confidence": "high"
+  },
+  {
+   "q": 210,
+   "sheet": "03_部署与编排",
+   "row": 10,
+   "title": "Application Auto Scaling",
+   "confidence": "high"
+  },
+  {
+   "q": 211,
+   "sheet": "02_模型开发",
+   "row": 10,
+   "title": "SageMaker Clarify",
+   "confidence": "medium"
+  },
+  {
+   "q": 212,
+   "sheet": "06_ML基础",
+   "row": 21,
+   "title": "One-Hot Encoding",
+   "confidence": "medium"
+  },
+  {
+   "q": 213,
+   "sheet": "06_ML基础",
+   "row": 2,
+   "title": "Classification",
+   "confidence": "low"
+  },
+  {
+   "q": 214,
+   "sheet": "03_部署与编排",
+   "row": 2,
+   "title": "SageMaker Real-time Inference",
+   "confidence": "high"
+  },
+  {
+   "q": 215,
+   "sheet": "06_ML基础",
+   "row": 25,
+   "title": "Data Parallelism",
+   "confidence": "high"
+  },
+  {
+   "q": 216,
+   "sheet": "02_模型开发",
+   "row": 8,
+   "title": "SageMaker Automatic Model Tuning",
+   "confidence": "high"
+  },
+  {
+   "q": 217,
+   "sheet": "02_模型开发",
+   "row": 3,
+   "title": "SageMaker Built-in Algorithms",
+   "confidence": "low"
+  },
+  {
+   "q": 218,
+   "sheet": "02_模型开发",
+   "row": 10,
+   "title": "SageMaker Clarify",
+   "confidence": "high"
+  },
+  {
+   "q": 219,
+   "sheet": "06_ML基础",
+   "row": 15,
+   "title": "Overfitting",
+   "confidence": "medium"
+  },
+  {
+   "q": 220,
+   "sheet": "06_ML基础",
+   "row": 9,
+   "title": "F1 Score",
+   "confidence": "medium"
+  }
+ ]
+}

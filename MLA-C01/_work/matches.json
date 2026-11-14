@@ -1,0 +1,5942 @@
+[
+ {
+  "q": 1,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 58.4,
+  "margin": 24.2,
+  "alt": [
+   [
+    34.2,
+    "Amazon S3"
+   ],
+   [
+    28.2,
+    "SageMaker Model Registry"
+   ],
+   [
+    27.4,
+    "AWS CodeDeploy"
+   ]
+  ]
+ },
+ {
+  "q": 2,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 46.9,
+  "margin": 16.6,
+  "alt": [
+   [
+    30.3,
+    "SageMaker Training Jobs"
+   ],
+   [
+    30.3,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    25.4,
+    "SageMaker Distributed Training"
+   ]
+  ]
+ },
+ {
+  "q": 3,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 64.0,
+  "margin": 32.2,
+  "alt": [
+   [
+    31.9,
+    "AWS CodePipeline"
+   ],
+   [
+    28.2,
+    "SageMaker Experiments"
+   ],
+   [
+    27.6,
+    "SageMaker Pipelines"
+   ]
+  ]
+ },
+ {
+  "q": 4,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 48.4,
+  "margin": 3.4,
+  "alt": [
+   [
+    44.9,
+    "AWS Glue"
+   ],
+   [
+    44.4,
+    "SageMaker Model Monitor"
+   ],
+   [
+    43.9,
+    "AWS Glue Data Quality"
+   ]
+  ]
+ },
+ {
+  "q": 5,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 49.3,
+  "margin": 12.2,
+  "alt": [
+   [
+    37.1,
+    "SageMaker Feature Store"
+   ],
+   [
+    28.9,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    25.3,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 6,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 51.1,
+  "margin": 24.5,
+  "alt": [
+   [
+    26.6,
+    "Network ACL"
+   ],
+   [
+    24.9,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    23.5,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 7,
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "title": "AWS CodePipeline",
+  "score": 38.4,
+  "margin": 0.2,
+  "alt": [
+   [
+    38.2,
+    "SageMaker Pipelines"
+   ],
+   [
+    36.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    30.6,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 8,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 14.8,
+  "margin": 1.2,
+  "alt": [
+   [
+    13.5,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    13.5,
+    "AWS STS"
+   ],
+   [
+    13.5,
+    "AWS Secrets Manager"
+   ]
+  ]
+ },
+ {
+  "q": 9,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 35.5,
+  "margin": 11.7,
+  "alt": [
+   [
+    23.8,
+    "Amazon Data Firehose"
+   ],
+   [
+    20.0,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    17.9,
+    "Linear Learner"
+   ]
+  ]
+ },
+ {
+  "q": 10,
+  "sheet": "01_数据准备",
+  "row": 3,
+  "title": "AWS Lake Formation",
+  "score": 41.5,
+  "margin": 20.8,
+  "alt": [
+   [
+    20.7,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    20.5,
+    "Amazon DynamoDB"
+   ],
+   [
+    14.7,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 11,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 31.2,
+  "margin": 6.0,
+  "alt": [
+   [
+    25.2,
+    "Amazon Redshift"
+   ],
+   [
+    20.2,
+    "Amazon Athena"
+   ],
+   [
+    19.6,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 12,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 43.2,
+  "margin": 1.4,
+  "alt": [
+   [
+    41.8,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    26.7,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    19.7,
+    "One-Hot Encoding"
+   ]
+  ]
+ },
+ {
+  "q": 13,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 38.5,
+  "margin": 5.2,
+  "alt": [
+   [
+    33.2,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    31.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    29.5,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 14,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 24.1,
+  "margin": 7.4,
+  "alt": [
+   [
+    16.6,
+    "Linear Learner"
+   ],
+   [
+    16.4,
+    "K-Means"
+   ],
+   [
+    14.5,
+    "Clustering"
+   ]
+  ]
+ },
+ {
+  "q": 15,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 34.4,
+  "margin": 8.2,
+  "alt": [
+   [
+    26.1,
+    "SageMaker Clarify"
+   ],
+   [
+    25.8,
+    "XGBoost"
+   ],
+   [
+    21.5,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 16,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 79.0,
+  "margin": 35.1,
+  "alt": [
+   [
+    43.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    35.3,
+    "AWS KMS"
+   ],
+   [
+    32.3,
+    "Amazon ECR"
+   ]
+  ]
+ },
+ {
+  "q": 17,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 45.8,
+  "margin": 18.7,
+  "alt": [
+   [
+    27.1,
+    "MAE"
+   ],
+   [
+    22.0,
+    "Regression"
+   ],
+   [
+    20.8,
+    "F1 Score"
+   ]
+  ]
+ },
+ {
+  "q": 18,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 41.0,
+  "margin": 13.5,
+  "alt": [
+   [
+    27.5,
+    "Linear Learner"
+   ],
+   [
+    23.6,
+    "Learning Rate"
+   ],
+   [
+    14.8,
+    "Amazon EventBridge"
+   ]
+  ]
+ },
+ {
+  "q": 19,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 61.6,
+  "margin": 17.9,
+  "alt": [
+   [
+    43.6,
+    "AWS Glue"
+   ],
+   [
+    40.5,
+    "Amazon S3"
+   ],
+   [
+    24.1,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 20,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 35.3,
+  "margin": 12.3,
+  "alt": [
+   [
+    23.0,
+    "AWS Glue"
+   ],
+   [
+    20.1,
+    "AWS IAM"
+   ],
+   [
+    16.6,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 21,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 52.9,
+  "margin": 29.0,
+  "alt": [
+   [
+    23.9,
+    "SageMaker Training Jobs"
+   ],
+   [
+    23.4,
+    "Amazon DynamoDB"
+   ],
+   [
+    22.3,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 22,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 48.6,
+  "margin": 18.7,
+  "alt": [
+   [
+    29.9,
+    "AWS KMS"
+   ],
+   [
+    29.9,
+    "AWS KMS"
+   ],
+   [
+    29.3,
+    "Amazon ECR"
+   ]
+  ]
+ },
+ {
+  "q": 23,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 63.2,
+  "margin": 45.1,
+  "alt": [
+   [
+    18.1,
+    "Network ACL"
+   ],
+   [
+    14.8,
+    "AWS Lambda"
+   ],
+   [
+    14.8,
+    "K-Fold Cross Validation"
+   ]
+  ]
+ },
+ {
+  "q": 24,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 29.1,
+  "margin": 6.0,
+  "alt": [
+   [
+    23.1,
+    "AWS Glue"
+   ],
+   [
+    21.2,
+    "Amazon RDS"
+   ],
+   [
+    20.1,
+    "SageMaker Ground Truth"
+   ]
+  ]
+ },
+ {
+  "q": 25,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 31.1,
+  "margin": 4.8,
+  "alt": [
+   [
+    26.3,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    25.3,
+    "SageMaker JumpStart"
+   ],
+   [
+    21.3,
+    "SageMaker Pipelines"
+   ]
+  ]
+ },
+ {
+  "q": 26,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 39.4,
+  "margin": 16.4,
+  "alt": [
+   [
+    23.0,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    21.1,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    15.0,
+    "Dimensionality Reduction"
+   ]
+  ]
+ },
+ {
+  "q": 27,
+  "sheet": "01_数据准备",
+  "row": 21,
+  "title": "Amazon Macie",
+  "score": 52.3,
+  "margin": 6.9,
+  "alt": [
+   [
+    45.3,
+    "Amazon ECS"
+   ],
+   [
+    34.1,
+    "AWS Lambda"
+   ],
+   [
+    27.6,
+    "AWS CDK"
+   ]
+  ]
+ },
+ {
+  "q": 28,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 36.0,
+  "margin": 6.7,
+  "alt": [
+   [
+    29.3,
+    "AWS Step Functions"
+   ],
+   [
+    28.2,
+    "Amazon Redshift"
+   ],
+   [
+    25.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 29,
+  "sheet": "02_模型开发",
+  "row": 12,
+  "title": "SageMaker Model Registry",
+  "score": 23.1,
+  "margin": 3.3,
+  "alt": [
+   [
+    19.9,
+    "Security Groups"
+   ],
+   [
+    18.8,
+    "Amazon ECR"
+   ],
+   [
+    17.7,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 30,
+  "sheet": "04_监控与安全",
+  "row": 11,
+  "title": "Network ACL",
+  "score": 131.3,
+  "margin": 44.5,
+  "alt": [
+   [
+    86.9,
+    "Security Groups"
+   ],
+   [
+    50.9,
+    "Amazon VPC"
+   ],
+   [
+    43.9,
+    "SageMaker Inference Recommender"
+   ]
+  ]
+ },
+ {
+  "q": 31,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 20.9,
+  "margin": 4.2,
+  "alt": [
+   [
+    16.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    16.6,
+    "AWS Step Functions"
+   ],
+   [
+    15.4,
+    "SageMaker Feature Store"
+   ]
+  ]
+ },
+ {
+  "q": 32,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 86.0,
+  "margin": 33.5,
+  "alt": [
+   [
+    52.5,
+    "AWS Lambda"
+   ],
+   [
+    47.3,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    38.2,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 33,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 26.2,
+  "margin": 3.0,
+  "alt": [
+   [
+    23.2,
+    "SageMaker JumpStart"
+   ],
+   [
+    21.4,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    19.5,
+    "SageMaker Feature Store"
+   ]
+  ]
+ },
+ {
+  "q": 34,
+  "sheet": "01_数据准备",
+  "row": 15,
+  "title": "Amazon RDS",
+  "score": 12.7,
+  "margin": 0.0,
+  "alt": [
+   [
+    12.7,
+    "SageMaker Pipelines"
+   ],
+   [
+    12.7,
+    "AWS Secrets Manager"
+   ],
+   [
+    9.0,
+    "Amazon Kinesis Data Streams"
+   ]
+  ]
+ },
+ {
+  "q": 35,
+  "sheet": "02_模型开发",
+  "row": 15,
+  "title": "Linear Learner",
+  "score": 57.7,
+  "margin": 13.1,
+  "alt": [
+   [
+    44.6,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    23.7,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    21.1,
+    "Classification"
+   ]
+  ]
+ },
+ {
+  "q": 36,
+  "sheet": "01_数据准备",
+  "row": 11,
+  "title": "Amazon Data Firehose",
+  "score": 100.2,
+  "margin": 55.1,
+  "alt": [
+   [
+    45.1,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    31.4,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    27.1,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 37,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 51.1,
+  "margin": 3.0,
+  "alt": [
+   [
+    48.1,
+    "Application Auto Scaling"
+   ],
+   [
+    40.6,
+    "Amazon EKS"
+   ],
+   [
+    39.5,
+    "Amazon ECS"
+   ]
+  ]
+ },
+ {
+  "q": 38,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 41.9,
+  "margin": 11.2,
+  "alt": [
+   [
+    30.7,
+    "Amazon EMR"
+   ],
+   [
+    26.8,
+    "Amazon EKS"
+   ],
+   [
+    25.6,
+    "Amazon ECS"
+   ]
+  ]
+ },
+ {
+  "q": 39,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 37.4,
+  "margin": 0.2,
+  "alt": [
+   [
+    37.2,
+    "SageMaker Training Jobs"
+   ],
+   [
+    32.4,
+    "SageMaker Debugger"
+   ],
+   [
+    31.9,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 40,
+  "sheet": "03_部署与编排",
+  "row": 11,
+  "title": "SageMaker Pipelines",
+  "score": 64.5,
+  "margin": 6.3,
+  "alt": [
+   [
+    58.2,
+    "AWS Step Functions"
+   ],
+   [
+    37.7,
+    "Amazon EventBridge"
+   ],
+   [
+    32.0,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 41,
+  "sheet": "03_部署与编排",
+  "row": 18,
+  "title": "AWS CloudFormation",
+  "score": 36.1,
+  "margin": 8.8,
+  "alt": [
+   [
+    27.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    23.1,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    22.9,
+    "Multi-Container Endpoint"
+   ]
+  ]
+ },
+ {
+  "q": 42,
+  "sheet": "01_数据准备",
+  "row": 3,
+  "title": "AWS Lake Formation",
+  "score": 69.1,
+  "margin": 29.5,
+  "alt": [
+   [
+    39.5,
+    "AWS Glue"
+   ],
+   [
+    31.5,
+    "AWS Lambda"
+   ],
+   [
+    28.1,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 43,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 34.9,
+  "margin": 4.2,
+  "alt": [
+   [
+    30.7,
+    "SageMaker Feature Store"
+   ],
+   [
+    23.7,
+    "Amazon SageMaker AI"
+   ],
+   [
+    23.7,
+    "SageMaker Training Jobs"
+   ]
+  ]
+ },
+ {
+  "q": 44,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 16.9,
+  "margin": 0.0,
+  "alt": [
+   [
+    16.9,
+    "F1 Score"
+   ],
+   [
+    13.5,
+    "AWS Cost Explorer"
+   ],
+   [
+    13.5,
+    "AWS Budgets"
+   ]
+  ]
+ },
+ {
+  "q": 45,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 108.5,
+  "margin": 34.7,
+  "alt": [
+   [
+    73.9,
+    "AWS CloudTrail"
+   ],
+   [
+    36.6,
+    "SageMaker Model Monitor"
+   ],
+   [
+    36.1,
+    "Application Auto Scaling"
+   ]
+  ]
+ },
+ {
+  "q": 46,
+  "sheet": "03_部署与编排",
+  "row": 11,
+  "title": "SageMaker Pipelines",
+  "score": 79.8,
+  "margin": 16.0,
+  "alt": [
+   [
+    63.8,
+    "AWS Step Functions"
+   ],
+   [
+    47.6,
+    "AWS Glue"
+   ],
+   [
+    35.9,
+    "Amazon EventBridge"
+   ]
+  ]
+ },
+ {
+  "q": 47,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 43.5,
+  "margin": 4.9,
+  "alt": [
+   [
+    38.5,
+    "Amazon Redshift"
+   ],
+   [
+    26.8,
+    "AWS IAM"
+   ],
+   [
+    26.8,
+    "Network ACL"
+   ]
+  ]
+ },
+ {
+  "q": 48,
+  "sheet": "02_模型开发",
+  "row": 9,
+  "title": "SageMaker Debugger",
+  "score": 69.4,
+  "margin": 25.6,
+  "alt": [
+   [
+    43.8,
+    "SageMaker JumpStart"
+   ],
+   [
+    35.7,
+    "SageMaker Training Jobs"
+   ],
+   [
+    31.2,
+    "SageMaker Model Monitor"
+   ]
+  ]
+ },
+ {
+  "q": 49,
+  "sheet": "02_模型开发",
+  "row": 9,
+  "title": "SageMaker Debugger",
+  "score": 26.8,
+  "margin": 5.9,
+  "alt": [
+   [
+    20.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.4,
+    "SageMaker JumpStart"
+   ],
+   [
+    20.4,
+    "AWS CloudFormation"
+   ]
+  ]
+ },
+ {
+  "q": 50,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 48.6,
+  "margin": 5.3,
+  "alt": [
+   [
+    43.3,
+    "Amazon S3"
+   ],
+   [
+    22.8,
+    "AWS KMS"
+   ],
+   [
+    22.1,
+    "Amazon EventBridge"
+   ]
+  ]
+ },
+ {
+  "q": 51,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 65.4,
+  "margin": 12.0,
+  "alt": [
+   [
+    53.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    45.4,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    36.3,
+    "SageMaker Model Monitor"
+   ]
+  ]
+ },
+ {
+  "q": 52,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 64.0,
+  "margin": 19.4,
+  "alt": [
+   [
+    44.7,
+    "Amazon CloudWatch"
+   ],
+   [
+    35.2,
+    "Amazon ECS"
+   ],
+   [
+    33.1,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 53,
+  "sheet": "04_监控与安全",
+  "row": 16,
+  "title": "AWS Budgets",
+  "score": 80.5,
+  "margin": 24.6,
+  "alt": [
+   [
+    55.9,
+    "AWS Cost Explorer"
+   ],
+   [
+    42.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    34.6,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 54,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 66.7,
+  "margin": 36.1,
+  "alt": [
+   [
+    30.6,
+    "One-Hot Encoding"
+   ],
+   [
+    25.4,
+    "Amazon EMR"
+   ],
+   [
+    23.0,
+    "SageMaker Feature Store"
+   ]
+  ]
+ },
+ {
+  "q": 55,
+  "sheet": "03_部署与编排",
+  "row": 20,
+  "title": "Amazon ECS",
+  "score": 11.0,
+  "margin": 0.0,
+  "alt": [
+   [
+    11.0,
+    "Amazon EKS"
+   ],
+   [
+    11.0,
+    "Amazon CloudWatch"
+   ],
+   [
+    11.0,
+    "AWS CloudTrail"
+   ]
+  ]
+ },
+ {
+  "q": 56,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 64.6,
+  "margin": 39.2,
+  "alt": [
+   [
+    25.4,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.4,
+    "AWS Step Functions"
+   ],
+   [
+    19.2,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 57,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 47.2,
+  "margin": 0.2,
+  "alt": [
+   [
+    47.0,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    39.9,
+    "Multi-Container Endpoint"
+   ],
+   [
+    28.1,
+    "Application Auto Scaling"
+   ]
+  ]
+ },
+ {
+  "q": 58,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 37.2,
+  "margin": 4.5,
+  "alt": [
+   [
+    32.7,
+    "SageMaker Feature Store"
+   ],
+   [
+    27.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 59,
+  "sheet": "04_监控与安全",
+  "row": 14,
+  "title": "AWS Secrets Manager",
+  "score": 97.0,
+  "margin": 20.7,
+  "alt": [
+   [
+    76.2,
+    "AWS KMS"
+   ],
+   [
+    76.2,
+    "AWS KMS"
+   ],
+   [
+    37.4,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 60,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 31.2,
+  "margin": 0.6,
+  "alt": [
+   [
+    30.6,
+    "SageMaker Ground Truth"
+   ],
+   [
+    29.5,
+    "XGBoost"
+   ],
+   [
+    20.4,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 61,
+  "sheet": "02_模型开发",
+  "row": 15,
+  "title": "Linear Learner",
+  "score": 49.3,
+  "margin": 14.1,
+  "alt": [
+   [
+    35.3,
+    "Classification"
+   ],
+   [
+    22.9,
+    "Regression"
+   ],
+   [
+    9.0,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 62,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 47.7,
+  "margin": 15.2,
+  "alt": [
+   [
+    32.5,
+    "AWS IAM"
+   ],
+   [
+    31.6,
+    "Amazon ECR"
+   ],
+   [
+    27.7,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 63,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 73.4,
+  "margin": 48.0,
+  "alt": [
+   [
+    25.4,
+    "SageMaker Pipelines"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    16.7,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 64,
+  "sheet": "04_监控与安全",
+  "row": 12,
+  "title": "AWS PrivateLink / VPC Endpoints",
+  "score": 84.0,
+  "margin": 25.0,
+  "alt": [
+   [
+    59.0,
+    "Amazon VPC"
+   ],
+   [
+    43.0,
+    "AWS CloudFormation"
+   ],
+   [
+    38.5,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 65,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 77.7,
+  "margin": 40.3,
+  "alt": [
+   [
+    37.4,
+    "AWS Lambda"
+   ],
+   [
+    33.6,
+    "AWS Budgets"
+   ],
+   [
+    32.4,
+    "AWS CloudTrail"
+   ]
+  ]
+ },
+ {
+  "q": 66,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 55.1,
+  "margin": 15.6,
+  "alt": [
+   [
+    39.5,
+    "AWS Glue Data Quality"
+   ],
+   [
+    26.6,
+    "SageMaker Clarify"
+   ],
+   [
+    16.1,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 67,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 65.4,
+  "margin": 21.4,
+  "alt": [
+   [
+    44.0,
+    "Application Auto Scaling"
+   ],
+   [
+    40.4,
+    "Amazon SageMaker AI"
+   ],
+   [
+    39.5,
+    "Amazon ECS"
+   ]
+  ]
+ },
+ {
+  "q": 68,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 25.1,
+  "margin": 1.9,
+  "alt": [
+   [
+    23.2,
+    "AWS Step Functions"
+   ],
+   [
+    23.1,
+    "Amazon S3"
+   ],
+   [
+    20.6,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 69,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 47.7,
+  "margin": 16.2,
+  "alt": [
+   [
+    31.5,
+    "Network ACL"
+   ],
+   [
+    25.4,
+    "AWS KMS"
+   ],
+   [
+    25.4,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 70,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 67.0,
+  "margin": 27.2,
+  "alt": [
+   [
+    39.8,
+    "Amazon EKS"
+   ],
+   [
+    37.9,
+    "AWS Compute Optimizer"
+   ],
+   [
+    35.9,
+    "SageMaker Real-time Inference"
+   ]
+  ]
+ },
+ {
+  "q": 71,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 35.0,
+  "margin": 4.0,
+  "alt": [
+   [
+    31.0,
+    "SageMaker Clarify"
+   ],
+   [
+    26.6,
+    "SageMaker Model Monitor"
+   ],
+   [
+    26.5,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 72,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 26.8,
+  "margin": 0.2,
+  "alt": [
+   [
+    26.6,
+    "Managed Spot Training"
+   ],
+   [
+    26.6,
+    "SageMaker Distributed Training"
+   ],
+   [
+    22.9,
+    "Security Groups"
+   ]
+  ]
+ },
+ {
+  "q": 73,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 34.4,
+  "margin": 4.1,
+  "alt": [
+   [
+    30.2,
+    "AWS CodeBuild"
+   ],
+   [
+    25.3,
+    "Multi-Container Endpoint"
+   ],
+   [
+    24.3,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 74,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 68.7,
+  "margin": 11.7,
+  "alt": [
+   [
+    57.0,
+    "Amazon FSx"
+   ],
+   [
+    44.3,
+    "Amazon S3"
+   ],
+   [
+    22.1,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 75,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 30.7,
+  "margin": 6.9,
+  "alt": [
+   [
+    23.8,
+    "SageMaker JumpStart"
+   ],
+   [
+    21.2,
+    "Amazon EMR"
+   ],
+   [
+    18.2,
+    "Amazon Macie"
+   ]
+  ]
+ },
+ {
+  "q": 76,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 60.3,
+  "margin": 5.5,
+  "alt": [
+   [
+    54.8,
+    "SageMaker Model Monitor"
+   ],
+   [
+    45.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    41.7,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 77,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 23.8,
+  "margin": 3.6,
+  "alt": [
+   [
+    20.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.3,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    15.7,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 78,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 63.8,
+  "margin": 10.8,
+  "alt": [
+   [
+    53.0,
+    "Amazon FSx"
+   ],
+   [
+    39.1,
+    "Amazon S3"
+   ],
+   [
+    27.6,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 79,
+  "sheet": "03_部署与编排",
+  "row": 13,
+  "title": "Amazon EventBridge",
+  "score": 81.2,
+  "margin": 35.8,
+  "alt": [
+   [
+    45.4,
+    "Amazon S3"
+   ],
+   [
+    35.0,
+    "Amazon MWAA"
+   ],
+   [
+    32.5,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 80,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 56.6,
+  "margin": 27.8,
+  "alt": [
+   [
+    28.8,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    26.6,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    15.4,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 81,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 49.4,
+  "margin": 24.1,
+  "alt": [
+   [
+    25.4,
+    "F1 Score"
+   ],
+   [
+    20.7,
+    "Amazon CloudWatch"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 82,
+  "sheet": "02_模型开发",
+  "row": 11,
+  "title": "SageMaker Experiments",
+  "score": 38.7,
+  "margin": 0.9,
+  "alt": [
+   [
+    37.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    34.8,
+    "AWS CodePipeline"
+   ],
+   [
+    30.9,
+    "SageMaker Pipelines"
+   ]
+  ]
+ },
+ {
+  "q": 83,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 108.1,
+  "margin": 50.7,
+  "alt": [
+   [
+    57.5,
+    "Amazon EBS"
+   ],
+   [
+    56.2,
+    "Amazon ECS"
+   ],
+   [
+    42.6,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 84,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 63.9,
+  "margin": 14.4,
+  "alt": [
+   [
+    49.6,
+    "AWS IAM"
+   ],
+   [
+    39.3,
+    "SageMaker Model Registry"
+   ],
+   [
+    34.1,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 85,
+  "sheet": "04_监控与安全",
+  "row": 5,
+  "title": "AWS CloudTrail",
+  "score": 42.8,
+  "margin": 4.3,
+  "alt": [
+   [
+    38.5,
+    "SageMaker Model Monitor"
+   ],
+   [
+    37.2,
+    "Amazon CloudWatch"
+   ],
+   [
+    33.2,
+    "Network ACL"
+   ]
+  ]
+ },
+ {
+  "q": 86,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 24.4,
+  "margin": 4.0,
+  "alt": [
+   [
+    20.4,
+    "Amazon S3"
+   ],
+   [
+    19.2,
+    "Amazon ECR"
+   ],
+   [
+    16.0,
+    "XGBoost"
+   ]
+  ]
+ },
+ {
+  "q": 87,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 30.6,
+  "margin": 4.9,
+  "alt": [
+   [
+    25.7,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    24.0,
+    "Amazon EBS"
+   ],
+   [
+    23.0,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 88,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 48.0,
+  "margin": 1.8,
+  "alt": [
+   [
+    46.1,
+    "F1 Score"
+   ],
+   [
+    20.5,
+    "Amazon CloudWatch"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 89,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 60.8,
+  "margin": 20.4,
+  "alt": [
+   [
+    40.4,
+    "AWS KMS"
+   ],
+   [
+    33.9,
+    "SageMaker Training Jobs"
+   ],
+   [
+    26.7,
+    "Managed Spot Training"
+   ]
+  ]
+ },
+ {
+  "q": 90,
+  "sheet": "02_模型开发",
+  "row": 18,
+  "title": "DeepAR",
+  "score": 33.6,
+  "margin": 6.5,
+  "alt": [
+   [
+    27.1,
+    "MSE / RMSE"
+   ],
+   [
+    20.5,
+    "Amazon CloudWatch"
+   ],
+   [
+    14.8,
+    "Linear Learner"
+   ]
+  ]
+ },
+ {
+  "q": 91,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 59.0,
+  "margin": 5.1,
+  "alt": [
+   [
+    53.9,
+    "Application Auto Scaling"
+   ],
+   [
+    38.6,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    34.7,
+    "AWS PrivateLink / VPC Endpoints"
+   ]
+  ]
+ },
+ {
+  "q": 92,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 135.4,
+  "margin": 20.4,
+  "alt": [
+   [
+    115.0,
+    "AWS KMS"
+   ],
+   [
+    99.1,
+    "AWS IAM"
+   ],
+   [
+    82.9,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 93,
+  "sheet": "04_监控与安全",
+  "row": 18,
+  "title": "SageMaker Savings Plans",
+  "score": 62.8,
+  "margin": 22.2,
+  "alt": [
+   [
+    40.6,
+    "SageMaker Training Jobs"
+   ],
+   [
+    35.6,
+    "AWS Budgets"
+   ],
+   [
+    34.4,
+    "Managed Spot Training"
+   ]
+  ]
+ },
+ {
+  "q": 94,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 50.7,
+  "margin": 8.8,
+  "alt": [
+   [
+    41.9,
+    "Amazon Athena"
+   ],
+   [
+    30.7,
+    "AWS Lake Formation"
+   ],
+   [
+    25.5,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 95,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 98.9,
+  "margin": 59.6,
+  "alt": [
+   [
+    39.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    37.7,
+    "SageMaker Clarify"
+   ],
+   [
+    34.6,
+    "SageMaker Debugger"
+   ]
+  ]
+ },
+ {
+  "q": 96,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 47.5,
+  "margin": 8.0,
+  "alt": [
+   [
+    39.4,
+    "SageMaker Clarify"
+   ],
+   [
+    33.3,
+    "SageMaker Model Monitor"
+   ],
+   [
+    24.2,
+    "Amazon CloudWatch"
+   ]
+  ]
+ },
+ {
+  "q": 97,
+  "sheet": "03_部署与编排",
+  "row": 21,
+  "title": "Amazon EKS",
+  "score": 23.2,
+  "margin": 2.7,
+  "alt": [
+   [
+    20.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    18.8,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    18.6,
+    "AWS CodeDeploy"
+   ]
+  ]
+ },
+ {
+  "q": 98,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 48.6,
+  "margin": 6.4,
+  "alt": [
+   [
+    42.2,
+    "AWS CloudTrail"
+   ],
+   [
+    38.5,
+    "SageMaker Model Monitor"
+   ],
+   [
+    35.0,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 99,
+  "sheet": "04_监控与安全",
+  "row": 13,
+  "title": "AWS KMS",
+  "score": 68.5,
+  "margin": 19.0,
+  "alt": [
+   [
+    49.5,
+    "AWS KMS"
+   ],
+   [
+    46.3,
+    "AWS IAM"
+   ],
+   [
+    44.1,
+    "AWS STS"
+   ]
+  ]
+ },
+ {
+  "q": 100,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 90.0,
+  "margin": 33.3,
+  "alt": [
+   [
+    56.7,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    46.8,
+    "Security Groups"
+   ],
+   [
+    37.1,
+    "Network ACL"
+   ]
+  ]
+ },
+ {
+  "q": 101,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 58.6,
+  "margin": 1.1,
+  "alt": [
+   [
+    57.6,
+    "SageMaker Model Registry"
+   ],
+   [
+    25.7,
+    "SageMaker Experiments"
+   ],
+   [
+    24.3,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 102,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 29.1,
+  "margin": 2.1,
+  "alt": [
+   [
+    27.0,
+    "AWS CodePipeline"
+   ],
+   [
+    23.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    22.1,
+    "SageMaker Pipelines"
+   ]
+  ]
+ },
+ {
+  "q": 103,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 48.5,
+  "margin": 3.8,
+  "alt": [
+   [
+    44.7,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    38.0,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    26.7,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 104,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 38.2,
+  "margin": 23.4,
+  "alt": [
+   [
+    14.8,
+    "XGBoost"
+   ],
+   [
+    14.4,
+    "Linear Learner"
+   ],
+   [
+    13.5,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 105,
+  "sheet": "01_数据准备",
+  "row": 21,
+  "title": "Amazon Macie",
+  "score": 46.9,
+  "margin": 0.1,
+  "alt": [
+   [
+    46.8,
+    "AWS Glue"
+   ],
+   [
+    43.6,
+    "Amazon EMR"
+   ],
+   [
+    23.8,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 106,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 22.5,
+  "margin": 1.1,
+  "alt": [
+   [
+    21.4,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    20.6,
+    "AWS KMS"
+   ],
+   [
+    15.1,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 107,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 26.1,
+  "margin": 2.3,
+  "alt": [
+   [
+    23.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    16.6,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    12.0,
+    "Amazon EBS"
+   ]
+  ]
+ },
+ {
+  "q": 108,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 47.3,
+  "margin": 4.2,
+  "alt": [
+   [
+    43.0,
+    "AWS CloudFormation"
+   ],
+   [
+    38.9,
+    "Network ACL"
+   ],
+   [
+    34.9,
+    "AWS STS"
+   ]
+  ]
+ },
+ {
+  "q": 109,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 58.7,
+  "margin": 0.6,
+  "alt": [
+   [
+    58.1,
+    "Amazon EMR"
+   ],
+   [
+    48.5,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    47.6,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 110,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 69.4,
+  "margin": 29.7,
+  "alt": [
+   [
+    39.6,
+    "SageMaker Model Monitor"
+   ],
+   [
+    34.3,
+    "AWS Compute Optimizer"
+   ],
+   [
+    33.5,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 111,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 46.1,
+  "margin": 15.6,
+  "alt": [
+   [
+    30.4,
+    "Amazon S3"
+   ],
+   [
+    30.3,
+    "Managed Spot Training"
+   ],
+   [
+    25.4,
+    "SageMaker Training Jobs"
+   ]
+  ]
+ },
+ {
+  "q": 112,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 60.4,
+  "margin": 22.5,
+  "alt": [
+   [
+    37.9,
+    "AWS CodeDeploy"
+   ],
+   [
+    25.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    25.6,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 113,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 94.7,
+  "margin": 60.7,
+  "alt": [
+   [
+    34.0,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    33.0,
+    "Amazon Data Firehose"
+   ],
+   [
+    31.7,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 114,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 24.1,
+  "margin": 3.9,
+  "alt": [
+   [
+    20.2,
+    "Amazon Redshift"
+   ],
+   [
+    19.7,
+    "AWS Glue"
+   ],
+   [
+    17.3,
+    "Managed Spot Training"
+   ]
+  ]
+ },
+ {
+  "q": 115,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 90.4,
+  "margin": 28.7,
+  "alt": [
+   [
+    61.6,
+    "AWS CodeBuild"
+   ],
+   [
+    45.6,
+    "SageMaker Training Jobs"
+   ],
+   [
+    38.8,
+    "Amazon ECS"
+   ]
+  ]
+ },
+ {
+  "q": 116,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 81.8,
+  "margin": 46.8,
+  "alt": [
+   [
+    35.0,
+    "Amazon CloudWatch"
+   ],
+   [
+    28.7,
+    "AWS Budgets"
+   ],
+   [
+    28.7,
+    "AWS Glue Data Quality"
+   ]
+  ]
+ },
+ {
+  "q": 117,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 54.4,
+  "margin": 9.4,
+  "alt": [
+   [
+    45.0,
+    "AWS Step Functions"
+   ],
+   [
+    38.7,
+    "Amazon FSx"
+   ],
+   [
+    34.6,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 118,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 38.0,
+  "margin": 13.6,
+  "alt": [
+   [
+    24.4,
+    "Amazon VPC"
+   ],
+   [
+    23.2,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    20.4,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 119,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 45.2,
+  "margin": 10.6,
+  "alt": [
+   [
+    34.6,
+    "AWS KMS"
+   ],
+   [
+    30.7,
+    "SageMaker Training Jobs"
+   ],
+   [
+    30.7,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 120,
+  "sheet": "04_监控与安全",
+  "row": 12,
+  "title": "AWS PrivateLink / VPC Endpoints",
+  "score": 77.2,
+  "margin": 10.1,
+  "alt": [
+   [
+    67.1,
+    "Amazon VPC"
+   ],
+   [
+    33.2,
+    "Network ACL"
+   ],
+   [
+    28.3,
+    "Security Groups"
+   ]
+  ]
+ },
+ {
+  "q": 121,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 21.6,
+  "margin": 2.0,
+  "alt": [
+   [
+    19.5,
+    "Classification"
+   ],
+   [
+    18.0,
+    "AWS Glue Data Quality"
+   ],
+   [
+    17.9,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 122,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 46.8,
+  "margin": 2.9,
+  "alt": [
+   [
+    43.9,
+    "SageMaker JumpStart"
+   ],
+   [
+    33.9,
+    "AWS IAM"
+   ],
+   [
+    32.6,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 123,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 93.8,
+  "margin": 51.9,
+  "alt": [
+   [
+    41.9,
+    "Amazon DynamoDB"
+   ],
+   [
+    38.2,
+    "Amazon Kinesis Data Streams"
+   ],
+   [
+    32.9,
+    "Amazon RDS"
+   ]
+  ]
+ },
+ {
+  "q": 124,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 101.4,
+  "margin": 4.9,
+  "alt": [
+   [
+    96.5,
+    "AWS KMS"
+   ],
+   [
+    64.0,
+    "AWS IAM"
+   ],
+   [
+    46.8,
+    "AWS STS"
+   ]
+  ]
+ },
+ {
+  "q": 125,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 52.1,
+  "margin": 5.9,
+  "alt": [
+   [
+    46.2,
+    "Amazon Managed Service for Apache Flink"
+   ],
+   [
+    37.0,
+    "SageMaker Training Jobs"
+   ],
+   [
+    34.0,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 126,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 51.1,
+  "margin": 17.7,
+  "alt": [
+   [
+    33.4,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    29.4,
+    "SageMaker Feature Store"
+   ],
+   [
+    28.8,
+    "Application Auto Scaling"
+   ]
+  ]
+ },
+ {
+  "q": 127,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 81.7,
+  "margin": 49.4,
+  "alt": [
+   [
+    32.2,
+    "Amazon EMR"
+   ],
+   [
+    31.2,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    28.7,
+    "SageMaker Data Wrangler"
+   ]
+  ]
+ },
+ {
+  "q": 128,
+  "sheet": "03_部署与编排",
+  "row": 7,
+  "title": "Multi-Container Endpoint",
+  "score": 56.4,
+  "margin": 3.4,
+  "alt": [
+   [
+    53.0,
+    "Multi-Model Endpoint"
+   ],
+   [
+    24.4,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    24.3,
+    "AWS CodeDeploy"
+   ]
+  ]
+ },
+ {
+  "q": 129,
+  "sheet": "03_部署与编排",
+  "row": 17,
+  "title": "AWS CodeDeploy",
+  "score": 36.6,
+  "margin": 7.7,
+  "alt": [
+   [
+    28.9,
+    "Amazon CloudWatch"
+   ],
+   [
+    25.0,
+    "AWS Lambda"
+   ],
+   [
+    24.6,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 130,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 86.0,
+  "margin": 56.3,
+  "alt": [
+   [
+    29.7,
+    "SageMaker Clarify"
+   ],
+   [
+    29.7,
+    "SageMaker Model Monitor"
+   ],
+   [
+    29.7,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 131,
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "title": "SageMaker Serverless Inference",
+  "score": 71.5,
+  "margin": 29.4,
+  "alt": [
+   [
+    42.1,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    34.0,
+    "AWS Lambda"
+   ],
+   [
+    32.8,
+    "SageMaker Asynchronous Inference"
+   ]
+  ]
+ },
+ {
+  "q": 132,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 81.5,
+  "margin": 51.8,
+  "alt": [
+   [
+    29.7,
+    "SageMaker Clarify"
+   ],
+   [
+    29.7,
+    "SageMaker Model Monitor"
+   ],
+   [
+    29.7,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 133,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 25.9,
+  "margin": 0.9,
+  "alt": [
+   [
+    25.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.1,
+    "SageMaker Training Jobs"
+   ],
+   [
+    14.8,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 134,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 46.0,
+  "margin": 10.3,
+  "alt": [
+   [
+    35.7,
+    "AWS Lambda"
+   ],
+   [
+    26.8,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    25.2,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 135,
+  "sheet": "02_模型开发",
+  "row": 11,
+  "title": "SageMaker Experiments",
+  "score": 43.0,
+  "margin": 13.8,
+  "alt": [
+   [
+    29.2,
+    "SageMaker Model Registry"
+   ],
+   [
+    29.1,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    29.1,
+    "Amazon CloudWatch"
+   ]
+  ]
+ },
+ {
+  "q": 136,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 38.1,
+  "margin": 4.0,
+  "alt": [
+   [
+    34.1,
+    "AWS Lambda"
+   ],
+   [
+    33.6,
+    "AWS Secrets Manager"
+   ],
+   [
+    28.3,
+    "AWS PrivateLink / VPC Endpoints"
+   ]
+  ]
+ },
+ {
+  "q": 137,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 51.7,
+  "margin": 5.6,
+  "alt": [
+   [
+    46.0,
+    "AWS CodeDeploy"
+   ],
+   [
+    45.7,
+    "Amazon ECS"
+   ],
+   [
+    38.9,
+    "AWS Compute Optimizer"
+   ]
+  ]
+ },
+ {
+  "q": 138,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 35.5,
+  "margin": 20.8,
+  "alt": [
+   [
+    14.8,
+    "Linear Learner"
+   ],
+   [
+    13.5,
+    "PCA"
+   ],
+   [
+    13.5,
+    "Dimensionality Reduction"
+   ]
+  ]
+ },
+ {
+  "q": 139,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 29.5,
+  "margin": 8.4,
+  "alt": [
+   [
+    21.2,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    20.8,
+    "Amazon ECR"
+   ],
+   [
+    11.7,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 140,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 53.9,
+  "margin": 30.0,
+  "alt": [
+   [
+    24.0,
+    "PCA"
+   ],
+   [
+    20.4,
+    "AWS Compute Optimizer"
+   ],
+   [
+    15.5,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 141,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 32.4,
+  "margin": 3.3,
+  "alt": [
+   [
+    29.1,
+    "Amazon ECR"
+   ],
+   [
+    23.6,
+    "SageMaker Model Registry"
+   ],
+   [
+    21.0,
+    "AWS KMS"
+   ]
+  ]
+ },
+ {
+  "q": 142,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 55.9,
+  "margin": 15.1,
+  "alt": [
+   [
+    40.8,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    36.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    29.4,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 143,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 31.4,
+  "margin": 2.1,
+  "alt": [
+   [
+    29.3,
+    "SageMaker JumpStart"
+   ],
+   [
+    22.6,
+    "Amazon S3"
+   ],
+   [
+    20.3,
+    "Multi-Container Endpoint"
+   ]
+  ]
+ },
+ {
+  "q": 144,
+  "sheet": "02_模型开发",
+  "row": 5,
+  "title": "SageMaker Training Jobs",
+  "score": 44.4,
+  "margin": 10.5,
+  "alt": [
+   [
+    33.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    33.8,
+    "AWS IAM"
+   ],
+   [
+    32.1,
+    "SageMaker Savings Plans"
+   ]
+  ]
+ },
+ {
+  "q": 145,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 18.1,
+  "margin": 3.3,
+  "alt": [
+   [
+    14.8,
+    "Security Groups"
+   ],
+   [
+    13.5,
+    "Amazon S3"
+   ],
+   [
+    13.5,
+    "Oversampling / Undersampling / Class Weights"
+   ]
+  ]
+ },
+ {
+  "q": 146,
+  "sheet": "04_监控与安全",
+  "row": 10,
+  "title": "Security Groups",
+  "score": 46.1,
+  "margin": 4.3,
+  "alt": [
+   [
+    41.8,
+    "SageMaker Training Jobs"
+   ],
+   [
+    39.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    31.0,
+    "SageMaker Pipelines"
+   ]
+  ]
+ },
+ {
+  "q": 147,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 16.5,
+  "margin": 0.3,
+  "alt": [
+   [
+    16.2,
+    "Amazon CloudWatch"
+   ],
+   [
+    14.8,
+    "Amazon Redshift"
+   ],
+   [
+    14.2,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 148,
+  "sheet": "02_模型开发",
+  "row": 18,
+  "title": "DeepAR",
+  "score": 64.4,
+  "margin": 24.7,
+  "alt": [
+   [
+    39.8,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    23.0,
+    "AWS Glue"
+   ],
+   [
+    22.1,
+    "SageMaker Training Jobs"
+   ]
+  ]
+ },
+ {
+  "q": 149,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 49.0,
+  "margin": 1.8,
+  "alt": [
+   [
+    47.2,
+    "AWS Lambda"
+   ],
+   [
+    36.7,
+    "Amazon EMR"
+   ],
+   [
+    31.2,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 150,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 27.5,
+  "margin": 4.8,
+  "alt": [
+   [
+    22.6,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    19.8,
+    "SageMaker Distributed Training"
+   ],
+   [
+    13.5,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 151,
+  "sheet": "03_部署与编排",
+  "row": 7,
+  "title": "Multi-Container Endpoint",
+  "score": 49.7,
+  "margin": 10.3,
+  "alt": [
+   [
+    39.4,
+    "Multi-Model Endpoint"
+   ],
+   [
+    33.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    21.8,
+    "SageMaker Real-time Inference"
+   ]
+  ]
+ },
+ {
+  "q": 152,
+  "sheet": "01_数据准备",
+  "row": 19,
+  "title": "SageMaker Ground Truth",
+  "score": 59.0,
+  "margin": 33.0,
+  "alt": [
+   [
+    26.0,
+    "SageMaker JumpStart"
+   ],
+   [
+    23.7,
+    "SageMaker Feature Store"
+   ],
+   [
+    20.9,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 153,
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "title": "SageMaker Clarify",
+  "score": 86.1,
+  "margin": 12.0,
+  "alt": [
+   [
+    74.0,
+    "SageMaker Clarify"
+   ],
+   [
+    62.0,
+    "SageMaker Model Monitor"
+   ],
+   [
+    51.2,
+    "SageMaker Ground Truth"
+   ]
+  ]
+ },
+ {
+  "q": 154,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 18.8,
+  "margin": 2.2,
+  "alt": [
+   [
+    16.6,
+    "AWS IAM"
+   ],
+   [
+    15.8,
+    "SageMaker JumpStart"
+   ],
+   [
+    14.8,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 155,
+  "sheet": "03_部署与编排",
+  "row": 19,
+  "title": "AWS CDK",
+  "score": 86.7,
+  "margin": 1.1,
+  "alt": [
+   [
+    85.6,
+    "Amazon ECR"
+   ],
+   [
+    74.1,
+    "Amazon ECS"
+   ],
+   [
+    70.9,
+    "Amazon EKS"
+   ]
+  ]
+ },
+ {
+  "q": 156,
+  "sheet": "02_模型开发",
+  "row": 11,
+  "title": "SageMaker Experiments",
+  "score": 43.2,
+  "margin": 5.5,
+  "alt": [
+   [
+    37.7,
+    "SageMaker Clarify"
+   ],
+   [
+    28.2,
+    "SageMaker Model Registry"
+   ],
+   [
+    26.6,
+    "SageMaker Debugger"
+   ]
+  ]
+ },
+ {
+  "q": 157,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 20.4,
+  "margin": 0.9,
+  "alt": [
+   [
+    19.5,
+    "Accuracy"
+   ],
+   [
+    13.6,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    13.5,
+    "Classification"
+   ]
+  ]
+ },
+ {
+  "q": 158,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 77.1,
+  "margin": 37.0,
+  "alt": [
+   [
+    40.0,
+    "AWS Lake Formation"
+   ],
+   [
+    39.3,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    36.2,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 159,
+  "sheet": "01_数据准备",
+  "row": 13,
+  "title": "Amazon Athena",
+  "score": 48.6,
+  "margin": 12.8,
+  "alt": [
+   [
+    35.8,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    32.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    32.1,
+    "Amazon Managed Service for Apache Flink"
+   ]
+  ]
+ },
+ {
+  "q": 160,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 34.1,
+  "margin": 6.8,
+  "alt": [
+   [
+    27.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    23.6,
+    "Application Auto Scaling"
+   ],
+   [
+    20.3,
+    "Managed Spot Training"
+   ]
+  ]
+ },
+ {
+  "q": 161,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 90.0,
+  "margin": 21.6,
+  "alt": [
+   [
+    68.5,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    46.7,
+    "Network ACL"
+   ],
+   [
+    43.7,
+    "Security Groups"
+   ]
+  ]
+ },
+ {
+  "q": 162,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 54.0,
+  "margin": 26.0,
+  "alt": [
+   [
+    28.0,
+    "PCA"
+   ],
+   [
+    25.3,
+    "DeepAR"
+   ],
+   [
+    24.2,
+    "K-Means"
+   ]
+  ]
+ },
+ {
+  "q": 163,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 52.2,
+  "margin": 2.8,
+  "alt": [
+   [
+    49.4,
+    "AWS Glue"
+   ],
+   [
+    43.3,
+    "AWS Step Functions"
+   ],
+   [
+    37.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 164,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 74.2,
+  "margin": 24.6,
+  "alt": [
+   [
+    49.6,
+    "SageMaker Inference Recommender"
+   ],
+   [
+    49.6,
+    "Amazon ECR"
+   ],
+   [
+    39.9,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 165,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 48.0,
+  "margin": 13.5,
+  "alt": [
+   [
+    34.5,
+    "K-Fold Cross Validation"
+   ],
+   [
+    28.5,
+    "PCA"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 166,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 88.3,
+  "margin": 49.0,
+  "alt": [
+   [
+    39.3,
+    "AWS Lambda"
+   ],
+   [
+    35.7,
+    "AWS Glue Data Quality"
+   ],
+   [
+    35.5,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 167,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 90.7,
+  "margin": 11.2,
+  "alt": [
+   [
+    79.5,
+    "Amazon CloudWatch"
+   ],
+   [
+    53.4,
+    "SageMaker Clarify"
+   ],
+   [
+    38.4,
+    "SageMaker Debugger"
+   ]
+  ]
+ },
+ {
+  "q": 168,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 55.4,
+  "margin": 15.9,
+  "alt": [
+   [
+    39.4,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    37.7,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    35.1,
+    "AWS Compute Optimizer"
+   ]
+  ]
+ },
+ {
+  "q": 169,
+  "sheet": "04_监控与安全",
+  "row": 11,
+  "title": "Network ACL",
+  "score": 95.6,
+  "margin": 18.1,
+  "alt": [
+   [
+    77.5,
+    "Security Groups"
+   ],
+   [
+    43.9,
+    "SageMaker Inference Recommender"
+   ],
+   [
+    42.9,
+    "Amazon VPC"
+   ]
+  ]
+ },
+ {
+  "q": 170,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 45.4,
+  "margin": 26.1,
+  "alt": [
+   [
+    19.3,
+    "Linear Learner"
+   ],
+   [
+    12.3,
+    "XGBoost"
+   ],
+   [
+    10.5,
+    "Classification"
+   ]
+  ]
+ },
+ {
+  "q": 171,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 30.0,
+  "margin": 0.3,
+  "alt": [
+   [
+    29.7,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    29.5,
+    "XGBoost"
+   ],
+   [
+    20.9,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 172,
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "title": "Amazon VPC",
+  "score": 52.3,
+  "margin": 0.3,
+  "alt": [
+   [
+    52.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    38.6,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    34.7,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 173,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 71.1,
+  "margin": 29.7,
+  "alt": [
+   [
+    41.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    39.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    37.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 174,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 83.5,
+  "margin": 44.9,
+  "alt": [
+   [
+    38.6,
+    "AWS Glue"
+   ],
+   [
+    34.5,
+    "SageMaker Training Jobs"
+   ],
+   [
+    30.0,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 175,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 44.7,
+  "margin": 5.5,
+  "alt": [
+   [
+    39.2,
+    "AWS Lambda"
+   ],
+   [
+    32.0,
+    "AWS Glue"
+   ],
+   [
+    24.7,
+    "Amazon Redshift"
+   ]
+  ]
+ },
+ {
+  "q": 176,
+  "sheet": "06_ML基础",
+  "row": 12,
+  "title": "MSE / RMSE",
+  "score": 27.1,
+  "margin": 5.1,
+  "alt": [
+   [
+    22.0,
+    "Regression"
+   ],
+   [
+    17.9,
+    "Classification"
+   ],
+   [
+    14.8,
+    "ROC-AUC"
+   ]
+  ]
+ },
+ {
+  "q": 177,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 49.1,
+  "margin": 18.3,
+  "alt": [
+   [
+    30.8,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    28.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.9,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 178,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 64.2,
+  "margin": 26.3,
+  "alt": [
+   [
+    37.9,
+    "Linear Learner"
+   ],
+   [
+    17.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    15.6,
+    "K-Means"
+   ]
+  ]
+ },
+ {
+  "q": 179,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 41.0,
+  "margin": 0.7,
+  "alt": [
+   [
+    40.3,
+    "SageMaker Clarify"
+   ],
+   [
+    38.0,
+    "SageMaker Debugger"
+   ],
+   [
+    36.3,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 180,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 15.8,
+  "margin": 1.1,
+  "alt": [
+   [
+    14.8,
+    "Amazon Data Firehose"
+   ],
+   [
+    14.8,
+    "Amazon CloudWatch"
+   ],
+   [
+    9.8,
+    "Amazon Redshift"
+   ]
+  ]
+ },
+ {
+  "q": 181,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 54.3,
+  "margin": 0.2,
+  "alt": [
+   [
+    54.1,
+    "SageMaker Model Monitor"
+   ],
+   [
+    52.4,
+    "SageMaker Clarify"
+   ],
+   [
+    36.3,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 182,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 52.3,
+  "margin": 21.5,
+  "alt": [
+   [
+    30.8,
+    "SageMaker Debugger"
+   ],
+   [
+    30.6,
+    "SageMaker Clarify"
+   ],
+   [
+    27.2,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 183,
+  "sheet": "06_ML基础",
+  "row": 9,
+  "title": "F1 Score",
+  "score": 27.8,
+  "margin": 6.0,
+  "alt": [
+   [
+    21.8,
+    "Classification"
+   ],
+   [
+    14.8,
+    "ROC-AUC"
+   ],
+   [
+    12.7,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 184,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 51.1,
+  "margin": 7.5,
+  "alt": [
+   [
+    43.6,
+    "Application Auto Scaling"
+   ],
+   [
+    26.8,
+    "SageMaker Neo"
+   ],
+   [
+    25.5,
+    "SageMaker Real-time Inference"
+   ]
+  ]
+ },
+ {
+  "q": 185,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 23.4,
+  "margin": 2.5,
+  "alt": [
+   [
+    20.9,
+    "XGBoost"
+   ],
+   [
+    16.9,
+    "Linear Learner"
+   ],
+   [
+    16.9,
+    "Regression"
+   ]
+  ]
+ },
+ {
+  "q": 186,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 34.3,
+  "margin": 10.5,
+  "alt": [
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.9,
+    "XGBoost"
+   ],
+   [
+    18.8,
+    "SageMaker Debugger"
+   ]
+  ]
+ },
+ {
+  "q": 187,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 29.4,
+  "margin": 3.6,
+  "alt": [
+   [
+    25.8,
+    "XGBoost"
+   ],
+   [
+    25.7,
+    "One-Hot Encoding"
+   ],
+   [
+    19.5,
+    "Classification"
+   ]
+  ]
+ },
+ {
+  "q": 188,
+  "sheet": "02_模型开发",
+  "row": 15,
+  "title": "Linear Learner",
+  "score": 29.3,
+  "margin": 5.5,
+  "alt": [
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    21.7,
+    "XGBoost"
+   ],
+   [
+    18.7,
+    "Learning Rate"
+   ]
+  ]
+ },
+ {
+  "q": 189,
+  "sheet": "01_数据准备",
+  "row": 5,
+  "title": "Amazon EFS",
+  "score": 103.4,
+  "margin": 42.5,
+  "alt": [
+   [
+    60.9,
+    "Amazon EBS"
+   ],
+   [
+    55.8,
+    "Amazon FSx"
+   ],
+   [
+    41.7,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 190,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 57.6,
+  "margin": 5.7,
+  "alt": [
+   [
+    51.9,
+    "Amazon Athena"
+   ],
+   [
+    41.2,
+    "Amazon Redshift"
+   ],
+   [
+    40.5,
+    "One-Hot Encoding"
+   ]
+  ]
+ },
+ {
+  "q": 191,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 42.7,
+  "margin": 11.7,
+  "alt": [
+   [
+    31.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.2,
+    "SageMaker JumpStart"
+   ],
+   [
+    24.5,
+    "Multi-Container Endpoint"
+   ]
+  ]
+ },
+ {
+  "q": 192,
+  "sheet": "01_数据准备",
+  "row": 9,
+  "title": "AWS Lambda",
+  "score": 24.1,
+  "margin": 5.4,
+  "alt": [
+   [
+    18.8,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    16.2,
+    "Amazon DynamoDB"
+   ],
+   [
+    15.7,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 193,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 12.7,
+  "margin": 0.0,
+  "alt": [
+   [
+    12.7,
+    "Recall / Sensitivity"
+   ],
+   [
+    12.7,
+    "F1 Score"
+   ],
+   [
+    9.0,
+    "Amazon Kinesis Data Streams"
+   ]
+  ]
+ },
+ {
+  "q": 194,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 91.1,
+  "margin": 22.1,
+  "alt": [
+   [
+    69.0,
+    "Amazon EKS"
+   ],
+   [
+    67.6,
+    "Amazon ECS"
+   ],
+   [
+    35.7,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 195,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 44.6,
+  "margin": 5.3,
+  "alt": [
+   [
+    39.3,
+    "SageMaker Savings Plans"
+   ],
+   [
+    32.8,
+    "AWS Budgets"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 196,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 65.8,
+  "margin": 36.9,
+  "alt": [
+   [
+    28.9,
+    "SageMaker Pipelines"
+   ],
+   [
+    21.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    18.7,
+    "SageMaker Training Jobs"
+   ]
+  ]
+ },
+ {
+  "q": 197,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 31.6,
+  "margin": 6.3,
+  "alt": [
+   [
+    25.4,
+    "Amazon SageMaker AI"
+   ],
+   [
+    24.0,
+    "AWS IAM"
+   ],
+   [
+    16.8,
+    "Amazon Managed Service for Apache Flink"
+   ]
+  ]
+ },
+ {
+  "q": 198,
+  "sheet": "04_监控与安全",
+  "row": 10,
+  "title": "Security Groups",
+  "score": 14.1,
+  "margin": 9.2,
+  "alt": [
+   [
+    4.9,
+    "SageMaker JumpStart"
+   ],
+   [
+    4.9,
+    "AWS X-Ray"
+   ],
+   [
+    4.5,
+    "AWS KMS"
+   ]
+  ]
+ },
+ {
+  "q": 199,
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "title": "AWS CodePipeline",
+  "score": 96.9,
+  "margin": 41.1,
+  "alt": [
+   [
+    55.8,
+    "SageMaker Pipelines"
+   ],
+   [
+    53.9,
+    "AWS CodeBuild"
+   ],
+   [
+    33.9,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 200,
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "title": "SageMaker Real-time Inference",
+  "score": 49.7,
+  "margin": 1.0,
+  "alt": [
+   [
+    48.8,
+    "SageMaker Asynchronous Inference"
+   ],
+   [
+    37.7,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    31.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 201,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 72.6,
+  "margin": 33.0,
+  "alt": [
+   [
+    39.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    36.1,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    33.5,
+    "SageMaker Model Registry"
+   ]
+  ]
+ },
+ {
+  "q": 202,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 76.5,
+  "margin": 41.0,
+  "alt": [
+   [
+    35.5,
+    "One-Hot Encoding"
+   ],
+   [
+    31.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    27.3,
+    "Security Groups"
+   ]
+  ]
+ },
+ {
+  "q": 203,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 100.9,
+  "margin": 45.9,
+  "alt": [
+   [
+    55.0,
+    "Amazon CloudWatch"
+   ],
+   [
+    33.0,
+    "AWS IAM"
+   ],
+   [
+    30.8,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 204,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 49.2,
+  "margin": 10.7,
+  "alt": [
+   [
+    38.6,
+    "SageMaker Distributed Training"
+   ],
+   [
+    38.0,
+    "SageMaker Debugger"
+   ],
+   [
+    25.8,
+    "AWS CloudTrail"
+   ]
+  ]
+ },
+ {
+  "q": 205,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 47.9,
+  "margin": 20.6,
+  "alt": [
+   [
+    27.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.3,
+    "SageMaker Clarify"
+   ],
+   [
+    21.9,
+    "SageMaker Feature Store"
+   ]
+  ]
+ },
+ {
+  "q": 206,
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "title": "SageMaker Asynchronous Inference",
+  "score": 80.4,
+  "margin": 15.7,
+  "alt": [
+   [
+    64.7,
+    "Amazon S3"
+   ],
+   [
+    43.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    35.7,
+    "SageMaker Batch Transform"
+   ]
+  ]
+ },
+ {
+  "q": 207,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 29.9,
+  "margin": 4.5,
+  "alt": [
+   [
+    25.4,
+    "F1 Score"
+   ],
+   [
+    18.7,
+    "Precision"
+   ],
+   [
+    17.1,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 208,
+  "sheet": "01_数据准备",
+  "row": 18,
+  "title": "SageMaker Feature Store",
+  "score": 15.4,
+  "margin": 0.0,
+  "alt": [
+   [
+    15.4,
+    "DeepAR"
+   ],
+   [
+    14.6,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    14.6,
+    "Linear Learner"
+   ]
+  ]
+ },
+ {
+  "q": 209,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 51.3,
+  "margin": 2.6,
+  "alt": [
+   [
+    48.7,
+    "Amazon Redshift"
+   ],
+   [
+    38.6,
+    "Amazon EMR"
+   ],
+   [
+    35.3,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 210,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 81.8,
+  "margin": 61.4,
+  "alt": [
+   [
+    20.4,
+    "SageMaker Inference Recommender"
+   ],
+   [
+    20.4,
+    "AWS CodeDeploy"
+   ],
+   [
+    20.4,
+    "AWS CloudFormation"
+   ]
+  ]
+ },
+ {
+  "q": 211,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 48.0,
+  "margin": 15.9,
+  "alt": [
+   [
+    32.1,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    24.0,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 212,
+  "sheet": "06_ML基础",
+  "row": 21,
+  "title": "One-Hot Encoding",
+  "score": 35.5,
+  "margin": 9.3,
+  "alt": [
+   [
+    26.2,
+    "Linear Learner"
+   ],
+   [
+    26.2,
+    "Classification"
+   ],
+   [
+    22.1,
+    "XGBoost"
+   ]
+  ]
+ },
+ {
+  "q": 213,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 43.7,
+  "margin": 8.6,
+  "alt": [
+   [
+    35.1,
+    "SageMaker JumpStart"
+   ],
+   [
+    23.4,
+    "Linear Learner"
+   ],
+   [
+    19.5,
+    "Classification"
+   ]
+  ]
+ },
+ {
+  "q": 214,
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "title": "Application Auto Scaling",
+  "score": 48.1,
+  "margin": 1.0,
+  "alt": [
+   [
+    47.1,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    41.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    38.7,
+    "SageMaker Asynchronous Inference"
+   ]
+  ]
+ },
+ {
+  "q": 215,
+  "sheet": "06_ML基础",
+  "row": 25,
+  "title": "Data Parallelism",
+  "score": 38.4,
+  "margin": 7.4,
+  "alt": [
+   [
+    31.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    30.3,
+    "Managed Spot Training"
+   ],
+   [
+    30.3,
+    "SageMaker Distributed Training"
+   ]
+  ]
+ },
+ {
+  "q": 216,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 64.2,
+  "margin": 45.6,
+  "alt": [
+   [
+    18.7,
+    "Regression"
+   ],
+   [
+    15.4,
+    "SageMaker Pipelines"
+   ],
+   [
+    14.8,
+    "XGBoost"
+   ]
+  ]
+ },
+ {
+  "q": 217,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 69.7,
+  "margin": 33.5,
+  "alt": [
+   [
+    36.2,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    30.9,
+    "DeepAR"
+   ],
+   [
+    20.9,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 218,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 23.6,
+  "margin": 0.0,
+  "alt": [
+   [
+    23.6,
+    "SageMaker Clarify"
+   ],
+   [
+    20.9,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.2,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 219,
+  "sheet": "06_ML基础",
+  "row": 15,
+  "title": "Overfitting",
+  "score": 39.4,
+  "margin": 29.5,
+  "alt": [
+   [
+    9.8,
+    "K-Fold Cross Validation"
+   ],
+   [
+    6.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    6.6,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 220,
+  "sheet": "06_ML基础",
+  "row": 2,
+  "title": "Classification",
+  "score": 41.0,
+  "margin": 3.3,
+  "alt": [
+   [
+    37.7,
+    "F1 Score"
+   ],
+   [
+    23.4,
+    "Oversampling / Undersampling / Class Weights"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 221,
+  "sheet": "02_模型开发",
+  "row": 3,
+  "title": "SageMaker Built-in Algorithms",
+  "score": 49.2,
+  "margin": 6.0,
+  "alt": [
+   [
+    43.2,
+    "K-Means"
+   ],
+   [
+    35.3,
+    "XGBoost"
+   ],
+   [
+    31.6,
+    "Clustering"
+   ]
+  ]
+ },
+ {
+  "q": 222,
+  "sheet": "01_数据准备",
+  "row": 2,
+  "title": "Amazon S3",
+  "score": 20.8,
+  "margin": 4.2,
+  "alt": [
+   [
+    16.5,
+    "AWS Secrets Manager"
+   ],
+   [
+    14.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    12.0,
+    "Amazon EBS"
+   ]
+  ]
+ },
+ {
+  "q": 223,
+  "sheet": "01_数据准备",
+  "row": 8,
+  "title": "Amazon EMR",
+  "score": 39.7,
+  "margin": 0.0,
+  "alt": [
+   [
+    39.7,
+    "AWS Glue"
+   ],
+   [
+    33.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    32.6,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 224,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 88.3,
+  "margin": 20.7,
+  "alt": [
+   [
+    67.6,
+    "SageMaker Clarify"
+   ],
+   [
+    51.6,
+    "SageMaker Clarify"
+   ],
+   [
+    43.7,
+    "Amazon CloudWatch"
+   ]
+  ]
+ },
+ {
+  "q": 225,
+  "sheet": "06_ML基础",
+  "row": 23,
+  "title": "K-Fold Cross Validation",
+  "score": 29.5,
+  "margin": 5.5,
+  "alt": [
+   [
+    24.1,
+    "Classification"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 226,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 23.4,
+  "margin": 3.8,
+  "alt": [
+   [
+    19.5,
+    "Amazon S3"
+   ],
+   [
+    6.6,
+    "Amazon SageMaker AI"
+   ],
+   [
+    6.6,
+    "SageMaker Built-in Algorithms"
+   ]
+  ]
+ },
+ {
+  "q": 227,
+  "sheet": "01_数据准备",
+  "row": 17,
+  "title": "SageMaker Data Wrangler",
+  "score": 41.9,
+  "margin": 3.1,
+  "alt": [
+   [
+    38.8,
+    "Amazon Athena"
+   ],
+   [
+    32.9,
+    "SageMaker Feature Store"
+   ],
+   [
+    32.2,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 228,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 49.7,
+  "margin": 11.0,
+  "alt": [
+   [
+    38.7,
+    "Amazon SageMaker AI"
+   ],
+   [
+    28.0,
+    "AWS Lambda"
+   ],
+   [
+    26.7,
+    "SageMaker Training Jobs"
+   ]
+  ]
+ },
+ {
+  "q": 229,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 43.1,
+  "margin": 19.3,
+  "alt": [
+   [
+    23.8,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    23.8,
+    "Linear Learner"
+   ],
+   [
+    15.8,
+    "SageMaker Model Monitor"
+   ]
+  ]
+ },
+ {
+  "q": 230,
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "title": "AWS CodePipeline",
+  "score": 60.1,
+  "margin": 13.8,
+  "alt": [
+   [
+    46.3,
+    "SageMaker Pipelines"
+   ],
+   [
+    46.2,
+    "SageMaker Model Registry"
+   ],
+   [
+    39.6,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 231,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 97.2,
+  "margin": 3.1,
+  "alt": [
+   [
+    94.1,
+    "SageMaker Clarify"
+   ],
+   [
+    70.0,
+    "SageMaker Clarify"
+   ],
+   [
+    67.9,
+    "Amazon CloudWatch"
+   ]
+  ]
+ },
+ {
+  "q": 232,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 15.4,
+  "margin": 1.9,
+  "alt": [
+   [
+    13.5,
+    "Amazon FSx"
+   ],
+   [
+    9.8,
+    "AWS CodeBuild"
+   ],
+   [
+    6.8,
+    "SageMaker JumpStart"
+   ]
+  ]
+ },
+ {
+  "q": 233,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 28.7,
+  "margin": 6.6,
+  "alt": [
+   [
+    22.1,
+    "SageMaker Clarify"
+   ],
+   [
+    22.1,
+    "SageMaker Clarify"
+   ],
+   [
+    14.8,
+    "XGBoost"
+   ]
+  ]
+ },
+ {
+  "q": 234,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 26.6,
+  "margin": 2.1,
+  "alt": [
+   [
+    24.5,
+    "SageMaker Pipelines"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    23.4,
+    "Overfitting"
+   ]
+  ]
+ },
+ {
+  "q": 235,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 54.1,
+  "margin": 7.4,
+  "alt": [
+   [
+    46.7,
+    "SageMaker Pipelines"
+   ],
+   [
+    45.5,
+    "SageMaker Training Jobs"
+   ],
+   [
+    42.7,
+    "SageMaker Distributed Training"
+   ]
+  ]
+ },
+ {
+  "q": 236,
+  "sheet": "02_模型开发",
+  "row": 18,
+  "title": "DeepAR",
+  "score": 107.6,
+  "margin": 50.9,
+  "alt": [
+   [
+    56.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    40.6,
+    "XGBoost"
+   ],
+   [
+    20.4,
+    "SageMaker Automatic Model Tuning"
+   ]
+  ]
+ },
+ {
+  "q": 237,
+  "sheet": "02_模型开发",
+  "row": 6,
+  "title": "Managed Spot Training",
+  "score": 32.8,
+  "margin": 2.1,
+  "alt": [
+   [
+    30.7,
+    "Amazon EMR"
+   ],
+   [
+    25.6,
+    "Amazon ECS"
+   ],
+   [
+    25.0,
+    "SageMaker Feature Store"
+   ]
+  ]
+ },
+ {
+  "q": 238,
+  "sheet": "03_部署与编排",
+  "row": 13,
+  "title": "Amazon EventBridge",
+  "score": 66.2,
+  "margin": 2.0,
+  "alt": [
+   [
+    64.3,
+    "Application Auto Scaling"
+   ],
+   [
+    53.5,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    50.6,
+    "AWS Lambda"
+   ]
+  ]
+ },
+ {
+  "q": 239,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 43.0,
+  "margin": 6.3,
+  "alt": [
+   [
+    36.7,
+    "XGBoost"
+   ],
+   [
+    32.5,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    27.6,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 240,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 69.5,
+  "margin": 13.9,
+  "alt": [
+   [
+    55.5,
+    "Amazon SageMaker AI"
+   ],
+   [
+    40.0,
+    "AWS KMS"
+   ],
+   [
+    36.7,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 241,
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "title": "AWS Compute Optimizer",
+  "score": 31.7,
+  "margin": 14.8,
+  "alt": [
+   [
+    17.0,
+    "Amazon SageMaker AI"
+   ],
+   [
+    13.5,
+    "AWS Glue Data Quality"
+   ],
+   [
+    13.5,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 242,
+  "sheet": "02_模型开发",
+  "row": 10,
+  "title": "SageMaker Clarify",
+  "score": 46.2,
+  "margin": 5.2,
+  "alt": [
+   [
+    41.0,
+    "SageMaker Model Monitor"
+   ],
+   [
+    40.3,
+    "SageMaker Clarify"
+   ],
+   [
+    29.5,
+    "Amazon CloudWatch"
+   ]
+  ]
+ },
+ {
+  "q": 243,
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "title": "AWS IAM",
+  "score": 28.4,
+  "margin": 1.0,
+  "alt": [
+   [
+    27.4,
+    "AWS KMS"
+   ],
+   [
+    27.2,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    27.2,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 244,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 33.2,
+  "margin": 2.2,
+  "alt": [
+   [
+    31.0,
+    "AWS Glue"
+   ],
+   [
+    27.2,
+    "AWS Step Functions"
+   ],
+   [
+    24.9,
+    "Amazon Athena"
+   ]
+  ]
+ },
+ {
+  "q": 245,
+  "sheet": "04_监控与安全",
+  "row": 13,
+  "title": "AWS KMS",
+  "score": 110.6,
+  "margin": 19.0,
+  "alt": [
+   [
+    91.7,
+    "AWS KMS"
+   ],
+   [
+    62.0,
+    "AWS IAM"
+   ],
+   [
+    44.8,
+    "AWS CloudTrail"
+   ]
+  ]
+ },
+ {
+  "q": 246,
+  "sheet": "03_部署与编排",
+  "row": 20,
+  "title": "Amazon ECS",
+  "score": 47.7,
+  "margin": 7.5,
+  "alt": [
+   [
+    40.2,
+    "Amazon EKS"
+   ],
+   [
+    29.4,
+    "SageMaker Real-time Inference"
+   ],
+   [
+    29.4,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 247,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 64.3,
+  "margin": 20.2,
+  "alt": [
+   [
+    44.0,
+    "AWS IAM"
+   ],
+   [
+    32.0,
+    "AWS Compute Optimizer"
+   ],
+   [
+    27.7,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 248,
+  "sheet": "06_ML基础",
+  "row": 24,
+  "title": "Oversampling / Undersampling / Class Weights",
+  "score": 48.0,
+  "margin": 17.3,
+  "alt": [
+   [
+    30.7,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    25.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    24.3,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 249,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 45.7,
+  "margin": 25.7,
+  "alt": [
+   [
+    20.1,
+    "Amazon ECR"
+   ],
+   [
+    19.0,
+    "SageMaker Inference Recommender"
+   ],
+   [
+    17.7,
+    "SageMaker Serverless Inference"
+   ]
+  ]
+ },
+ {
+  "q": 250,
+  "sheet": "04_监控与安全",
+  "row": 8,
+  "title": "AWS STS",
+  "score": 44.2,
+  "margin": 0.4,
+  "alt": [
+   [
+    43.8,
+    "Network ACL"
+   ],
+   [
+    40.4,
+    "AWS IAM"
+   ],
+   [
+    37.4,
+    "Amazon S3"
+   ]
+  ]
+ },
+ {
+  "q": 251,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 37.8,
+  "margin": 2.2,
+  "alt": [
+   [
+    35.7,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    25.8,
+    "SageMaker Training Jobs"
+   ],
+   [
+    19.3,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 252,
+  "sheet": "02_模型开发",
+  "row": 14,
+  "title": "XGBoost",
+  "score": 44.3,
+  "margin": 7.2,
+  "alt": [
+   [
+    37.1,
+    "Amazon EFS"
+   ],
+   [
+    21.9,
+    "Amazon S3"
+   ],
+   [
+    16.5,
+    "Amazon FSx"
+   ]
+  ]
+ },
+ {
+  "q": 253,
+  "sheet": "06_ML基础",
+  "row": 14,
+  "title": "Learning Rate",
+  "score": 33.5,
+  "margin": 4.1,
+  "alt": [
+   [
+    29.3,
+    "Linear Learner"
+   ],
+   [
+    20.3,
+    "SageMaker Pipelines"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 254,
+  "sheet": "03_部署与编排",
+  "row": 12,
+  "title": "AWS Step Functions",
+  "score": 24.6,
+  "margin": 0.8,
+  "alt": [
+   [
+    23.8,
+    "DeepAR"
+   ],
+   [
+    23.8,
+    "AWS PrivateLink / VPC Endpoints"
+   ],
+   [
+    19.3,
+    "Amazon SageMaker AI"
+   ]
+  ]
+ },
+ {
+  "q": 255,
+  "sheet": "03_部署与编排",
+  "row": 17,
+  "title": "AWS CodeDeploy",
+  "score": 57.3,
+  "margin": 18.0,
+  "alt": [
+   [
+    39.2,
+    "Amazon ECS"
+   ],
+   [
+    32.5,
+    "Amazon EKS"
+   ],
+   [
+    20.0,
+    "AWS Compute Optimizer"
+   ]
+  ]
+ },
+ {
+  "q": 256,
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "title": "SageMaker Model Monitor",
+  "score": 62.1,
+  "margin": 14.4,
+  "alt": [
+   [
+    47.7,
+    "SageMaker Clarify"
+   ],
+   [
+    44.7,
+    "Amazon SageMaker AI"
+   ],
+   [
+    35.7,
+    "SageMaker Clarify"
+   ]
+  ]
+ },
+ {
+  "q": 257,
+  "sheet": "02_模型开发",
+  "row": 13,
+  "title": "Amazon ECR",
+  "score": 90.4,
+  "margin": 25.7,
+  "alt": [
+   [
+    64.6,
+    "AWS CodeBuild"
+   ],
+   [
+    50.0,
+    "AWS Lambda"
+   ],
+   [
+    43.5,
+    "AWS Glue"
+   ]
+  ]
+ },
+ {
+  "q": 258,
+  "sheet": "02_模型开发",
+  "row": 2,
+  "title": "Amazon SageMaker AI",
+  "score": 37.8,
+  "margin": 0.3,
+  "alt": [
+   [
+    37.5,
+    "Amazon EBS"
+   ],
+   [
+    36.5,
+    "AWS Glue"
+   ],
+   [
+    35.9,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 259,
+  "sheet": "03_部署与编排",
+  "row": 12,
+  "title": "AWS Step Functions",
+  "score": 49.0,
+  "margin": 1.4,
+  "alt": [
+   [
+    47.6,
+    "SageMaker Pipelines"
+   ],
+   [
+    35.2,
+    "Amazon SageMaker AI"
+   ],
+   [
+    30.3,
+    "AWS CodePipeline"
+   ]
+  ]
+ },
+ {
+  "q": 260,
+  "sheet": "02_模型开发",
+  "row": 8,
+  "title": "SageMaker Automatic Model Tuning",
+  "score": 48.5,
+  "margin": 19.0,
+  "alt": [
+   [
+    29.5,
+    "Overfitting"
+   ],
+   [
+    23.5,
+    "SageMaker Distributed Training"
+   ],
+   [
+    19.5,
+    "Accuracy"
+   ]
+  ]
+ },
+ {
+  "q": 261,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 41.3,
+  "margin": 14.6,
+  "alt": [
+   [
+    26.7,
+    "AWS Lake Formation"
+   ],
+   [
+    25.4,
+    "SageMaker Training Jobs"
+   ],
+   [
+    22.5,
+    "Amazon EMR"
+   ]
+  ]
+ },
+ {
+  "q": 262,
+  "sheet": "01_数据准备",
+  "row": 7,
+  "title": "AWS Glue",
+  "score": 64.5,
+  "margin": 22.1,
+  "alt": [
+   [
+    42.4,
+    "Amazon EMR"
+   ],
+   [
+    33.2,
+    "SageMaker Data Wrangler"
+   ],
+   [
+    31.3,
+    "AWS Glue Data Quality"
+   ]
+  ]
+ },
+ {
+  "q": 263,
+  "sheet": "02_模型开发",
+  "row": 4,
+  "title": "SageMaker JumpStart",
+  "score": 28.7,
+  "margin": 8.5,
+  "alt": [
+   [
+    20.2,
+    "AWS Glue"
+   ],
+   [
+    14.8,
+    "SageMaker Automatic Model Tuning"
+   ],
+   [
+    14.8,
+    "AWS CDK"
+   ]
+  ]
+ },
+ {
+  "q": 264,
+  "sheet": "01_数据准备",
+  "row": 22,
+  "title": "AWS KMS",
+  "score": 120.9,
+  "margin": 29.5,
+  "alt": [
+   [
+    91.4,
+    "AWS KMS"
+   ],
+   [
+    74.5,
+    "AWS STS"
+   ],
+   [
+    69.1,
+    "AWS IAM"
+   ]
+  ]
+ },
+ {
+  "q": 265,
+  "sheet": "01_数据准备",
+  "row": 12,
+  "title": "Amazon Managed Service for Apache Flink",
+  "score": 101.2,
+  "margin": 66.8,
+  "alt": [
+   [
+    34.4,
+    "Amazon MWAA"
+   ],
+   [
+    29.8,
+    "Amazon Data Firehose"
+   ],
+   [
+    23.4,
+    "SageMaker Real-time Inference"
+   ]
+  ]
+ },
+ {
+  "q": 266,
+  "sheet": "02_模型开发",
+  "row": 17,
+  "title": "PCA",
+  "score": 91.8,
+  "margin": 46.3,
+  "alt": [
+   [
+    45.5,
+    "SageMaker Built-in Algorithms"
+   ],
+   [
+    30.1,
+    "Dimensionality Reduction"
+   ],
+   [
+    27.7,
+    "K-Means"
+   ]
+  ]
+ },
+ {
+  "q": 267,
+  "sheet": "06_ML基础",
+  "row": 13,
+  "title": "Epoch / Batch / Step",
+  "score": 29.0,
+  "margin": 0.0,
+  "alt": [
+   [
+    29.0,
+    "SageMaker Serverless Inference"
+   ],
+   [
+    23.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    20.8,
+    "Underfitting"
+   ]
+  ]
+ },
+ {
+  "q": 268,
+  "sheet": "03_部署与编排",
+  "row": 17,
+  "title": "AWS CodeDeploy",
+  "score": 22.7,
+  "margin": 2.4,
+  "alt": [
+   [
+    20.3,
+    "Amazon SageMaker AI"
+   ],
+   [
+    18.3,
+    "SageMaker Pipelines"
+   ],
+   [
+    18.3,
+    "AWS Step Functions"
+   ]
+  ]
+ },
+ {
+  "q": 269,
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "title": "Amazon CloudWatch",
+  "score": 36.4,
+  "margin": 5.7,
+  "alt": [
+   [
+    30.7,
+    "Amazon SageMaker AI"
+   ],
+   [
+    25.1,
+    "AWS CodeDeploy"
+   ],
+   [
+    23.2,
+    "SageMaker Real-time Inference"
+   ]
+  ]
+ },
+ {
+  "q": 270,
+  "sheet": "02_模型开发",
+  "row": 7,
+  "title": "SageMaker Distributed Training",
+  "score": 50.0,
+  "margin": 12.2,
+  "alt": [
+   [
+    37.8,
+    "Amazon SageMaker AI"
+   ],
+   [
+    33.6,
+    "Managed Spot Training"
+   ],
+   [
+    29.5,
+    "Overfitting"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,4293 @@
+[
+ {
+  "sheet": "01_数据准备",
+  "row": 2,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据存储与数据湖",
+   "AWS服务/技术": "Amazon S3",
+   "英文名称": "Amazon Simple Storage Service",
+   "L4 子功能/组件": "Bucket、Object、Storage Class、Versioning、Lifecycle、Replication、Multipart Upload",
+   "功能说明": "对象存储，用于保存原始数据、训练数据、验证数据、模型产物和日志。",
+   "L5 技术原理/关键知识": "对象以 Key 存储在 Bucket 中；存储类别按访问频率、取回延迟和成本权衡；生命周期规则可自动转储或过期；版本控制保留对象版本。",
+   "关键配置/API/术语": "Bucket policy、Versioning、Lifecycle rules、SSE-S3/SSE-KMS/SSE-C、Presigned URL",
+   "典型业务场景": "训练数据放在 S3；需要跨账户授权、加密、版本恢复、自动归档或向训练作业提供数据。",
+   "MLA-C01 考试判断点": "大多数 SageMaker 训练输入和模型输出与 S3 集成；区分对象存储与块/文件存储。",
+   "易混淆服务/区别": "EBS 是块存储；EFS/FSx 是文件存储；S3 是对象存储。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon S3"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 3,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据存储与数据湖",
+   "AWS服务/技术": "AWS Lake Formation",
+   "英文名称": "AWS Lake Formation",
+   "L4 子功能/组件": "Data Catalog、Data Permissions、LF-Tags、蓝图/数据湖管理",
+   "功能说明": "集中管理数据湖的目录、权限和数据访问治理。",
+   "L5 技术原理/关键知识": "基于 Data Catalog 元数据管理数据资产，并对数据库、表、列等粒度授权；与 Glue、Athena 等集成。",
+   "关键配置/API/术语": "Lake Formation permissions、LF-TBAC、Data Catalog",
+   "典型业务场景": "多个团队共享 S3 数据湖，但需要集中控制表、列级访问权限。",
+   "MLA-C01 考试判断点": "考察数据湖治理和细粒度权限，而不是执行 ETL 本身。",
+   "易混淆服务/区别": "Glue Data Catalog 管元数据目录；Lake Formation 管数据湖权限与治理。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Lake Formation"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 4,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据存储与数据湖",
+   "AWS服务/技术": "Amazon EBS",
+   "英文名称": "Amazon Elastic Block Store",
+   "L4 子功能/组件": "Volume、Snapshot、Encryption、Volume Type",
+   "功能说明": "为 EC2 等计算实例提供持久化块存储。",
+   "L5 技术原理/关键知识": "块设备挂载到实例；快照用于备份；适合需要低延迟块访问的文件系统或临时训练数据盘。",
+   "关键配置/API/术语": "gp3、io2、Snapshot、KMS encryption",
+   "典型业务场景": "训练实例需要本地高速持久块存储或操作系统卷。",
+   "MLA-C01 考试判断点": "不要把 EBS 当作共享对象数据湖；训练数据集通常保存在 S3。",
+   "易混淆服务/区别": "S3 对象存储；EBS 块存储；EFS 共享文件存储。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon EBS"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 5,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据存储与数据湖",
+   "AWS服务/技术": "Amazon EFS",
+   "英文名称": "Amazon Elastic File System",
+   "L4 子功能/组件": "File System、Mount Target、Access Point",
+   "功能说明": "托管的弹性 NFS 文件存储，可被多个 Linux 实例共享访问。",
+   "L5 技术原理/关键知识": "文件系统通过网络挂载；适合需要 POSIX 文件语义和共享目录的工作负载。",
+   "关键配置/API/术语": "NFS、Mount Target、POSIX permissions、Throughput mode",
+   "典型业务场景": "多个训练实例或应用需要共享文件系统路径。",
+   "MLA-C01 考试判断点": "按共享文件访问需求选择，而不是将其作为 S3 数据湖的默认替代。",
+   "易混淆服务/区别": "EFS 是文件存储；FSx 提供特定文件系统；S3 是对象存储。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon EFS"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 6,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据存储与数据湖",
+   "AWS服务/技术": "Amazon FSx",
+   "英文名称": "Amazon FSx",
+   "L4 子功能/组件": "FSx for Lustre、Windows File Server、ONTAP、OpenZFS",
+   "功能说明": "提供针对不同工作负载优化的托管文件系统。",
+   "L5 技术原理/关键知识": "FSx for Lustre 可与 S3 数据集成并提供高性能并行文件访问；其他类型面向 Windows 或企业文件系统。",
+   "关键配置/API/术语": "Lustre、S3 data repository association、Throughput",
+   "典型业务场景": "高性能计算或训练工作负载需要高吞吐共享文件系统。",
+   "MLA-C01 考试判断点": "识别 FSx for Lustre 与 S3 的组合：S3 持久数据湖，Lustre 加速文件访问。",
+   "易混淆服务/区别": "EFS 通用 NFS；FSx 按文件系统类型提供特定能力。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon FSx"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 7,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据处理与 ETL",
+   "AWS服务/技术": "AWS Glue",
+   "英文名称": "AWS Glue",
+   "L4 子功能/组件": "Data Catalog、Crawler、ETL Job、Trigger、Workflow、Data Quality",
+   "功能说明": "无服务器数据集成服务，用于发现元数据、转换数据并构建 ETL 流程。",
+   "L5 技术原理/关键知识": "Crawler 推断数据 Schema 并更新 Catalog；Job 执行 Spark/Python 等转换；Bookmark 可记录处理进度以支持增量处理。",
+   "关键配置/API/术语": "Glue Data Catalog、Crawler、Job Bookmark、Spark job、Glue Data Quality rules",
+   "典型业务场景": "定期读取 S3 新数据，推断 Schema、清洗、转换并写入训练数据集。",
+   "MLA-C01 考试判断点": "Glue 侧重数据集成和 ETL；Crawler 负责发现 Schema；Catalog 保存元数据。",
+   "易混淆服务/区别": "EMR 是更灵活的大数据计算平台；Athena 是交互式 SQL 查询。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Glue"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 8,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据处理与 ETL",
+   "AWS服务/技术": "Amazon EMR",
+   "英文名称": "Amazon Elastic MapReduce",
+   "L4 子功能/组件": "EMR on EC2、EMR Serverless、EMR on EKS、Spark、Hadoop、Hive",
+   "功能说明": "托管大数据处理平台，运行 Spark、Hadoop 等开源框架。",
+   "L5 技术原理/关键知识": "通过集群或 Serverless 计算执行分布式任务；Spark 使用 Driver/Executor 和分区并行处理数据。",
+   "关键配置/API/术语": "Cluster、Step、Executor、Partition、Shuffle、EMR Serverless",
+   "典型业务场景": "数据量大、转换逻辑复杂，需要 Spark/Hadoop 分布式计算或对运行环境有更多控制。",
+   "MLA-C01 考试判断点": "选择 EMR 处理大规模分布式计算；不应仅因数据在 S3 就默认使用 EMR。",
+   "易混淆服务/区别": "Glue 更托管的 ETL；EMR 更灵活地运行大数据框架。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon EMR"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 9,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据处理与 ETL",
+   "AWS服务/技术": "AWS Lambda",
+   "英文名称": "AWS Lambda",
+   "L4 子功能/组件": "Function、Event Source Mapping、Layers、Concurrency",
+   "功能说明": "事件驱动的无服务器函数计算，适合轻量数据转换和触发逻辑。",
+   "L5 技术原理/关键知识": "事件触发函数执行；有运行时长、内存和并发等约束；可触发 Glue、Step Functions 等流程。",
+   "关键配置/API/术语": "Timeout、Memory、Reserved Concurrency、Event Source Mapping",
+   "典型业务场景": "S3 上传后执行轻量校验、格式转换或启动后续 ML 工作流。",
+   "MLA-C01 考试判断点": "轻量事件处理选 Lambda；长时间、大规模 ETL 通常选 Glue/EMR。",
+   "易混淆服务/区别": "Lambda 是函数计算，不是完整 ETL 平台。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Lambda"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 10,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "流式数据采集与处理",
+   "AWS服务/技术": "Amazon Kinesis Data Streams",
+   "英文名称": "Amazon Kinesis Data Streams",
+   "L4 子功能/组件": "Stream、Shard、Partition Key、Consumer、Enhanced Fan-Out、Retention",
+   "功能说明": "实时采集和分发流数据，允许一个或多个消费者独立读取。",
+   "L5 技术原理/关键知识": "记录按 Partition Key 映射到 Shard；消费者读取并管理 checkpoint；吞吐和并行度与 Shard 配置相关。",
+   "关键配置/API/术语": "Shard、Partition Key、Sequence Number、Retention、Enhanced Fan-Out",
+   "典型业务场景": "实时点击流、IoT 事件或交易事件需要被多个应用消费并实时生成特征。",
+   "MLA-C01 考试判断点": "需要自定义消费者或多个消费者读取同一数据流时选择 Data Streams。",
+   "易混淆服务/区别": "Firehose 重点是托管投递；Data Streams 重点是流存储和消费者读取。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Kinesis Data Streams"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 11,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "流式数据采集与处理",
+   "AWS服务/技术": "Amazon Data Firehose",
+   "英文名称": "Amazon Data Firehose",
+   "L4 子功能/组件": "Delivery Stream、Buffering、Transformation、Destination",
+   "功能说明": "托管流数据投递服务，将数据缓冲、可选转换后交付到 S3、Redshift、OpenSearch 等目的地。",
+   "L5 技术原理/关键知识": "生产者写入 Firehose；服务按缓冲大小/时间批量投递，可配置 Lambda 转换和失败备份。",
+   "关键配置/API/术语": "Buffer size、Buffer interval、Destination、Data transformation、Backup",
+   "典型业务场景": "希望将流数据持续落入 S3，无需自己管理消费者应用和投递逻辑。",
+   "MLA-C01 考试判断点": "选择 Firehose 做近实时托管投递；不适合需要自定义低延迟多消费者处理逻辑的场景。",
+   "易混淆服务/区别": "Data Streams 可供自定义消费者读取；Firehose 管理投递。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Data Firehose"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 12,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "流式数据采集与处理",
+   "AWS服务/技术": "Amazon Managed Service for Apache Flink",
+   "英文名称": "Amazon Managed Service for Apache Flink",
+   "L4 子功能/组件": "Flink Applications、Sources、Sinks、Checkpoints",
+   "功能说明": "托管 Apache Flink 的有状态流处理服务。",
+   "L5 技术原理/关键知识": "持续处理无界流，支持窗口、状态、事件时间和 checkpoint。",
+   "关键配置/API/术语": "Application、Checkpoint、Window、Stateful processing",
+   "典型业务场景": "需要对实时事件进行窗口聚合、复杂事件处理或实时特征计算。",
+   "MLA-C01 考试判断点": "流处理逻辑复杂、需要状态/窗口时考虑 Flink。",
+   "易混淆服务/区别": "Firehose 是投递服务；Flink 是流处理引擎。",
+   "学习优先级": "中",
+   "范围/版本备注": "考试材料可能出现历史名称 Kinesis Data Analytics；以当前 AWS 文档名称为准。",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Managed Service for Apache Flink"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 13,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据查询与分析",
+   "AWS服务/技术": "Amazon Athena",
+   "英文名称": "Amazon Athena",
+   "L4 子功能/组件": "Workgroups、Federated Query、CTAS、Partitioning",
+   "功能说明": "无服务器交互式 SQL 查询服务，可直接查询 S3 中的数据。",
+   "L5 技术原理/关键知识": "使用 Presto/Trino 系列查询引擎读取数据；通常按扫描数据量计费；分区和列式格式可减少扫描量。",
+   "关键配置/API/术语": "Workgroup、Partition、Parquet、ORC、CTAS",
+   "典型业务场景": "分析人员希望直接用 SQL 查询 S3 数据，无需部署数据库或集群。",
+   "MLA-C01 考试判断点": "S3 上临时/交互式 SQL 分析选 Athena；大规模企业数仓分析考虑 Redshift。",
+   "易混淆服务/区别": "Athena 查询 S3；Redshift 是数据仓库。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Athena"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 14,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据查询与分析",
+   "AWS服务/技术": "Amazon Redshift",
+   "英文名称": "Amazon Redshift",
+   "L4 子功能/组件": "Provisioned、Serverless、Spectrum、RA3、Materialized View",
+   "功能说明": "云数据仓库，用于大规模结构化数据分析和 BI。",
+   "L5 技术原理/关键知识": "列式存储、MPP 并行执行查询；Spectrum 可查询 S3 外部数据。",
+   "关键配置/API/术语": "Cluster、Workgroup、Distribution style、Sort key、Spectrum",
+   "典型业务场景": "需要集中式数据仓库、复杂分析 SQL 和 BI 报表。",
+   "MLA-C01 考试判断点": "数据仓库与高并发分析场景考虑 Redshift；简单 S3 查询考虑 Athena。",
+   "易混淆服务/区别": "Athena serverless 按查询；Redshift 面向数仓工作负载。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Redshift"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 15,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据查询与分析",
+   "AWS服务/技术": "Amazon RDS",
+   "英文名称": "Amazon Relational Database Service",
+   "L4 子功能/组件": "Engines、Multi-AZ、Read Replica、Automated Backup",
+   "功能说明": "托管关系型数据库，用于存储事务性业务数据。",
+   "L5 技术原理/关键知识": "支持常见关系型数据库引擎；Multi-AZ 侧重高可用，Read Replica 侧重读扩展。",
+   "关键配置/API/术语": "Multi-AZ、Read Replica、Backup retention、Parameter group",
+   "典型业务场景": "ML 数据来自订单、客户、库存等关系型业务库。",
+   "MLA-C01 考试判断点": "区分高可用与读扩展；不要把 RDS 当作大规模数据湖。",
+   "易混淆服务/区别": "DynamoDB 是 NoSQL；RDS 是关系型数据库。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon RDS"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 16,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据查询与分析",
+   "AWS服务/技术": "Amazon DynamoDB",
+   "英文名称": "Amazon DynamoDB",
+   "L4 子功能/组件": "Partition Key、Sort Key、GSI、LSI、DAX、Streams、TTL",
+   "功能说明": "托管 NoSQL 键值和文档数据库，提供低延迟、大规模访问。",
+   "L5 技术原理/关键知识": "数据按分区键分布；GSI 支持额外查询模式；DAX 提供内存缓存；Streams 捕获表变更。",
+   "关键配置/API/术语": "Partition Key、Sort Key、GSI、DAX、TTL、On-demand capacity",
+   "典型业务场景": "在线推理应用需要低延迟读取用户、商品或实时特征。",
+   "MLA-C01 考试判断点": "按访问模式设计主键；高吞吐在线访问常见选择。",
+   "易混淆服务/区别": "RDS 支持关系型 SQL；DynamoDB 是 NoSQL。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon DynamoDB"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 17,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据预处理与特征工程",
+   "AWS服务/技术": "SageMaker Data Wrangler",
+   "英文名称": "Amazon SageMaker Data Wrangler",
+   "L4 子功能/组件": "Data Flow、Data Sources、Transform、Analysis、Export",
+   "功能说明": "提供可视化数据导入、探索、质量分析和转换能力。",
+   "L5 技术原理/关键知识": "通过可复用的数据流定义转换步骤；可导出为处理作业或下游流水线输入。",
+   "关键配置/API/术语": "Data Flow、Transform、Analysis、Export、Custom Transform",
+   "典型业务场景": "数据科学家需要快速探索数据、执行缺失值填充、编码、缩放和异常值处理。",
+   "MLA-C01 考试判断点": "数据准备和特征转换选 Data Wrangler；不要与 Feature Store 混为一谈。",
+   "易混淆服务/区别": "Data Wrangler 做准备；Feature Store 管理和复用特征。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Data Wrangler"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 18,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据预处理与特征工程",
+   "AWS服务/技术": "SageMaker Feature Store",
+   "英文名称": "Amazon SageMaker Feature Store",
+   "L4 子功能/组件": "Feature Group、Online Store、Offline Store、Feature Processing",
+   "功能说明": "集中存储、管理、发现和复用机器学习特征。",
+   "L5 技术原理/关键知识": "Feature Group 定义特征集合；Online Store 支持低延迟读取；Offline Store 保存历史特征用于训练和分析；事件时间可支持 point-in-time 查询。",
+   "关键配置/API/术语": "Feature Group、Record Identifier、Event Time、Online/Offline Store、Feature Definitions",
+   "典型业务场景": "训练和线上推理需要共享一致的特征定义；在线读取用户特征，同时保留历史训练数据。",
+   "MLA-C01 考试判断点": "实时低延迟读取选 Online Store；历史训练/分析选 Offline Store；注意时间穿越和训练服务偏差。",
+   "易混淆服务/区别": "Data Wrangler 转换数据；Feature Store 管理特征生命周期。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Feature Store"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 19,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据标注与质量",
+   "AWS服务/技术": "SageMaker Ground Truth",
+   "英文名称": "Amazon SageMaker Ground Truth",
+   "L4 子功能/组件": "Labeling Job、Human Workforce、Automated Data Labeling、Augmented Manifest",
+   "功能说明": "构建和管理数据标注工作流，生成监督学习标签。",
+   "L5 技术原理/关键知识": "可使用人工标注、自动标注和主动学习方式；支持多种图像、文本、视频等任务类型。",
+   "关键配置/API/术语": "Labeling Job、Workteam、Manifest、Active Learning",
+   "典型业务场景": "缺少标签的图像、文本或视频数据需要人工标注并形成训练集。",
+   "MLA-C01 考试判断点": "标签生成/人工标注选择 Ground Truth；模型偏差检测选择 Clarify。",
+   "易混淆服务/区别": "Ground Truth 产生标签；Clarify 分析偏差和可解释性。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Ground Truth"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 20,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据标注与质量",
+   "AWS服务/技术": "AWS Glue Data Quality",
+   "英文名称": "AWS Glue Data Quality",
+   "L4 子功能/组件": "Rulesets、Evaluations、Recommendations",
+   "功能说明": "使用规则检测数据集的完整性、有效性和一致性。",
+   "L5 技术原理/关键知识": "定义规则集并对数据运行评估，输出质量结果和失败规则。",
+   "关键配置/API/术语": "Ruleset、Completeness、Uniqueness、ReferentialIntegrity",
+   "典型业务场景": "ETL 后检查字段非空、唯一性、范围和数据质量。",
+   "MLA-C01 考试判断点": "数据集规则检查选 Glue Data Quality；模型预测偏差选 Clarify。",
+   "易混淆服务/区别": "Glue Data Quality 是数据质量规则；Model Monitor 是线上 ML 监控。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Glue Data Quality"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 21,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据安全与治理",
+   "AWS服务/技术": "Amazon Macie",
+   "英文名称": "Amazon Macie",
+   "L4 子功能/组件": "Sensitive Data Discovery、Findings",
+   "功能说明": "使用机器学习和模式匹配发现 S3 中的敏感数据。",
+   "L5 技术原理/关键知识": "识别个人身份信息等敏感数据并生成发现结果。",
+   "关键配置/API/术语": "Sensitive data discovery job、Findings、Managed data identifiers",
+   "典型业务场景": "需要发现 S3 数据湖中是否意外存储了敏感信息。",
+   "MLA-C01 考试判断点": "S3 敏感数据发现选 Macie；加密密钥管理选 KMS。",
+   "易混淆服务/区别": "Macie 发现敏感数据；KMS 管理加密密钥。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon Macie"
+ },
+ {
+  "sheet": "01_数据准备",
+  "row": 22,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 1：数据准备",
+   "领域权重": "28%",
+   "知识模块": "数据安全与治理",
+   "AWS服务/技术": "AWS KMS",
+   "英文名称": "AWS Key Management Service",
+   "L4 子功能/组件": "Customer Managed Key、AWS Managed Key、Key Policy、Grants",
+   "功能说明": "创建和管理加密密钥，并与 AWS 服务集成执行加解密。",
+   "L5 技术原理/关键知识": "密钥策略控制密钥使用权限；服务可通过 envelope encryption 加密数据密钥。",
+   "关键配置/API/术语": "Key Policy、Grant、Rotation、Encrypt/Decrypt、GenerateDataKey",
+   "典型业务场景": "S3、EBS 或 SageMaker 相关数据需要使用客户管理密钥加密。",
+   "MLA-C01 考试判断点": "理解 IAM policy 与 KMS key policy 的共同作用。",
+   "易混淆服务/区别": "KMS 管密钥；Secrets Manager 管凭证/秘密。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS KMS"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 2,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "ML 平台与算法选择",
+   "AWS服务/技术": "Amazon SageMaker AI",
+   "英文名称": "Amazon SageMaker AI",
+   "L4 子功能/组件": "Studio、Training、Processing、Inference、Model Registry",
+   "功能说明": "AWS 托管机器学习平台，支持数据准备、训练、部署和模型管理。",
+   "L5 技术原理/关键知识": "通过托管作业、容器和端点抽象底层基础设施；可使用内置算法、自带脚本或预训练模型。",
+   "关键配置/API/术语": "Domain、User Profile、Execution Role、Training Job、Endpoint",
+   "典型业务场景": "团队需要在 AWS 上构建、训练、部署和管理 ML 模型。",
+   "MLA-C01 考试判断点": "理解 SageMaker 各组件在 ML 生命周期中的职责。",
+   "易混淆服务/区别": "SageMaker 是 ML 平台；Bedrock 更聚焦基础模型应用。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon SageMaker AI"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 3,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "ML 平台与算法选择",
+   "AWS服务/技术": "SageMaker Built-in Algorithms",
+   "英文名称": "SageMaker Built-in Algorithms",
+   "L4 子功能/组件": "XGBoost、Linear Learner、K-Means、PCA、Factorization Machines、DeepAR 等",
+   "功能说明": "AWS 提供预置算法容器，减少自行实现训练代码的工作。",
+   "L5 技术原理/关键知识": "选择算法后提供训练数据、超参数和计算资源；算法支持的数据格式和模式各不相同。",
+   "关键配置/API/术语": "Algorithm container、Training channel、Hyperparameters、Input mode",
+   "典型业务场景": "希望使用常见算法快速训练，不需要自行维护算法实现。",
+   "MLA-C01 考试判断点": "识别算法适用任务、输入格式和限制；内置算法不等于预训练模型。",
+   "易混淆服务/区别": "Built-in 是算法实现；JumpStart 是模型/解决方案目录。",
+   "学习优先级": "高",
+   "范围/版本备注": "具体算法清单和支持情况以当前 SageMaker 文档为准。",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Built-in Algorithms"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 4,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "ML 平台与算法选择",
+   "AWS服务/技术": "SageMaker JumpStart",
+   "英文名称": "Amazon SageMaker JumpStart",
+   "L4 子功能/组件": "Foundation Models、Pre-trained Models、Solution Templates",
+   "功能说明": "提供预训练模型、基础模型和解决方案模板，帮助快速启动 ML 项目。",
+   "L5 技术原理/关键知识": "可浏览、评估、微调和部署受支持的模型；模型许可和部署选项需逐项确认。",
+   "关键配置/API/术语": "Model Hub、Deploy、Fine-tune、Model evaluation",
+   "典型业务场景": "需要快速部署预训练模型或基于现有模型微调。",
+   "MLA-C01 考试判断点": "使用现成模型/模板考虑 JumpStart；从算法开始训练考虑 Built-in Algorithms。",
+   "易混淆服务/区别": "JumpStart 是模型与方案入口，不是单一训练算法。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker JumpStart"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 5,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "训练执行",
+   "AWS服务/技术": "SageMaker Training Jobs",
+   "英文名称": "Amazon SageMaker Training",
+   "L4 子功能/组件": "Training Container、InputDataConfig、OutputDataConfig、ResourceConfig、CheckpointConfig",
+   "功能说明": "按需启动托管计算资源执行模型训练，并将模型产物保存到 S3。",
+   "L5 技术原理/关键知识": "SageMaker 拉取训练镜像、挂载/下载输入数据、执行训练脚本并上传模型产物；作业完成后释放训练资源。",
+   "关键配置/API/术语": "InstanceType、InstanceCount、VolumeSizeInGB、MaxRuntimeInSeconds、InputMode",
+   "典型业务场景": "需要可重复、托管的模型训练任务，支持自定义脚本和容器。",
+   "MLA-C01 考试判断点": "区分训练实例、推理实例；训练作业通常是任务型计算，不是长期在线服务。",
+   "易混淆服务/区别": "Processing Job 做数据处理；Training Job 做模型训练。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Training Jobs"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 6,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "训练执行",
+   "AWS服务/技术": "Managed Spot Training",
+   "英文名称": "SageMaker Managed Spot Training",
+   "L4 子功能/组件": "Spot Instances、Checkpointing、MaxWaitTimeInSeconds",
+   "功能说明": "使用 EC2 Spot 容量降低训练成本，允许作业被中断并恢复。",
+   "L5 技术原理/关键知识": "Spot 容量可能被回收；Checkpoint 将训练状态写入持久存储以便恢复。",
+   "关键配置/API/术语": "EnableManagedSpotTraining、MaxWaitTimeInSeconds、CheckpointConfig",
+   "典型业务场景": "训练可容忍中断且希望降低成本的批量训练任务。",
+   "MLA-C01 考试判断点": "必须考虑中断和 checkpoint；不适合无法恢复的短时关键任务。",
+   "易混淆服务/区别": "Spot 降成本但有中断风险；On-Demand 更可预测。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Managed Spot Training"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 7,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "训练执行",
+   "AWS服务/技术": "SageMaker Distributed Training",
+   "英文名称": "SageMaker Distributed Training Libraries",
+   "L4 子功能/组件": "Data Parallel、Model Parallel、MPI、SMDDP",
+   "功能说明": "支持跨多个 GPU/实例分布式训练。",
+   "L5 技术原理/关键知识": "数据并行复制模型并同步梯度；模型并行将模型层或张量拆分到设备。",
+   "关键配置/API/术语": "InstanceCount、GPU count、SMDDP、SMP、AllReduce",
+   "典型业务场景": "单 GPU 训练太慢或模型无法放入单个 GPU，需要多卡/多机训练。",
+   "MLA-C01 考试判断点": "数据并行适合模型能放入单卡但数据量大；模型并行适合模型本身过大。",
+   "易混淆服务/区别": "Data Parallel 拆数据；Model Parallel 拆模型。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Distributed Training"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 8,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "训练优化",
+   "AWS服务/技术": "SageMaker Automatic Model Tuning",
+   "英文名称": "SageMaker AMT",
+   "L4 子功能/组件": "Hyperparameter Ranges、Objective Metric、Search Strategy、Warm Start",
+   "功能说明": "自动运行多组训练试验，搜索能优化目标指标的超参数组合。",
+   "L5 技术原理/关键知识": "支持随机搜索、贝叶斯优化、Hyperband 等策略；依据目标指标比较试验结果。",
+   "关键配置/API/术语": "ParameterRanges、HyperParameterTuningJobConfig、Strategy、MaxJobs、MaxParallelJobs",
+   "典型业务场景": "需要系统性寻找学习率、树深度、正则化等最佳组合。",
+   "MLA-C01 考试判断点": "AMT 优化超参数；不是自动选择任意算法或保证模型最优。",
+   "易混淆服务/区别": "Training Job 执行单次训练；AMT 协调多次训练试验。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Automatic Model Tuning"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 9,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "训练优化",
+   "AWS服务/技术": "SageMaker Debugger",
+   "英文名称": "SageMaker Debugger",
+   "L4 子功能/组件": "Hooks、Rules、Tensor Collections、Profiler",
+   "功能说明": "采集训练张量并检测训练异常，也可分析训练资源利用情况。",
+   "L5 技术原理/关键知识": "规则检查梯度、损失、权重等张量模式；Profiler 帮助定位 CPU/GPU 瓶颈。",
+   "关键配置/API/术语": "DebuggerHookConfig、Rule、Tensor、Profiler",
+   "典型业务场景": "训练损失不收敛、梯度异常或 GPU 利用率低，需要定位原因。",
+   "MLA-C01 考试判断点": "训练过程诊断选 Debugger；线上数据漂移选 Model Monitor。",
+   "易混淆服务/区别": "Debugger 面向训练期；Model Monitor 面向部署后监控。",
+   "学习优先级": "中",
+   "范围/版本备注": "部分 Debugger 功能和集成方式可能随 SageMaker SDK/产品演进调整。",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Debugger"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 10,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "模型解释与偏差",
+   "AWS服务/技术": "SageMaker Clarify",
+   "英文名称": "Amazon SageMaker Clarify",
+   "L4 子功能/组件": "Pre-training Bias、Post-training Bias、Feature Attribution、SHAP",
+   "功能说明": "分析训练数据和模型预测中的偏差，并解释特征对预测的贡献。",
+   "L5 技术原理/关键知识": "计算群体公平性相关指标；通过 SHAP 等方法分析特征归因。",
+   "关键配置/API/术语": "BiasConfig、DataConfig、ModelConfig、SHAP、Baseline",
+   "典型业务场景": "需要评估模型是否对不同人群产生不公平结果，或解释单次/总体预测。",
+   "MLA-C01 考试判断点": "区分训练前数据偏差与训练后模型偏差；特征归因解释预测原因。",
+   "易混淆服务/区别": "Ground Truth 做标注；Clarify 做偏差与可解释性。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Clarify"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 11,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "模型实验管理",
+   "AWS服务/技术": "SageMaker Experiments",
+   "英文名称": "Amazon SageMaker Experiments",
+   "L4 子功能/组件": "Experiment、Trial、Trial Component、Tracker",
+   "功能说明": "组织和追踪训练实验、参数、指标和产物。",
+   "L5 技术原理/关键知识": "将多次运行关联到实验和 Trial，便于比较模型版本和复现实验。",
+   "关键配置/API/术语": "Experiment、Trial、TrialComponent、Metrics",
+   "典型业务场景": "比较不同算法、超参数或数据版本的训练结果。",
+   "MLA-C01 考试判断点": "实验追踪选 Experiments；模型审批和版本分发选 Model Registry。",
+   "易混淆服务/区别": "Experiments 追踪试验；Model Registry 管理可部署模型包。",
+   "学习优先级": "中",
+   "范围/版本备注": "需关注 SageMaker Experiments 与新 Studio/MLflow 集成的产品演进。",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Experiments"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 12,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "模型生命周期管理",
+   "AWS服务/技术": "SageMaker Model Registry",
+   "英文名称": "Amazon SageMaker Model Registry",
+   "L4 子功能/组件": "Model Package Group、Model Package、Approval Status、Model Version",
+   "功能说明": "集中登记、版本化和审批机器学习模型。",
+   "L5 技术原理/关键知识": "将模型包注册到组中；保存模型工件、推理规格、评估指标和审批状态。",
+   "关键配置/API/术语": "ModelPackageGroup、ModelPackage、ApprovalStatus、ModelMetrics",
+   "典型业务场景": "模型通过评估后需要审批、版本追踪并进入生产部署流程。",
+   "MLA-C01 考试判断点": "生产模型版本治理、审批流程和可追溯性选择 Model Registry。",
+   "易混淆服务/区别": "Experiments 记录试验；Registry 管理候选/生产模型版本。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Model Registry"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 13,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "容器与模型工件",
+   "AWS服务/技术": "Amazon ECR",
+   "英文名称": "Amazon Elastic Container Registry",
+   "L4 子功能/组件": "Repository、Image、Tag、Lifecycle Policy、Image Scan",
+   "功能说明": "托管 Docker 容器镜像仓库，供 SageMaker 训练和推理任务拉取镜像。",
+   "L5 技术原理/关键知识": "按仓库存储镜像层和标签；可配置镜像扫描和生命周期策略。",
+   "关键配置/API/术语": "Repository URI、Image Tag、Lifecycle Policy、IAM permissions",
+   "典型业务场景": "自定义训练/推理代码打包为容器并由 SageMaker 使用。",
+   "MLA-C01 考试判断点": "容器镜像存储在 ECR；模型文件通常存放在 S3。",
+   "易混淆服务/区别": "ECR 存镜像；S3 存模型工件和数据。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon ECR"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 14,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "算法基础",
+   "AWS服务/技术": "XGBoost",
+   "英文名称": "XGBoost",
+   "L4 子功能/组件": "Boosted Trees、Regularization、Missing Values、Feature Importance",
+   "功能说明": "基于梯度提升树的高效监督学习算法，常用于分类和回归。",
+   "L5 技术原理/关键知识": "逐轮添加树拟合残差/梯度；目标函数含损失项和正则化项。",
+   "关键配置/API/术语": "max_depth、eta/learning_rate、n_estimators、subsample、colsample_bytree",
+   "典型业务场景": "结构化表格数据，非线性关系和特征交互较多。",
+   "MLA-C01 考试判断点": "掌握 Boosting、树深度、学习率、正则化及类别不平衡处理。",
+   "易混淆服务/区别": "Random Forest 是 Bagging；XGBoost 是 Gradient Boosting。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "XGBoost"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 15,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "算法基础",
+   "AWS服务/技术": "Linear Learner",
+   "英文名称": "SageMaker Linear Learner",
+   "L4 子功能/组件": "Linear Regression、Logistic Regression、Binary/Multiclass Classification",
+   "功能说明": "通过线性函数学习分类或回归关系。",
+   "L5 技术原理/关键知识": "优化损失函数并可使用 L1/L2 正则化；特征尺度和共线性会影响训练。",
+   "关键配置/API/术语": "Predictor_type、loss、wd、learning_rate",
+   "典型业务场景": "关系近似线性、需要高效基线模型或高维稀疏特征。",
+   "MLA-C01 考试判断点": "区分线性回归和逻辑回归；分类任务输出概率/类别。",
+   "易混淆服务/区别": "Linear Learner 是模型算法；线性模型也可在自定义框架实现。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Linear Learner"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 16,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "算法基础",
+   "AWS服务/技术": "K-Means",
+   "英文名称": "SageMaker K-Means",
+   "L4 子功能/组件": "Clustering、Centroid、Distance Metric",
+   "功能说明": "无监督聚类算法，将样本划分到 K 个簇。",
+   "L5 技术原理/关键知识": "迭代分配样本到最近中心并更新中心；对尺度和异常值敏感。",
+   "关键配置/API/术语": "k、distance metric、mini-batch",
+   "典型业务场景": "没有标签，需要按行为或相似性分群。",
+   "MLA-C01 考试判断点": "聚类是无监督；需选择 K，结果依赖距离和特征尺度。",
+   "易混淆服务/区别": "PCA 是降维；K-Means 是聚类。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "K-Means"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 17,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "算法基础",
+   "AWS服务/技术": "PCA",
+   "英文名称": "Principal Component Analysis",
+   "L4 子功能/组件": "Dimensionality Reduction、Principal Components、Explained Variance",
+   "功能说明": "将相关特征映射到较少的正交主成分，降低维度。",
+   "L5 技术原理/关键知识": "主成分按解释方差排序；通常需标准化，避免量纲主导。",
+   "关键配置/API/术语": "n_components、explained variance ratio",
+   "典型业务场景": "高维特征冗余，需要降维、压缩或可视化。",
+   "MLA-C01 考试判断点": "PCA 降维不等于特征选择；新特征是原特征的线性组合。",
+   "易混淆服务/区别": "K-Means 聚类；PCA 降维。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "PCA"
+ },
+ {
+  "sheet": "02_模型开发",
+  "row": 18,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 2：模型开发",
+   "领域权重": "26%",
+   "知识模块": "算法基础",
+   "AWS服务/技术": "DeepAR",
+   "英文名称": "SageMaker DeepAR",
+   "L4 子功能/组件": "Time Series Forecasting、Autoregressive RNN",
+   "功能说明": "使用自回归循环神经网络对多个相关时间序列进行概率预测。",
+   "L5 技术原理/关键知识": "利用历史序列上下文预测未来分布，可同时训练多个相关序列。",
+   "关键配置/API/术语": "context_length、prediction_length、likelihood、num_cells",
+   "典型业务场景": "多条相关产品需求、流量或库存时间序列的概率预测。",
+   "MLA-C01 考试判断点": "适合多个相关时间序列；关注预测长度、上下文长度和概率分布。",
+   "易混淆服务/区别": "传统单序列统计模型与 DeepAR 的多序列深度学习方法不同。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "DeepAR"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 2,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "SageMaker Real-time Inference",
+   "英文名称": "SageMaker Real-time Inference",
+   "L4 子功能/组件": "Endpoint、EndpointConfig、ProductionVariant、Autoscaling",
+   "功能说明": "通过常驻在线端点提供同步低延迟模型推理。",
+   "L5 技术原理/关键知识": "请求发送到 HTTPS endpoint，模型容器加载模型并返回预测；端点背后使用配置的实例。",
+   "关键配置/API/术语": "EndpointConfig、InstanceType、InitialInstanceCount、TargetVariant",
+   "典型业务场景": "在线推荐、风控、实时评分等需要稳定低延迟响应。",
+   "MLA-C01 考试判断点": "持续在线、低延迟、请求响应式推理优先考虑 Real-time Endpoint。",
+   "易混淆服务/区别": "Serverless 无常驻实例；Async 适合长任务；Batch Transform 离线批量。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Real-time Inference"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 3,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "SageMaker Serverless Inference",
+   "英文名称": "SageMaker Serverless Inference",
+   "L4 子功能/组件": "Memory Size、Max Concurrency、Provisioned Concurrency",
+   "功能说明": "按请求自动分配推理计算资源，适合流量间歇或不可预测的工作负载。",
+   "L5 技术原理/关键知识": "无须管理实例；可能存在冷启动；按配置内存和实际使用计费。",
+   "关键配置/API/术语": "MemorySizeInMB、MaxConcurrency、ProvisionedConcurrency",
+   "典型业务场景": "请求量低或波动大，不希望为闲置端点持续付费。",
+   "MLA-C01 考试判断点": "适合间歇性流量；需考虑冷启动和并发限制。",
+   "易混淆服务/区别": "持续稳定高流量通常 Real-time 更合适。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Serverless Inference"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 4,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "SageMaker Asynchronous Inference",
+   "英文名称": "SageMaker Asynchronous Inference",
+   "L4 子功能/组件": "Request Queue、S3 Input、S3 Output、Notifications、Autoscaling",
+   "功能说明": "接收请求后异步排队处理，将结果写入 S3 并可发送通知。",
+   "L5 技术原理/关键知识": "客户端提交请求并获得请求标识；后台处理较大载荷或长耗时推理。",
+   "关键配置/API/术语": "AsyncInferenceConfig、S3OutputPath、MaxConcurrentInvocationsPerInstance",
+   "典型业务场景": "输入文件较大、推理耗时长，客户端不需要保持同步连接。",
+   "MLA-C01 考试判断点": "需要异步处理长时间或大载荷请求时选择 Async。",
+   "易混淆服务/区别": "Batch Transform 处理离线批次；Async 处理异步请求。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Asynchronous Inference"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 5,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "SageMaker Batch Transform",
+   "英文名称": "SageMaker Batch Transform",
+   "L4 子功能/组件": "Transform Job、Batch Strategy、Split Type、Assemble With",
+   "功能说明": "对存储在 S3 的大型数据集批量执行推理，无需部署常驻端点。",
+   "L5 技术原理/关键知识": "创建 Transform Job，读取 S3 输入、调用模型容器并将结果写回 S3。",
+   "关键配置/API/术语": "TransformInput、TransformOutput、TransformResources、MaxConcurrentTransforms、MaxPayloadInMB",
+   "典型业务场景": "每天夜间对全部客户数据批量评分或离线生成预测。",
+   "MLA-C01 考试判断点": "离线大批量推理、无实时响应要求时选 Batch Transform。",
+   "易混淆服务/区别": "Batch Transform 是离线作业；Async 是在线异步请求。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Batch Transform"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 6,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "Multi-Model Endpoint",
+   "英文名称": "SageMaker Multi-Model Endpoint",
+   "L4 子功能/组件": "Model Server、Model Loading、Model Cache、Target Model",
+   "功能说明": "多个模型共享同一推理端点和实例资源。",
+   "L5 技术原理/关键知识": "请求可指定目标模型；模型按需加载并可缓存，资源不足时可能发生模型驱逐。",
+   "关键配置/API/术语": "TargetModel、ModelDataUrl、Model Server",
+   "典型业务场景": "模型数量很多、单模型调用频率较低，想提高实例利用率。",
+   "MLA-C01 考试判断点": "多个模型共享基础设施，关注模型加载延迟和内存竞争。",
+   "易混淆服务/区别": "Multi-Container 是一个端点部署多个容器；Multi-Model 是多个模型共享服务。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Multi-Model Endpoint"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 7,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "模型推理部署",
+   "AWS服务/技术": "Multi-Container Endpoint",
+   "英文名称": "SageMaker Multi-Container Endpoint",
+   "L4 子功能/组件": "Serial Inference、Direct Invocation、Container Definitions",
+   "功能说明": "在一个端点中部署多个容器，可按串行链路或直接调用方式组织。",
+   "L5 技术原理/关键知识": "容器可按顺序处理请求，或由调用方指定容器；适合组合预处理与模型推理。",
+   "关键配置/API/术语": "ContainerDefinitions、Mode=Serial/Direct",
+   "典型业务场景": "一个推理链路需要前处理容器和模型容器，且希望共享端点。",
+   "MLA-C01 考试判断点": "注意容器数量、调用模式和部署约束。",
+   "易混淆服务/区别": "Multi-Model 管多个模型；Multi-Container 管多个容器。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Multi-Container Endpoint"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 8,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "推理性能优化",
+   "AWS服务/技术": "SageMaker Neo",
+   "英文名称": "Amazon SageMaker Neo",
+   "L4 子功能/组件": "Model Compilation、Target Hardware、Neo Runtime",
+   "功能说明": "编译和优化模型，使其在目标硬件上更高效运行。",
+   "L5 技术原理/关键知识": "针对框架和目标硬件生成优化模型工件；支持范围依模型、框架和设备而定。",
+   "关键配置/API/术语": "CompilationJob、TargetDevice、CompilerOptions",
+   "典型业务场景": "模型部署到边缘设备或特定实例，需降低延迟或资源占用。",
+   "MLA-C01 考试判断点": "模型编译/目标硬件优化选 Neo；实例容量评估可用 Inference Recommender。",
+   "易混淆服务/区别": "Neo 优化模型；Inference Recommender 帮助选部署配置。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Neo"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 9,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "推理性能优化",
+   "AWS服务/技术": "SageMaker Inference Recommender",
+   "英文名称": "SageMaker Inference Recommender",
+   "L4 子功能/组件": "Default Job、Advanced Job、Benchmarking",
+   "功能说明": "基准测试模型并推荐适合的推理实例和配置。",
+   "L5 技术原理/关键知识": "在候选实例上测试延迟、吞吐和资源表现，帮助进行成本性能权衡。",
+   "关键配置/API/术语": "ModelPackage、JobType、EndpointConfigurations",
+   "典型业务场景": "模型已训练，需要选择合适实例类型和端点配置。",
+   "MLA-C01 考试判断点": "实例选型和推理基准测试选 Inference Recommender。",
+   "易混淆服务/区别": "Compute Optimizer 面向更广泛 AWS 资源；Inference Recommender 面向模型推理。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Inference Recommender"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 10,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "自动扩缩容",
+   "AWS服务/技术": "Application Auto Scaling",
+   "英文名称": "Application Auto Scaling",
+   "L4 子功能/组件": "Scalable Target、Scaling Policy、Target Tracking",
+   "功能说明": "根据指标自动调整支持服务的容量，例如 SageMaker endpoint 实例数。",
+   "L5 技术原理/关键知识": "注册可扩缩目标并设置策略；Target Tracking 根据目标指标调节容量。",
+   "关键配置/API/术语": "RegisterScalableTarget、PutScalingPolicy、InvocationsPerInstance",
+   "典型业务场景": "线上推理请求量波动，需要自动增减实例。",
+   "MLA-C01 考试判断点": "SageMaker endpoint 扩缩容通常通过 Application Auto Scaling 配置。",
+   "易混淆服务/区别": "CloudWatch Alarm 提供指标告警；Auto Scaling 调整容量。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Application Auto Scaling"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 11,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "ML 工作流",
+   "AWS服务/技术": "SageMaker Pipelines",
+   "英文名称": "Amazon SageMaker Pipelines",
+   "L4 子功能/组件": "Processing、Training、Tuning、Condition、RegisterModel、Callback",
+   "功能说明": "构建可重复、可追踪的端到端机器学习工作流。",
+   "L5 技术原理/关键知识": "将处理、训练、评估、条件判断和模型注册组织为有向工作流；参数化运行。",
+   "关键配置/API/术语": "Pipeline、Pipeline Execution、Step、Parameter、CacheConfig",
+   "典型业务场景": "每次数据更新后自动处理数据、训练、评估，合格模型再注册。",
+   "MLA-C01 考试判断点": "ML 生命周期自动化优先考虑 SageMaker Pipelines。",
+   "易混淆服务/区别": "Step Functions 是通用状态机；Pipelines 专为 ML 流程设计。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Pipelines"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 12,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "通用工作流编排",
+   "AWS服务/技术": "AWS Step Functions",
+   "英文名称": "AWS Step Functions",
+   "L4 子功能/组件": "Standard、Express、Task、Choice、Parallel、Map、Retry、Catch",
+   "功能说明": "使用状态机协调 AWS 服务和应用步骤。",
+   "L5 技术原理/关键知识": "工作流由状态组成，可进行条件分支、并行、重试和错误处理。",
+   "关键配置/API/术语": "Amazon States Language、Task、Choice、Map、Retry、Catch",
+   "典型业务场景": "一个业务流程跨 Lambda、Glue、SageMaker、SNS 等多个服务。",
+   "MLA-C01 考试判断点": "复杂跨服务业务编排选 Step Functions。",
+   "易混淆服务/区别": "Pipelines 专注 ML pipeline；Step Functions 通用编排。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Step Functions"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 13,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "事件驱动编排",
+   "AWS服务/技术": "Amazon EventBridge",
+   "英文名称": "Amazon EventBridge",
+   "L4 子功能/组件": "Event Bus、Rule、Schedule、Target、Archive/Replay",
+   "功能说明": "根据事件模式或计划触发目标服务。",
+   "L5 技术原理/关键知识": "事件总线接收事件，规则匹配后将事件路由到 Lambda、Step Functions 等目标。",
+   "关键配置/API/术语": "Event Pattern、Schedule、Target、Dead-letter queue",
+   "典型业务场景": "每天定时启动训练，或当数据落地/模型注册事件发生时触发流程。",
+   "MLA-C01 考试判断点": "事件路由和定时触发选 EventBridge；复杂状态流程选 Step Functions。",
+   "易混淆服务/区别": "EventBridge 触发；Step Functions 编排执行步骤。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon EventBridge"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 14,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "数据工作流编排",
+   "AWS服务/技术": "Amazon MWAA",
+   "英文名称": "Amazon Managed Workflows for Apache Airflow",
+   "L4 子功能/组件": "DAG、Operator、Scheduler、Worker、Webserver",
+   "功能说明": "托管 Apache Airflow，用 DAG 编排数据和 ML 工作流。",
+   "L5 技术原理/关键知识": "DAG 定义任务依赖；Scheduler 调度，Worker 执行任务。",
+   "关键配置/API/术语": "DAG、Operator、Sensor、Scheduler、XCom",
+   "典型业务场景": "组织已有 Airflow 团队希望在 AWS 上运行复杂 DAG。",
+   "MLA-C01 考试判断点": "已有 Airflow 技术栈或 DAG 生态时考虑 MWAA。",
+   "易混淆服务/区别": "MWAA 是托管 Airflow；Step Functions 是 AWS 原生状态机。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon MWAA"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 15,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "CI/CD",
+   "AWS服务/技术": "AWS CodePipeline",
+   "英文名称": "AWS CodePipeline",
+   "L4 子功能/组件": "Source、Build、Test、Deploy、Approval",
+   "功能说明": "自动化软件交付流水线，串联源代码、构建、测试和部署。",
+   "L5 技术原理/关键知识": "按阶段和动作执行流水线，可设置人工审批和跨服务集成。",
+   "关键配置/API/术语": "Pipeline、Stage、Action、Artifact、Approval",
+   "典型业务场景": "代码提交后自动构建镜像、运行测试并部署 ML 应用。",
+   "MLA-C01 考试判断点": "软件交付流程编排选 CodePipeline。",
+   "易混淆服务/区别": "SageMaker Pipelines 编排 ML 步骤；CodePipeline 编排软件交付。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CodePipeline"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 16,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "CI/CD",
+   "AWS服务/技术": "AWS CodeBuild",
+   "英文名称": "AWS CodeBuild",
+   "L4 子功能/组件": "Build Project、Buildspec、Environment、Artifacts",
+   "功能说明": "托管构建服务，用于编译代码、运行测试和构建容器镜像。",
+   "L5 技术原理/关键知识": "按 buildspec 执行命令；可把产物保存到 S3 或推送 ECR。",
+   "关键配置/API/术语": "buildspec.yml、Environment image、Artifacts、Privileged mode",
+   "典型业务场景": "CI 阶段运行单元测试、构建 Docker 镜像并推送 ECR。",
+   "MLA-C01 考试判断点": "执行构建和测试选 CodeBuild。",
+   "易混淆服务/区别": "CodePipeline 管流程；CodeBuild 执行构建任务。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CodeBuild"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 17,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "CI/CD",
+   "AWS服务/技术": "AWS CodeDeploy",
+   "英文名称": "AWS CodeDeploy",
+   "L4 子功能/组件": "Deployment Group、Deployment Configuration、Lifecycle Hooks",
+   "功能说明": "自动化向支持的计算平台部署应用。",
+   "L5 技术原理/关键知识": "通过部署组和部署配置控制发布方式、实例目标和生命周期钩子。",
+   "关键配置/API/术语": "Deployment Group、AppSpec、Deployment Config",
+   "典型业务场景": "向 EC2、Lambda 或 ECS 等目标发布应用。",
+   "MLA-C01 考试判断点": "不要将 CodeDeploy 与 SageMaker endpoint 模型部署功能混为一谈。",
+   "易混淆服务/区别": "CodeDeploy 是应用部署服务；SageMaker Endpoint 部署模型。",
+   "学习优先级": "中",
+   "范围/版本备注": "具体支持平台以当前 CodeDeploy 文档为准。",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CodeDeploy"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 18,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "基础设施即代码",
+   "AWS服务/技术": "AWS CloudFormation",
+   "英文名称": "AWS CloudFormation",
+   "L4 子功能/组件": "Template、Stack、Change Set、StackSet",
+   "功能说明": "通过声明式模板创建、更新和管理 AWS 资源。",
+   "L5 技术原理/关键知识": "模板描述资源及依赖；Stack 是一次资源部署；Change Set 预览变更。",
+   "关键配置/API/术语": "YAML/JSON Template、Stack、Change Set、StackSet",
+   "典型业务场景": "需要可重复部署 SageMaker、IAM、S3、VPC 等资源。",
+   "MLA-C01 考试判断点": "声明式 IaC 和变更预览选 CloudFormation。",
+   "易混淆服务/区别": "CDK 是代码抽象层，通常合成为 CloudFormation 模板。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CloudFormation"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 19,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "基础设施即代码",
+   "AWS服务/技术": "AWS CDK",
+   "英文名称": "AWS Cloud Development Kit",
+   "L4 子功能/组件": "App、Stack、Construct、Synthesis",
+   "功能说明": "使用 TypeScript、Python 等编程语言定义 AWS 基础设施。",
+   "L5 技术原理/关键知识": "Construct 组合资源，synth 生成 CloudFormation 模板。",
+   "关键配置/API/术语": "Construct、Stack、App、cdk synth、cdk deploy",
+   "典型业务场景": "开发团队希望用熟悉的编程语言复用和抽象基础设施定义。",
+   "MLA-C01 考试判断点": "理解 CDK 最终通过 CloudFormation 部署。",
+   "易混淆服务/区别": "CDK 是开发抽象；CloudFormation 是底层资源编排引擎。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CDK"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 20,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "容器编排",
+   "AWS服务/技术": "Amazon ECS",
+   "英文名称": "Amazon Elastic Container Service",
+   "L4 子功能/组件": "Cluster、Task Definition、Task、Service、Fargate",
+   "功能说明": "AWS 原生容器编排服务，用于运行和管理 Docker 容器。",
+   "L5 技术原理/关键知识": "Task Definition 描述容器；Service 维持期望任务数；可使用 EC2 或 Fargate。",
+   "关键配置/API/术语": "Task Definition、Service、Cluster、Fargate",
+   "典型业务场景": "部署容器化推理 API 或 ML 应用，不需要 Kubernetes API 生态。",
+   "MLA-C01 考试判断点": "AWS 原生容器编排选 ECS；需要 Kubernetes 兼容生态选 EKS。",
+   "易混淆服务/区别": "ECS 是 AWS 原生编排；EKS 是托管 Kubernetes。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon ECS"
+ },
+ {
+  "sheet": "03_部署与编排",
+  "row": 21,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 3：工作流部署与编排",
+   "领域权重": "22%",
+   "知识模块": "容器编排",
+   "AWS服务/技术": "Amazon EKS",
+   "英文名称": "Amazon Elastic Kubernetes Service",
+   "L4 子功能/组件": "Cluster、Node Group、Pod、Deployment、Service",
+   "功能说明": "托管 Kubernetes 控制平面，用于运行 Kubernetes 工作负载。",
+   "L5 技术原理/关键知识": "使用 Kubernetes API 调度 Pod；可使用托管节点组或 Fargate。",
+   "关键配置/API/术语": "kubectl、Pod、Deployment、Service、Node Group",
+   "典型业务场景": "团队已有 Kubernetes 工具链，需要运行容器化 ML 服务。",
+   "MLA-C01 考试判断点": "需要 Kubernetes 兼容性和生态时选 EKS。",
+   "易混淆服务/区别": "EKS 托管 Kubernetes；ECS 使用 AWS 原生任务模型。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon EKS"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 2,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "模型监控",
+   "AWS服务/技术": "SageMaker Model Monitor",
+   "英文名称": "Amazon SageMaker Model Monitor",
+   "L4 子功能/组件": "Data Quality、Model Quality、Model Bias、Feature Attribution、Monitoring Schedule",
+   "功能说明": "监控已部署模型的输入数据、预测质量和偏差变化。",
+   "L5 技术原理/关键知识": "建立 baseline 和 constraints，按计划收集推理数据并执行分析，生成 violations 报告。",
+   "关键配置/API/术语": "Baseline、Constraints、Monitoring Schedule、Captured Data、Violation Report",
+   "典型业务场景": "线上数据分布变化、预测质量下降或需要持续检查模型公平性。",
+   "MLA-C01 考试判断点": "数据质量、模型质量、偏差和特征归因是不同监控类型；模型质量监控通常需要 Ground Truth 标签。",
+   "易混淆服务/区别": "CloudWatch 监控基础设施指标；Model Monitor 监控 ML 数据/模型质量。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Model Monitor"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 3,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "模型偏差与解释",
+   "AWS服务/技术": "SageMaker Clarify",
+   "英文名称": "Amazon SageMaker Clarify",
+   "L4 子功能/组件": "Bias Metrics、Feature Attribution、SHAP、Baseline",
+   "功能说明": "识别数据/模型偏差并解释模型预测的特征贡献。",
+   "L5 技术原理/关键知识": "计算公平性指标并对模型输出进行归因；可用于训练前、训练后和部署监控流程。",
+   "关键配置/API/术语": "BiasConfig、ModelConfig、SHAP、Feature Attribution",
+   "典型业务场景": "合规要求解释模型决策，或评估不同人口群体预测差异。",
+   "MLA-C01 考试判断点": "Clarify 解释偏差；Model Monitor 可按计划持续监测偏差变化。",
+   "易混淆服务/区别": "Clarify 分析偏差；Ground Truth 标注标签。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Clarify"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 4,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "基础设施监控",
+   "AWS服务/技术": "Amazon CloudWatch",
+   "英文名称": "Amazon CloudWatch",
+   "L4 子功能/组件": "Metrics、Logs、Alarms、Dashboards、Agent",
+   "功能说明": "收集 AWS 资源指标和日志，提供仪表板与告警。",
+   "L5 技术原理/关键知识": "Metrics 记录时间序列；Logs 集中日志；Alarm 根据阈值/异常检测触发动作。",
+   "关键配置/API/术语": "Namespace、Metric、Dimension、Log Group、Alarm、Dashboard",
+   "典型业务场景": "监控 endpoint 延迟、调用量、实例 CPU/内存和应用日志。",
+   "MLA-C01 考试判断点": "运行状态和资源指标选 CloudWatch。",
+   "易混淆服务/区别": "CloudTrail 记录 API 操作；X-Ray 跟踪请求链路。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon CloudWatch"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 5,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "操作审计",
+   "AWS服务/技术": "AWS CloudTrail",
+   "英文名称": "AWS CloudTrail",
+   "L4 子功能/组件": "Event History、Trails、Management Events、Data Events、Insights",
+   "功能说明": "记录 AWS 账户中的 API 调用和控制面操作，支持审计。",
+   "L5 技术原理/关键知识": "事件包含身份、时间、来源 IP、请求参数和响应元数据；可投递到 S3/CloudWatch Logs。",
+   "关键配置/API/术语": "Management Events、Data Events、Trail、Event History",
+   "典型业务场景": "需要查明谁修改了 SageMaker endpoint、谁访问了资源或谁更改 IAM 策略。",
+   "MLA-C01 考试判断点": "审计 API 调用和账户操作选 CloudTrail。",
+   "易混淆服务/区别": "CloudWatch 监控运行；CloudTrail 审计操作。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS CloudTrail"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 6,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "分布式追踪",
+   "AWS服务/技术": "AWS X-Ray",
+   "英文名称": "AWS X-Ray",
+   "L4 子功能/组件": "Trace、Segment、Subsegment、Service Map",
+   "功能说明": "追踪分布式应用请求路径，帮助定位延迟和错误。",
+   "L5 技术原理/关键知识": "应用埋点产生 trace/segment，展示跨服务调用关系和耗时。",
+   "关键配置/API/术语": "Trace ID、Segment、Subsegment、Service Map",
+   "典型业务场景": "推理 API 调用多个服务，需定位端到端延迟瓶颈。",
+   "MLA-C01 考试判断点": "跨服务请求链路分析选 X-Ray。",
+   "易混淆服务/区别": "CloudWatch 看指标日志；X-Ray 看请求链路。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS X-Ray"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 7,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "身份与权限",
+   "AWS服务/技术": "AWS IAM",
+   "英文名称": "AWS Identity and Access Management",
+   "L4 子功能/组件": "User、Group、Role、Policy、Permission Boundary、STS",
+   "功能说明": "控制 AWS 身份可对哪些资源执行哪些操作。",
+   "L5 技术原理/关键知识": "身份策略与资源策略共同参与授权；显式 Deny 优先；Role 通过信任策略允许主体 AssumeRole。",
+   "关键配置/API/术语": "Identity-based Policy、Resource-based Policy、Trust Policy、Least Privilege",
+   "典型业务场景": "SageMaker Execution Role 需要访问 S3、ECR、CloudWatch 或 KMS。",
+   "MLA-C01 考试判断点": "最小权限原则；区分信任策略（谁能扮演角色）与权限策略（角色能做什么）。",
+   "易混淆服务/区别": "IAM 管授权；KMS Key Policy 控制密钥使用。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS IAM"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 8,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "身份与权限",
+   "AWS服务/技术": "AWS STS",
+   "英文名称": "AWS Security Token Service",
+   "L4 子功能/组件": "AssumeRole、AssumeRoleWithWebIdentity、Temporary Credentials",
+   "功能说明": "签发临时安全凭证，允许主体在限定时间内访问 AWS 资源。",
+   "L5 技术原理/关键知识": "通过 AssumeRole 获取 Access Key、Secret Key 和 Session Token；可用于跨账户访问。",
+   "关键配置/API/术语": "AssumeRole、Role ARN、ExternalId、Session Duration",
+   "典型业务场景": "外部账户或应用需要临时访问目标账户资源。",
+   "MLA-C01 考试判断点": "临时凭证和角色切换选 STS/IAM Role。",
+   "易混淆服务/区别": "IAM Role 定义权限身份；STS 提供临时会话凭证。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS STS"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 9,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "网络安全",
+   "AWS服务/技术": "Amazon VPC",
+   "英文名称": "Amazon Virtual Private Cloud",
+   "L4 子功能/组件": "Subnet、Route Table、Internet Gateway、NAT Gateway、VPC Endpoint",
+   "功能说明": "提供逻辑隔离的虚拟网络，控制资源网络连通性。",
+   "L5 技术原理/关键知识": "子网路由表决定流量路径；公有/私有子网的可达性由路由和网关配置决定。",
+   "关键配置/API/术语": "CIDR、Subnet、Route Table、IGW、NAT、Endpoint",
+   "典型业务场景": "训练作业或推理端点需要访问私有数据库、S3 或内部服务。",
+   "MLA-C01 考试判断点": "理解私有子网、NAT 和 VPC Endpoint 的流量路径。",
+   "易混淆服务/区别": "Security Group 控制 ENI 流量；VPC 定义网络边界。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Amazon VPC"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 10,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "网络安全",
+   "AWS服务/技术": "Security Groups",
+   "英文名称": "Amazon VPC Security Groups",
+   "L4 子功能/组件": "Inbound Rules、Outbound Rules、Stateful Filtering",
+   "功能说明": "附加到网络接口/资源的有状态虚拟防火墙。",
+   "L5 技术原理/关键知识": "只配置允许规则；返回流量自动允许；规则可引用其他安全组。",
+   "关键配置/API/术语": "Protocol、Port Range、Source/Destination",
+   "典型业务场景": "限制 SageMaker 相关资源或数据库端口的网络访问。",
+   "MLA-C01 考试判断点": "安全组是有状态；Network ACL 是无状态。",
+   "易混淆服务/区别": "Security Group 资源级有状态；NACL 子网级无状态。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "Security Groups"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 11,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "网络安全",
+   "AWS服务/技术": "Network ACL",
+   "英文名称": "Network Access Control List",
+   "L4 子功能/组件": "Inbound Rules、Outbound Rules、Rule Number",
+   "功能说明": "子网级无状态网络访问控制。",
+   "L5 技术原理/关键知识": "入站和出站分别评估规则；返回流量也需要匹配规则。",
+   "关键配置/API/术语": "Allow/Deny、Rule Number、Ephemeral Ports",
+   "典型业务场景": "需要在子网边界增加允许/拒绝规则。",
+   "MLA-C01 考试判断点": "记住 NACL 无状态且支持显式 Deny。",
+   "易混淆服务/区别": "与 Security Group 的状态性和作用范围区分。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "Network ACL"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 12,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "网络安全",
+   "AWS服务/技术": "AWS PrivateLink / VPC Endpoints",
+   "英文名称": "AWS PrivateLink",
+   "L4 子功能/组件": "Gateway Endpoint、Interface Endpoint、Endpoint Service",
+   "功能说明": "通过 AWS 网络私有访问支持的 AWS 服务或服务提供方，不必经公共互联网。",
+   "L5 技术原理/关键知识": "Gateway Endpoint 常用于 S3/DynamoDB；Interface Endpoint 基于 ENI/PrivateLink。",
+   "关键配置/API/术语": "Endpoint Policy、Private DNS、Endpoint Service",
+   "典型业务场景": "私有子网中的训练任务需要访问 S3、ECR 或其他 AWS 服务。",
+   "MLA-C01 考试判断点": "S3/DynamoDB 常见 Gateway Endpoint；多数其他服务使用 Interface Endpoint。",
+   "易混淆服务/区别": "NAT Gateway 提供出站网络路径；Endpoint 提供到特定服务的私有连接。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS PrivateLink / VPC Endpoints"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 13,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "加密与秘密管理",
+   "AWS服务/技术": "AWS KMS",
+   "英文名称": "AWS Key Management Service",
+   "L4 子功能/组件": "Customer Managed Keys、Key Policies、Grants、Rotation",
+   "功能说明": "创建、管理和控制加密密钥的使用。",
+   "L5 技术原理/关键知识": "通过密钥策略和 IAM 权限控制密钥调用；服务通常采用 envelope encryption。",
+   "关键配置/API/术语": "Key Policy、Grant、Rotation、GenerateDataKey",
+   "典型业务场景": "要求客户控制加密密钥或审计密钥使用情况。",
+   "MLA-C01 考试判断点": "加密密钥和密钥授权选 KMS。",
+   "易混淆服务/区别": "Secrets Manager 管凭证；KMS 管加密密钥。",
+   "学习优先级": "高",
+   "学习状态": "未开始"
+  },
+  "title": "AWS KMS"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 14,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "加密与秘密管理",
+   "AWS服务/技术": "AWS Secrets Manager",
+   "英文名称": "AWS Secrets Manager",
+   "L4 子功能/组件": "Secret、Rotation、Resource Policy、Version Stages",
+   "功能说明": "安全保存、轮换和检索数据库凭证、API Token 等秘密。",
+   "L5 技术原理/关键知识": "秘密加密存储，可配置自动轮换并通过 API/SDK 检索。",
+   "关键配置/API/术语": "SecretString、Rotation Lambda、Version Stage",
+   "典型业务场景": "模型应用需要访问数据库或第三方 API，不能把密码写入代码。",
+   "MLA-C01 考试判断点": "动态凭证/自动轮换选 Secrets Manager。",
+   "易混淆服务/区别": "Parameter Store 也可存参数；Secrets Manager 专注秘密管理和轮换。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Secrets Manager"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 15,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "成本优化",
+   "AWS服务/技术": "AWS Cost Explorer",
+   "英文名称": "AWS Cost Explorer",
+   "L4 子功能/组件": "Cost and Usage Reports、Filters、Forecasts、Cost Categories",
+   "功能说明": "分析历史成本、使用量和费用趋势。",
+   "L5 技术原理/关键知识": "按服务、账户、标签和时间维度切分成本并生成预测。",
+   "关键配置/API/术语": "Cost Filters、Cost Categories、Forecast",
+   "典型业务场景": "分析训练、存储、推理端点的历史支出。",
+   "MLA-C01 考试判断点": "成本分析选 Cost Explorer。",
+   "易混淆服务/区别": "Budgets 用于预算阈值和告警；Cost Explorer 用于分析。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Cost Explorer"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 16,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "成本优化",
+   "AWS服务/技术": "AWS Budgets",
+   "英文名称": "AWS Budgets",
+   "L4 子功能/组件": "Cost Budget、Usage Budget、Savings Plans Budget、Alerts",
+   "功能说明": "设置费用或使用量预算，并在达到阈值时通知。",
+   "L5 技术原理/关键知识": "预算可配置实际/预测阈值和通知动作；不等于自动限制所有资源支出。",
+   "关键配置/API/术语": "Budget Type、Threshold、SNS Notification、Budget Action",
+   "典型业务场景": "需要在 ML 项目费用接近预算时收到通知。",
+   "MLA-C01 考试判断点": "预算与超支提醒选 Budgets。",
+   "易混淆服务/区别": "Cost Explorer 分析成本；Budgets 监控预算阈值。",
+   "学习优先级": "中",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Budgets"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 17,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "成本优化",
+   "AWS服务/技术": "AWS Compute Optimizer",
+   "英文名称": "AWS Compute Optimizer",
+   "L4 子功能/组件": "EC2、EBS、Lambda、ECS Recommendations",
+   "功能说明": "根据历史资源使用指标给出资源规格优化建议。",
+   "L5 技术原理/关键知识": "分析利用率和配置，识别过度配置或不足配置。",
+   "关键配置/API/术语": "Utilization Metrics、Recommendation、Lookback Period",
+   "典型业务场景": "优化支持资源的实例规格和容量。",
+   "MLA-C01 考试判断点": "通用 AWS 资源规格建议选 Compute Optimizer。",
+   "易混淆服务/区别": "SageMaker Inference Recommender 专门评估模型推理配置。",
+   "学习优先级": "低",
+   "学习状态": "未开始"
+  },
+  "title": "AWS Compute Optimizer"
+ },
+ {
+  "sheet": "04_监控与安全",
+  "row": 18,
+  "header": [
+   "考试领域",
+   "领域权重",
+   "知识模块",
+   "AWS服务/技术",
+   "英文名称",
+   "L4 子功能/组件",
+   "功能说明",
+   "L5 技术原理/关键知识",
+   "关键配置/API/术语",
+   "典型业务场景",
+   "MLA-C01 考试判断点",
+   "易混淆服务/区别",
+   "学习优先级",
+   "范围/版本备注",
+   "学习状态",
+   "个人笔记"
+  ],
+  "fields": {
+   "考试领域": "Domain 4：监控、维护与安全",
+   "领域权重": "24%",
+   "知识模块": "成本优化",
+   "AWS服务/技术": "SageMaker Savings Plans",
+   "英文名称": "SageMaker Savings Plans",
+   "L4 子功能/组件": "Commitment、Eligible Usage、Hourly Commitment",
+   "功能说明": "对符合条件的 SageMaker 使用量提供承诺折扣。",
+   "L5 技术原理/关键知识": "承诺一定小时用量，符合条件的使用量按折扣价格计费。",
+   "关键配置/API/术语": "Hourly Commitment、Term、Eligible Usage",
+   "典型业务场景": "训练/推理长期稳定使用，希望降低 SageMaker 费用。",
+   "MLA-C01 考试判断点": "稳定、可预测的 SageMaker 使用量可评估 Savings Plans。",
+   "易混淆服务/区别": "Spot Training 适合可中断训练；Savings Plans 是用量承诺折扣。",
+   "学习优先级": "低",
+   "学习状态": "未开始"
+  },
+  "title": "SageMaker Savings Plans"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 2,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Glue vs EMR",
+   "核心区别": "Glue 是更托管的无服务器数据集成/ETL；EMR 是运行 Spark/Hadoop 等框架的托管大数据平台。",
+   "考试场景判断": "需要常规 ETL、少管理选 Glue；需要框架/集群控制或复杂大数据计算选 EMR。"
+  },
+  "title": "Glue vs EMR"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 3,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Kinesis Data Streams vs Data Firehose",
+   "核心区别": "Streams 提供流存储和自定义消费者读取；Firehose 管理缓冲、转换和目的地投递。",
+   "考试场景判断": "多消费者/自定义实时处理选 Streams；持续落 S3/Redshift 且少管理选 Firehose。"
+  },
+  "title": "Kinesis Data Streams vs Data Firehose"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 4,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Athena vs Redshift",
+   "核心区别": "Athena 直接 SQL 查询 S3；Redshift 是面向分析的云数据仓库。",
+   "考试场景判断": "临时查询数据湖选 Athena；复杂、持续的数仓分析选 Redshift。"
+  },
+  "title": "Athena vs Redshift"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 5,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Data Wrangler vs Feature Store",
+   "核心区别": "Data Wrangler 用于数据探索和转换；Feature Store 用于特征定义、存储、共享和在线/离线读取。",
+   "考试场景判断": "做清洗转换选 Wrangler；管理训练与推理共用特征选 Feature Store。"
+  },
+  "title": "Data Wrangler vs Feature Store"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 6,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Ground Truth vs Clarify",
+   "核心区别": "Ground Truth 产生标签；Clarify 分析偏差并解释模型预测。",
+   "考试场景判断": "需要人工标注选 Ground Truth；公平性/可解释性分析选 Clarify。"
+  },
+  "title": "Ground Truth vs Clarify"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 7,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Training Job vs AMT",
+   "核心区别": "Training Job 执行一次训练；AMT 协调多组训练任务搜索超参数。",
+   "考试场景判断": "执行单次模型训练选 Training Job；自动寻找参数组合选 AMT。"
+  },
+  "title": "Training Job vs AMT"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 8,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Debugger vs Model Monitor",
+   "核心区别": "Debugger 主要用于训练期张量、规则和性能诊断；Model Monitor 用于部署后监控推理数据和模型质量。",
+   "考试场景判断": "训练不收敛/资源瓶颈选 Debugger；线上漂移选 Model Monitor。"
+  },
+  "title": "Debugger vs Model Monitor"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 9,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Experiments vs Model Registry",
+   "核心区别": "Experiments 追踪实验与试验指标；Model Registry 管理模型包版本、审批和部署治理。",
+   "考试场景判断": "比较训练试验选 Experiments；模型发布审批选 Registry。"
+  },
+  "title": "Experiments vs Model Registry"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 10,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Real-time vs Serverless Inference",
+   "核心区别": "Real-time 使用常驻实例；Serverless 按请求弹性分配资源。",
+   "考试场景判断": "持续低延迟高利用率倾向 Real-time；间歇低流量可考虑 Serverless。"
+  },
+  "title": "Real-time vs Serverless Inference"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 11,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Async Inference vs Batch Transform",
+   "核心区别": "Async 接收异步请求并处理单个/一批请求载荷；Batch Transform 对 S3 数据集执行离线批量推理。",
+   "考试场景判断": "客户端异步提交请求选 Async；离线数据集批量评分选 Batch Transform。"
+  },
+  "title": "Async Inference vs Batch Transform"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 12,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Multi-Model vs Multi-Container Endpoint",
+   "核心区别": "Multi-Model 让多个模型共享端点；Multi-Container 在端点中组合多个容器。",
+   "考试场景判断": "多个模型低频共享资源选 Multi-Model；多个容器构成推理链路选 Multi-Container。"
+  },
+  "title": "Multi-Model vs Multi-Container Endpoint"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 13,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Pipelines vs Step Functions",
+   "核心区别": "SageMaker Pipelines 面向 ML 处理、训练、评估、注册；Step Functions 是通用服务编排状态机。",
+   "考试场景判断": "ML 生命周期流水线选 Pipelines；跨 AWS 服务复杂业务流程选 Step Functions。"
+  },
+  "title": "Pipelines vs Step Functions"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 14,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "EventBridge vs Step Functions",
+   "核心区别": "EventBridge 匹配事件/定时并路由目标；Step Functions 编排多步骤执行状态。",
+   "考试场景判断": "触发流程选 EventBridge；控制步骤顺序、分支、重试选 Step Functions。"
+  },
+  "title": "EventBridge vs Step Functions"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 15,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "CodePipeline vs SageMaker Pipelines",
+   "核心区别": "CodePipeline 自动化软件交付；SageMaker Pipelines 自动化 ML 工作流。",
+   "考试场景判断": "构建/测试/发布应用选 CodePipeline；处理数据/训练/评估模型选 SageMaker Pipelines。"
+  },
+  "title": "CodePipeline vs SageMaker Pipelines"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 16,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "CloudWatch vs CloudTrail vs X-Ray",
+   "核心区别": "CloudWatch 看指标和日志；CloudTrail 记录 API 操作；X-Ray 跟踪分布式请求链路。",
+   "考试场景判断": "运行指标/告警→CloudWatch；谁做了什么→CloudTrail；请求耗时链路→X-Ray。"
+  },
+  "title": "CloudWatch vs CloudTrail vs X-Ray"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 17,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "IAM vs KMS vs Secrets Manager",
+   "核心区别": "IAM 管身份授权；KMS 管加密密钥；Secrets Manager 管凭证和秘密。",
+   "考试场景判断": "谁能访问→IAM；用什么密钥加密→KMS；密码/API token 放哪里→Secrets Manager。"
+  },
+  "title": "IAM vs KMS vs Secrets Manager"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 18,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Security Group vs Network ACL",
+   "核心区别": "Security Group 是资源/ENI 级有状态规则；NACL 是子网级无状态规则。",
+   "考试场景判断": "记住 SG 只允许规则且有状态；NACL 有 Allow/Deny 且需分别配置双向规则。"
+  },
+  "title": "Security Group vs Network ACL"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 19,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "S3 vs EBS vs EFS/FSx",
+   "核心区别": "S3 对象存储；EBS 块存储；EFS/FSx 文件存储。",
+   "考试场景判断": "对象数据湖→S3；实例块设备→EBS；共享文件/高性能文件系统→EFS/FSx。"
+  },
+  "title": "S3 vs EBS vs EFS/FSx"
+ },
+ {
+  "sheet": "05_服务对比",
+  "row": 20,
+  "header": [
+   "对比主题",
+   "核心区别",
+   "考试场景判断"
+  ],
+  "fields": {
+   "对比主题": "Cost Explorer vs Budgets",
+   "核心区别": "Cost Explorer 分析成本历史和趋势；Budgets 设阈值并通知。",
+   "考试场景判断": "想知道钱花在哪里→Cost Explorer；想超预算告警→Budgets。"
+  },
+  "title": "Cost Explorer vs Budgets"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 2,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "监督学习",
+   "概念/算法": "Classification",
+   "功能/定义": "预测离散类别标签",
+   "公式/关联算法": "Logistic Regression、Decision Tree、XGBoost",
+   "考试关键点": "Precision/Recall/F1/AUC；类别不平衡时不要只看 Accuracy。"
+  },
+  "title": "Classification"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 3,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "监督学习",
+   "概念/算法": "Regression",
+   "功能/定义": "预测连续数值",
+   "公式/关联算法": "Linear Regression、XGBoost Regression",
+   "考试关键点": "MAE/MSE/RMSE/R²；RMSE 对大误差惩罚更重。"
+  },
+  "title": "Regression"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 4,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "无监督学习",
+   "概念/算法": "Clustering",
+   "功能/定义": "无标签数据分组",
+   "公式/关联算法": "K-Means",
+   "考试关键点": "K 值、距离度量、特征尺度和异常值会影响结果。"
+  },
+  "title": "Clustering"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 5,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "无监督学习",
+   "概念/算法": "Dimensionality Reduction",
+   "功能/定义": "降低特征维度并保留主要变化",
+   "公式/关联算法": "PCA",
+   "考试关键点": "主成分按解释方差排序；通常先考虑标准化。"
+  },
+  "title": "Dimensionality Reduction"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 6,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "Accuracy",
+   "功能/定义": "所有预测中正确的比例",
+   "公式/关联算法": "(TP+TN)/(TP+TN+FP+FN)",
+   "考试关键点": "类别不平衡时可能误导。"
+  },
+  "title": "Accuracy"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 7,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "Precision",
+   "功能/定义": "预测为正的样本中真正为正的比例",
+   "公式/关联算法": "TP/(TP+FP)",
+   "考试关键点": "误报成本高时重视 Precision。"
+  },
+  "title": "Precision"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 8,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "Recall / Sensitivity",
+   "功能/定义": "真实正样本中被识别出的比例",
+   "公式/关联算法": "TP/(TP+FN)",
+   "考试关键点": "漏报成本高时重视 Recall。"
+  },
+  "title": "Recall / Sensitivity"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 9,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "F1 Score",
+   "功能/定义": "Precision 与 Recall 的调和平均",
+   "公式/关联算法": "2PR/(P+R)",
+   "考试关键点": "适合需要兼顾 Precision/Recall 的场景。"
+  },
+  "title": "F1 Score"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 10,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "ROC-AUC",
+   "功能/定义": "不同分类阈值下 TPR 与 FPR 的整体区分能力",
+   "公式/关联算法": "ROC curve area",
+   "考试关键点": "阈值无关的排序区分能力；极度不平衡时也看 PR-AUC。"
+  },
+  "title": "ROC-AUC"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 11,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "MAE",
+   "功能/定义": "绝对误差的平均值",
+   "公式/关联算法": "mean(|y-y_hat|)",
+   "考试关键点": "直观、对异常大误差相对不敏感。"
+  },
+  "title": "MAE"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 12,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "模型评估",
+   "概念/算法": "MSE / RMSE",
+   "功能/定义": "平方误差均值及其平方根",
+   "公式/关联算法": "mean((y-y_hat)^2); sqrt(MSE)",
+   "考试关键点": "对大误差更敏感；RMSE 与目标变量同单位。"
+  },
+  "title": "MSE / RMSE"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 13,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "训练机制",
+   "概念/算法": "Epoch / Batch / Step",
+   "功能/定义": "Epoch 遍历训练集一次；Batch 是一次输入样本组；Step 通常指一次参数更新",
+   "公式/关联算法": "Training loop",
+   "考试关键点": "不要把 Epoch 和 Step 混淆。"
+  },
+  "title": "Epoch / Batch / Step"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 14,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "训练机制",
+   "概念/算法": "Learning Rate",
+   "功能/定义": "控制优化器每次更新参数的步长",
+   "公式/关联算法": "SGD、Adam、AdamW",
+   "考试关键点": "过大可能发散，过小收敛慢。"
+  },
+  "title": "Learning Rate"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 15,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "泛化",
+   "概念/算法": "Overfitting",
+   "功能/定义": "训练集表现好、验证/测试集表现差",
+   "公式/关联算法": "Regularization、Dropout、Early Stopping、更多数据",
+   "考试关键点": "降低模型复杂度或增强正则化。"
+  },
+  "title": "Overfitting"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 16,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "泛化",
+   "概念/算法": "Underfitting",
+   "功能/定义": "训练和验证表现都差",
+   "公式/关联算法": "增加模型容量、训练时间或改善特征",
+   "考试关键点": "高偏差问题。"
+  },
+  "title": "Underfitting"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 17,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "正则化",
+   "概念/算法": "L1",
+   "功能/定义": "对权重绝对值求和惩罚",
+   "公式/关联算法": "Lasso-style penalty",
+   "考试关键点": "可能产生稀疏权重/特征选择效果。"
+  },
+  "title": "L1"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 18,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "正则化",
+   "概念/算法": "L2",
+   "功能/定义": "对权重平方和惩罚",
+   "公式/关联算法": "Ridge-style penalty / weight decay",
+   "考试关键点": "限制权重幅度，通常不直接置零。"
+  },
+  "title": "L2"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 19,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "数据准备",
+   "概念/算法": "Standardization",
+   "功能/定义": "减去均值并除以标准差",
+   "公式/关联算法": "z=(x-mean)/std",
+   "考试关键点": "常用于对尺度敏感的模型。"
+  },
+  "title": "Standardization"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 20,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "数据准备",
+   "概念/算法": "Min-Max Scaling",
+   "功能/定义": "线性缩放到指定区间",
+   "公式/关联算法": "(x-min)/(max-min)",
+   "考试关键点": "异常值可能压缩大部分数据范围。"
+  },
+  "title": "Min-Max Scaling"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 21,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "数据准备",
+   "概念/算法": "One-Hot Encoding",
+   "功能/定义": "类别变量展开为多个二元特征",
+   "公式/关联算法": "Category → indicator columns",
+   "考试关键点": "无自然顺序类别常用。"
+  },
+  "title": "One-Hot Encoding"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 22,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "数据准备",
+   "概念/算法": "Data Leakage",
+   "功能/定义": "训练时使用了预测时不可获得的信息",
+   "公式/关联算法": "时间穿越、目标泄漏、预处理先看全量数据",
+   "考试关键点": "预处理参数只在训练集拟合；按时间切分时严格遵循时间顺序。"
+  },
+  "title": "Data Leakage"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 23,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "验证",
+   "概念/算法": "K-Fold Cross Validation",
+   "功能/定义": "将数据分成 K 份轮流验证",
+   "公式/关联算法": "K folds",
+   "考试关键点": "分类可用 Stratified K-Fold；时间序列通常不能随机打乱。"
+  },
+  "title": "K-Fold Cross Validation"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 24,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "数据不平衡",
+   "概念/算法": "Oversampling / Undersampling / Class Weights",
+   "功能/定义": "调整样本分布或训练损失权重",
+   "公式/关联算法": "SMOTE、随机过采样、类别权重",
+   "考试关键点": "只在训练集处理，避免验证/测试泄漏。"
+  },
+  "title": "Oversampling / Undersampling / Class Weights"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 25,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "训练并行",
+   "概念/算法": "Data Parallelism",
+   "功能/定义": "每个设备持有模型副本，处理不同数据并同步梯度",
+   "公式/关联算法": "AllReduce、Gradient Synchronization",
+   "考试关键点": "模型能放入单设备但数据/吞吐需求大。"
+  },
+  "title": "Data Parallelism"
+ },
+ {
+  "sheet": "06_ML基础",
+  "row": 26,
+  "header": [
+   "知识模块",
+   "概念/算法",
+   "功能/定义",
+   "公式/关联算法",
+   "考试关键点"
+  ],
+  "fields": {
+   "知识模块": "训练并行",
+   "概念/算法": "Model Parallelism",
+   "功能/定义": "将模型不同部分分配到多个设备",
+   "公式/关联算法": "Pipeline/Tensor Parallelism",
+   "考试关键点": "模型本身太大，单设备无法容纳。"
+  },
+  "title": "Model Parallelism"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 2,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "S3 存储类别与生命周期",
+   "需要掌握的知识": "根据访问频率、取回延迟和成本选择存储类别；生命周期可自动转储/过期。",
+   "优先级": "高",
+   "自测/易错提醒": "S3 归档与检索场景；版本控制与复制区别。",
+   "学习状态": "未开始"
+  },
+  "title": "S3 存储类别与生命周期"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 3,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "Glue Crawler / Catalog / Job",
+   "需要掌握的知识": "Crawler 推断 Schema；Catalog 保存元数据；Job 执行 ETL。",
+   "优先级": "高",
+   "自测/易错提醒": "不要把 Crawler 当作 ETL 执行引擎。",
+   "学习状态": "未开始"
+  },
+  "title": "Glue Crawler / Catalog / Job"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 4,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "Glue vs EMR vs Athena",
+   "需要掌握的知识": "ETL 管理、分布式框架计算、S3 SQL 查询的场景差异。",
+   "优先级": "高",
+   "自测/易错提醒": "根据数据规模、控制需求、SQL 查询需求选择。",
+   "学习状态": "未开始"
+  },
+  "title": "Glue vs EMR vs Athena"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 5,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "Kinesis Streams vs Firehose",
+   "需要掌握的知识": "自定义多消费者流处理 vs 托管缓冲投递。",
+   "优先级": "高",
+   "自测/易错提醒": "题干出现“无需管理消费者、自动投递 S3”通常指 Firehose。",
+   "学习状态": "未开始"
+  },
+  "title": "Kinesis Streams vs Firehose"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 6,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "Feature Store Online / Offline",
+   "需要掌握的知识": "在线低延迟读取与离线历史训练/分析的区别。",
+   "优先级": "高",
+   "自测/易错提醒": "注意 Event Time、Record Identifier、point-in-time correctness。",
+   "学习状态": "未开始"
+  },
+  "title": "Feature Store Online / Offline"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 7,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "数据准备",
+   "重点主题": "Ground Truth vs Clarify",
+   "需要掌握的知识": "标注标签 vs 偏差/解释。",
+   "优先级": "高",
+   "自测/易错提醒": "区分模型训练标签缺失与公平性问题。",
+   "学习状态": "未开始"
+  },
+  "title": "Ground Truth vs Clarify"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 8,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "算法任务匹配",
+   "需要掌握的知识": "分类、回归、聚类、降维、时间序列。",
+   "优先级": "高",
+   "自测/易错提醒": "先识别是否有标签、目标变量类型和数据形态。",
+   "学习状态": "未开始"
+  },
+  "title": "算法任务匹配"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 9,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "AMT 搜索策略",
+   "需要掌握的知识": "Random、Bayesian、Hyperband 等。",
+   "优先级": "高",
+   "自测/易错提醒": "AMT 是超参数调优，不是模型部署或特征选择。",
+   "学习状态": "未开始"
+  },
+  "title": "AMT 搜索策略"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 10,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "评估指标选择",
+   "需要掌握的知识": "Precision、Recall、F1、AUC、RMSE、MAE。",
+   "优先级": "高",
+   "自测/易错提醒": "误报/漏报成本决定指标选择；不平衡数据慎用 Accuracy。",
+   "学习状态": "未开始"
+  },
+  "title": "评估指标选择"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 11,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "训练资源与分布式",
+   "需要掌握的知识": "CPU/GPU、数据并行、模型并行、Spot、Checkpoint。",
+   "优先级": "高",
+   "自测/易错提醒": "模型太大选模型并行；数据量大且模型可放单卡选数据并行。",
+   "学习状态": "未开始"
+  },
+  "title": "训练资源与分布式"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 12,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "Clarify 与 SHAP",
+   "需要掌握的知识": "偏差指标与特征归因。",
+   "优先级": "高",
+   "自测/易错提醒": "区分全局/局部解释和群体偏差。",
+   "学习状态": "未开始"
+  },
+  "title": "Clarify 与 SHAP"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 13,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "模型开发",
+   "重点主题": "Model Registry",
+   "需要掌握的知识": "模型包版本、审批状态、部署治理。",
+   "优先级": "高",
+   "自测/易错提醒": "实验追踪与模型登记的用途不同。",
+   "学习状态": "未开始"
+  },
+  "title": "Model Registry"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 14,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "部署与编排",
+   "重点主题": "推理模式选择",
+   "需要掌握的知识": "Real-time、Serverless、Async、Batch Transform。",
+   "优先级": "高",
+   "自测/易错提醒": "按延迟、请求形态、载荷大小、流量稳定性选择。",
+   "学习状态": "未开始"
+  },
+  "title": "推理模式选择"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 15,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "部署与编排",
+   "重点主题": "Multi-Model vs Multi-Container",
+   "需要掌握的知识": "多模型共享端点 vs 多容器组成推理链。",
+   "优先级": "中",
+   "自测/易错提醒": "看题干是“很多模型”还是“多个容器步骤”。",
+   "学习状态": "未开始"
+  },
+  "title": "Multi-Model vs Multi-Container"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 16,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "部署与编排",
+   "重点主题": "Pipelines vs Step Functions",
+   "需要掌握的知识": "ML 原生工作流 vs 通用状态机。",
+   "优先级": "高",
+   "自测/易错提醒": "数据处理/训练/评估/注册优先考虑 Pipelines。",
+   "学习状态": "未开始"
+  },
+  "title": "Pipelines vs Step Functions"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 17,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "部署与编排",
+   "重点主题": "EventBridge",
+   "需要掌握的知识": "事件模式和定时触发。",
+   "优先级": "中",
+   "自测/易错提醒": "触发流程不等于编排整个流程。",
+   "学习状态": "未开始"
+  },
+  "title": "EventBridge"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 18,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "部署与编排",
+   "重点主题": "CI/CD 服务边界",
+   "需要掌握的知识": "CodePipeline、CodeBuild、CodeDeploy。",
+   "优先级": "中",
+   "自测/易错提醒": "Pipeline 编排；Build 构建；Deploy 部署。",
+   "学习状态": "未开始"
+  },
+  "title": "CI/CD 服务边界"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 19,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "Model Monitor 四类监控",
+   "需要掌握的知识": "Data Quality、Model Quality、Bias、Feature Attribution。",
+   "优先级": "高",
+   "自测/易错提醒": "Model Quality 通常需要 Ground Truth 标签。",
+   "学习状态": "未开始"
+  },
+  "title": "Model Monitor 四类监控"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 20,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "CloudWatch / CloudTrail / X-Ray",
+   "需要掌握的知识": "指标日志、API 审计、分布式追踪。",
+   "优先级": "高",
+   "自测/易错提醒": "先识别题目问运行表现、操作主体还是调用链路。",
+   "学习状态": "未开始"
+  },
+  "title": "CloudWatch / CloudTrail / X-Ray"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 21,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "IAM Role 与 Policy",
+   "需要掌握的知识": "Trust Policy 决定谁可 AssumeRole；Permission Policy 决定能做什么。",
+   "优先级": "高",
+   "自测/易错提醒": "SageMaker Execution Role 的权限范围。",
+   "学习状态": "未开始"
+  },
+  "title": "IAM Role 与 Policy"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 22,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "VPC Endpoint / NAT",
+   "需要掌握的知识": "私有访问 AWS 服务与通用出站网络的差异。",
+   "优先级": "高",
+   "自测/易错提醒": "S3 Gateway Endpoint、Interface Endpoint、NAT 的区别。",
+   "学习状态": "未开始"
+  },
+  "title": "VPC Endpoint / NAT"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 23,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "KMS / Secrets Manager",
+   "需要掌握的知识": "加密密钥管理 vs 凭证秘密管理。",
+   "优先级": "中",
+   "自测/易错提醒": "不要把密码存 KMS；Secrets Manager 可使用 KMS 加密。",
+   "学习状态": "未开始"
+  },
+  "title": "KMS / Secrets Manager"
+ },
+ {
+  "sheet": "07_考试重点",
+  "row": 24,
+  "header": [
+   "考试领域",
+   "重点主题",
+   "需要掌握的知识",
+   "优先级",
+   "自测/易错提醒",
+   "学习状态"
+  ],
+  "fields": {
+   "考试领域": "监控与维护",
+   "重点主题": "成本工具",
+   "需要掌握的知识": "Cost Explorer 分析；Budgets 告警；Savings Plans 折扣；Spot 降训练成本。",
+   "优先级": "中",
+   "自测/易错提醒": "识别题目是分析、告警、承诺折扣还是可中断计算。",
+   "学习状态": "未开始"
+  },
+  "title": "成本工具"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 2,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "考试指南",
+   "资料名称/说明": "AWS Certified Machine Learning Engineer - Associate (MLA-C01) 官方考试指南",
+   "官方链接": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+   "用途/备注": "考试领域、任务描述和权重应以官方指南为准。"
+  },
+  "title": "AWS Certified Machine Learning Engineer - Associate (MLA-C01) 官方考试指南"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 3,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "SageMaker 文档",
+   "资料名称/说明": "Amazon SageMaker AI Developer Guide",
+   "官方链接": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+   "用途/备注": "服务组件、训练、推理、监控和模型管理。"
+  },
+  "title": "Amazon SageMaker AI Developer Guide"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 4,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "Glue 文档",
+   "资料名称/说明": "AWS Glue Developer Guide",
+   "官方链接": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+   "用途/备注": "Data Catalog、Crawler、ETL 和 Data Quality。"
+  },
+  "title": "AWS Glue Developer Guide"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 5,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "Kinesis 文档",
+   "资料名称/说明": "Amazon Kinesis Developer Guide",
+   "官方链接": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+   "用途/备注": "Data Streams、Shard、Consumer。"
+  },
+  "title": "Amazon Kinesis Developer Guide"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 6,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "Feature Store 文档",
+   "资料名称/说明": "SageMaker Feature Store",
+   "官方链接": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+   "用途/备注": "Feature Group、Online/Offline Store。"
+  },
+  "title": "SageMaker Feature Store"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 7,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "Model Monitor 文档",
+   "资料名称/说明": "SageMaker Model Monitor",
+   "官方链接": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+   "用途/备注": "数据质量、模型质量、偏差与特征归因监控。"
+  },
+  "title": "SageMaker Model Monitor"
+ },
+ {
+  "sheet": "08_范围与资料",
+  "row": 8,
+  "header": [
+   "资料类别",
+   "资料名称/说明",
+   "官方链接",
+   "用途/备注"
+  ],
+  "fields": {
+   "资料类别": "考试范围说明",
+   "资料名称/说明": "本工作簿是学习辅助知识库，不是官方题库或逐题考点保证。",
+   "用途/备注": "服务功能会演进；请以考试报名时适用的官方考试指南和 AWS 文档为准。"
+  },
+  "title": "本工作簿是学习辅助知识库，不是官方题库或逐题考点保证。"
+ }
+]
