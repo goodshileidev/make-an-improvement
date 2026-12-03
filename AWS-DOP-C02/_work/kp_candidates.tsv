@@ -1,0 +1,97 @@
+sheet	row	module	concept	en	l4
+01_SDLC自动化	1	持续集成与交付	CodePipeline 流水线编排	AWS CodePipeline	阶段与动作、运行顺序、制品桶、手动审批、V2 触发器、执行模式
+01_SDLC自动化	2	持续集成与交付	CodeBuild 构建与测试自动化	AWS CodeBuild	buildspec 阶段、构建环境、测试报告、缓存、VPC 配置、敏感变量
+01_SDLC自动化	3	持续集成与交付	CodeDeploy 部署与生命周期钩子	AWS CodeDeploy	AppSpec、部署组、部署配置、生命周期钩子、自动回滚、修订版本
+01_SDLC自动化	4	持续集成与交付	CodeDeploy 与 Auto Scaling 组集成	CodeDeploy Integration with EC2 Auto Scaling	部署组关联 Auto Scaling 组、扩容自动部署、启动生命周期钩子、扩缩进程挂起、终止钩子、蓝绿复制组
+01_SDLC自动化	5	自动化测试	流水线自动化测试分层	Automated Testing in CI/CD Pipelines	单元测试、集成测试、验收与界面测试、安全扫描、负载测试、覆盖率报告、退出码门禁
+01_SDLC自动化	6	部署策略	蓝绿金丝雀滚动与全量部署	Deployment Strategies	全量、滚动、蓝绿、金丝雀、线性放量、流量权重、回滚路径
+01_SDLC自动化	7	部署策略	可变与不可变部署模式	Mutable vs Immutable Deployment	就地更新、替换式更新、不可变实例、实例刷新、黄金镜像、状态外置、共享存储
+01_SDLC自动化	8	部署策略	Elastic Beanstalk 部署策略	AWS Elastic Beanstalk Deployment Policies	一次性、滚动、滚动加额外批次、不可变、流量拆分、蓝绿交换 URL、.ebextensions、平台钩子
+01_SDLC自动化	9	部署策略	ECS 部署控制器与断路器	Amazon ECS Deployment Controllers and Circuit Breaker	滚动更新、最小健康百分比、最大百分比、部署断路器、告警回滚、CodeDeploy 蓝绿、原生蓝绿与渐进部署
+01_SDLC自动化	10	部署策略	SAM 与 Lambda 别名渐进部署	AWS SAM and Lambda Alias Traffic Shifting	函数版本、别名、加权路由、AutoPublishAlias、DeploymentPreference、流量前后钩子、告警回滚
+01_SDLC自动化	11	制品与依赖	CodeArtifact 制品仓库	AWS CodeArtifact	域与仓库、上游代理、外部连接、授权令牌、包版本、仓库策略
+01_SDLC自动化	12	制品与依赖	Amazon ECR 容器镜像仓库	Amazon Elastic Container Registry	私有与公有仓库、镜像扫描、跨区域复制、生命周期策略、不可变标签
+01_SDLC自动化	13	代码与分支	Git 分支策略与 Trunk-based 开发	Branching Strategy	主干开发、特性分支、特性开关、GitFlow、拉取请求门禁、语义化版本
+01_SDLC自动化	14	代码与分支	源码仓库与 CodeConnections 集成	Source Repositories and AWS CodeConnections	CodeCommit 仓库、CodeConnections 连接、GitHub 与 GitLab、触发器过滤、完整克隆、拉取请求构建、审批规则
+01_SDLC自动化	15	流水线安全	跨账户流水线与审批门禁	Cross-Account Pipeline and Approval	跨账户角色、制品桶策略、KMS 密钥策略、人工审批、SNS 通知、审批结果权限
+01_SDLC自动化	16	基础设施流水线	基础设施变更流水线与回滚	Infrastructure Pipeline and Rollback	变更集、执行变更集、能力声明、栈回滚、继续回滚、制品与模板版本
+02_配置管理与IaC	1	CloudFormation	CloudFormation 模板与栈	AWS CloudFormation	模板段、内在函数、依赖声明、删除策略、栈策略、终止保护
+02_配置管理与IaC	2	CloudFormation	变更集与嵌套栈	Change Sets and Nested Stacks	变更预览、资源动作、替换标记、父子栈传参、跨栈导出引用
+02_配置管理与IaC	3	CloudFormation	CloudFormation StackSets	AWS CloudFormation StackSets	栈实例、服务管理权限、自管理权限、组织单元、并发与容错、自动部署
+02_配置管理与IaC	4	CloudFormation	CloudFormation 自定义资源、宏与模块	CloudFormation Custom Resources, Macros and Modules	Lambda 支持的自定义资源、ServiceToken、请求类型、响应 URL、宏与转换、模块、注册表扩展
+02_配置管理与IaC	5	CloudFormation	cfn-init 与 cfn-signal 实例引导	cfn-init, cfn-signal and CreationPolicy	AWS::CloudFormation::Init、配置集、cfn-init、cfn-signal、cfn-hup、CreationPolicy、WaitCondition
+02_配置管理与IaC	6	CloudFormation	UpdatePolicy 与 Auto Scaling 组更新	CloudFormation UpdatePolicy for Auto Scaling Groups	滚动更新、替换更新、计划动作保护、批次大小、最少在役实例、等待信号、挂起进程、Lambda 别名更新
+02_配置管理与IaC	7	漂移治理	配置漂移检测与治理	Configuration Drift	漂移状态、只读属性、带外修改、Config 规则、自动补救
+02_配置管理与IaC	8	CDK	AWS CDK 与 CDK Pipelines	AWS Cloud Development Kit	构造层级、合成、引导、工具包栈、自变更、阶段与波次、跨账户资产
+02_配置管理与IaC	9	配置管理	Systems Manager Automation 与 State Manager	SSM Automation and State Manager	自动化文档、执行角色、关联、计划、合规状态、维护窗口
+02_配置管理与IaC	10	配置管理	AppConfig 配置与功能开关	AWS AppConfig	应用、环境、配置文件、功能开关、验证器、部署策略、烘焙时间、告警回滚、AppConfig 代理
+02_配置管理与IaC	11	参数与密钥	Parameter Store 与 Secrets Manager	Parameter Store and Secrets Manager	层级命名、标准与高级参数、SecureString、版本阶段、轮换、跨区域复制
+02_配置管理与IaC	12	镜像与基线	Golden AMI 与 EC2 Image Builder	Golden AMI and EC2 Image Builder	配方、组件、基础设施配置、分发配置、构建计划、AMI 共享
+02_配置管理与IaC	13	IaC 测试	IaC 测试与合规校验	IaC Testing and Policy Validation	静态检查、安全扫描、策略断言、合成阶段拦截、多区域集成测试
+02_配置管理与IaC	14	IaC 测试	CloudFormation Hooks 与主动控制	CloudFormation Hooks and Proactive Controls	资源级钩子、栈级与变更集钩子、Guard 钩子、Lambda 钩子、失败与警告模式、Control Tower 主动控制
+02_配置管理与IaC	15	自助交付	Service Catalog 自助交付	AWS Service Catalog	产品组合、产品与版本、启动约束、模板约束、通知约束、标签选项、跨账户共享、预置产品
+02_配置管理与IaC	16	多账户治理	Organizations 与 Control Tower 账户工厂	AWS Organizations and Control Tower Account Factory	组织单元、落地区、日志归档与审计账户、账户工厂、AFT、CfCT、预防性检测性与主动控制、生命周期事件
+03_弹性云方案	1	多可用区与多区域	多可用区与多区域架构	Multi-AZ and Multi-Region Architecture	可用区隔离、负载均衡跨区、数据复制、DNS 路由、故障转移策略
+03_弹性云方案	2	多可用区与多区域	Route 53 路由策略与区域切换	Route 53 Routing Policies and Application Recovery Controller	简单、加权、延迟、故障转移、地理位置、地理邻近、多值应答、别名记录、评估目标健康、可用区转移、路由控制
+03_弹性云方案	3	负载均衡	负载均衡跨区与后端故障恢复	ELB Cross-Zone Load Balancing and Backend Recovery	跨可用区负载均衡、目标组健康检查、注销延迟、慢启动、5xx 错误码、Auto Scaling 健康检查类型、可用区转移
+03_弹性云方案	4	计算弹性	EC2 Auto Scaling	EC2 Auto Scaling	启动模板、目标跟踪、步进与计划策略、冷却期、生命周期钩子、实例刷新
+03_弹性云方案	5	计算弹性	Application Auto Scaling 与 Lambda 并发	Application Auto Scaling and Lambda Concurrency	可扩缩目标、目标跟踪策略、预留并发、预置并发、账户配额
+03_弹性云方案	6	容器弹性	ECS 与 EKS 容器弹性	Container Elasticity on ECS and EKS	服务自动扩缩、容量提供者、HPA、Cluster Autoscaler、Karpenter、节点整合
+03_弹性云方案	7	无服务器弹性	无服务器弹性与异步调用	Serverless Elasticity and Async Invocation	事件源映射、批量拉取、部分批处理失败、异步重试、入口限流、按需容量
+03_弹性云方案	8	解耦与背压	SQS 与 SNS 队列背压	SQS and SNS Backpressure	标准与 FIFO 队列、可见性超时、死信队列、长轮询、发布订阅扇出
+03_弹性云方案	9	缓存与加速	缓存与 CDN 加速	Caching and CDN	缓存模式、TTL、缓存键、边缘缓存、源站保护、签名访问
+03_弹性云方案	10	缓存与加速	CloudFront 源组故障转移	CloudFront Origin Failover	源组、主源与备源、故障转移状态码、连接尝试与超时、源访问控制、多区域 S3 源
+03_弹性云方案	11	数据层弹性	Aurora 与 DynamoDB 数据层弹性	Data Tier Resilience	多副本存储、自动故障转移、跨区域复制、全局表、时间点恢复、备份保管库
+03_弹性云方案	12	数据层弹性	数据库故障转移与切换演练	Database Failover and Switchover Testing	RDS 多可用区带故障转移重启、Aurora 副本优先级、全局数据库切换与故障转移、跨区域只读副本提升、端点与 DNS
+03_弹性云方案	13	数据层弹性	S3 跨区域复制与多区域接入点	S3 Replication and Multi-Region Access Points	跨区域复制、同区域复制、复制时间控制、批量复制、删除标记复制、KMS 加密对象复制、多区域接入点故障转移控制
+03_弹性云方案	14	备份与灾备	AWS Backup 跨区域跨账户备份	AWS Backup Cross-Region and Cross-Account	备份计划、备份规则、备份保管库、跨区域复制、跨账户复制、保管库锁、组织备份策略、恢复测试
+03_弹性云方案	15	备份与灾备	Elastic Disaster Recovery 灾备复制	AWS Elastic Disaster Recovery	复制代理、暂存区子网、持续块级复制、时间点恢复、演练启动、恢复实例、故障回切
+03_弹性云方案	16	故障隔离	故障隔离与混沌工程	Fault Isolation and Chaos Engineering	舱壁、限流、熔断、超时重试、故障注入、停止条件、演练
+04_监控与日志	1	指标与告警	CloudWatch 指标与维度	CloudWatch Metrics and Dimensions	命名空间、维度、统计值、分辨率、指标数学、数据保留
+04_监控与日志	2	指标与告警	CloudWatch 告警与复合告警	CloudWatch Alarms and Composite Alarms	告警状态、评估周期、数据点判定、缺失数据处理、告警动作、复合条件
+04_监控与日志	3	指标与告警	CloudWatch 代理与自定义指标	CloudWatch Agent and Custom Metrics	统一代理、内存与磁盘指标、procstat、StatsD 与 collectd、Parameter Store 配置、PutMetricData、嵌入式指标格式
+04_监控与日志	4	指标与告警	CloudWatch 异常检测	CloudWatch Anomaly Detection	异常检测模型、预期值带、标准差带宽、排除时段、上下界比较方式、日志异常检测
+04_监控与日志	5	指标与告警	CloudWatch 指标流	CloudWatch Metric Streams	指标流、Firehose 投递、S3 与第三方目标、JSON 与 OpenTelemetry 格式、命名空间筛选、附加统计
+04_监控与日志	6	日志	CloudWatch Logs 与 Logs Insights	CloudWatch Logs and Logs Insights	日志组与日志流、保留策略、指标过滤器、订阅过滤器、查询语法
+04_监控与日志	7	日志	实时日志处理管道	Real-Time Log Processing Pipeline	订阅过滤器、Kinesis Data Streams、Data Firehose、Lambda 转换、OpenSearch、S3 事件通知、动态分区
+04_监控与日志	8	日志	日志加密与敏感数据保护	Log Encryption and Data Protection	日志组 KMS 加密、密钥策略服务主体、数据保护策略、敏感数据掩码、解除掩码权限、日志采集权限、导出加密
+04_监控与日志	9	审计	CloudTrail 与组织跟踪	CloudTrail and Organization Trail	管理事件、数据事件、洞察事件、组织跟踪、日志验证、事件数据存储
+04_监控与日志	10	追踪	X-Ray 与 OpenTelemetry	X-Ray and OpenTelemetry	追踪与段、注解与元数据、采样规则、服务地图、ADOT 采集器、上下文传播
+04_监控与日志	11	容器观测	容器可观测性与托管 Prometheus	Container Insights, Managed Prometheus and Managed Grafana	Container Insights、增强可观测性、Prometheus 指标、托管 Prometheus 工作区、托管 Grafana、FireLens 与 Fluent Bit、ADOT
+04_监控与日志	12	集中日志	集中日志与跨账户归档	Centralized Logging and Cross-Account Archive	日志归档账户、跨账户订阅、目标授权、Firehose 投递、对象锁、统一查询
+04_监控与日志	13	跨账户观测	跨账户可观测性与仪表盘	Cross-Account Observability and Dashboards	监控账户、源账户、OAM 接收器与链接、跨账户跨区域仪表盘、仪表盘共享、QuickSight 可视化
+04_监控与日志	14	服务目标	SLI SLO 与业务指标监控	SLI, SLO and Business Metrics	服务质量指标、目标值、错误预算、燃烧率、嵌入指标格式、仪表盘
+04_监控与日志	15	日志成本	日志保留导出与成本优化	Log Retention, Export and Cost	保留期、导出任务、低频日志类、Firehose 转换、S3 生命周期、Athena 分区
+04_监控与日志	16	可用性监控	健康检查与合成监控	Health Checks and Synthetic Monitoring	DNS 健康检查、目标组健康检查、健康阈值、合成金丝雀、故障转移路由
+05_事件响应	1	事件驱动	EventBridge 事件驱动响应	Amazon EventBridge	事件总线、规则与事件模式、目标与重试、死信队列、归档重放、跨账户总线
+05_事件响应	2	事件驱动	AWS Health 事件集成	AWS Health Events with EventBridge	账户健康事件、问题与计划变更、账户通知、组织视图、委派管理员、Health API、凭证泄露事件
+05_事件响应	3	事件驱动	Kinesis 事件流处理	Event Streaming with Kinesis Data Streams	分片与分区键、按需与预置模式、数据保留与回放、增强扇出、Lambda 事件源映射、拆分批次、失败目的地
+05_事件响应	4	自动修复	Lambda 与 Step Functions 修复编排	Remediation Orchestration	幂等修复、预留并发、死信队列、状态机、重试与捕获、人工审批
+05_事件响应	5	自动修复	Config 规则自动修复	AWS Config Rule Remediation	触发类型、托管规则与自定义规则、修复配置、自动与手动修复、重试次数、修复参数、合规包修复
+05_事件响应	6	舰队管理	Run Command 与 Session Manager	Systems Manager Run Command and Session Manager	命令文档、标签目标、并发与错误阈值、输出到 S3、会话日志、端口转发、混合激活、默认主机管理配置
+05_事件响应	7	告警分发	告警到工单与聊天自动化	Alerting to Ticketing and Chat	主题订阅、消息过滤、聊天机器人、响应计划、升级策略、工单集成
+05_事件响应	8	事故管理	事故分级与运行手册	Incident Severity and Runbooks	运维事项、事故生命周期、严重度、响应计划、时间线、复盘
+05_事件响应	9	自愈	自愈与故障转移	Self-Healing and Failover	健康检查类型、替换不健康实例、自动恢复、数据库故障转移、DNS 切换
+05_事件响应	10	根因分析	根因分析与故障定位	Root Cause Analysis	变更审计、调用链、网络日志、日志关联、配置时间线、排错顺序
+05_事件响应	11	根因分析	ECS 与 EKS 故障排查	Troubleshooting Amazon ECS and Amazon EKS	任务停止原因、镜像拉取失败、资源初始化错误、内存超限退出码、Pod 事件、CrashLoopBackOff、调度挂起、控制平面日志
+05_事件响应	12	根因分析	Auto Scaling 活动与生命周期排查	Troubleshooting EC2 Auto Scaling Activities	扩缩活动历史、启动失败原因、挂起进程、生命周期钩子等待、心跳超时、备用状态、缩容保护、暖池
+05_事件响应	13	容量与配额	Trusted Advisor 与服务配额监控	AWS Trusted Advisor and Service Quotas	检查类别、服务限制检查、Trusted Advisor 事件、服务配额、使用量指标、配额告警、配额申请模板、Compute Optimizer
+05_事件响应	14	安全响应	安全事件响应	Security Incident Response	威胁检测、发现聚合、行为图调查、自动遏制、证据保全
+05_事件响应	15	变更回滚	变更失败回滚	Change Failure Rollback	自动回滚、告警触发回滚、上一稳定版本、栈回滚、特性开关、数据库兼容
+05_事件响应	16	灾备演练	灾难恢复演练与事后复盘	DR Drills and Postmortem	备份恢复、指示灯、暖备、多活、恢复目标、故障注入、无指责复盘
+06_安全与合规	1	身份与权限	IAM 最小权限与角色设计	IAM Least Privilege and Role Design	身份策略、资源策略、权限边界、服务控制策略、会话策略、标签授权
+06_安全与合规	2	身份与权限	跨账户访问与信任策略	Cross-Account Access	角色信任策略、临时凭证、外部 ID、来源账户与来源 ARN、资源策略、组织条件
+06_安全与合规	3	身份与权限	IAM Identity Center 与身份联合	AWS IAM Identity Center and Identity Federation	身份源、外部 IdP、SAML 2.0、SCIM 自动预置、权限集、账户分配、访问门户、属性访问控制、MFA
+06_安全与合规	4	身份与权限	IAM Access Analyzer 访问分析	IAM Access Analyzer	外部访问分析器、信任区域、未使用访问分析、策略校验、策略生成、自定义策略检查、归档规则
+06_安全与合规	5	密钥管理	Secrets Manager 凭证轮换	Secrets Manager Rotation	轮换函数、四步流程、版本阶段、轮换计划、多用户轮换、跨区域复制
+06_安全与合规	6	加密	KMS 与 ACM 加密管理	KMS and ACM	客户主密钥、信封加密、密钥策略、授权、多区域密钥、证书签发与续期
+06_安全与合规	7	数据保护	S3 数据保护与公开访问控制	S3 Data Protection and Block Public Access	阻止公共访问、对象所有权、桶策略、强制 TLS、默认加密、SSE-KMS 与桶密钥、版本控制、MFA 删除
+06_安全与合规	8	数据保护	Macie 敏感数据发现	Amazon Macie	自动敏感数据发现、敏感数据发现作业、托管数据标识符、自定义数据标识符、允许列表、策略发现、多账户管理
+06_安全与合规	9	合规治理	策略即代码与持续合规	Policy as Code and Compliance	Config 规则、合规包、组织规则、自动补救、安全标准、预防性控制
+06_安全与合规	10	合规治理	Security Hub 多账户集中与自动化	AWS Security Hub Multi-Account Automation	委派管理员、集中配置、跨区域聚合、安全标准与控件、自动化规则、自定义操作、ASFF、自动化安全响应方案
+06_安全与合规	11	网络防护	安全组与网络 ACL 设计	Security Groups and Network ACLs	有状态与无状态、仅允许与允许拒绝、规则编号顺序、安全组引用、临时端口、网卡级与子网级、集中管理
+06_安全与合规	12	网络防护	WAF、Shield 与 Network Firewall	AWS WAF, AWS Shield and AWS Network Firewall	Web ACL、托管规则组、基于速率的规则、WAF 日志、Shield 标准版与高级版、Network Firewall 规则组、检查 VPC、Firewall Manager
+06_安全与合规	13	供应链安全	流水线供应链安全	Pipeline Supply Chain Security	OIDC 联合、短期凭证、信任条件、制品签名、不可变仓库、依赖代理
+06_安全与合规	14	漏洞管理	漏洞扫描与 Inspector	Vulnerability Scanning	镜像扫描、实例与函数扫描、持续评估、漏洞评分、抑制规则、发现集成
+06_安全与合规	15	审计取证	审计与取证	Audit and Forensics	事件数据存储、SQL 查询、对象锁、日志验证、快照取证、证据链
+06_安全与合规	16	补丁管理	补丁基线与 Patch Manager	Patch Management	补丁基线、批准规则、补丁组、维护窗口、扫描与安装、合规报告

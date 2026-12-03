@@ -1,0 +1,1137 @@
+{
+ "mappings": [
+  {
+   "q": 1,
+   "sheet": "04_监控与日志",
+   "row": 6,
+   "title": "CloudWatch Logs 与 Logs Insights",
+   "confidence": "high"
+  },
+  {
+   "q": 2,
+   "sheet": "03_弹性云方案",
+   "row": 5,
+   "title": "Application Auto Scaling 与 Lambda 并发",
+   "confidence": "high"
+  },
+  {
+   "q": 3,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 4,
+   "sheet": "05_事件响应",
+   "row": 5,
+   "title": "Config 规则自动修复",
+   "confidence": "high"
+  },
+  {
+   "q": 5,
+   "sheet": "03_弹性云方案",
+   "row": 11,
+   "title": "Aurora 与 DynamoDB 数据层弹性",
+   "confidence": "medium"
+  },
+  {
+   "q": 6,
+   "sheet": "06_安全与合规",
+   "row": 6,
+   "title": "KMS 与 ACM 加密管理",
+   "confidence": "medium"
+  },
+  {
+   "q": 7,
+   "sheet": "01_SDLC自动化",
+   "row": 4,
+   "title": "CodeDeploy 与 Auto Scaling 组集成",
+   "confidence": "high"
+  },
+  {
+   "q": 8,
+   "sheet": "06_安全与合规",
+   "row": 12,
+   "title": "WAF、Shield 与 Network Firewall",
+   "confidence": "high"
+  },
+  {
+   "q": 9,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "medium"
+  },
+  {
+   "q": 10,
+   "sheet": "01_SDLC自动化",
+   "row": 2,
+   "title": "CodeBuild 构建与测试自动化",
+   "confidence": "medium"
+  },
+  {
+   "q": 11,
+   "sheet": "06_安全与合规",
+   "row": 3,
+   "title": "IAM Identity Center 与身份联合",
+   "confidence": "high"
+  },
+  {
+   "q": 12,
+   "sheet": "03_弹性云方案",
+   "row": 7,
+   "title": "无服务器弹性与异步调用",
+   "confidence": "medium"
+  },
+  {
+   "q": 13,
+   "sheet": "05_事件响应",
+   "row": 5,
+   "title": "Config 规则自动修复",
+   "confidence": "high"
+  },
+  {
+   "q": 14,
+   "sheet": "01_SDLC自动化",
+   "row": 10,
+   "title": "SAM 与 Lambda 别名渐进部署",
+   "confidence": "high"
+  },
+  {
+   "q": 15,
+   "sheet": "06_安全与合规",
+   "row": 11,
+   "title": "安全组与网络 ACL 设计",
+   "confidence": "low",
+   "gap": "VPC endpoints (S3 gateway endpoint) private connectivity"
+  },
+  {
+   "q": 16,
+   "sheet": "01_SDLC自动化",
+   "row": 14,
+   "title": "源码仓库与 CodeConnections 集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 17,
+   "sheet": "05_事件响应",
+   "row": 1,
+   "title": "EventBridge 事件驱动响应",
+   "confidence": "high"
+  },
+  {
+   "q": 18,
+   "sheet": "03_弹性云方案",
+   "row": 3,
+   "title": "负载均衡跨区与后端故障恢复",
+   "confidence": "low",
+   "gap": "ALB dualstack IPv6 VPC configuration"
+  },
+  {
+   "q": 19,
+   "sheet": "02_配置管理与IaC",
+   "row": 16,
+   "title": "Organizations 与 Control Tower 账户工厂",
+   "confidence": "high"
+  },
+  {
+   "q": 20,
+   "sheet": "05_事件响应",
+   "row": 2,
+   "title": "AWS Health 事件集成",
+   "confidence": "high"
+  },
+  {
+   "q": 21,
+   "sheet": "01_SDLC自动化",
+   "row": 2,
+   "title": "CodeBuild 构建与测试自动化",
+   "confidence": "medium"
+  },
+  {
+   "q": 22,
+   "sheet": "02_配置管理与IaC",
+   "row": 4,
+   "title": "CloudFormation 自定义资源、宏与模块",
+   "confidence": "high"
+  },
+  {
+   "q": 23,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "high"
+  },
+  {
+   "q": 24,
+   "sheet": "05_事件响应",
+   "row": 9,
+   "title": "自愈与故障转移",
+   "confidence": "medium"
+  },
+  {
+   "q": 25,
+   "sheet": "06_安全与合规",
+   "row": 3,
+   "title": "IAM Identity Center 与身份联合",
+   "confidence": "high"
+  },
+  {
+   "q": 26,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "high"
+  },
+  {
+   "q": 27,
+   "sheet": "01_SDLC自动化",
+   "row": 8,
+   "title": "Elastic Beanstalk 部署策略",
+   "confidence": "high"
+  },
+  {
+   "q": 28,
+   "sheet": "03_弹性云方案",
+   "row": 4,
+   "title": "EC2 Auto Scaling",
+   "confidence": "high"
+  },
+  {
+   "q": 29,
+   "sheet": "06_安全与合规",
+   "row": 2,
+   "title": "跨账户访问与信任策略",
+   "confidence": "high"
+  },
+  {
+   "q": 30,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "medium"
+  },
+  {
+   "q": 31,
+   "sheet": "04_监控与日志",
+   "row": 7,
+   "title": "实时日志处理管道",
+   "confidence": "medium"
+  },
+  {
+   "q": 32,
+   "sheet": "04_监控与日志",
+   "row": 7,
+   "title": "实时日志处理管道",
+   "confidence": "high"
+  },
+  {
+   "q": 33,
+   "sheet": "06_安全与合规",
+   "row": 16,
+   "title": "补丁基线与 Patch Manager",
+   "confidence": "high"
+  },
+  {
+   "q": 34,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 35,
+   "sheet": "03_弹性云方案",
+   "row": 13,
+   "title": "S3 跨区域复制与多区域接入点",
+   "confidence": "low",
+   "gap": "AWS Storage Gateway file gateway RefreshCache"
+  },
+  {
+   "q": 36,
+   "sheet": "03_弹性云方案",
+   "row": 13,
+   "title": "S3 跨区域复制与多区域接入点",
+   "confidence": "high"
+  },
+  {
+   "q": 37,
+   "sheet": "06_安全与合规",
+   "row": 2,
+   "title": "跨账户访问与信任策略",
+   "confidence": "high"
+  },
+  {
+   "q": 38,
+   "sheet": "03_弹性云方案",
+   "row": 8,
+   "title": "SQS 与 SNS 队列背压",
+   "confidence": "high"
+  },
+  {
+   "q": 39,
+   "sheet": "02_配置管理与IaC",
+   "row": 15,
+   "title": "Service Catalog 自助交付",
+   "confidence": "high"
+  },
+  {
+   "q": 40,
+   "sheet": "03_弹性云方案",
+   "row": 1,
+   "title": "多可用区与多区域架构",
+   "confidence": "medium"
+  },
+  {
+   "q": 41,
+   "sheet": "05_事件响应",
+   "row": 7,
+   "title": "告警到工单与聊天自动化",
+   "confidence": "high"
+  },
+  {
+   "q": 42,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "medium"
+  },
+  {
+   "q": 43,
+   "sheet": "04_监控与日志",
+   "row": 10,
+   "title": "X-Ray 与 OpenTelemetry",
+   "confidence": "high"
+  },
+  {
+   "q": 44,
+   "sheet": "03_弹性云方案",
+   "row": 12,
+   "title": "数据库故障转移与切换演练",
+   "confidence": "high"
+  },
+  {
+   "q": 45,
+   "sheet": "05_事件响应",
+   "row": 9,
+   "title": "自愈与故障转移",
+   "confidence": "high"
+  },
+  {
+   "q": 46,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 47,
+   "sheet": "06_安全与合规",
+   "row": 16,
+   "title": "补丁基线与 Patch Manager",
+   "confidence": "high"
+  },
+  {
+   "q": 48,
+   "sheet": "02_配置管理与IaC",
+   "row": 16,
+   "title": "Organizations 与 Control Tower 账户工厂",
+   "confidence": "high"
+  },
+  {
+   "q": 49,
+   "sheet": "03_弹性云方案",
+   "row": 11,
+   "title": "Aurora 与 DynamoDB 数据层弹性",
+   "confidence": "medium"
+  },
+  {
+   "q": 50,
+   "sheet": "03_弹性云方案",
+   "row": 2,
+   "title": "Route 53 路由策略与区域切换",
+   "confidence": "high"
+  },
+  {
+   "q": 51,
+   "sheet": "02_配置管理与IaC",
+   "row": 2,
+   "title": "变更集与嵌套栈",
+   "confidence": "high"
+  },
+  {
+   "q": 52,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "high"
+  },
+  {
+   "q": 53,
+   "sheet": "06_安全与合规",
+   "row": 14,
+   "title": "漏洞扫描与 Inspector",
+   "confidence": "high"
+  },
+  {
+   "q": 54,
+   "sheet": "01_SDLC自动化",
+   "row": 14,
+   "title": "源码仓库与 CodeConnections 集成",
+   "confidence": "high"
+  },
+  {
+   "q": 55,
+   "sheet": "04_监控与日志",
+   "row": 6,
+   "title": "CloudWatch Logs 与 Logs Insights",
+   "confidence": "medium"
+  },
+  {
+   "q": 56,
+   "sheet": "01_SDLC自动化",
+   "row": 15,
+   "title": "跨账户流水线与审批门禁",
+   "confidence": "high"
+  },
+  {
+   "q": 57,
+   "sheet": "03_弹性云方案",
+   "row": 2,
+   "title": "Route 53 路由策略与区域切换",
+   "confidence": "high"
+  },
+  {
+   "q": 58,
+   "sheet": "01_SDLC自动化",
+   "row": 16,
+   "title": "基础设施变更流水线与回滚",
+   "confidence": "high"
+  },
+  {
+   "q": 59,
+   "sheet": "01_SDLC自动化",
+   "row": 6,
+   "title": "蓝绿金丝雀滚动与全量部署",
+   "confidence": "high"
+  },
+  {
+   "q": 60,
+   "sheet": "06_安全与合规",
+   "row": 15,
+   "title": "审计与取证",
+   "confidence": "low",
+   "gap": "S3 server access logging with Athena"
+  },
+  {
+   "q": 61,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 62,
+   "sheet": "04_监控与日志",
+   "row": 7,
+   "title": "实时日志处理管道",
+   "confidence": "medium"
+  },
+  {
+   "q": 63,
+   "sheet": "02_配置管理与IaC",
+   "row": 3,
+   "title": "CloudFormation StackSets",
+   "confidence": "high"
+  },
+  {
+   "q": 64,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "medium"
+  },
+  {
+   "q": 65,
+   "sheet": "03_弹性云方案",
+   "row": 1,
+   "title": "多可用区与多区域架构",
+   "confidence": "high"
+  },
+  {
+   "q": 66,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 67,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "medium"
+  },
+  {
+   "q": 68,
+   "sheet": "01_SDLC自动化",
+   "row": 10,
+   "title": "SAM 与 Lambda 别名渐进部署",
+   "confidence": "high"
+  },
+  {
+   "q": 69,
+   "sheet": "01_SDLC自动化",
+   "row": 14,
+   "title": "源码仓库与 CodeConnections 集成",
+   "confidence": "high"
+  },
+  {
+   "q": 70,
+   "sheet": "02_配置管理与IaC",
+   "row": 9,
+   "title": "Systems Manager Automation 与 State Manager",
+   "confidence": "medium"
+  },
+  {
+   "q": 71,
+   "sheet": "05_事件响应",
+   "row": 1,
+   "title": "EventBridge 事件驱动响应",
+   "confidence": "high"
+  },
+  {
+   "q": 72,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "medium"
+  },
+  {
+   "q": 73,
+   "sheet": "05_事件响应",
+   "row": 12,
+   "title": "Auto Scaling 活动与生命周期排查",
+   "confidence": "high"
+  },
+  {
+   "q": 74,
+   "sheet": "06_安全与合规",
+   "row": 7,
+   "title": "S3 数据保护与公开访问控制",
+   "confidence": "high"
+  },
+  {
+   "q": 75,
+   "sheet": "02_配置管理与IaC",
+   "row": 11,
+   "title": "Parameter Store 与 Secrets Manager",
+   "confidence": "low",
+   "gap": "Amazon CodeGuru Reviewer secrets detection"
+  },
+  {
+   "q": 76,
+   "sheet": "06_安全与合规",
+   "row": 7,
+   "title": "S3 数据保护与公开访问控制",
+   "confidence": "medium"
+  },
+  {
+   "q": 77,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "medium"
+  },
+  {
+   "q": 78,
+   "sheet": "03_弹性云方案",
+   "row": 2,
+   "title": "Route 53 路由策略与区域切换",
+   "confidence": "medium"
+  },
+  {
+   "q": 79,
+   "sheet": "05_事件响应",
+   "row": 7,
+   "title": "告警到工单与聊天自动化",
+   "confidence": "medium"
+  },
+  {
+   "q": 80,
+   "sheet": "02_配置管理与IaC",
+   "row": 5,
+   "title": "cfn-init 与 cfn-signal 实例引导",
+   "confidence": "high"
+  },
+  {
+   "q": 81,
+   "sheet": "04_监控与日志",
+   "row": 15,
+   "title": "日志保留导出与成本优化",
+   "confidence": "high"
+  },
+  {
+   "q": 82,
+   "sheet": "01_SDLC自动化",
+   "row": 10,
+   "title": "SAM 与 Lambda 别名渐进部署",
+   "confidence": "high"
+  },
+  {
+   "q": 83,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 84,
+   "sheet": "02_配置管理与IaC",
+   "row": 12,
+   "title": "Golden AMI 与 EC2 Image Builder",
+   "confidence": "medium"
+  },
+  {
+   "q": 85,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "medium"
+  },
+  {
+   "q": 86,
+   "sheet": "06_安全与合规",
+   "row": 11,
+   "title": "安全组与网络 ACL 设计",
+   "confidence": "low",
+   "gap": "AWS PrivateLink VPC endpoint services"
+  },
+  {
+   "q": 87,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 88,
+   "sheet": "02_配置管理与IaC",
+   "row": 9,
+   "title": "Systems Manager Automation 与 State Manager",
+   "confidence": "low",
+   "gap": "AWS OpsWorks Stacks Chef lifecycle events"
+  },
+  {
+   "q": 89,
+   "sheet": "06_安全与合规",
+   "row": 7,
+   "title": "S3 数据保护与公开访问控制",
+   "confidence": "low",
+   "gap": "S3 Content-MD5 and ETag data integrity"
+  },
+  {
+   "q": 90,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "medium"
+  },
+  {
+   "q": 91,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 92,
+   "sheet": "05_事件响应",
+   "row": 1,
+   "title": "EventBridge 事件驱动响应",
+   "confidence": "medium"
+  },
+  {
+   "q": 93,
+   "sheet": "03_弹性云方案",
+   "row": 1,
+   "title": "多可用区与多区域架构",
+   "confidence": "high"
+  },
+  {
+   "q": 94,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "high"
+  },
+  {
+   "q": 95,
+   "sheet": "01_SDLC自动化",
+   "row": 16,
+   "title": "基础设施变更流水线与回滚",
+   "confidence": "high"
+  },
+  {
+   "q": 96,
+   "sheet": "04_监控与日志",
+   "row": 6,
+   "title": "CloudWatch Logs 与 Logs Insights",
+   "confidence": "high"
+  },
+  {
+   "q": 97,
+   "sheet": "06_安全与合规",
+   "row": 14,
+   "title": "漏洞扫描与 Inspector",
+   "confidence": "high"
+  },
+  {
+   "q": 98,
+   "sheet": "03_弹性云方案",
+   "row": 4,
+   "title": "EC2 Auto Scaling",
+   "confidence": "medium"
+  },
+  {
+   "q": 99,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "high"
+  },
+  {
+   "q": 100,
+   "sheet": "05_事件响应",
+   "row": 3,
+   "title": "Kinesis 事件流处理",
+   "confidence": "high"
+  },
+  {
+   "q": 101,
+   "sheet": "06_安全与合规",
+   "row": 10,
+   "title": "Security Hub 多账户集中与自动化",
+   "confidence": "high"
+  },
+  {
+   "q": 102,
+   "sheet": "05_事件响应",
+   "row": 14,
+   "title": "安全事件响应",
+   "confidence": "high"
+  },
+  {
+   "q": 103,
+   "sheet": "04_监控与日志",
+   "row": 6,
+   "title": "CloudWatch Logs 与 Logs Insights",
+   "confidence": "high"
+  },
+  {
+   "q": 104,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "high"
+  },
+  {
+   "q": 105,
+   "sheet": "02_配置管理与IaC",
+   "row": 4,
+   "title": "CloudFormation 自定义资源、宏与模块",
+   "confidence": "high"
+  },
+  {
+   "q": 106,
+   "sheet": "01_SDLC自动化",
+   "row": 14,
+   "title": "源码仓库与 CodeConnections 集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 107,
+   "sheet": "03_弹性云方案",
+   "row": 12,
+   "title": "数据库故障转移与切换演练",
+   "confidence": "medium"
+  },
+  {
+   "q": 108,
+   "sheet": "02_配置管理与IaC",
+   "row": 11,
+   "title": "Parameter Store 与 Secrets Manager",
+   "confidence": "high"
+  },
+  {
+   "q": 109,
+   "sheet": "05_事件响应",
+   "row": 1,
+   "title": "EventBridge 事件驱动响应",
+   "confidence": "high"
+  },
+  {
+   "q": 110,
+   "sheet": "01_SDLC自动化",
+   "row": 11,
+   "title": "CodeArtifact 制品仓库",
+   "confidence": "high"
+  },
+  {
+   "q": 111,
+   "sheet": "02_配置管理与IaC",
+   "row": 2,
+   "title": "变更集与嵌套栈",
+   "confidence": "high"
+  },
+  {
+   "q": 112,
+   "sheet": "02_配置管理与IaC",
+   "row": 6,
+   "title": "UpdatePolicy 与 Auto Scaling 组更新",
+   "confidence": "high"
+  },
+  {
+   "q": 113,
+   "sheet": "05_事件响应",
+   "row": 6,
+   "title": "Run Command 与 Session Manager",
+   "confidence": "high"
+  },
+  {
+   "q": 114,
+   "sheet": "05_事件响应",
+   "row": 5,
+   "title": "Config 规则自动修复",
+   "confidence": "high"
+  },
+  {
+   "q": 115,
+   "sheet": "03_弹性云方案",
+   "row": 4,
+   "title": "EC2 Auto Scaling",
+   "confidence": "low",
+   "gap": "Amazon EC2 Spot Instances and EC2 Fleet"
+  },
+  {
+   "q": 116,
+   "sheet": "01_SDLC自动化",
+   "row": 6,
+   "title": "蓝绿金丝雀滚动与全量部署",
+   "confidence": "medium"
+  },
+  {
+   "q": 117,
+   "sheet": "04_监控与日志",
+   "row": 15,
+   "title": "日志保留导出与成本优化",
+   "confidence": "low",
+   "gap": "Amazon Athena, AWS Glue Data Catalog and QuickSight analytics"
+  },
+  {
+   "q": 118,
+   "sheet": "06_安全与合规",
+   "row": 16,
+   "title": "补丁基线与 Patch Manager",
+   "confidence": "high"
+  },
+  {
+   "q": 119,
+   "sheet": "03_弹性云方案",
+   "row": 9,
+   "title": "缓存与 CDN 加速",
+   "confidence": "medium"
+  },
+  {
+   "q": 120,
+   "sheet": "01_SDLC自动化",
+   "row": 6,
+   "title": "蓝绿金丝雀滚动与全量部署",
+   "confidence": "high"
+  },
+  {
+   "q": 121,
+   "sheet": "01_SDLC自动化",
+   "row": 15,
+   "title": "跨账户流水线与审批门禁",
+   "confidence": "high"
+  },
+  {
+   "q": 122,
+   "sheet": "06_安全与合规",
+   "row": 2,
+   "title": "跨账户访问与信任策略",
+   "confidence": "low",
+   "gap": "Amazon EFS cross-account access with Lambda"
+  },
+  {
+   "q": 123,
+   "sheet": "05_事件响应",
+   "row": 2,
+   "title": "AWS Health 事件集成",
+   "confidence": "high"
+  },
+  {
+   "q": 124,
+   "sheet": "05_事件响应",
+   "row": 7,
+   "title": "告警到工单与聊天自动化",
+   "confidence": "medium"
+  },
+  {
+   "q": 125,
+   "sheet": "06_安全与合规",
+   "row": 2,
+   "title": "跨账户访问与信任策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 126,
+   "sheet": "04_监控与日志",
+   "row": 6,
+   "title": "CloudWatch Logs 与 Logs Insights",
+   "confidence": "high"
+  },
+  {
+   "q": 127,
+   "sheet": "01_SDLC自动化",
+   "row": 16,
+   "title": "基础设施变更流水线与回滚",
+   "confidence": "high"
+  },
+  {
+   "q": 128,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 129,
+   "sheet": "01_SDLC自动化",
+   "row": 2,
+   "title": "CodeBuild 构建与测试自动化",
+   "confidence": "high"
+  },
+  {
+   "q": 130,
+   "sheet": "01_SDLC自动化",
+   "row": 2,
+   "title": "CodeBuild 构建与测试自动化",
+   "confidence": "high"
+  },
+  {
+   "q": 131,
+   "sheet": "01_SDLC自动化",
+   "row": 12,
+   "title": "Amazon ECR 容器镜像仓库",
+   "confidence": "high"
+  },
+  {
+   "q": 132,
+   "sheet": "06_安全与合规",
+   "row": 3,
+   "title": "IAM Identity Center 与身份联合",
+   "confidence": "high"
+  },
+  {
+   "q": 133,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "high"
+  },
+  {
+   "q": 134,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "high"
+  },
+  {
+   "q": 135,
+   "sheet": "01_SDLC自动化",
+   "row": 14,
+   "title": "源码仓库与 CodeConnections 集成",
+   "confidence": "low",
+   "gap": "CodeCommit cross-Region repository mirroring"
+  },
+  {
+   "q": 136,
+   "sheet": "01_SDLC自动化",
+   "row": 5,
+   "title": "流水线自动化测试分层",
+   "confidence": "medium"
+  },
+  {
+   "q": 137,
+   "sheet": "06_安全与合规",
+   "row": 12,
+   "title": "WAF、Shield 与 Network Firewall",
+   "confidence": "high"
+  },
+  {
+   "q": 138,
+   "sheet": "06_安全与合规",
+   "row": 6,
+   "title": "KMS 与 ACM 加密管理",
+   "confidence": "high"
+  },
+  {
+   "q": 139,
+   "sheet": "03_弹性云方案",
+   "row": 8,
+   "title": "SQS 与 SNS 队列背压",
+   "confidence": "high"
+  },
+  {
+   "q": 140,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "medium"
+  },
+  {
+   "q": 141,
+   "sheet": "04_监控与日志",
+   "row": 2,
+   "title": "CloudWatch 告警与复合告警",
+   "confidence": "high"
+  },
+  {
+   "q": 142,
+   "sheet": "02_配置管理与IaC",
+   "row": 3,
+   "title": "CloudFormation StackSets",
+   "confidence": "high"
+  },
+  {
+   "q": 143,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 144,
+   "sheet": "01_SDLC自动化",
+   "row": 2,
+   "title": "CodeBuild 构建与测试自动化",
+   "confidence": "high"
+  },
+  {
+   "q": 145,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "high"
+  },
+  {
+   "q": 146,
+   "sheet": "04_监控与日志",
+   "row": 4,
+   "title": "CloudWatch 异常检测",
+   "confidence": "low",
+   "gap": "Amazon Lookout for Metrics anomaly detection on flow logs"
+  },
+  {
+   "q": 147,
+   "sheet": "06_安全与合规",
+   "row": 2,
+   "title": "跨账户访问与信任策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 148,
+   "sheet": "05_事件响应",
+   "row": 3,
+   "title": "Kinesis 事件流处理",
+   "confidence": "high"
+  },
+  {
+   "q": 149,
+   "sheet": "01_SDLC自动化",
+   "row": 10,
+   "title": "SAM 与 Lambda 别名渐进部署",
+   "confidence": "high"
+  },
+  {
+   "q": 150,
+   "sheet": "01_SDLC自动化",
+   "row": 1,
+   "title": "CodePipeline 流水线编排",
+   "confidence": "high"
+  },
+  {
+   "q": 151,
+   "sheet": "01_SDLC自动化",
+   "row": 8,
+   "title": "Elastic Beanstalk 部署策略",
+   "confidence": "high"
+  },
+  {
+   "q": 152,
+   "sheet": "01_SDLC自动化",
+   "row": 4,
+   "title": "CodeDeploy 与 Auto Scaling 组集成",
+   "confidence": "high"
+  },
+  {
+   "q": 153,
+   "sheet": "06_安全与合规",
+   "row": 9,
+   "title": "策略即代码与持续合规",
+   "confidence": "medium"
+  },
+  {
+   "q": 154,
+   "sheet": "02_配置管理与IaC",
+   "row": 12,
+   "title": "Golden AMI 与 EC2 Image Builder",
+   "confidence": "high"
+  },
+  {
+   "q": 155,
+   "sheet": "01_SDLC自动化",
+   "row": 3,
+   "title": "CodeDeploy 部署与生命周期钩子",
+   "confidence": "high"
+  },
+  {
+   "q": 156,
+   "sheet": "01_SDLC自动化",
+   "row": 13,
+   "title": "Git 分支策略与 Trunk-based 开发",
+   "confidence": "high"
+  },
+  {
+   "q": 157,
+   "sheet": "03_弹性云方案",
+   "row": 3,
+   "title": "负载均衡跨区与后端故障恢复",
+   "confidence": "medium"
+  },
+  {
+   "q": 158,
+   "sheet": "05_事件响应",
+   "row": 2,
+   "title": "AWS Health 事件集成",
+   "confidence": "high"
+  },
+  {
+   "q": 159,
+   "sheet": "02_配置管理与IaC",
+   "row": 4,
+   "title": "CloudFormation 自定义资源、宏与模块",
+   "confidence": "high"
+  },
+  {
+   "q": 160,
+   "sheet": "06_安全与合规",
+   "row": 1,
+   "title": "IAM 最小权限与角色设计",
+   "confidence": "high"
+  }
+ ]
+}

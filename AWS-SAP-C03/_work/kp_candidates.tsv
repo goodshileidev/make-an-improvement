@@ -1,0 +1,91 @@
+sheet	row	module	concept	en	l4
+01_架构设计与实现	1	多账户治理	多账户策略与 Landing Zone	Multi-Account Strategy and Landing Zone	组织单元划分、账户工厂、防护栏、集中日志与安全账户、AFT
+01_架构设计与实现	2	网络架构	集中式网络与 Transit Gateway	Centralized Network with Transit Gateway	TGW 附件、路由表分段、TGW Peering、共享 VPC、集中出网、Network Manager
+01_架构设计与实现	3	网络架构	私有服务访问：PrivateLink 与 VPC Lattice	AWS PrivateLink and Amazon VPC Lattice	接口端点、端点服务、服务网络、监听器与目标组、SigV4 鉴权、跨账户共享
+01_架构设计与实现	4	网络架构	混合云连接：Direct Connect 与 Site-to-Site VPN	Hybrid Connectivity with Direct Connect and Site-to-Site VPN	专用连接、虚拟接口、DX 网关、Transit VIF、BGP、VPN 备份、MACsec
+01_架构设计与实现	5	网络架构	混合 DNS：Route 53 Resolver	Hybrid DNS with Amazon Route 53 Resolver	入站端点、出站端点、转发规则、私有托管区域、拆分视图 DNS、Route 53 Profiles、DNS Firewall
+01_架构设计与实现	6	网络架构	VPC 地址规划与 IPv6 双栈	VPC IP Address Management and IPv6 Dual-Stack	VPC IPAM 地址池、无重叠网段、子网分层、双栈子网、仅 IPv6 子网、仅出站互联网网关、DNS64 与 NAT64
+01_架构设计与实现	7	入口与边缘	应用入口：API Gateway 与负载均衡	Ingress Design with Amazon API Gateway and Elastic Load Balancing	REST、HTTP 与 WebSocket API、边缘优化与区域与私有端点、使用计划与限流、ALB、NLB、Gateway Load Balancer、Load Balancer Controller
+01_架构设计与实现	8	入口与边缘	边缘计算：CloudFront Functions 与 Lambda@Edge	Edge Compute with CloudFront Functions and Lambda@Edge	查看器请求与响应、源请求与响应、CloudFront KeyValueStore、源访问控制、源站组故障转移、签名 URL 与签名 Cookie
+01_架构设计与实现	9	计算与弹性	计算服务选型：EC2、ECS、EKS 与 Lambda	Compute Service Selection	实例族与 Graviton、Fargate、容器编排、函数并发与冷启动、Batch
+01_架构设计与实现	10	计算与弹性	可扩展性与弹性设计	Scalability and Elasticity Design	无状态化、水平与垂直扩展、Auto Scaling 策略、队列缓冲、单元化架构、限流
+01_架构设计与实现	11	数据架构	存储与湖仓架构	Storage and Lakehouse Architecture	S3 存储类、EBS 卷类型、EFS 与 FSx、Lake Formation 权限、Iceberg 表格式、S3 Tables
+01_架构设计与实现	12	数据架构	数据库选型与专用数据库	Purpose-Built Database Selection	RDS 与 Aurora、DynamoDB、Redshift、DocumentDB、Neptune、Keyspaces、MemoryDB、Timestream、访问模式与一致性
+01_架构设计与实现	13	数据架构	缓存策略：ElastiCache 与 DAX	Caching Strategies with Amazon ElastiCache and DynamoDB Accelerator	旁路缓存、直写、TTL、驱逐策略、Valkey 与 Redis OSS 与 Memcached、ElastiCache Serverless、Global Datastore、DAX 项目缓存与查询缓存
+01_架构设计与实现	14	数据架构	流式与批量分析管道	Streaming and Batch Analytics Pipelines	Kinesis Data Streams 分区键与分片、Amazon Data Firehose、Managed Service for Apache Flink、MSK、Glue ETL 与爬网程序、EMR、Athena、Redshift、AppFlow
+01_架构设计与实现	15	集成架构	解耦与事件驱动集成	Decoupling and Event-Driven Integration	队列与主题、事件总线、规则路由、FIFO、死信队列、Saga、幂等
+01_架构设计与实现	16	SaaS 架构	多租户 SaaS 隔离模型	Multi-Tenant SaaS Isolation Models	Silo 与 Pool 模型、租户上下文、动态策略、每租户配额、噪声邻居
+01_架构设计与实现	17	生成式 AI	生成式 AI 应用架构	Generative AI Architecture on Amazon Bedrock	基础模型调用、Knowledge Bases 检索增强、Agents 与 AgentCore、Guardrails、提示缓存与跨区域推理
+01_架构设计与实现	18	生成式 AI	AI Agent 架构：Bedrock AgentCore	Agentic AI Architecture with Amazon Bedrock AgentCore	Runtime、Gateway、Memory、Identity、Policy、Code Interpreter、Browser、Observability、Evaluations、MCP 工具、多智能体协作
+02_安全合规与治理	1	身份与权限	IAM 权限评估与最小权限	IAM Policy Evaluation Logic	身份策略、资源策略、权限边界、会话策略、显式拒绝、条件键、ABAC
+02_安全合规与治理	2	身份与权限	集中身份与联合访问	IAM Identity Center Federation	身份源、SAML 2.0、SCIM、权限集、账户分配、可信身份传播
+02_安全合规与治理	3	身份与权限	跨账户访问与临时凭证	Cross-Account Access with AWS STS	AssumeRole、信任策略、外部 ID、混淆代理、角色链、会话时长、源身份、aws:SourceArn 与 aws:SourceAccount
+02_安全合规与治理	4	身份与权限	应用身份：Cognito 与 Verified Permissions	Application Identity with Amazon Cognito and Amazon Verified Permissions	用户池、身份池、OAuth 2.0 与 OIDC、托管登录、令牌生成前触发器、组与自定义声明、Cedar 策略、策略存储
+02_安全合规与治理	5	身份与权限	工作负载身份：IAM Roles Anywhere 与 Pod Identity	Workload Identity with IAM Roles Anywhere and EKS Pod Identity	信任锚、X.509 证书、配置文件、凭证助手、证书吊销、EKS Pod Identity 关联、服务账户 IAM 角色、OIDC 提供商
+02_安全合规与治理	6	组织治理	组织级防护栏：SCP 与 RCP	Service Control Policies and Resource Control Policies	拒绝列表与允许列表、继承与覆盖、RCP 资源边界、管理账户豁免、策略合并
+02_安全合规与治理	7	组织治理	跨账户资源共享：AWS RAM	AWS Resource Access Manager	资源共享、组织内共享、共享 VPC 子网、Transit Gateway 共享、Resolver 规则共享、IPAM 池共享、托管权限、参与者与所有者
+02_安全合规与治理	8	数据保护	加密与密钥管理	Encryption and AWS KMS	信封加密、客户管理密钥与密钥策略、授权、多区域密钥、自动轮换、自定义密钥库、CloudHSM
+02_安全合规与治理	9	数据保护	后量子密码迁移	Post-Quantum Cryptography Migration	ML-KEM、ML-DSA、SLH-DSA、混合密钥交换、先收集后解密、密码敏捷性
+02_安全合规与治理	10	数据保护	数据分类与数据驻留	Data Protection and Data Residency	敏感数据发现、数据边界、区域锁定、跨境传输控制、静态与传输加密、防泄漏
+02_安全合规与治理	11	数据保护	传输加密与证书管理：ACM 与 Private CA	Encryption in Transit with AWS Certificate Manager and AWS Private CA	公有证书、DNS 验证、自动续期、私有 CA 层级、通用与短期证书模式、TLS 安全策略、双向 TLS、跨账户共享 CA
+02_安全合规与治理	12	边界防护	网络与边界防护	Network and Edge Security	WAF、Shield Advanced、Network Firewall、安全组与网络 ACL、集中检查 VPC、TLS 检查
+02_安全合规与治理	13	安全运营	威胁检测与安全响应	Threat Detection and Incident Response	GuardDuty、Security Hub、CloudTrail、Detective、事件聚合、自动化响应
+02_安全合规与治理	14	安全运营	安全数据湖：Amazon Security Lake	Amazon Security Lake	OCSF 规范化、Parquet 存储、委派管理员、汇总区域、原生与自定义来源、订阅者、数据访问与查询访问、保留策略
+02_安全合规与治理	15	安全运营	漏洞管理：Amazon Inspector	Vulnerability Management with Amazon Inspector	EC2 代理与无代理扫描、ECR 镜像增强扫描、Lambda 函数与代码扫描、风险评分、软件物料清单导出、委派管理员、抑制规则
+02_安全合规与治理	16	合规治理	合规证据与持续审计	Compliance and Continuous Audit	Config 规则与合规包、Audit Manager 评估、Artifact 报告、聚合器、自动修复
+02_安全合规与治理	17	合规治理	策略即代码与防护栏自动化	Policy as Code	SCP 与 RCP 版本化、IaC 静态检查、CloudFormation Guard、Hooks、部署前校验、漂移检测
+02_安全合规与治理	18	AI 安全	负责任 AI 与 AI 访问控制	Responsible AI and Access Controls for Generative AI	Bedrock Guardrails、ApplyGuardrail 独立调用、自动推理检查、模型调用日志、AgentCore Identity、人工审批、Step Functions 回调令牌、模型访问控制
+03_成本优化架构	1	成本可见性	成本可视化与预算告警	Cost Visibility with Cost Explorer and Budgets	Cost Explorer、Cost and Usage Report、Budgets、成本异常检测、按服务与标签分组、预测
+03_成本优化架构	2	FinOps	成本分配与分摊机制	Cost Allocation and Chargeback	标签策略、成本类别、账户拆分、共享成本分摊、showback 与 chargeback、单位成本
+03_成本优化架构	3	FinOps	共享平台成本拆分	Split Cost Allocation for Shared Platforms	拆分成本分配数据、ECS 任务与 EKS Pod 成本、Kubernetes 标签、应用推理配置文件、Bedrock token 用量指标、按租户归集
+03_成本优化架构	4	计费模型	Savings Plans 承诺折扣	AWS Savings Plans	Compute SP、EC2 Instance SP、SageMaker AI SP、Database SP、承诺额度、覆盖率与利用率
+03_成本优化架构	5	计费模型	预留实例与 Spot 竞价	Reserved Instances and Spot Instances	标准与可转换预留、区域与可用区范围、Spot 中断、Spot 队列、混合实例策略、中断处理
+03_成本优化架构	6	计费模型	数据库成本优化	Database Cost Optimization	Aurora I/O-Optimized、DynamoDB 容量模式、读副本与 Serverless、存储分层、Database SP
+03_成本优化架构	7	存储成本	对象与块存储成本分层	Storage Tiering and Lifecycle	S3 存储类、生命周期规则、Intelligent-Tiering、版本与清理、EBS gp3、快照归档
+03_成本优化架构	8	存储成本	块存储选型与快照保留	EBS Volume Selection and Snapshot Retention	gp3 与 gp2、io2 Block Express、st1 与 sc1、弹性卷、Data Lifecycle Manager、AWS Backup 冷存储、快照归档层、回收站、闲置卷
+03_成本优化架构	9	网络成本	数据传输成本控制	Data Transfer Cost	跨可用区流量、跨区域流量、NAT 网关、VPC 端点、CloudFront、同区同可用区免费
+03_成本优化架构	10	网络成本	内容分发与 Origin Shield	Amazon CloudFront Caching and Origin Shield	缓存策略与缓存键、源请求策略、TTL、压缩、Origin Shield、源站组故障转移、价格等级、缓存命中率
+03_成本优化架构	11	网络成本	网络架构计费：TGW、PrivateLink 与对等连接	Network Architecture Pricing for Transit Gateway, PrivateLink and VPC Peering	TGW 附件小时费与数据处理费、VPC 对等无处理费、接口端点小时费与处理费、网关端点、Cloud WAN、集中出网、集中端点
+03_成本优化架构	12	网络成本	跨区域复制成本	Cost-Aware Multi-Region Replication	S3 跨区域复制、复制时间控制、按前缀与标签过滤、副本存储类、批量复制、DynamoDB 全局表复制写入、Aurora 全局数据库复制、跨区域推理
+03_成本优化架构	13	无服务器成本	无服务器与容器成本	Serverless and Container Cost	Lambda 调用与 GB-秒、预置并发、Fargate 规格、EKS 集群费、Karpenter、闲置资源
+03_成本优化架构	14	无服务器成本	工作流选型：Step Functions 标准与快速	AWS Step Functions Standard and Express Workflows	标准工作流、快速工作流、同步与异步快速、状态转换计费、按请求与时长计费、分布式 Map、执行历史、durable Lambda 函数
+03_成本优化架构	15	AI 成本	生成式 AI 推理成本	Generative AI Inference Cost	输入与输出 token 计费、预置吞吐、批处理推理、提示缓存、模型分级、上下文长度
+03_成本优化架构	16	AI 成本	AI 推理层级与部署选型	AI Inference Service Tiers and Deployment Options	Bedrock 预留、优先、标准与 Flex 层级、跨区域推理配置文件、SageMaker 实时端点、无服务器推理、异步推理、批量转换、推理组件、多模型端点
+03_成本优化架构	17	成本优化	成本与性能权衡	Cost-Performance Trade-off	规格调整、Graviton、Compute Optimizer、缓存与 CDN、按需伸缩、性能预算
+03_成本优化架构	18	成本优化	可观测性成本优化	Cost-Effective Observability	日志保留期、低频访问日志类、源端过滤、指标过滤器、嵌入式指标格式、高基数维度、追踪采样、S3 归档、指标流
+04_韧性与迁移	1	高可用设计	多可用区高可用	Multi-AZ High Availability	故障域、可用区独立供电与网络、跨区复制、健康检查、自动替换、隐藏单点
+04_韧性与迁移	2	高可用设计	多区域架构与流量调度	Multi-Region Architecture	Route 53 路由策略、健康检查与故障转移、Global Accelerator、数据复制、双活与主备
+04_韧性与迁移	3	高可用设计	静态稳定性与故障隔离	Static Stability and Fault Isolation	预置冗余、不依赖故障时扩容、舱壁隔离、熔断、单元化、优雅降级
+04_韧性与迁移	4	高可用设计	全球数据库：Aurora Global Database 与 DynamoDB 全局表	Amazon Aurora Global Database and Amazon DynamoDB Global Tables	存储层复制、只读次要区域、写入转发、计划内切换与非计划故障转移、多活副本、最后写入者胜出、多区域强一致、见证区域
+04_韧性与迁移	5	高可用设计	多集群容器高可用与灾备	Multi-Cluster Container Strategies for HA and DR	多集群跨区域部署、GitOps 一致性、集群蓝绿升级、全局流量调度、有状态数据复制、集群备份、区域移位、Container Insights
+04_韧性与迁移	6	数据保护	集中备份与不可变恢复点	Centralized Backup and Immutable Recovery Points	备份计划、备份保管库、Vault Lock、跨区域与跨账户副本、恢复测试、法律保留
+04_韧性与迁移	7	数据保护	防勒索与不可变数据保护	Ransomware Protection with Immutable Storage	S3 Object Lock 合规与治理模式、保留期与法律保留、EBS 快照锁定、回收站、逻辑隔离备份保管库、MFA 删除、隔离恢复账户
+04_韧性与迁移	8	业务连续性	灾难恢复策略与恢复目标	Disaster Recovery Strategies and RTO/RPO	备份恢复、指示灯、温备、多活、RTO、RPO、成本阶梯、业务影响分析
+04_韧性与迁移	9	业务连续性	韧性验证与混沌工程	Resilience Validation	故障注入、实验模板、停止条件、韧性评估、切换计划评估、区域移位
+04_韧性与迁移	10	业务连续性	持续复制灾备：Elastic Disaster Recovery	AWS Elastic Disaster Recovery	复制代理、暂存区子网、块级持续复制、时间点恢复点、恢复演练、恢复实例、故障回切、跨区域灾备
+04_韧性与迁移	11	业务连续性	恢复编排：Application Recovery Controller	Amazon Application Recovery Controller	路由控制与安全规则、区域移位、区域自动移位与练习运行、Region switch 计划、计划评估、数据面切换
+04_韧性与迁移	12	迁移策略	迁移策略 7R	The 7 Rs of Migration	退役、保留、直接搬迁、整体迁移、平移改造、替换采购、重构、组合决策
+04_韧性与迁移	13	迁移策略	迁移评估与组合发现	Migration Assessment and Discovery	应用发现、依赖映射、迁移就绪评估、业务案例、迁移波次、加速计划
+04_韧性与迁移	14	迁移策略	服务器直接搬迁：AWS Transform MGN	AWS Transform MGN (formerly AWS Application Migration Service)	复制代理与无代理复制、暂存区、持续块级复制、测试启动、切换启动、启动模板、迁移后动作、应用分组与波次
+04_韧性与迁移	15	数据迁移	数据迁移工具选型	Data Migration Services	数据库迁移服务与模式转换、持续复制、文件同步、物理数据传输、托管文件传输
+04_韧性与迁移	16	数据迁移	混合存储：AWS Storage Gateway	AWS Storage Gateway	S3 文件网关、卷网关缓存与存储模式、磁带网关、本地缓存、NFS 与 SMB、iSCSI、虚拟磁带库、虚拟机或 EC2 部署
+04_韧性与迁移	17	应用现代化	应用现代化路径	Application Modernization	容器化、无服务器化、绞杀者模式、领域拆分、接口化、技术债治理
+04_韧性与迁移	18	应用现代化	遗留系统现代化：AWS Transform	Legacy Modernization with AWS Transform	发现与评估、波次规划、VMware 网络转换、大型机代码分析与分解、COBOL 重构、.NET Framework 移植、SQL Server 迁移、人工审核批准
+05_运营卓越与自动化	1	基础设施即代码	CloudFormation 与多账户部署	AWS CloudFormation	模板与栈、嵌套栈与模块、StackSets、变更集、漂移检测、Hooks
+05_运营卓越与自动化	2	基础设施即代码	CDK 与构造抽象	AWS Cloud Development Kit	构造、三层抽象、合成模板、cdk-nag、CDK Pipelines、多语言支持
+05_运营卓越与自动化	3	基础设施即代码	基础设施代码中的密钥管理	Secrets Management in Infrastructure as Code	Secrets Manager 自动轮换、RDS 托管主密码、跨区域副本、资源策略跨账户、Parameter Store 标准与高级层、SecureString、动态引用、NoEcho
+05_运营卓越与自动化	4	持续交付	CI/CD 流水线与制品管理	CI/CD Pipeline	阶段与动作编排、构建、制品仓库、测试门禁、跨账户部署角色
+05_运营卓越与自动化	5	持续交付	变更与发布策略	Deployment and Release Strategies	蓝绿、金丝雀、线性、滚动、功能开关、自动回滚、流量比例
+05_运营卓越与自动化	6	持续交付	DevSecOps 安全门禁与制品签名	DevSecOps Pipeline Security Scanning and Artifact Signing	静态代码与依赖扫描、IaC 检查、ECR 基本与增强扫描、Inspector 流水线集成、软件物料清单、AWS Signer 镜像签名、不可变标签、部署前验签
+05_运营卓越与自动化	7	持续交付	生成式 AI 评估：Bedrock Evaluations	Amazon Bedrock Evaluations	自动评估、以模型为评判、人工评估、检索增强评估、内置与自定义指标、评估数据集、发布门禁、AgentCore Evaluations
+05_运营卓越与自动化	8	可观测性	可观测性三支柱	Observability: Metrics, Logs, Traces	CloudWatch 指标与告警、日志组与查询、嵌入式指标格式、仪表盘、日志保留与归档
+05_运营卓越与自动化	9	可观测性	分布式追踪与 OpenTelemetry	Distributed Tracing with X-Ray and OpenTelemetry	追踪标识传播、段与子段、采样、ADOT 采集器、服务地图、跨账户追踪
+05_运营卓越与自动化	10	可观测性	SLO 与错误预算	SLO and Error Budget	服务指标、目标、错误预算、症状型告警、燃烧率、多窗口告警
+05_运营卓越与自动化	11	可观测性	跨账户日志聚合与归档	Multi-Account Log Aggregation and Archival	订阅过滤器、跨账户目的地、账户级订阅策略、Firehose 投递 S3、跨账户观测、日志归档账户、S3 归档存储类、集中查询
+05_运营卓越与自动化	12	可观测性	用户体验监控：Synthetics 与 RUM	User Experience Monitoring with CloudWatch Synthetics and RUM	金丝雀脚本、心跳与接口与页面流程、可视化比对、真实用户监控、页面加载与前端错误、会话分析、Application Signals 关联
+05_运营卓越与自动化	13	可观测性	AI 工作负载监控	Monitoring AI/ML Workloads	调用次数与时延、token 用量、限流与错误、模型漂移、数据质量与偏差监控、Agent 链路追踪、工具调用成功率、首 token 时延
+05_运营卓越与自动化	14	自动化运维	系统管理与补丁自动化	AWS Systems Manager	自动化运行手册、补丁管理、会话管理、参数存储、清单、运维中心
+05_运营卓越与自动化	15	自动化运维	事件响应自动化	Automated Incident Response	事件规则触发、函数处置、自动化运行手册、OpsCenter 运维事项、寻呼与升级、事后复盘
+05_运营卓越与自动化	16	自动化运维	自动故障恢复与安全重试	Automated Failure Recovery and Safe Retries	Auto Scaling 健康检查与替换、ECS 任务替换与部署断路器、EC2 自动恢复、Lambda 异步重试与目标、死信队列、指数退避与抖动、速率限制、断路器
+05_运营卓越与自动化	17	运营治理	治理自动化与持续改进	Governance Automation and Continuous Improvement	控制塔防护栏、Config 规则、服务目录产品、架构评审、可信顾问、容量评审
+05_运营卓越与自动化	18	运营治理	服务配额与容量规划	Service Quotas and Capacity Planning	配额查看与提额、配额使用率告警、组织配额申请模板、按需容量预留、机器学习容量块、Trusted Advisor 配额检查、多区域容量对齐

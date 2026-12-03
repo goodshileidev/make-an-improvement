@@ -41,7 +41,7 @@
   "五层结构自上而下阅读：考试领域决定方向，知识模块完成归类，AWS 服务/技术是复习单元，L4 列出关键组件，L5 给出原理与考试场景。",
   "每行先读功能说明建立概念，再读 SAP-C03 考试判断点掌握题干线索与干扰项，最后用易混淆概念完成辨析。",
   "用表头筛选器按知识模块、学习优先级、学习状态检索；学习状态与个人笔记列可自行更新，便于第二轮查漏补缺。",
-  "SAP-C03 考试形式：75 题（其中 65 题计分）、180 分钟、1000 分制 720 分通过；SAP-C02 最后考试日为 2026-11-16，SAP-C03 自 2026-11-17 起生效。",
+  "SAP-C03 考试形式：75 题（其中 65 题计分）、180 分钟、100–1000 分制 750 分通过；SAP-C02 最后考试日为 2026-11-16，SAP-C03 自 2026-11-17 起生效。",
   "AWS 服务与功能持续演进，具体能力、区域与配额以 AWS 官方考试指南与服务文档为准，本表不替代官方资料。"
  ],
  "knowledge_sheets": [
@@ -106,6 +106,62 @@
      "note": ""
     },
     {
+     "module": "网络架构",
+     "concept": "混合 DNS：Route 53 Resolver",
+     "en": "Hybrid DNS with Amazon Route 53 Resolver",
+     "l4": "入站端点、出站端点、转发规则、私有托管区域、拆分视图 DNS、Route 53 Profiles、DNS Firewall",
+     "desc": "混合云中本地网络与 VPC 需要互相解析对方的私有域名。Route 53 Resolver 是 VPC 内置的递归解析器，配合入站与出站端点及条件转发规则，把本地 DNS 与私有托管区域打通，避免在云上自建和维护 DNS 服务器。",
+     "l5": "本地解析 AWS 私有域名时，本地 DNS 条件转发到入站端点；VPC 解析本地域名时，出站端点按转发规则发往本地 DNS。端点是子网中的弹性网络接口，至少配置两个 IP 并分布在不同可用区。转发规则可经 RAM 共享并关联到其他账户的 VPC；Route 53 Profiles 可把私有托管区域关联、转发规则与 DNS Firewall 规则组打包下发到多账户 VPC。拆分视图用同名的公有与私有托管区域分别应答内外部查询。",
+     "terms": "Resolver Inbound Endpoint、Outbound Endpoint、Forwarding Rule、Conditional Forwarding、Private Hosted Zone、Split-Horizon DNS、Route 53 Profiles、Resolver DNS Firewall、AmazonProvidedDNS",
+     "scenario": "企业本地 AD 域与 60 个 VPC 并存，要求双向解析，且新建 VPC 自动继承统一的 DNS 转发与过滤配置。",
+     "exam_tip": "题干出现本地要解析 AWS 私有域名，选入站端点；VPC 要解析本地域名，选出站端点加转发规则；多账户统一下发选 RAM 共享规则或 Route 53 Profiles；同名域名内外不同应答选拆分视图；在 EC2 上自建 DNS 通常是干扰项。",
+     "confusion": "入站端点接收来自本地的查询，出站端点把 VPC 内的查询转发出去；私有托管区域只对关联的 VPC 生效，不会自动对本地可见。",
+     "priority": "高",
+     "note": "Route 53 Profiles 可打包的配置类型以官方文档为准"
+    },
+    {
+     "module": "网络架构",
+     "concept": "VPC 地址规划与 IPv6 双栈",
+     "en": "VPC IP Address Management and IPv6 Dual-Stack",
+     "l4": "VPC IPAM 地址池、无重叠网段、子网分层、双栈子网、仅 IPv6 子网、仅出站互联网网关、DNS64 与 NAT64",
+     "desc": "多账户多 VPC 环境要先做地址规划：用 VPC IPAM 按区域与环境分配不重叠的地址池，避免日后互联时网段冲突。IPv6 双栈与仅 IPv6 子网则用于缓解 IPv4 地址枯竭和公有 IPv4 地址计费带来的压力。",
+     "l5": "IPAM 以顶层池、区域池、环境池分层，可设分配规则并经 RAM 共享给成员账户，同时监控地址使用与合规。双栈迁移先给 VPC 与子网追加 IPv6 网段，再更新路由、安全组与网络 ACL，最后让负载均衡与应用支持双栈。IPv6 地址全局唯一、不做地址转换，私有子网只出不进用仅出站互联网网关；仅 IPv6 工作负载访问 IPv4 服务需 DNS64 配合 NAT 网关的 NAT64。公有 IPv4 地址按小时计费，也推动了 IPv6 采用。",
+     "terms": "Amazon VPC IPAM、IPAM Pool、Allocation Rule、BYOIP、Dual-Stack、IPv6-Only Subnet、Egress-Only Internet Gateway、DNS64、NAT64、Public IPv4 Charge",
+     "scenario": "集团计划新建 200 个 VPC 并与本地网络互通，同时希望逐步减少公有 IPv4 地址的使用和费用。",
+     "exam_tip": "题干出现网段冲突、多账户统一分配地址，选 VPC IPAM 加 RAM 共享地址池；出现私有子网 IPv6 只出不进，选仅出站互联网网关而非 NAT 网关；出现仅 IPv6 访问 IPv4 服务，选 DNS64 加 NAT64；注意安全组与网络 ACL 要单独放行 IPv6。",
+     "confusion": "仅出站互联网网关只服务 IPv6，IPv4 私有出站仍需 NAT 网关；IPv6 不做地址转换，网段重叠问题主要出现在 IPv4。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "入口与边缘",
+     "concept": "应用入口：API Gateway 与负载均衡",
+     "en": "Ingress Design with Amazon API Gateway and Elastic Load Balancing",
+     "l4": "REST、HTTP 与 WebSocket API、边缘优化与区域与私有端点、使用计划与限流、ALB、NLB、Gateway Load Balancer、Load Balancer Controller",
+     "desc": "入口层决定流量如何进入应用：API Gateway 提供认证、限流、使用计划与 WebSocket 等 API 管理能力；ALB 做七层路由，NLB 做四层高吞吐与固定地址，Gateway Load Balancer 把流量透明地引入第三方安全设备。",
+     "l5": "REST API 有边缘优化、区域与私有三种端点，私有 API 只能经 execute-api 接口端点访问，并用资源策略限定来源 VPC 或端点。HTTP API 功能精简、成本更低，WebSocket API 用连接标识维护长连接，后端可主动推送。限流分账户级、阶段与方法级，使用计划配合 API 密钥做按客户配额。ALB 支持路径与主机路由、OIDC 认证与双向 TLS；NLB 提供静态 IP 与极低时延，可作为 PrivateLink 端点服务的前端。EKS 中由 Load Balancer Controller 按 Ingress 与 Service 资源自动创建 ALB 或 NLB。",
+     "terms": "REST API、HTTP API、WebSocket API、Edge-Optimized Endpoint、Regional Endpoint、Private API、Usage Plan、API Key、Throttling、Application Load Balancer、Network Load Balancer、Gateway Load Balancer、AWS Load Balancer Controller",
+     "scenario": "金融 App 要对外开放 API 给合作伙伴并按合作伙伴限流，同时部分内部接口只能从 VPC 内私有调用。",
+     "exam_tip": "题干出现按客户配额与 API 密钥，选使用计划；只允许 VPC 内调用，选私有 API 加接口端点与资源策略；出现实时双向推送或聊天，选 WebSocket API；出现静态 IP、TCP 或 UDP、超高吞吐选 NLB；出现透明插入防火墙设备选 Gateway Load Balancer。",
+     "confusion": "API 密钥用于识别调用方与配额，不是认证手段；ALB 做七层路由但不提供 API 级配额，NLB 不解析 HTTP 内容。",
+     "priority": "高",
+     "note": "各类 API 的功能差异与默认限流配额以官方文档为准"
+    },
+    {
+     "module": "入口与边缘",
+     "concept": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+     "en": "Edge Compute with CloudFront Functions and Lambda@Edge",
+     "l4": "查看器请求与响应、源请求与响应、CloudFront KeyValueStore、源访问控制、源站组故障转移、签名 URL 与签名 Cookie",
+     "desc": "CloudFront 把内容与轻量逻辑推到离用户最近的边缘节点。CloudFront Functions 适合毫秒级的请求改写，Lambda@Edge 适合需要网络访问或更长执行时间的逻辑，二者都用来降低用户时延并减轻源站负载。",
+     "l5": "CloudFront Functions 运行在边缘节点，只能挂在查看器请求与响应事件上，使用 JavaScript，执行极快但不能访问网络，适合 URL 重写、头部处理、重定向与简单令牌校验，可读 KeyValueStore。Lambda@Edge 运行在区域边缘缓存，可挂四类事件，支持 Node.js 与 Python，可访问网络，适合动态选源、复杂鉴权与内容生成，需在美国东部弗吉尼亚北部区域创建。源访问控制让 S3 只接受来自分发的请求，源站组在主源出错时切到备用源。",
+     "terms": "CloudFront Functions、Lambda@Edge、Viewer Request、Origin Request、CloudFront KeyValueStore、Origin Access Control、Origin Group、Signed URL、Signed Cookie",
+     "scenario": "全球电商站点要在边缘按国家跳转与做 A/B 分流，并且私有 S3 内容只能通过 CDN 下发。",
+     "exam_tip": "题干出现轻量头部改写、重定向、亚毫秒、海量请求，选 CloudFront Functions；出现需调用外部服务、按请求选择源站、修改源请求或源响应，选 Lambda@Edge；S3 只允许 CloudFront 访问选源访问控制；源站故障自动切换选源站组。",
+     "confusion": "CloudFront Functions 不能访问网络且只支持查看器事件，Lambda@Edge 能力强但时延与成本更高；源访问控制已取代旧的源访问身份。",
+     "priority": "高",
+     "note": "函数运行时与执行限制以官方文档为准"
+    },
+    {
      "module": "计算与弹性",
      "concept": "计算服务选型：EC2、ECS、EKS 与 Lambda",
      "en": "Compute Service Selection",
@@ -148,6 +204,48 @@
      "note": "S3 Tables 等新特性以官方文档为准"
     },
     {
+     "module": "数据架构",
+     "concept": "数据库选型与专用数据库",
+     "en": "Purpose-Built Database Selection",
+     "l4": "RDS 与 Aurora、DynamoDB、Redshift、DocumentDB、Neptune、Keyspaces、MemoryDB、Timestream、访问模式与一致性",
+     "desc": "数据库按访问模式选择：关系型事务选 RDS 或 Aurora，键值与海量低时延选 DynamoDB，分析型查询选 Redshift，文档、图、宽列、时序与持久化内存场景各有专用数据库，避免让一个数据库承担所有负载。",
+     "l5": "判断维度是数据模型、查询模式、一致性、规模与运维负担。Aurora 存储与计算分离，存储跨三个可用区保存六份副本，读副本共享存储、复制延迟低。DynamoDB 以分区键设计决定扩展性，支持事务与全局二级索引，但不适合临时多表关联。Redshift 是列式数仓，可用 Spectrum 查询 S3。DocumentDB 兼容 MongoDB，Neptune 处理图遍历，Keyspaces 兼容 Cassandra，MemoryDB 是带持久化的内存数据库，可作主库。时序数据新项目优先评估 Timestream for InfluxDB。",
+     "terms": "Amazon Aurora、Amazon RDS、Amazon DynamoDB、Partition Key、GSI、Amazon Redshift、Redshift Spectrum、Amazon DocumentDB、Amazon Neptune、Amazon Keyspaces、Amazon MemoryDB、Timestream for InfluxDB",
+     "scenario": "社交平台同时需要用户资料的毫秒级读写、好友关系推荐与运营报表分析，要求各部分独立扩展。",
+     "exam_tip": "题干出现复杂关联与 ACID 事务选 Aurora 或 RDS；出现毫秒级、近乎无限扩展、访问模式已知选 DynamoDB；出现社交关系、欺诈图谱选 Neptune；出现 MongoDB 兼容选 DocumentDB；出现 Cassandra 迁移选 Keyspaces；出现 PB 级分析选 Redshift；需要持久化的内存主库选 MemoryDB。",
+     "confusion": "MemoryDB 是可持久化的主数据库，ElastiCache 主要用作缓存；DynamoDB 适合已知访问模式，临时分析查询应交给 Redshift 或 Athena。",
+     "priority": "高",
+     "note": "Timestream for LiveAnalytics 自 2025-06-20 起不再向新客户开放，官方建议新客户评估 Timestream for InfluxDB"
+    },
+    {
+     "module": "数据架构",
+     "concept": "缓存策略：ElastiCache 与 DAX",
+     "en": "Caching Strategies with Amazon ElastiCache and DynamoDB Accelerator",
+     "l4": "旁路缓存、直写、TTL、驱逐策略、Valkey 与 Redis OSS 与 Memcached、ElastiCache Serverless、Global Datastore、DAX 项目缓存与查询缓存",
+     "desc": "缓存把热点数据放到内存中，用于降低数据库读压力与响应时延。ElastiCache 是通用缓存层，需要应用自行实现读写与失效策略；DAX 是 DynamoDB 专用的透明缓存，几乎不改代码即可获得微秒级读取。",
+     "l5": "旁路缓存只缓存被读到的数据，未命中时回源并回填，可能读到旧值；直写在写库时同步更新缓存，数据新鲜但会缓存冷数据，实践中两者结合并设 TTL。要防击穿、穿透与雪崩，可用互斥回源、空值缓存与随机过期。ElastiCache 的 Valkey 与 Redis OSS 引擎支持复制、分片与多可用区自动故障转移，Global Datastore 提供跨区域只读副本；Memcached 多线程但无持久化与复制。DAX 只加速最终一致读，强一致读直通 DynamoDB。",
+     "terms": "Lazy Loading、Write-Through、TTL、Eviction Policy、ElastiCache for Valkey、ElastiCache for Redis OSS、ElastiCache Serverless、Global Datastore、DynamoDB Accelerator、Item Cache、Query Cache",
+     "scenario": "商品详情页读多写少，数据库在大促时读负载打满，要求在不大改业务代码的前提下显著降低读时延。",
+     "exam_tip": "题干出现 DynamoDB 读延迟需降到微秒级且少改代码，选 DAX；出现关系库热点读、会话存储、排行榜，选 ElastiCache；要求缓存数据始终最新选直写，内存有限只缓存热点选旁路缓存；强一致读需求要排除 DAX。",
+     "confusion": "DAX 只服务 DynamoDB 且只缓存最终一致读；ElastiCache 是独立缓存层，失效与一致性需要应用自己处理。",
+     "priority": "高",
+     "note": "ElastiCache 支持的引擎与 Serverless 能力以官方文档为准"
+    },
+    {
+     "module": "数据架构",
+     "concept": "流式与批量分析管道",
+     "en": "Streaming and Batch Analytics Pipelines",
+     "l4": "Kinesis Data Streams 分区键与分片、Amazon Data Firehose、Managed Service for Apache Flink、MSK、Glue ETL 与爬网程序、EMR、Athena、Redshift、AppFlow",
+     "desc": "分析管道把数据从产生端采集、处理后落到湖仓或数仓。实时链路用 Kinesis 或 MSK 承接事件流，近实时投递用 Firehose，批处理用 Glue 或 EMR，查询层用 Athena 与 Redshift，SaaS 数据接入用 AppFlow，各环节按时效要求与运维负担取舍。",
+     "l5": "Kinesis Data Streams 用分区键把记录映射到分片，同一分区键内有序，容量分按需与预置，增强扇出为每个消费者提供独立吞吐，保留期内可重放。Firehose 无需管理消费者，按缓冲大小与时间批量写入 S3、Redshift 或 OpenSearch，可用 Lambda 转换。MSK 适合已有 Kafka 生态，Flink 做有状态窗口计算。Glue 提供无服务器 ETL 与数据目录，EMR 适合定制 Spark 的大规模批处理。Athena 按扫描量计费，列式格式与分区可显著降本。",
+     "terms": "Kinesis Data Streams、Shard、Partition Key、Enhanced Fan-Out、Amazon Data Firehose、Amazon Managed Service for Apache Flink、Amazon MSK、AWS Glue、Amazon EMR、Amazon Athena、Amazon AppFlow、Apache Parquet",
+     "scenario": "物联网平台每秒产生大量设备事件，要求实时告警、近实时入湖，并支持按天批量统计与即席查询。",
+     "exam_tip": "题干出现多个消费者独立读取、可重放、按键有序选 Kinesis Data Streams；出现零运维直接落 S3 或 Redshift 选 Firehose；出现已有 Kafka 应用迁移选 MSK；出现无服务器即席 SQL 查 S3 选 Athena；出现从 Salesforce 等 SaaS 拉数据选 AppFlow；出现定制 Spark 大批量选 EMR。",
+     "confusion": "Firehose 是投递服务不支持多消费者重放，Kinesis Data Streams 需要自建消费者；Athena 是查询引擎，本身不存数据。",
+     "priority": "高",
+     "note": "Kinesis Data Firehose 已更名为 Amazon Data Firehose，Kinesis Data Analytics 已更名为 Amazon Managed Service for Apache Flink"
+    },
+    {
      "module": "集成架构",
      "concept": "解耦与事件驱动集成",
      "en": "Decoupling and Event-Driven Integration",
@@ -188,6 +286,20 @@
      "confusion": "检索增强不改模型参数，只改上下文；微调改变参数，成本高迭代慢，知识频繁更新时优先前者。",
      "priority": "高",
      "note": "AgentCore 与模型清单持续更新，以官方文档为准"
+    },
+    {
+     "module": "生成式 AI",
+     "concept": "AI Agent 架构：Bedrock AgentCore",
+     "en": "Agentic AI Architecture with Amazon Bedrock AgentCore",
+     "l4": "Runtime、Gateway、Memory、Identity、Policy、Code Interpreter、Browser、Observability、Evaluations、MCP 工具、多智能体协作",
+     "desc": "AI Agent 由模型负责推理与规划，并通过工具调用外部系统完成多步任务。AgentCore 把托管运行、工具接入、记忆、身份、策略与观测拆成可独立组合的托管模块，兼容主流开源框架与多种模型，降低生产化门槛。",
+     "l5": "Runtime 以无服务器方式托管 Agent 并按会话隔离，适合长时间运行的任务；Gateway 把现有 API、Lambda 与服务转换为符合 MCP 的工具供 Agent 发现与调用；Memory 管理短期会话与长期记忆；Identity 处理入站用户认证与出站凭证委托，让 Agent 以最小权限代表用户访问资源；Policy 用 Cedar 在工具调用边界拦截越权动作；Observability 基于 OpenTelemetry 把链路追踪输出到 CloudWatch。Bedrock Agents 是更托管的配置式方案，AgentCore 更适合用自有框架构建并需要细粒度控制的场景。",
+     "terms": "Amazon Bedrock AgentCore、AgentCore Runtime、AgentCore Gateway、AgentCore Memory、AgentCore Identity、AgentCore Policy、Model Context Protocol、Strands Agents、Multi-Agent Collaboration、Cedar",
+     "scenario": "企业要上线可查询订单、调用退款接口并记住用户偏好的客服 Agent，要求按用户身份授权并能审计每一步操作。",
+     "exam_tip": "题干出现把现有 API 转为 Agent 可用的工具，选 AgentCore Gateway；出现 Agent 代表用户访问第三方系统、令牌委托，选 AgentCore Identity；出现跨会话记住偏好选 Memory；出现用自研框架部署并隔离会话选 Runtime；出现限制 Agent 可调用的工具与参数选 Policy。",
+     "confusion": "Knowledge Bases 解决检索增强，AgentCore 解决 Agent 的运行、工具与治理；Bedrock Agents 偏配置式托管，AgentCore 偏框架无关的模块化平台。",
+     "priority": "高",
+     "note": "AgentCore 模块、区域与限制持续更新，以官方文档为准"
     }
    ]
   },
@@ -224,6 +336,48 @@
      "note": ""
     },
     {
+     "module": "身份与权限",
+     "concept": "跨账户访问与临时凭证",
+     "en": "Cross-Account Access with AWS STS",
+     "l4": "AssumeRole、信任策略、外部 ID、混淆代理、角色链、会话时长、源身份、aws:SourceArn 与 aws:SourceAccount",
+     "desc": "跨账户访问的推荐方式是让调用方扮演目标账户中的角色、获取临时凭证，而不是分发长期访问密钥。第三方接入时用外部 ID 防止混淆代理，AWS 服务代为访问资源时用来源条件键限定调用来源。",
+     "l5": "目标账户角色的信任策略声明谁能扮演，调用方身份策略需允许 sts:AssumeRole，双方满足才发放临时凭证。第三方 SaaS 代多个客户扮演角色时，若信任策略只校验其账户，某客户可能借它访问他人资源，即混淆代理；在信任策略中要求 sts:ExternalId，并由第三方为每个客户分配唯一值即可防范。服务代为访问时在资源策略中加 aws:SourceArn 或 aws:SourceAccount 条件。角色链的会话上限为一小时。",
+     "terms": "AWS STS、AssumeRole、Trust Policy、sts:ExternalId、Confused Deputy、Role Chaining、MaxSessionDuration、sts:SourceIdentity、aws:SourceArn、aws:SourceAccount",
+     "scenario": "第三方监控厂商需要读取 300 个客户账户中的 CloudWatch 指标，客户不愿提供任何长期访问密钥。",
+     "exam_tip": "题干出现第三方跨账户访问，选信任策略带外部 ID 条件的 IAM 角色；出现服务代为写入 S3 或调用函数，答资源策略加 aws:SourceArn；把长期访问密钥交给合作方一律是错误选项；出现角色链会话过短，答角色链上限一小时。",
+     "confusion": "外部 ID 用来防混淆代理，不是保密口令；信任策略决定谁能扮演，权限策略决定扮演后能做什么。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "身份与权限",
+     "concept": "应用身份：Cognito 与 Verified Permissions",
+     "en": "Application Identity with Amazon Cognito and Amazon Verified Permissions",
+     "l4": "用户池、身份池、OAuth 2.0 与 OIDC、托管登录、令牌生成前触发器、组与自定义声明、Cedar 策略、策略存储",
+     "desc": "Cognito 面向应用的最终用户：用户池负责注册登录并签发令牌，身份池把令牌换成临时 AWS 凭证。Verified Permissions 用 Cedar 策略语言把细粒度授权从业务代码中剥离，二者组合构成应用的认证与授权体系。",
+     "l5": "用户池支持本地账号与社交或企业身份联合，按 OAuth 2.0 授权码流程签发 ID、访问与刷新令牌，API Gateway 可直接用其校验。令牌生成前触发器可注入租户标识等自定义声明。身份池按规则把已认证或访客身份映射到 IAM 角色，让移动端以临时凭证直接访问 S3。Verified Permissions 在策略存储中维护 Cedar 策略，应用传入主体、动作与资源获得允许或拒绝，可直接以 Cognito 令牌为身份来源。",
+     "terms": "Cognito User Pool、Identity Pool、OAuth 2.0、OIDC、Authorization Code Grant、Pre Token Generation Trigger、Cognito Authorizer、Amazon Verified Permissions、Cedar、Policy Store",
+     "scenario": "多租户 SaaS 需要支持客户企业 SSO 登录，并按租户与角色把访问权限控制到单条记录。",
+     "exam_tip": "题干出现应用用户注册登录与社交联合选 Cognito 用户池；出现移动端直接访问 S3 需临时凭证选身份池；出现授权逻辑外置、细粒度策略、Cedar，选 Verified Permissions；员工访问 AWS 账户不选 Cognito，而选 Identity Center。",
+     "confusion": "用户池管认证与令牌，身份池管换取 AWS 凭证；Verified Permissions 只做授权决策，不负责登录。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "身份与权限",
+     "concept": "工作负载身份：IAM Roles Anywhere 与 Pod Identity",
+     "en": "Workload Identity with IAM Roles Anywhere and EKS Pod Identity",
+     "l4": "信任锚、X.509 证书、配置文件、凭证助手、证书吊销、EKS Pod Identity 关联、服务账户 IAM 角色、OIDC 提供商",
+     "desc": "工作负载身份解决机器而非人员如何安全获取 AWS 权限。本地或其他云的服务器用 IAM Roles Anywhere 以证书换取临时凭证，EKS 中的 Pod 用 Pod Identity 或服务账户角色按 Pod 粒度授权，都可以消除长期访问密钥。",
+     "l5": "Roles Anywhere 先登记信任锚，指向 AWS Private CA 或外部 CA，再用配置文件约束可扮演的角色；工作负载以私钥与证书签名请求，经凭证助手换取临时凭证，吊销证书即撤销访问。EKS Pod Identity 由节点上的代理提供凭证，关联服务账户与角色，无需为每个集群配置 OIDC 提供商，角色信任策略可跨集群复用。服务账户 IAM 角色依赖集群 OIDC 提供商，同样可实现 Pod 级最小权限，但每个集群需单独配置。",
+     "terms": "IAM Roles Anywhere、Trust Anchor、Profile、X.509 Certificate、Credential Helper、Certificate Revocation List、EKS Pod Identity、Pod Identity Agent、IRSA、OIDC Provider",
+     "scenario": "本地数据中心的批处理服务器需要每晚写入 S3，安全团队要求禁止在服务器上存放任何访问密钥。",
+     "exam_tip": "题干出现本地或其他云的服务器访问 AWS 且禁止长期密钥，选 IAM Roles Anywhere；出现 EKS 中不同 Pod 需要不同权限，选 Pod Identity 或服务账户角色，而不是给节点角色授予大权限；出现撤销某台服务器的访问，答吊销其证书。",
+     "confusion": "Roles Anywhere 面向 AWS 之外的工作负载，Pod Identity 面向 EKS 内的 Pod；节点实例角色会被节点上所有 Pod 共享，不满足最小权限。",
+     "priority": "中",
+     "note": ""
+    },
+    {
      "module": "组织治理",
      "concept": "组织级防护栏：SCP 与 RCP",
      "en": "Service Control Policies and Resource Control Policies",
@@ -236,6 +390,20 @@
      "confusion": "SCP 管主体行为，RCP 管资源可被谁访问；两者都不能替代 IAM 授予权限。",
      "priority": "高",
      "note": "RCP 的适用范围与支持服务以官方文档为准"
+    },
+    {
+     "module": "组织治理",
+     "concept": "跨账户资源共享：AWS RAM",
+     "en": "AWS Resource Access Manager",
+     "l4": "资源共享、组织内共享、共享 VPC 子网、Transit Gateway 共享、Resolver 规则共享、IPAM 池共享、托管权限、参与者与所有者",
+     "desc": "RAM 让一个账户创建的资源被其他账户直接使用，而不必在每个账户重复创建。典型用法是网络账户集中建 Transit Gateway 与子网，再共享给业务账户，实现集中治理、分散使用并减少重复资源。",
+     "l5": "与 Organizations 集成后，可按整个组织或 OU 共享且无需逐个接受邀请。共享 VPC 中所有者管理 VPC、子网、路由与网关，参与者只能在共享子网中管理自己的资源，不能改删他人资源。可共享资源包括 Transit Gateway、子网、Resolver 规则、前缀列表、IPAM 池、Private CA 与 Route 53 Profiles 等。托管权限控制被共享方能执行的操作，可用客户托管权限进一步收紧。SCP 可限制谁能创建共享以及是否允许共享到组织外。",
+     "terms": "AWS RAM、Resource Share、Shared VPC、Owner Account、Participant Account、Managed Permission、Customer Managed Permission、ram:RequestedAllowsExternalPrincipals",
+     "scenario": "网络团队要求 50 个业务账户统一使用中心账户的 Transit Gateway 与子网，业务团队只负责自己的实例与数据库。",
+     "exam_tip": "题干出现跨账户使用同一个 TGW、子网或 Resolver 规则，选 RAM 共享；出现多账户共用网络但网络由中心团队管理，选共享 VPC；出现禁止共享到组织外，答 SCP 结合 ram:RequestedAllowsExternalPrincipals 条件或关闭外部共享。",
+     "confusion": "RAM 共享的是资源本身，不是复制一份；共享 VPC 是同一个 VPC 被多账户使用，VPC 对等是两个 VPC 互联。",
+     "priority": "高",
+     "note": "支持共享的资源类型持续增加，以官方文档为准"
     },
     {
      "module": "数据保护",
@@ -280,6 +448,20 @@
      "note": ""
     },
     {
+     "module": "数据保护",
+     "concept": "传输加密与证书管理：ACM 与 Private CA",
+     "en": "Encryption in Transit with AWS Certificate Manager and AWS Private CA",
+     "l4": "公有证书、DNS 验证、自动续期、私有 CA 层级、通用与短期证书模式、TLS 安全策略、双向 TLS、跨账户共享 CA",
+     "desc": "传输加密依靠 TLS，证书管理决定能否规模化运行且不过期。ACM 为负载均衡、CloudFront 与 API Gateway 签发并自动续期公有证书；Private CA 为内部服务、设备与双向 TLS 构建企业自有的私有证书体系。",
+     "l5": "ACM 公有证书采用 DNS 验证可自动续期，集成服务无需手工部署私钥；CloudFront 使用的证书必须在美国东部弗吉尼亚北部区域申请。需要在 EC2 上自管 TLS 时，可选可导出的证书或私有证书，具体以官方说明为准。Private CA 可建根与从属 CA 层级并经 RAM 跨账户共享，短期证书模式适合高频轮换的工作负载。负载均衡与 CloudFront 用安全策略约束 TLS 版本与密码套件，可启用 TLS 1.3；ALB 与 API Gateway 支持双向 TLS。",
+     "terms": "AWS Certificate Manager、DNS Validation、Managed Renewal、AWS Private CA、Subordinate CA、Short-Lived Certificate Mode、TLS 1.3、Security Policy、Mutual TLS、Trust Store",
+     "scenario": "微服务之间需要双向认证，而对外网站证书曾因人工续期遗漏而过期，导致业务中断数小时。",
+     "exam_tip": "题干出现证书过期事故、希望自动续期，选 ACM 加 DNS 验证；出现 CloudFront 证书，注意必须在美国东部弗吉尼亚北部区域申请；出现内部服务、设备身份、双向 TLS，选 Private CA；出现强制 TLS 1.3 或禁用旧协议，答调整安全策略。",
+     "confusion": "ACM 管证书生命周期，KMS 管数据加密密钥；Private CA 签发的私有证书默认不被浏览器信任，只适合内部场景。",
+     "priority": "高",
+     "note": "ACM 证书导出能力与 Private CA 计费模式以官方文档为准"
+    },
+    {
      "module": "边界防护",
      "concept": "网络与边界防护",
      "en": "Network and Edge Security",
@@ -305,7 +487,35 @@
      "exam_tip": "问识别异常接口调用或挖矿行为选 GuardDuty；问跨账户聚合合规状态选 Security Hub；问谁删了安全组且要可追责选 CloudTrail；问自动隔离答 EventBridge 加 Lambda 加 Systems Manager；Config 不做威胁检测。",
      "confusion": "GuardDuty 检测威胁但不记录全部 API 历史；CloudTrail 记录行为但不判断是否恶意。",
      "priority": "高",
-     "note": ""
+     "note": "原 Security Hub 已更名为 Security Hub CSPM，沿用 ASFF；新版 Security Hub 以 OCSF 统一多服务发现，二者可并存，以官方文档为准"
+    },
+    {
+     "module": "安全运营",
+     "concept": "安全数据湖：Amazon Security Lake",
+     "en": "Amazon Security Lake",
+     "l4": "OCSF 规范化、Parquet 存储、委派管理员、汇总区域、原生与自定义来源、订阅者、数据访问与查询访问、保留策略",
+     "desc": "Security Lake 把组织内多账户多区域的安全日志自动收集到集中账户的 S3，并统一转换为 OCSF 格式，供 SIEM、Athena 或第三方工具分析，解决日志分散、格式不一与长期留存成本高的问题。",
+     "l5": "由委派管理员在组织范围启用，原生来源包括 CloudTrail 管理与数据事件、VPC 流日志、Route 53 解析器查询日志、Security Hub 发现、EKS 审计日志与 WAF 日志等，也可接入第三方自定义来源。数据以 Parquet 存在 S3，可设汇总区域把多区域数据汇聚，用生命周期控制保留与存储类。订阅者分两类：数据访问订阅者经通知直接读取 S3 对象，查询访问订阅者经 Lake Formation 授权用 Athena 等引擎查询。",
+     "terms": "Amazon Security Lake、OCSF、Apache Parquet、Delegated Administrator、Rollup Region、Custom Source、Data Access Subscriber、Query Access Subscriber、AWS Lake Formation",
+     "scenario": "安全团队要把 120 个账户的 CloudTrail、流日志与 DNS 日志集中保留 3 年，并让外部 SIEM 按统一格式订阅。",
+     "exam_tip": "题干出现多账户安全日志集中、统一开放格式、供 SIEM 订阅，选 Security Lake；只需集中接口审计选 CloudTrail 组织跟踪；出现多区域汇聚到一个区域选汇总区域；出现原地查询而非搬运数据，选查询访问订阅者。",
+     "confusion": "Security Lake 负责安全日志的存储与规范化，不做威胁检测；Security Hub 聚合的是发现结果，不是原始日志。",
+     "priority": "中",
+     "note": "支持的原生日志来源以官方文档为准"
+    },
+    {
+     "module": "安全运营",
+     "concept": "漏洞管理：Amazon Inspector",
+     "en": "Vulnerability Management with Amazon Inspector",
+     "l4": "EC2 代理与无代理扫描、ECR 镜像增强扫描、Lambda 函数与代码扫描、风险评分、软件物料清单导出、委派管理员、抑制规则",
+     "desc": "Inspector 持续扫描 EC2、容器镜像与 Lambda 中的软件漏洞和非预期网络暴露，结合环境上下文给出风险评分，帮助团队优先修复真正可被利用的问题，并可与补丁管理和流水线门禁衔接。",
+     "l5": "EC2 扫描可借助 Systems Manager 代理，也支持基于卷快照的无代理方式；ECR 开启增强扫描后，在推送时与新漏洞发布时持续重扫镜像；Lambda 扫描覆盖依赖包，代码扫描识别代码层问题。风险评分在 CVSS 基础上结合网络可达性等因素调整。通过委派管理员在组织内统一启用，发现推送到 Security Hub 与 EventBridge 以触发补丁或工单。可导出软件物料清单做供应链审计，用抑制规则处理已接受风险。",
+     "terms": "Amazon Inspector、Agentless Scanning、SSM Agent、ECR Enhanced Scanning、Lambda Code Scanning、Inspector Risk Score、CVSS、Network Reachability、SBOM Export、Suppression Rule、Patch Manager",
+     "scenario": "合规要求所有生产镜像与 EC2 在新高危漏洞公布后 24 小时内被识别，并自动生成修复工单。",
+     "exam_tip": "题干出现持续发现 EC2、容器镜像或 Lambda 中的已知漏洞，选 Inspector；出现发现后自动打补丁，答 Inspector 发现经 EventBridge 触发 Patch Manager；出现镜像推送即扫描且持续重扫，选 ECR 增强扫描；GuardDuty 不做漏洞扫描。",
+     "confusion": "Inspector 找软件漏洞，GuardDuty 找运行中的威胁行为，Config 找配置不合规，三者互补而非替代。",
+     "priority": "中",
+     "note": "扫描覆盖的操作系统、语言与代码扫描能力以官方文档为准"
     },
     {
      "module": "合规治理",
@@ -334,6 +544,20 @@
      "confusion": "静态检查只能约束经过流水线的变更，SCP 才能覆盖控制台与命令行的直连操作。",
      "priority": "中",
      "note": ""
+    },
+    {
+     "module": "AI 安全",
+     "concept": "负责任 AI 与 AI 访问控制",
+     "en": "Responsible AI and Access Controls for Generative AI",
+     "l4": "Bedrock Guardrails、ApplyGuardrail 独立调用、自动推理检查、模型调用日志、AgentCore Identity、人工审批、Step Functions 回调令牌、模型访问控制",
+     "desc": "生成式与 Agent 应用需要在输入输出、权限与流程三处设防：Guardrails 过滤有害内容与敏感信息，AgentCore Identity 约束 Agent 的访问凭证，Step Functions 为高风险动作插入人工审批，模型调用日志保留审计证据。",
+     "l5": "Guardrails 提供内容过滤、拒答主题、词语过滤、敏感信息过滤、上下文依据检查与自动推理检查，可通过 ApplyGuardrail 作用于任意模型的输入输出。AgentCore Identity 管理 Agent 的入站用户认证与出站 OAuth 令牌或 API 密钥，避免长期凭证写进代码。退款、删除数据等高风险动作可在 Step Functions 中用回调令牌暂停，等人工批准后继续。模型调用日志把提示与响应写入 CloudWatch Logs 或 S3，配合 CloudTrail 满足审计；用 IAM 与 SCP 限定可调用的模型。",
+     "terms": "Amazon Bedrock Guardrails、Denied Topics、Sensitive Information Filter、Contextual Grounding Check、Automated Reasoning Checks、ApplyGuardrail、Model Invocation Logging、AgentCore Identity、waitForTaskToken、Human-in-the-Loop",
+     "scenario": "银行的 AI 助手可自动发起退款，监管要求输出不含个人信息、每笔操作有人复核且全过程可审计。",
+     "exam_tip": "题干出现过滤有害内容、屏蔽个人信息、限制话题选 Guardrails；出现对非 Bedrock 模型也做同样过滤选 ApplyGuardrail；出现 AI 执行高风险操作前需人工批准选 Step Functions 回调令牌；出现记录提示与响应正文答模型调用日志，而非仅靠 CloudTrail。",
+     "confusion": "CloudTrail 只记录接口调用元数据，不含提示与响应正文；Guardrails 约束内容，IAM 与 AgentCore Identity 约束权限。",
+     "priority": "高",
+     "note": "Guardrails 策略类型与区域支持以官方文档为准"
     }
    ]
   },
@@ -368,6 +592,20 @@
      "confusion": "标签是分摊的输入，成本类别是分摊的口径，二者不能互相替代。",
      "priority": "高",
      "note": ""
+    },
+    {
+     "module": "FinOps",
+     "concept": "共享平台成本拆分",
+     "en": "Split Cost Allocation for Shared Platforms",
+     "l4": "拆分成本分配数据、ECS 任务与 EKS Pod 成本、Kubernetes 标签、应用推理配置文件、Bedrock token 用量指标、按租户归集",
+     "desc": "共享集群与共享 AI 平台的账单只显示实例或模型的总费用，无法直接分摊到团队。拆分成本分配数据把 ECS 与 EKS 的实例成本拆到任务或 Pod，Bedrock 的应用推理配置文件与 token 指标则把模型费用归属到应用或团队。",
+     "l5": "启用拆分成本分配数据后，成本与用量报告按任务或 Pod 的 CPU 与内存预留或使用量分摊底层 EC2 成本，可按集群、命名空间与 Kubernetes 标签归集，未使用容量单独呈现。Bedrock 中为每个应用或团队创建带标签的应用推理配置文件，调用时以其作为模型标识，费用即可按标签进入账单；CloudWatch 提供输入与输出 token 计数等指标，结合模型调用日志可按用户或租户统计用量，支撑 showback 或 chargeback。",
+     "terms": "Split Cost Allocation Data、Cost and Usage Report、ECS Task、EKS Pod、Kubernetes Label、Application Inference Profile、Cost Allocation Tag、InputTokenCount、OutputTokenCount、Showback",
+     "scenario": "平台团队运营一个由 20 个业务线共用的 EKS 集群和一套 Bedrock 网关，财务要求按业务线精确分摊费用。",
+     "exam_tip": "题干出现共享 EKS 或 ECS 集群按团队分摊，选拆分成本分配数据，而不是只给节点打标签；出现 Bedrock 费用按应用分摊，选带标签的应用推理配置文件；出现按用户统计 token 用量，答 CloudWatch 指标结合模型调用日志。",
+     "confusion": "资源标签只能分摊到实例级，拆分成本分配才能分到容器级；token 指标是用量数据，账单归属仍要靠标签。",
+     "priority": "中",
+     "note": "拆分成本分配支持的计算类型与加速器以官方文档为准"
     },
     {
      "module": "计费模型",
@@ -426,6 +664,20 @@
      "note": ""
     },
     {
+     "module": "存储成本",
+     "concept": "块存储选型与快照保留",
+     "en": "EBS Volume Selection and Snapshot Retention",
+     "l4": "gp3 与 gp2、io2 Block Express、st1 与 sc1、弹性卷、Data Lifecycle Manager、AWS Backup 冷存储、快照归档层、回收站、闲置卷",
+     "desc": "块存储成本取决于卷类型、预配性能与快照保留策略。按 IOPS 与吞吐需求选卷并在线调整，用 Data Lifecycle Manager 或 AWS Backup 自动化快照的创建、跨区域复制与过期，可避免过度预配和快照无限堆积。",
+     "l5": "gp2 的 IOPS 随容量增长，常为性能被迫加大容量；gp3 自带基线性能，可独立加购 IOPS 与吞吐，迁到 gp3 通常更省，可用弹性卷在线变更。io2 Block Express 面向高 IOPS 事务库，st1 与 sc1 是吞吐型与冷数据型机械盘。Data Lifecycle Manager 按标签管理 EBS 快照与 AMI 的创建、保留与跨区域复制；需跨服务统一策略与锁定时用 AWS Backup，并可转入冷存储。长期快照可移到归档层，注意最短存储期；清理未挂载卷与孤立快照见效最快。",
+     "terms": "EBS gp3、EBS gp2、io2 Block Express、st1、sc1、Elastic Volumes、Amazon Data Lifecycle Manager、AWS Backup Lifecycle、Cold Storage、EBS Snapshots Archive、Recycle Bin",
+     "scenario": "数据库团队为了 IOPS 把 gp2 卷扩到 4 TB，实际只用了 800 GB，同时每日快照保留了三年从未清理。",
+     "exam_tip": "题干出现为了性能而超配容量，选迁移到 gp3 并单独配置 IOPS；出现顺序读写大文件且成本敏感选 st1；出现按标签自动管理快照与 AMI 选 Data Lifecycle Manager；出现跨服务统一备份策略与锁定选 AWS Backup；长期少用的快照选归档层。",
+     "confusion": "Data Lifecycle Manager 只管 EBS 快照与 AMI，AWS Backup 跨服务并支持保管库锁定；快照归档节省存储费但恢复慢且有最短存储期。",
+     "priority": "中",
+     "note": "各卷类型性能上限与归档层最短存储期以官方文档为准"
+    },
+    {
      "module": "网络成本",
      "concept": "数据传输成本控制",
      "en": "Data Transfer Cost",
@@ -437,6 +689,48 @@
      "exam_tip": "问如何避免 S3 流量走 NAT 选网关端点；问跨可用区调用成本，答同区亲和加拓扑感知路由；问公网出流量大选 CloudFront 加缓存与压缩；问回源成本先看缓存命中率。",
      "confusion": "网关端点免费但只支持 S3 与 DynamoDB；接口端点支持更多服务但按小时与流量计费。",
      "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络成本",
+     "concept": "内容分发与 Origin Shield",
+     "en": "Amazon CloudFront Caching and Origin Shield",
+     "l4": "缓存策略与缓存键、源请求策略、TTL、压缩、Origin Shield、源站组故障转移、价格等级、缓存命中率",
+     "desc": "CloudFront 通过边缘缓存减少回源流量与源站负载，同时改善时延与成本。缓存键设计决定命中率，Origin Shield 在边缘与源站之间增加一层集中缓存，进一步合并回源请求，适合多地区用户访问同一源站的场景。",
+     "l5": "缓存键只应包含真正影响响应的头部、Cookie 与查询参数，多余维度会拆分对象、降低命中率；需转发给源站但不影响缓存的信息放进源请求策略。合理 TTL 与压缩可减少回源与出站字节。Origin Shield 选在离源站最近的区域，各区域边缘缓存经它统一回源，降低源站负载与跨区域回源流量，但按请求额外计费。源站组在主源返回指定错误码时切到备用源。",
+     "terms": "Cache Policy、Cache Key、Origin Request Policy、TTL、Compression、Origin Shield、Origin Group、Origin Failover、Price Class、Cache Hit Ratio",
+     "scenario": "视频平台的源站在美国，全球多个地区的用户同时点播热门内容，源站负载与出站费用持续上升。",
+     "exam_tip": "题干出现缓存命中率低，先检查缓存键是否带了多余的头部或查询参数；出现多地区回源压垮源站，选 Origin Shield；出现读请求在源站故障时自动切换选源站组；出现只服务部分地区并降成本选价格等级。",
+     "confusion": "Origin Shield 是额外的缓存层，不是安全防护；源请求策略决定转发什么给源站，缓存策略决定用什么组成缓存键。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络成本",
+     "concept": "网络架构计费：TGW、PrivateLink 与对等连接",
+     "en": "Network Architecture Pricing for Transit Gateway, PrivateLink and VPC Peering",
+     "l4": "TGW 附件小时费与数据处理费、VPC 对等无处理费、接口端点小时费与处理费、网关端点、Cloud WAN、集中出网、集中端点",
+     "desc": "互联方式的选择直接影响网络账单：Transit Gateway 按附件与处理流量计费，VPC 对等连接不收数据处理费，PrivateLink 接口端点按端点小时与处理流量计费。大流量链路与集中化设计都要按流量模型测算后再定方案。",
+     "l5": "TGW 按附件小时与每 GB 数据处理计费，适合多 VPC 汇聚与分段；两个 VPC 间持续大流量可另建对等连接免去处理费，其同可用区流量免费。接口端点按每可用区小时加处理流量计费，集中端点 VPC 让多个 VPC 共享端点，但流量多经 TGW 一跳。S3 与 DynamoDB 优先用免费网关端点。Cloud WAN 适合全球统一策略的大型网络。集中出网用一组 NAT 网关替代每个 VPC 各建，需比较 NAT 小时费与 TGW 处理费。",
+     "terms": "Transit Gateway Attachment、Data Processing Charge、VPC Peering、Interface Endpoint Pricing、Gateway Endpoint、Centralized Endpoint VPC、AWS Cloud WAN、Core Network Edge、Centralized Egress、NAT Gateway",
+     "scenario": "两个 VPC 之间每天同步数十 TB 数据，流量全部经由 Transit Gateway，账单中数据处理费成为最大一项。",
+     "exam_tip": "题干出现两个 VPC 之间大流量且经 TGW 费用高，选额外建立 VPC 对等连接；出现多个 VPC 各建同类接口端点费用高，选集中端点 VPC 共享；出现 S3 流量经 NAT 选网关端点；出现全球多区域统一网络策略选 Cloud WAN。",
+     "confusion": "对等连接省处理费但不传递路由，TGW 便于管理但按流量收处理费；集中化减少资源数量，却可能增加跨可用区与处理流量。",
+     "priority": "高",
+     "note": "具体单价以官方定价页为准"
+    },
+    {
+     "module": "网络成本",
+     "concept": "跨区域复制成本",
+     "en": "Cost-Aware Multi-Region Replication",
+     "l4": "S3 跨区域复制、复制时间控制、按前缀与标签过滤、副本存储类、批量复制、DynamoDB 全局表复制写入、Aurora 全局数据库复制、跨区域推理",
+     "desc": "多区域复制在提升韧性的同时，会持续产生跨区域传输、复制请求与副本存储三类费用。按恢复目标只复制关键数据、为副本选更便宜的存储类、避免不必要的全量复制，是控制多区域成本的关键。",
+     "l5": "S3 跨区域复制可按前缀或标签过滤，副本可直接写入低频或归档存储类；复制时间控制提供复制时延承诺但额外收费，只在合规要求时开启；存量对象用批量复制。DynamoDB 全局表每增加一个副本区域，都要承担该区域的复制写入与存储费用。Aurora 全局数据库对复制写入与跨区域传输计费。Bedrock 跨区域推理用于获取容量，需核对数据驻留与官方定价。",
+     "terms": "S3 Cross-Region Replication、S3 Replication Time Control、Replication Filter、Destination Storage Class、S3 Batch Replication、DynamoDB Global Tables、Replicated Write、Aurora Global Database、Inter-Region Data Transfer、Cross-Region Inference Profile",
+     "scenario": "合规要求关键交易数据在另一区域保留副本，但整桶复制后灾备区的存储与传输费用已接近主区域。",
+     "exam_tip": "题干出现只需复制部分数据，答复制规则按前缀或标签过滤；出现降低副本存储成本，答为副本指定低频或归档存储类；出现必须在规定时间内完成复制选复制时间控制；出现多区域写入成本高，答减少全局表副本区域。",
+     "confusion": "复制防范的是区域故障而非误操作，仍需版本控制与备份；复制时间控制是付费的时延承诺，不提升可用性。",
+     "priority": "中",
      "note": ""
     },
     {
@@ -454,6 +748,20 @@
      "note": ""
     },
     {
+     "module": "无服务器成本",
+     "concept": "工作流选型：Step Functions 标准与快速",
+     "en": "AWS Step Functions Standard and Express Workflows",
+     "l4": "标准工作流、快速工作流、同步与异步快速、状态转换计费、按请求与时长计费、分布式 Map、执行历史、durable Lambda 函数",
+     "desc": "Step Functions 有两种工作流类型：标准工作流面向长时间运行、需要精确一次执行与完整审计的流程，按状态转换计费；快速工作流面向高频短时的事件处理，按请求数与执行时长计费，选错类型时成本可能相差很大。",
+     "l5": "标准工作流单次执行最长一年，适合审批、人工等待与跨天编排。快速工作流单次最长五分钟，异步为至少一次、同步为至多一次语义，适合数据摄取、流处理与高并发接口编排。高频短流程用标准工作流会因状态转换激增而昂贵。分布式 Map 并行处理 S3 中的海量对象。durable Lambda 函数以检查点与重放在代码内实现持久化多步流程。",
+     "terms": "Standard Workflow、Express Workflow、Synchronous Express、Asynchronous Express、State Transition Pricing、Exactly-Once、At-Least-Once、Distributed Map、waitForTaskToken、Lambda Durable Functions",
+     "scenario": "每秒数千次的设备事件要经过三步校验与转换，团队用标准工作流实现后，月度费用远超预期。",
+     "exam_tip": "题干出现高频、短时、每秒成千上万次执行选快速工作流；出现超过五分钟、需人工审批或回调等待、要求精确一次选标准工作流；出现并行处理 S3 中数百万文件选分布式 Map；出现希望用代码编排长流程选 durable Lambda 函数。",
+     "confusion": "标准工作流按状态转换计费，快速工作流按请求与时长计费；快速工作流不保证精确一次执行。",
+     "priority": "中",
+     "note": "durable Lambda 函数的语言支持与限制以官方文档为准"
+    },
+    {
      "module": "AI 成本",
      "concept": "生成式 AI 推理成本",
      "en": "Generative AI Inference Cost",
@@ -468,6 +776,20 @@
      "note": "Bedrock 计费与功能以官方定价页为准"
     },
     {
+     "module": "AI 成本",
+     "concept": "AI 推理层级与部署选型",
+     "en": "AI Inference Service Tiers and Deployment Options",
+     "l4": "Bedrock 预留、优先、标准与 Flex 层级、跨区域推理配置文件、SageMaker 实时端点、无服务器推理、异步推理、批量转换、推理组件、多模型端点",
+     "desc": "推理成本取决于时延要求与流量形态。Bedrock 通过服务层级在优先、标准与低价的 Flex 之间按请求选择；SageMaker AI 托管自有模型时，在实时、无服务器、异步与批量四种部署方式间按负载选型，避免为闲置算力付费。",
+     "l5": "Bedrock 优先层级价高但处理优先，适合关键交互；Flex 层级价低、繁忙时让位，适合评估与后台任务；预留层级提供承诺容量；跨区域推理配置文件可借用其他区域容量。SageMaker 实时端点常驻实例，适合稳定低时延；无服务器推理可缩到零但有冷启动；异步推理排队处理大负载长耗时请求；批量转换处理离线数据。多模型端点与推理组件让模型共享实例。",
+     "terms": "Bedrock Service Tiers、Priority Tier、Flex Tier、Reserved Tier、Cross-Region Inference Profile、SageMaker Real-Time Endpoint、Serverless Inference、Asynchronous Inference、Batch Transform、Inference Component、Multi-Model Endpoint",
+     "scenario": "团队同时有面向客户的实时问答、夜间批量文档摘要和一个偶尔被调用的自研分类模型，需要分别控制成本。",
+     "exam_tip": "题干出现关键交互请求要优先处理选优先层级；可容忍延迟的后台任务降本选 Flex 或批量推理；自研模型流量稀疏可容忍冷启动选无服务器推理；大负载长耗时请求选异步推理；大量小模型共享资源选多模型端点或推理组件。",
+     "confusion": "Flex 是按请求选择的低价层级，批量推理是离线作业接口；SageMaker 无服务器推理不适合要求稳定毫秒级时延的场景。",
+     "priority": "中",
+     "note": "Bedrock Priority 与 Flex 层级于 2025-11 推出，适用模型与价格以官方定价页为准"
+    },
+    {
      "module": "成本优化",
      "concept": "成本与性能权衡",
      "en": "Cost-Performance Trade-off",
@@ -480,6 +802,20 @@
      "confusion": "规格调整依据利用率，弹性依据需求曲线，二者要一起用，否则峰值会打穿。",
      "priority": "高",
      "note": ""
+    },
+    {
+     "module": "成本优化",
+     "concept": "可观测性成本优化",
+     "en": "Cost-Effective Observability",
+     "l4": "日志保留期、低频访问日志类、源端过滤、指标过滤器、嵌入式指标格式、高基数维度、追踪采样、S3 归档、指标流",
+     "desc": "可观测性费用随日志摄取量、自定义指标数量与追踪量增长，微服务化后常迅速膨胀。通过源端过滤、合理的保留期与日志类、聚合指标与追踪采样，可以在不丢失关键信号的前提下控制成本。",
+     "l5": "日志成本在摄取与存储：调试日志按需开启并在源端过滤噪声，各日志组设保留期，长期留存导出到 S3 归档。低频访问日志类摄取单价更低，但查询与功能受限，适合审计类、很少查询的日志。自定义指标按数量计费，高基数维度会让指标数量爆炸，应在应用侧聚合。追踪用采样规则控制数量，高流量服务降低采样比例。",
+     "terms": "Log Retention、Infrequent Access Log Class、Subscription Filter、Metric Filter、Embedded Metric Format、High Cardinality、Sampling Rule、S3 Glacier Flexible Retrieval、CloudWatch Metric Streams、Contributor Insights",
+     "scenario": "微服务拆分后 CloudWatch 费用一年翻了三倍，大部分来自调试日志摄取与带用户标识维度的自定义指标。",
+     "exam_tip": "题干出现日志很少查询但需长期保留，答设保留期并导出到 S3 归档，或使用低频访问日志类；出现自定义指标数量激增，答去掉高基数维度并聚合；出现追踪费用高，答调整采样规则；为降本关闭关键告警是错误选项。",
+     "confusion": "低频访问日志类降低摄取单价但不支持部分实时功能；嵌入式指标格式省的是接口调用费，不会减少指标数量本身。",
+     "priority": "中",
+     "note": "低频访问日志类支持的功能以官方文档为准"
     }
    ]
   },
@@ -530,6 +866,34 @@
      "note": ""
     },
     {
+     "module": "高可用设计",
+     "concept": "全球数据库：Aurora Global Database 与 DynamoDB 全局表",
+     "en": "Amazon Aurora Global Database and Amazon DynamoDB Global Tables",
+     "l4": "存储层复制、只读次要区域、写入转发、计划内切换与非计划故障转移、多活副本、最后写入者胜出、多区域强一致、见证区域",
+     "desc": "跨区域数据库是多区域架构的核心难点。Aurora 全局数据库以一个主区域写入、多个次要区域低延迟只读，适合关系型读多写少的负载；DynamoDB 全局表让每个区域的副本都可读写，适合全球多活的键值负载。",
+     "l5": "Aurora 全局数据库在存储层异步复制，延迟通常低于一秒，次要区域承接本地读并支持写入转发。计划内切换保持数据一致，非计划故障转移可能丢失未复制的数据。DynamoDB 全局表默认最终一致，各副本均可写，同一项并发写按最后写入者胜出。多区域强一致需部署在三个区域，可含一个见证，写入同步复制实现零 RPO，但写时延更高且不支持事务接口。",
+     "terms": "Aurora Global Database、Secondary Region、Write Forwarding、Switchover、Failover、DynamoDB Global Tables、Multi-Region Eventual Consistency、Multi-Region Strong Consistency、Last Writer Wins、Witness",
+     "scenario": "全球游戏平台要求玩家在本地区域低时延读写档案，且任一区域故障时其他区域不中断服务。",
+     "exam_tip": "题干出现关系型、跨区域低时延读、区域故障时提升次要区域选 Aurora 全局数据库；出现全球多个区域都要本地写入、键值访问选 DynamoDB 全局表；出现跨区域零 RPO 且可接受写时延选多区域强一致；出现并发写冲突答最后写入者胜出。",
+     "confusion": "Aurora 全局数据库只有一个写入区域，全局表是多活写入；普通跨区域读副本是引擎级复制，切换速度与复制时延不如全局数据库。",
+     "priority": "高",
+     "note": "多区域强一致的区域组合与限制以官方文档为准"
+    },
+    {
+     "module": "高可用设计",
+     "concept": "多集群容器高可用与灾备",
+     "en": "Multi-Cluster Container Strategies for HA and DR",
+     "l4": "多集群跨区域部署、GitOps 一致性、集群蓝绿升级、全局流量调度、有状态数据复制、集群备份、区域移位、Container Insights",
+     "desc": "单个 EKS 或 ECS 集群本身就是一个故障与变更的爆炸半径。多集群策略把工作负载部署到多个集群甚至多个区域，用统一的交付流程保证配置一致，再由全局流量层在集群间切换，用于高可用、灾备与低风险升级。",
+     "l5": "跨可用区节点已能抵御机房故障，多集群主要应对控制面升级失败、配置错误与区域灾难。常见做法是用 GitOps 或流水线把同一清单同步到各集群，用 Route 53 或 Global Accelerator 在集群间切流，集群大版本升级用蓝绿方式新建集群后切流。有状态数据交给可跨区域复制的托管数据库，集群配置与持久卷需备份。可用区域移位撤出受损可用区流量，用 Container Insights 统一监控各集群。",
+     "terms": "Multi-Cluster、Amazon EKS、Amazon ECS、GitOps、Blue/Green Cluster Upgrade、Route 53 Weighted Routing、AWS Global Accelerator、Persistent Volume Backup、Zonal Shift、Container Insights",
+     "scenario": "核心交易平台运行在单个 EKS 集群上，一次集群版本升级失败导致全站中断两小时，管理层要求根治。",
+     "exam_tip": "题干出现集群升级风险大、要求可快速回退，选新建集群蓝绿切流；出现区域级灾备的容器平台，选多区域集群加全局流量调度加数据层跨区域复制；出现多集群配置漂移，选 GitOps 统一交付；有状态数据只放在集群本地卷上是错误设计。",
+     "confusion": "多可用区节点组解决机房故障，多集群解决控制面与变更风险；多集群本身不会自动解决数据复制问题。",
+     "priority": "中",
+     "note": "托管备份服务对 EKS 集群的支持范围以官方文档为准"
+    },
+    {
      "module": "数据保护",
      "concept": "集中备份与不可变恢复点",
      "en": "Centralized Backup and Immutable Recovery Points",
@@ -540,6 +904,20 @@
      "scenario": "防勒索软件要求备份在 15 分钟内不可被删除，且生产账户失陷后仍可恢复。",
      "exam_tip": "问备份不可删除且根用户也不能删，选 Vault Lock 合规模式；问防账户失陷选跨账户副本；问如何证明能恢复，答定期恢复测试而非只看备份成功率。",
      "confusion": "快照是备份的底层形式，AWS Backup 提供跨服务策略与合规锁定；复制不是备份，误删会同步删除。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据保护",
+     "concept": "防勒索与不可变数据保护",
+     "en": "Ransomware Protection with Immutable Storage",
+     "l4": "S3 Object Lock 合规与治理模式、保留期与法律保留、EBS 快照锁定、回收站、逻辑隔离备份保管库、MFA 删除、隔离恢复账户",
+     "desc": "抵御勒索与恶意删除的关键，是让关键数据在保留期内无法被任何人修改或删除。S3 Object Lock、EBS 快照锁定与 AWS Backup 逻辑隔离保管库分别保护对象、快照与备份，再配合独立的恢复账户，确保主账户失陷后仍可恢复。",
+     "l5": "Object Lock 依赖版本控制，治理模式允许特定权限用户绕过，合规模式在保留期内连根用户也不能删除或缩短保留期；法律保留无固定期限，直到显式解除。EBS 快照锁定同样有两种模式。回收站为误删的快照与 AMI 提供恢复窗口。逻辑隔离保管库默认锁定并加密，可经 RAM 共享给隔离的恢复账户直接还原。备份副本应放到独立账户与区域，并定期演练恢复。",
+     "terms": "S3 Object Lock、Governance Mode、Compliance Mode、Retention Period、Legal Hold、EBS Snapshot Lock、Recycle Bin、Logically Air-Gapped Vault、MFA Delete、Recovery Account",
+     "scenario": "勒索事件中攻击者拿到生产账户管理员权限并删除了全部快照，企业要求今后即使管理员失陷也无法删除备份。",
+     "exam_tip": "题干出现根用户也不能删除、合规留存，选 Object Lock 合规模式或快照锁定合规模式；出现诉讼取证、无固定期限保留选法律保留；出现主账户失陷仍能恢复选逻辑隔离保管库并共享给恢复账户；出现误删后找回选回收站。",
+     "confusion": "治理模式可被授权用户绕过，合规模式不可绕过；回收站只提供删除后的恢复窗口，并不阻止删除本身。",
      "priority": "高",
      "note": ""
     },
@@ -561,15 +939,43 @@
      "module": "业务连续性",
      "concept": "韧性验证与混沌工程",
      "en": "Resilience Validation",
-     "l4": "故障注入、实验模板、停止条件、韧性评估、恢复就绪检查、区域移位",
-     "desc": "韧性不能靠文档证明，要靠受控实验验证：故障注入模拟真实故障，韧性中心评估应用目标与架构缺口，恢复控制器提供就绪检查与区域移位能力。",
-     "l5": "FIS 用实验模板定义动作与目标，动作包括关实例、断网络、注入接口错误与模拟可用区故障，必须设置停止条件避免扩大影响，先在非生产演练。Resilience Hub 通过组件发现、推荐测试与韧性评分，把恢复目标与架构对照找缺口。ARC 的就绪检查用真实流量做持续可用性验证，路由控制可在不依赖域名的情况下把流量切走，区域移位可把流量移出受损可用区。",
-     "terms": "AWS FIS、Experiment Template、Stop Condition、AWS Resilience Hub、Resiliency Score、Amazon ARC、Routing Control、Readiness Check、Zonal Shift",
+     "l4": "故障注入、实验模板、停止条件、韧性评估、切换计划评估、区域移位",
+     "desc": "韧性不能靠文档证明，要靠受控实验验证：故障注入模拟真实故障，韧性中心评估应用目标与架构缺口，恢复控制器提供区域移位、路由控制与区域切换编排能力。",
+     "l5": "FIS 用实验模板定义动作与目标，动作包括关实例、断网络、注入接口错误与模拟可用区故障，必须设置停止条件避免扩大影响，先在非生产演练。Resilience Hub 通过组件发现、推荐测试与韧性评分，把恢复目标与架构对照找缺口。ARC 的 Region switch 用计划评估检查切换计划是否可执行，路由控制经数据面切流而不依赖控制面，区域移位可把流量移出受损可用区。",
+     "terms": "AWS FIS、Experiment Template、Stop Condition、AWS Resilience Hub、Resiliency Score、Amazon ARC、Routing Control、Region Switch、Zonal Shift",
      "scenario": "上线前要证明单可用区失效时订单服务仍可用，且演练不能影响生产客户。",
-     "exam_tip": "问受控注入故障验证假设选 FIS；问评估应用是否满足恢复目标选 Resilience Hub；问不依赖域名快速切区域选 ARC 路由控制；演练必须设停止条件。",
-     "confusion": "FIS 是主动注入故障，Resilience Hub 是评估与建议，ARC 是运行时的切换与就绪控制。",
+     "exam_tip": "问受控注入故障验证假设选 FIS；问评估应用是否满足恢复目标选 Resilience Hub；问不依赖控制面快速切区域选 ARC 路由控制；演练必须设停止条件。",
+     "confusion": "FIS 是主动注入故障，Resilience Hub 是评估与建议，ARC 是运行时的流量切换与恢复编排。",
      "priority": "中",
-     "note": ""
+     "note": "ARC 就绪检查自 2026-04-30 起不再向新客户开放，官方建议改用 Region switch 的计划评估；FIS 动作清单以官方文档为准"
+    },
+    {
+     "module": "业务连续性",
+     "concept": "持续复制灾备：Elastic Disaster Recovery",
+     "en": "AWS Elastic Disaster Recovery",
+     "l4": "复制代理、暂存区子网、块级持续复制、时间点恢复点、恢复演练、恢复实例、故障回切、跨区域灾备",
+     "desc": "Elastic Disaster Recovery 把本地、其他云或 AWS 区域中的服务器以块级持续复制到 AWS 的低成本暂存区，平时只为复制与存储付费，灾难时按需启动完整的恢复实例，以较低成本实现秒级 RPO 与分钟级 RTO。",
+     "l5": "源服务器安装复制代理后，数据持续复制到目标区域暂存区中的轻量复制服务器与卷，无需常驻完整实例。服务保留一系列时间点恢复点，遭遇勒索或数据损坏时可选攻击前的时间点恢复。启动设置定义恢复实例规格与网络，可随时演练而不影响复制。灾后通过回切把增量数据同步回原环境。它也支持 AWS 区域间灾备，成本低于常备温备环境。",
+     "terms": "AWS Elastic Disaster Recovery、Replication Agent、Staging Area Subnet、Replication Server、Point-in-Time Recovery、Recovery Drill、Recovery Instance、Launch Template、Failback",
+     "scenario": "本地 150 台物理与虚拟服务器需要异地灾备，要求 RPO 为秒级、RTO 小于 1 小时，且不愿常年运行备用环境。",
+     "exam_tip": "题干出现服务器级持续复制、秒级 RPO、分钟级 RTO、低成本暂存区，选 Elastic Disaster Recovery；出现恢复到勒索发生之前，答时间点恢复点；出现灾后回到本地，答回切；只需迁移不需灾备时选 Transform MGN。",
+     "confusion": "Elastic Disaster Recovery 用于持续灾备与演练，Transform MGN 用于一次性迁移；AWS Backup 是周期性备份，RPO 取决于备份频率。",
+     "priority": "高",
+     "note": "支持的操作系统与源环境以官方文档为准"
+    },
+    {
+     "module": "业务连续性",
+     "concept": "恢复编排：Application Recovery Controller",
+     "en": "Amazon Application Recovery Controller",
+     "l4": "路由控制与安全规则、区域移位、区域自动移位与练习运行、Region switch 计划、计划评估、数据面切换",
+     "desc": "Application Recovery Controller 为多可用区与多区域应用提供受控的流量切换与恢复编排：区域移位把流量撤出受损可用区，路由控制在区域间手动切流，Region switch 把多区域切换的各个步骤编排成可执行的计划。",
+     "l5": "路由控制通过 Route 53 健康检查驱动 DNS 故障转移，切换走高可用数据面，不依赖可能受损的控制面；安全规则防止误关全部副本。区域移位把负载均衡等资源的流量临时移出单个可用区；区域自动移位在 AWS 检测到可用区受损时自动执行，并以练习运行验证容量。Region switch 用计划描述扩容、数据库提升与切流等步骤，计划评估持续检查计划是否可执行。",
+     "terms": "Amazon Application Recovery Controller、Routing Control、Safety Rule、Zonal Shift、Zonal Autoshift、Practice Run、Region Switch、Plan Evaluation、Data Plane、Route 53 Health Check",
+     "scenario": "支付系统部署在两个区域，要求区域级切换由人工一键触发、步骤可审计，并在单可用区受损时自动撤流。",
+     "exam_tip": "题干出现单可用区受损时自动撤走流量选区域自动移位；出现人工控制区域级切流且不依赖控制面选路由控制；出现多区域切换涉及数据库提升与扩容的整体编排选 Region switch；切换前必须保证目标侧容量已就位。",
+     "confusion": "区域移位作用于可用区，路由控制与 Region switch 作用于区域；ARC 负责切换编排，不负责数据复制。",
+     "priority": "中",
+     "note": "ARC 就绪检查自 2026-04-30 起不再向新客户开放，官方建议改用 Region switch"
     },
     {
      "module": "迁移策略",
@@ -591,27 +997,55 @@
      "en": "Migration Assessment and Discovery",
      "l4": "应用发现、依赖映射、迁移就绪评估、业务案例、迁移波次、加速计划",
      "desc": "迁移前要先看清现状：用发现工具采集服务器、进程与网络依赖，形成应用组合视图，再按依赖与业务优先级划分迁移波次并做业务案例，避免边迁边发现耦合。",
-     "l5": "应用发现服务有无代理与代理两种采集方式，输出服务器配置、性能与网络连接，迁移中心把发现数据与各迁移工具的进度汇总到同一视图，避免多工具各说各话。评估要标注依赖关系，把强耦合应用放在同一波次，否则先迁的部分要长期维持跨环境连接。业务案例要算总拥有成本、迁移成本与预期收益，并做迁移就绪评估。",
-     "terms": "Application Discovery Service、Agentless Discovery Connector、AWS Migration Hub、Dependency Mapping、Migration Wave、TCO、MAP、Migration Readiness Assessment",
+     "l5": "发现阶段用无代理收集器或代理采集服务器配置、性能与网络连接；新项目由 AWS Transform 完成发现、依赖分析、评估与波次规划，原应用发现服务与迁移中心仅供存量客户继续使用。评估要标注依赖关系，把强耦合应用放在同一波次，否则先迁的部分要长期维持跨环境连接。业务案例要算总拥有成本、迁移成本与预期收益，并做迁移就绪评估。",
+     "terms": "AWS Transform、Agentless Collector、Application Discovery Service、Dependency Mapping、Migration Wave、TCO、MAP、Migration Readiness Assessment",
      "scenario": "企业不清楚数据中心里 500 台服务器的归属与相互调用关系，无法排迁移计划。",
-     "exam_tip": "问采集服务器与网络依赖选应用发现服务；问多工具迁移进度统一视图选迁移中心；问如何划分波次，答按依赖聚类加业务优先级。",
+     "exam_tip": "问采集服务器与网络依赖、生成评估与波次计划选 AWS Transform，旧题中的应用发现服务与迁移中心对应同类能力；问如何划分波次，答按依赖聚类加业务优先级。",
      "confusion": "发现工具只提供事实数据，波次划分与业务案例属于架构与业务决策。",
      "priority": "中",
-     "note": ""
+     "note": "应用发现服务与迁移中心自 2025-11-07 起不再向新客户开放，官方推荐 AWS Transform"
+    },
+    {
+     "module": "迁移策略",
+     "concept": "服务器直接搬迁：AWS Transform MGN",
+     "en": "AWS Transform MGN (formerly AWS Application Migration Service)",
+     "l4": "复制代理与无代理复制、暂存区、持续块级复制、测试启动、切换启动、启动模板、迁移后动作、应用分组与波次",
+     "desc": "Transform MGN 是 AWS 主推的服务器直接搬迁服务：把源服务器以块级持续复制到 AWS，在不中断源业务的情况下反复测试，最后用短暂停机完成切换，把物理机、虚拟机与其他云主机迁成 EC2 实例。",
+     "l5": "源服务器安装复制代理，vCenter 环境也可无代理复制，数据持续复制到暂存区的轻量复制服务器。复制完成后先做测试启动验证，再在维护窗口执行切换启动，停机只覆盖最后同步与切流。启动模板定义实例规格、子网与许可证方式，迁移后动作可自动安装代理或执行 Systems Manager 文档，顺带做小幅改造。它也是 AWS Transform 直接搬迁所用的复制引擎。",
+     "terms": "AWS Transform MGN、Replication Agent、Agentless Replication、Staging Area、Test Launch、Cutover Launch、Launch Template、Post-Launch Actions、Application Grouping、Migration Wave",
+     "scenario": "数据中心租约 6 个月后到期，需要把 400 台 Windows 与 Linux 服务器尽快迁到 AWS，几乎不改应用。",
+     "exam_tip": "题干出现大量服务器快速搬迁、最小停机、不改代码，选 Transform MGN；出现切换前反复验证，答测试启动；出现搬迁同时做小幅改造，答迁移后动作；旧题中的 Application Migration Service 即现在的 Transform MGN。",
+     "confusion": "Transform MGN 做一次性迁移，Elastic Disaster Recovery 做持续灾备；DMS 迁移数据库数据，不迁移整台服务器。",
+     "priority": "高",
+     "note": "AWS Application Migration Service 已于 2026-06 更名为 AWS Transform MGN，官方说明功能、接口与复制引擎不变"
     },
     {
      "module": "数据迁移",
      "concept": "数据迁移工具选型",
      "en": "Data Migration Services",
-     "l4": "数据库迁移服务与模式转换、持续复制、文件同步、离线设备、托管文件传输",
-     "desc": "数据迁移按在线或离线、同构或异构、一次性或持续来选工具：数据库迁移服务做库迁移与持续复制，文件同步服务搬文件，离线设备走批量，托管传输服务提供安全文件交换。",
-     "l5": "数据库迁移服务支持同构与异构迁移，异构场景先用模式转换工具转换表结构与存储过程，再以全量加载加持续复制做最小停机切换。文件同步服务通过代理读网络文件系统或直接在 AWS 间同步，做校验和增量传输。离线设备适合 TB 到 PB 级且带宽不足的场景，设备加密后寄回。迁移期常用双写或持续复制保持同步，切流后校验行数与校验和。",
-     "terms": "AWS DMS、Schema Conversion Tool、CDC、DMS Serverless、AWS DataSync、Snowball Edge、AWS Transfer Family、Cutover",
+     "l4": "数据库迁移服务与模式转换、持续复制、文件同步、物理数据传输、托管文件传输",
+     "desc": "数据迁移按在线或离线、同构或异构、一次性或持续来选工具：数据库迁移服务做库迁移与持续复制，文件同步服务搬文件，海量数据可走物理传输，托管传输服务提供安全文件交换。",
+     "l5": "数据库迁移服务支持同构与异构迁移，异构场景先用模式转换工具转换表结构与存储过程，再以全量加载加持续复制做最小停机切换。文件同步服务通过代理读网络文件系统或直接在 AWS 间同步，做校验和增量传输。带宽不足的海量数据可自带设备到 Data Transfer Terminal 站点高速上传。迁移期常用双写或持续复制保持同步，切流后校验行数与校验和。",
+     "terms": "AWS DMS、Schema Conversion Tool、CDC、DMS Serverless、AWS DataSync、AWS Data Transfer Terminal、AWS Transfer Family、Cutover",
      "scenario": "本地 Oracle 迁到 Aurora PostgreSQL，要求停机窗口小于 1 小时。",
-     "exam_tip": "问异构数据库迁移选数据库迁移服务加模式转换工具；问停机窗口极小，答持续复制加短切流；问海量文件且带宽不足选离线设备；问托管 SFTP 选文件传输服务。",
+     "exam_tip": "问异构数据库迁移选数据库迁移服务加模式转换工具；问停机窗口极小，答持续复制加短切流；问海量数据且带宽不足选 Data Transfer Terminal 物理上传；问托管 SFTP 选文件传输服务。",
      "confusion": "文件同步服务搬文件与对象，不保证数据库事务一致性；数据库迁移服务不做文件系统同步。",
      "priority": "高",
-     "note": ""
+     "note": "Snowball Edge 自 2025-11-07 起不再向新客户开放，官方建议改用 DataSync 或 Data Transfer Terminal"
+    },
+    {
+     "module": "数据迁移",
+     "concept": "混合存储：AWS Storage Gateway",
+     "en": "AWS Storage Gateway",
+     "l4": "S3 文件网关、卷网关缓存与存储模式、磁带网关、本地缓存、NFS 与 SMB、iSCSI、虚拟磁带库、虚拟机或 EC2 部署",
+     "desc": "Storage Gateway 在本地部署网关，以标准的文件、块与磁带协议把本地应用接到 AWS 存储，并在本地保留热数据缓存。它适合应用接口无法修改、需要长期混合运行的场景，例如文件共享上云、替换备份磁带与卷数据上云。",
+     "l5": "S3 文件网关通过 NFS 或 SMB 把文件写成 S3 对象，可直接用于生命周期管理与分析。卷网关以 iSCSI 提供块卷，缓存模式主数据在 S3、本地只缓存热点，存储模式全量数据在本地并异步生成 EBS 快照到 AWS。磁带网关以虚拟磁带库对接现有备份软件，虚拟磁带存入 S3 并可归档到 Glacier 存储类，替代物理磁带。网关可部署为本地虚拟机或 EC2 实例，本地缓存大小决定热点访问时延。",
+     "terms": "S3 File Gateway、Volume Gateway、Cached Volume、Stored Volume、Tape Gateway、Virtual Tape Library、NFS、SMB、iSCSI、Local Cache",
+     "scenario": "工厂的本地应用通过 SMB 写入质检图片，希望自动进入 S3 供分析，同时现有备份软件要淘汰物理磁带库。",
+     "exam_tip": "题干出现本地应用不改协议把文件写进 S3 选 S3 文件网关；出现替换物理磁带且保留现有备份软件选磁带网关；出现本地低时延访问全量数据并异步备份到云选存储模式卷网关；一次性批量迁移文件选 DataSync 而不是网关。",
+     "confusion": "Storage Gateway 用于长期混合访问，DataSync 用于在线迁移与同步；需要云上原生 Windows 文件系统时应选 FSx for Windows File Server。",
+     "priority": "中",
+     "note": "FSx File Gateway 自 2024-10-28 起不再向新客户开放，官方建议直接访问 FSx for Windows File Server 或采用 FSx for ONTAP 缓存方案"
     },
     {
      "module": "应用现代化",
@@ -626,6 +1060,20 @@
      "confusion": "现代化不等于重写，重写风险高；容器化只是手段，不解决领域边界问题。",
      "priority": "中",
      "note": ""
+    },
+    {
+     "module": "应用现代化",
+     "concept": "遗留系统现代化：AWS Transform",
+     "en": "Legacy Modernization with AWS Transform",
+     "l4": "发现与评估、波次规划、VMware 网络转换、大型机代码分析与分解、COBOL 重构、.NET Framework 移植、SQL Server 迁移、人工审核批准",
+     "desc": "AWS Transform 是以 Agent 方式执行迁移与现代化的服务，覆盖 VMware 工作负载迁移、大型机应用现代化、.NET 与 Windows 全栈现代化等任务，把发现、依赖分析、波次规划、代码转换与测试编排成由人审核批准的自动化流程。",
+     "l5": "VMware 场景中，它基于发现数据做依赖分析与波次规划、转换本地网络配置，并调用 Transform MGN 复制服务器。大型机场景中，它分析代码与数据依赖、生成文档、把单体分解为业务域，把 COBOL 等代码重构为 Java 并生成测试计划。.NET 场景中，它把 .NET Framework 应用移植到可在 Linux 上运行的跨平台 .NET；Windows 全栈场景还可把 SQL Server 迁到 Aurora PostgreSQL。各阶段由人员审核批准，迁移团队仍负责验证与割接。",
+     "terms": "AWS Transform、Agentic AI、Discovery and Assessment、Wave Planning、VMware Network Conversion、Mainframe Decomposition、COBOL to Java、.NET Porting、Human-in-the-Loop、AWS Transform MGN",
+     "scenario": "保险公司有核心 COBOL 系统与上百个 .NET Framework 应用，计划三年内退出大型机并降低 Windows 许可成本。",
+     "exam_tip": "题干出现大型机现代化、COBOL 转 Java、加速评估与代码转换，选 AWS Transform；出现 .NET Framework 迁到 Linux 以降低许可费用，选 AWS Transform 的 .NET 能力；出现 VMware 大规模迁移需要依赖分析与网络转换，同样选 AWS Transform。",
+     "confusion": "AWS Transform 负责分析、规划与代码转换，服务器复制由 Transform MGN 执行；它是加速工具，不替代业务验证与割接决策。",
+     "priority": "中",
+     "note": "AWS Mainframe Modernization Service 与 .NET Modernization Tools 自 2025-11-07 起不再向新客户开放，官方推荐 AWS Transform；能力范围以官方文档为准"
     }
    ]
   },
@@ -662,6 +1110,20 @@
      "note": ""
     },
     {
+     "module": "基础设施即代码",
+     "concept": "基础设施代码中的密钥管理",
+     "en": "Secrets Management in Infrastructure as Code",
+     "l4": "Secrets Manager 自动轮换、RDS 托管主密码、跨区域副本、资源策略跨账户、Parameter Store 标准与高级层、SecureString、动态引用、NoEcho",
+     "desc": "基础设施代码中不能出现明文密码与令牌。Secrets Manager 负责需要轮换与跨账户共享的密钥，Parameter Store 负责配置与简单密钥；模板通过动态引用在部署时取值，避免密钥进入代码仓库、模板与栈输出。",
+     "l5": "Secrets Manager 用 Lambda 轮换函数或托管轮换定期更换凭证，RDS 与 Aurora 还可托管主用户密码；密钥可复制到其他区域支撑灾备，资源策略加 KMS 密钥策略实现跨账户读取。Parameter Store 标准层免费，高级层支持更大参数与参数策略，SecureString 用 KMS 加密但无内置轮换。CloudFormation 用 resolve 动态引用在部署时读取 Secrets Manager 或 SSM 安全参数，CDK 用对应构造引用而不把值合成进模板；参数用 NoEcho 避免回显。",
+     "terms": "AWS Secrets Manager、Rotation Function、Managed Rotation、Replica Secret、Resource Policy、Parameter Store、SecureString、Advanced Parameter、Dynamic Reference、NoEcho",
+     "scenario": "审计发现多个 CloudFormation 模板和 Git 仓库中存有数据库密码，要求整改后密码每 30 天自动轮换。",
+     "exam_tip": "题干出现数据库凭证自动轮换、跨账户共享密钥选 Secrets Manager；出现大量配置项、成本敏感、无需轮换选 Parameter Store；出现模板中不能写明文，答动态引用；出现灾备区域也要使用同一密钥选副本密钥。",
+     "confusion": "Parameter Store 的 SecureString 只加密不轮换；NoEcho 只隐藏回显，不等于安全存储，仍需动态引用。",
+     "priority": "高",
+     "note": ""
+    },
+    {
      "module": "持续交付",
      "concept": "CI/CD 流水线与制品管理",
      "en": "CI/CD Pipeline",
@@ -688,6 +1150,34 @@
      "confusion": "蓝绿是环境级切换，金丝雀是流量级渐进；滚动更新回滚慢且中间状态混合多个版本。",
      "priority": "高",
      "note": ""
+    },
+    {
+     "module": "持续交付",
+     "concept": "DevSecOps 安全门禁与制品签名",
+     "en": "DevSecOps Pipeline Security Scanning and Artifact Signing",
+     "l4": "静态代码与依赖扫描、IaC 检查、ECR 基本与增强扫描、Inspector 流水线集成、软件物料清单、AWS Signer 镜像签名、不可变标签、部署前验签",
+     "desc": "DevSecOps 把安全检查嵌入流水线：构建阶段扫描代码、依赖与基础设施模板，镜像推送时扫描漏洞，对制品签名以证明来源可信，部署前验签并按严重度设门禁，让不合规的制品无法进入生产环境。",
+     "l5": "CodeBuild 阶段运行依赖与静态扫描，并对模板做 Guard 或 cdk-nag 检查；Inspector 可在流水线中扫描镜像或生成软件物料清单，按严重度阈值阻断构建。ECR 基本扫描针对推送的镜像，增强扫描由 Inspector 持续重扫并覆盖语言包；不可变标签防止同名标签被覆盖。AWS Signer 配合 Notation 对镜像签名，部署端在准入控制或部署步骤中验签。跨账户提升时只提升已扫描已签名的同一镜像摘要。",
+     "terms": "CodeBuild、Static Analysis、Dependency Scanning、ECR Basic Scanning、ECR Enhanced Scanning、Amazon Inspector CI/CD Integration、SBOM、AWS Signer、Notation、Image Tag Immutability、Image Digest",
+     "scenario": "一次供应链攻击中被篡改的镜像进入了生产，安全团队要求流水线只允许已扫描、无高危漏洞且签名可信的镜像部署。",
+     "exam_tip": "题干出现推送即扫描、新漏洞出现时持续重扫，选 ECR 增强扫描；出现构建阶段按严重度阻断，答 Inspector 流水线集成并设阈值；出现证明镜像来源与完整性，选 AWS Signer 签名加部署前验签；出现多环境一致性，答提升同一镜像摘要。",
+     "confusion": "扫描发现漏洞，签名证明来源与完整性，二者互补；不可变标签能防覆盖，但不能证明镜像安全。",
+     "priority": "中",
+     "note": "Inspector 流水线集成方式与 Signer 支持的制品类型以官方文档为准"
+    },
+    {
+     "module": "持续交付",
+     "concept": "生成式 AI 评估：Bedrock Evaluations",
+     "en": "Amazon Bedrock Evaluations",
+     "l4": "自动评估、以模型为评判、人工评估、检索增强评估、内置与自定义指标、评估数据集、发布门禁、AgentCore Evaluations",
+     "desc": "生成式 AI 的输出质量不能只靠人工抽查。Bedrock Evaluations 用数据集对模型与知识库做系统化评估，衡量正确性、相关性、有害性与检索质量，用于模型选型、对比提示词版本，并作为上线前的质量门禁。",
+     "l5": "自动评估用内置指标或以大模型为评判，覆盖正确性、完整性、忠实度与有害性等维度，也可自定义指标。人工评估由自有团队按评分表打分，适合主观质量判断。检索增强评估可只评检索结果的相关性，也可评检索加生成的整体答案。评估作业读取 S3 中的提示数据集，可在流水线中比较新旧模型或提示版本，未达阈值即阻止发布。",
+     "terms": "Amazon Bedrock Evaluations、Automatic Evaluation、LLM-as-a-Judge、Human Evaluation、RAG Evaluation、Retrieve-Only Evaluation、Faithfulness、Custom Metric、Prompt Dataset、AgentCore Evaluations",
+     "scenario": "团队准备把客服助手的底层模型换成更便宜的版本，需要先证明回答质量与安全性没有下降。",
+     "exam_tip": "题干出现比较多个模型或提示版本的输出质量选 Bedrock Evaluations；出现评估知识库检索是否相关选检索增强评估；出现主观风格与品牌语气评价选人工评估；出现上线前自动卡住质量，答把评估接入流水线并设阈值。",
+     "confusion": "评估在上线前或版本变更时衡量质量，Guardrails 在运行时拦截内容；评估不会改变模型本身。",
+     "priority": "中",
+     "note": "评估类型、指标与支持的模型以官方文档为准"
     },
     {
      "module": "可观测性",
@@ -732,6 +1222,48 @@
      "note": ""
     },
     {
+     "module": "可观测性",
+     "concept": "跨账户日志聚合与归档",
+     "en": "Multi-Account Log Aggregation and Archival",
+     "l4": "订阅过滤器、跨账户目的地、账户级订阅策略、Firehose 投递 S3、跨账户观测、日志归档账户、S3 归档存储类、集中查询",
+     "desc": "多账户环境要把各账户的应用与平台日志汇聚到集中的日志账户，统一检索、告警与长期留存。CloudWatch Logs 订阅过滤器把日志实时流向集中目的地，再经 Firehose 写入 S3，并按生命周期转入归档存储类。",
+     "l5": "成员账户在日志组或账户级订阅策略中配置订阅过滤器，指向日志账户中的跨账户目的地，其后端是 Kinesis Data Streams 或 Firehose，目的地访问策略决定允许哪些账户写入。Firehose 按前缀写入 S3，配合生命周期转入低频或 Glacier 类存储，用 Athena 集中查询。只需跨账户查看指标、日志与追踪而不搬运数据时，用 CloudWatch 跨账户观测统一浏览。日志归档桶应开启版本控制、Object Lock 与严格的桶策略。",
+     "terms": "Subscription Filter、Cross-Account Destination、Account-Level Subscription Policy、Amazon Data Firehose、Kinesis Data Streams、CloudWatch Cross-Account Observability、Log Archive Account、S3 Lifecycle、Amazon Athena",
+     "scenario": "80 个账户的应用日志需集中保留 7 年，运维团队要在一个账户中实时检索所有账户的错误日志。",
+     "exam_tip": "题干出现多账户日志实时汇集到中心账户，选订阅过滤器加跨账户目的地加 Firehose；出现只想跨账户查看而不复制数据，选跨账户观测；出现长期低成本留存，答 S3 生命周期转归档；出现防篡改要求，答 Object Lock。",
+     "confusion": "跨账户观测是集中查看，订阅过滤器是复制数据；CloudTrail 组织跟踪只覆盖接口审计，不包含应用日志。",
+     "priority": "高",
+     "note": "CloudWatch Logs 跨账户集中化等新能力以官方文档为准"
+    },
+    {
+     "module": "可观测性",
+     "concept": "用户体验监控：Synthetics 与 RUM",
+     "en": "User Experience Monitoring with CloudWatch Synthetics and RUM",
+     "l4": "金丝雀脚本、心跳与接口与页面流程、可视化比对、真实用户监控、页面加载与前端错误、会话分析、Application Signals 关联",
+     "desc": "服务端指标正常不代表用户体验正常。Synthetics 用定时运行的脚本模拟用户访问关键路径，在用户之前发现故障；RUM 从真实浏览器采集页面性能与前端错误，两者结合覆盖主动探测与真实体验两个视角。",
+     "l5": "Synthetics 金丝雀是按计划运行的脚本，可做心跳、接口与多步页面流程检查，记录截图、时延与可用性，可在 VPC 内探测内部端点，失败即告警，适合低流量时段与新区域上线前持续验证。RUM 在网页中嵌入客户端脚本，采集页面加载时间、核心性能指标、前端错误与用户会话，可按地域、浏览器与页面分析，并与后端追踪关联定位问题。两者的指标都可纳入 SLO 与 Application Signals 视图。",
+     "terms": "CloudWatch Synthetics、Canary、Heartbeat Monitor、API Canary、Visual Monitoring、CloudWatch RUM、App Monitor、Page Load Time、JavaScript Errors、Application Signals",
+     "scenario": "夜间支付页面因第三方脚本失效无法下单，直到早上用户投诉才被发现，而服务端指标一切正常。",
+     "exam_tip": "题干出现在用户发现之前主动检测、低流量时段也要监控、定时模拟登录下单，选 Synthetics 金丝雀；出现真实用户页面加载慢、前端报错需按地域分析，选 RUM；出现探测内网端点，答金丝雀运行在 VPC 内。",
+     "confusion": "Synthetics 金丝雀是合成探测，与金丝雀发布无关；RUM 依赖真实流量，没有流量时无法发现问题。",
+     "priority": "中",
+     "note": ""
+    },
+    {
+     "module": "可观测性",
+     "concept": "AI 工作负载监控",
+     "en": "Monitoring AI/ML Workloads",
+     "l4": "调用次数与时延、token 用量、限流与错误、模型漂移、数据质量与偏差监控、Agent 链路追踪、工具调用成功率、首 token 时延",
+     "desc": "AI 工作负载除了常规的可用性与时延，还要监控 token 用量、限流、模型输出质量与漂移，以及 Agent 每一步工具调用的成功率与耗时，才能及时发现质量退化与成本异常。",
+     "l5": "Bedrock 在 CloudWatch 中提供调用次数、调用时延、输入与输出 token 数、限流与错误等指标，可设告警并结合模型调用日志分析具体请求。自托管模型用 SageMaker Model Monitor 按基线检测数据质量、模型质量、偏差与特征归因漂移，发现分布变化后触发重新训练。Agent 通过 AgentCore Observability 输出基于 OpenTelemetry 的链路，记录每轮推理、工具调用、时延与错误。首 token 时延与总时延要分开统计，回答质量可用定期评估补充。",
+     "terms": "Invocations、InvocationLatency、InputTokenCount、OutputTokenCount、InvocationThrottles、SageMaker Model Monitor、Data Drift、Model Quality、AgentCore Observability、Time to First Token",
+     "scenario": "上线三个月后推荐模型点击率持续下降，同时客服 Agent 偶发长时间无响应，团队缺乏定位手段。",
+     "exam_tip": "题干出现输入数据分布变化、模型准确率下降，选 SageMaker Model Monitor 检测漂移；出现 Bedrock 调用被限流或 token 用量激增，答 CloudWatch 指标加告警；出现定位 Agent 哪一步工具调用慢或失败，选 AgentCore Observability 链路追踪。",
+     "confusion": "漂移监控关注模型输入输出的统计变化，基础设施监控关注资源与时延；token 指标反映成本与容量，不反映回答质量。",
+     "priority": "中",
+     "note": "各服务提供的指标名称以官方文档为准"
+    },
+    {
      "module": "自动化运维",
      "concept": "系统管理与补丁自动化",
      "en": "AWS Systems Manager",
@@ -749,14 +1281,28 @@
      "module": "自动化运维",
      "concept": "事件响应自动化",
      "en": "Automated Incident Response",
-     "l4": "事件规则触发、函数处置、自动化运行手册、事件管理器、升级计划、事后复盘",
+     "l4": "事件规则触发、函数处置、自动化运行手册、OpsCenter 运维事项、寻呼与升级、事后复盘",
      "desc": "事件响应自动化把发现、定级、处置、通知与复盘固化为可执行流程，用事件总线触发处置动作，减少人工在压力下的误操作，并保留完整时间线便于复盘。",
-     "l5": "典型链路是 GuardDuty 或 CloudWatch 告警产生事件，EventBridge 规则按来源与严重度路由，Lambda 做轻量判断与富化，Systems Manager 自动化执行隔离实例、吊销凭证与封禁安全组等动作，事件管理器负责寻呼、升级与记录时间线。处置动作要幂等且可回滚，避免误封生产。高风险动作应保留人工审批。复盘要产出改进项并回灌到检测规则与运行手册，形成闭环。",
-     "terms": "EventBridge Rule、Lambda、SSM Automation、Incident Manager、Escalation Plan、Runbook、Post-Incident Review、Idempotent Remediation",
+     "l5": "典型链路是 GuardDuty 或 CloudWatch 告警产生事件，EventBridge 规则按来源与严重度路由，Lambda 做轻量判断与富化，Systems Manager 自动化执行隔离实例、吊销凭证与封禁安全组等动作，OpsCenter 汇总运维事项与相关资源，寻呼与升级可对接合作伙伴值班工具。处置动作要幂等且可回滚，避免误封生产。高风险动作应保留人工审批。复盘要产出改进项并回灌到检测规则与运行手册，形成闭环。",
+     "terms": "EventBridge Rule、Lambda、SSM Automation、OpsCenter、OpsItem、Escalation、Runbook、Post-Incident Review、Idempotent Remediation",
      "scenario": "检测到实例向外连接矿池，要求在 3 分钟内隔离并保留内存与磁盘证据。",
-     "exam_tip": "问告警触发自动隔离，答 EventBridge 加 Lambda 加 Systems Manager 自动化；问寻呼与时间线记录选事件管理器；问取证优先，要先做快照与内存取证再隔离；处置动作要幂等。",
+     "exam_tip": "问告警触发自动隔离，答 EventBridge 加 Lambda 加 Systems Manager 自动化；问运维事项集中跟踪选 OpsCenter；问取证优先，要先做快照与内存取证再隔离；处置动作要幂等。",
      "confusion": "自动化处置不等于自动恢复业务，处置是止血，恢复要按灾难恢复流程执行。",
      "priority": "中",
+     "note": "Systems Manager Incident Manager 自 2025-11-07 起不再向新客户开放，官方建议改用 OpsCenter 或合作伙伴值班工具"
+    },
+    {
+     "module": "自动化运维",
+     "concept": "自动故障恢复与安全重试",
+     "en": "Automated Failure Recovery and Safe Retries",
+     "l4": "Auto Scaling 健康检查与替换、ECS 任务替换与部署断路器、EC2 自动恢复、Lambda 异步重试与目标、死信队列、指数退避与抖动、速率限制、断路器",
+     "desc": "自愈能力让系统在组件失效时自动检测并替换，而安全约束防止自动化把小故障放大。设计时要同时考虑健康检查与替换策略，以及带退避与抖动的重试、限速与断路器，避免重试风暴拖垮下游服务。",
+     "l5": "Auto Scaling 组用负载均衡健康检查替换不健康实例，宽限期避免启动阶段误判。ECS 服务调度器替换失败任务，部署断路器在新版本持续失败时自动回滚。Lambda 异步调用可配置最大重试次数、事件最大存活时间与失败目标。客户端重试用指数退避加随机抖动并限制次数，SDK 提供自适应重试模式。断路器对持续故障快速失败，限速与舱壁约束自动修复的影响范围。",
+     "terms": "ELB Health Check、Health Check Grace Period、ECS Deployment Circuit Breaker、EC2 Auto Recovery、Lambda Destinations、Maximum Retry Attempts、Dead-Letter Queue、Exponential Backoff、Jitter、Adaptive Retry Mode、Circuit Breaker",
+     "scenario": "下游库存服务短暂超时后，上游数十个服务同时立即重试，导致故障持续半小时无法自行恢复。",
+     "exam_tip": "题干出现实例进程挂起但实例仍在运行，答 Auto Scaling 改用负载均衡健康检查；出现新版本任务反复失败需自动回滚选 ECS 部署断路器；出现异步调用失败需留存选 Lambda 失败目标或死信队列；出现重试风暴选指数退避加抖动并配合断路器。",
+     "confusion": "重试解决瞬时故障，断路器防止对持续故障反复重试；健康检查宽限期过短会把正在启动的实例误判为不健康。",
+     "priority": "高",
      "note": ""
     },
     {
@@ -771,7 +1317,21 @@
      "exam_tip": "问受控自助服务目录选服务目录加启动约束；问六大支柱评审与改进跟踪选架构工具；问配额与成本建议选可信顾问；问标准产品化要答组合方案。",
      "confusion": "服务目录管能申请什么，Config 管实际是否合规，二者互补而非替代。",
      "priority": "高",
-     "note": ""
+     "note": "AWS Service Catalog 未列入 SAP-C03 官方服务清单，按背景知识掌握"
+    },
+    {
+     "module": "运营治理",
+     "concept": "服务配额与容量规划",
+     "en": "Service Quotas and Capacity Planning",
+     "l4": "配额查看与提额、配额使用率告警、组织配额申请模板、按需容量预留、机器学习容量块、Trusted Advisor 配额检查、多区域容量对齐",
+     "desc": "很多故障与上线失败不是架构错误，而是撞上了配额或拿不到容量。Service Quotas 集中查看与申请提升配额并对使用率告警，按需容量预留为关键负载与灾备区域锁定实例容量，二者共同构成容量规划。",
+     "l5": "Service Quotas 展示各区域的默认与已应用配额，部分配额提供 CloudWatch 使用量指标，可在接近上限时告警并申请提额。组织可配置配额申请模板，让新建账户自动按模板提额。按需容量预留在指定可用区锁定实例容量，可叠加 Savings Plans 折扣，适合大促、关键业务与灾备区域；机器学习训练可用容量块预约 GPU。灾备区域配额与容量须与主区域对齐，否则切换时无法扩容。",
+     "terms": "Service Quotas、Applied Quota、Quota Increase Request、Usage Metric、Quota Request Template、On-Demand Capacity Reservation、Capacity Blocks for ML、Trusted Advisor Service Limits、Static Stability",
+     "scenario": "灾备演练时备用区域因 vCPU 配额不足只拉起了一半实例，导致演练失败并暴露切换风险。",
+     "exam_tip": "题干出现扩容失败或需提前预警接近上限，答 Service Quotas 使用量告警；出现新账户自动获得统一提额，选配额申请模板；出现关键时段或灾备区域必须拿到实例，选按需容量预留；注意灾备区域配额要与主区域一致。",
+     "confusion": "配额是允许使用的上限，不保证一定有容量；容量预留保证容量，但无论是否使用都按小时计费。",
+     "priority": "中",
+     "note": "支持使用量指标的配额以官方文档为准"
     }
    ]
   }
@@ -858,6 +1418,36 @@
     "topic": "蓝绿部署 vs 金丝雀发布",
     "diff": "蓝绿维护两套完整环境，验证后整体切流，回滚是切回旧环境；金丝雀把少量流量导向新版本，按指标逐步放量，资源开销小但暴露时间长。",
     "judge": "需要秒级整体回滚且能承担双倍资源选蓝绿；流量大、要按真实指标渐进验证选金丝雀。"
+   },
+   {
+    "topic": "CloudFront vs Global Accelerator",
+    "diff": "CloudFront 是内容分发网络，在边缘缓存 HTTP 与 HTTPS 内容并可运行边缘函数；Global Accelerator 不缓存内容，提供静态任播 IP，经 AWS 骨干网把 TCP 与 UDP 流量导向最优的区域端点，并在端点不健康时快速切换。",
+    "judge": "静态内容、动态网页加速、边缘逻辑选 CloudFront；游戏、物联网、语音等非 HTTP 协议，或需要固定 IP 白名单与跨区域快速故障切换选 Global Accelerator。"
+   },
+   {
+    "topic": "Aurora Global Database vs DynamoDB 全局表",
+    "diff": "Aurora 全局数据库是单写入区域加多个只读次要区域的关系型数据库，切换需提升次要区域；DynamoDB 全局表是多区域多活的键值数据库，各副本均可写，默认以最后写入者胜出解决冲突。",
+    "judge": "关系模型、复杂查询、跨区域读多写少选 Aurora 全局数据库；多区域都要本地写入、键值访问选 DynamoDB 全局表；跨区域零 RPO 考虑全局表多区域强一致。"
+   },
+   {
+    "topic": "Elastic Disaster Recovery vs Transform MGN",
+    "diff": "两者都把源服务器块级持续复制到暂存区，但 Elastic Disaster Recovery 面向长期灾备，保留时间点恢复点并支持演练与回切；Transform MGN 面向一次性迁移，复制完成后测试并切换，切换完成即结束复制。",
+    "judge": "题干是持续保护、秒级 RPO、定期演练与回切选 Elastic Disaster Recovery；题干是数据中心退出、服务器搬迁上云选 Transform MGN。"
+   },
+   {
+    "topic": "Amazon MQ vs Amazon SQS",
+    "diff": "Amazon MQ 是托管的 ActiveMQ 与 RabbitMQ 消息代理，支持 JMS、AMQP、MQTT、STOMP 等标准协议，迁移现有消息应用几乎不改代码，但需选择代理规格；SQS 是无服务器队列，使用 AWS 接口，弹性扩展且无需管理代理。",
+    "judge": "本地已有基于标准消息协议的应用要上云且不想改代码选 Amazon MQ；新建云原生应用、需要弹性扩展与零运维选 SQS。"
+   },
+   {
+    "topic": "Secrets Manager vs Parameter Store",
+    "diff": "Secrets Manager 专为密钥设计，支持自动轮换、跨区域副本与资源策略跨账户共享，按密钥数与调用量计费；Parameter Store 适合配置与简单密钥，标准层免费，SecureString 用 KMS 加密，但没有内置轮换。",
+    "judge": "数据库凭证需自动轮换、跨账户或跨区域共享选 Secrets Manager；大量配置参数、成本优先、无需轮换选 Parameter Store；二者都可在 CloudFormation 中动态引用。"
+   },
+   {
+    "topic": "Outposts vs Local Zones",
+    "diff": "Outposts 是部署在客户自有机房、由 AWS 管理的机架或服务器，用于数据本地处理与低时延访问本地系统；Local Zones 是 AWS 在大城市运营的区域扩展，客户无需提供机房，为附近最终用户提供低时延计算。",
+    "judge": "数据须留在自有机房或需与本地系统超低时延交互选 Outposts；面向某城市最终用户的低时延选 Local Zones；只需在本地运行容器可考虑 ECS Anywhere 或 EKS Anywhere。"
    }
   ]
  },
@@ -893,6 +1483,20 @@
     "exam": "成本题问跨区调用为何昂贵，答案是指向跨可用区流量计费与 NAT 处理费。"
    },
    {
+    "module": "网络",
+    "concept": "混合 DNS 查询方向",
+    "definition": "混合环境中 DNS 查询有两个方向：本地查询 AWS 私有域名经入站端点进入 VPC，VPC 查询本地域名经出站端点按转发规则送往本地 DNS 服务器。",
+    "formula": "本地 → AWS：入站端点；AWS → 本地：出站端点 + 转发规则",
+    "exam": "先判断由谁发起查询，再选端点方向；方向选反是最常见的失分点。"
+   },
+   {
+    "module": "网络",
+    "concept": "IPv6 出站访问规则",
+    "definition": "IPv6 地址全局唯一且不做地址转换。私有子网允许 IPv6 主动出站、拒绝入站时使用仅出站互联网网关；仅 IPv6 工作负载访问 IPv4 服务需 DNS64 配合 NAT64。",
+    "formula": "IPv4 私有出站 → NAT 网关；IPv6 私有出站 → 仅出站互联网网关；IPv6 访问 IPv4 → DNS64 + NAT64",
+    "exam": "看到 IPv6 只出不进不要选 NAT 网关；看到仅 IPv6 子网访问 IPv4 服务，要同时选 DNS64 与 NAT64。"
+   },
+   {
     "module": "韧性",
     "concept": "RTO 与 RPO",
     "definition": "RTO 是恢复服务的目标时间，RPO 是可容忍的数据丢失时间窗口，两者共同决定灾难恢复策略与成本。",
@@ -912,6 +1516,13 @@
     "definition": "给定周期内允许的不达标时间或请求比例，等于 1 减 SLO；预算耗尽应冻结高风险变更并转向可靠性投入。",
     "formula": "错误预算 = 1 − SLO；99.9% 月度约 43 分钟",
     "exam": "题干问何时停止发布或加大可靠性投入，答案看错误预算消耗与燃烧率。"
+   },
+   {
+    "module": "韧性",
+    "concept": "最后写入者胜出",
+    "definition": "多活复制中同一数据项在多个区域被并发修改时，以时间戳较新的写入作为最终结果，较早的写入被覆盖。DynamoDB 全局表默认采用这一规则。",
+    "formula": "冲突结果 = 时间戳最新的那次写入",
+    "exam": "题干出现多区域同时修改同一项导致更新丢失，正确思路是按区域划分数据归属或改用强一致模式，而不是增加重试。"
    },
    {
     "module": "成本",
@@ -956,11 +1567,25 @@
     "exam": "跨账户解密失败，优先检查密钥策略是否授权对方主体，而不只看 IAM。"
    },
    {
+    "module": "安全",
+    "concept": "零信任应用访问",
+    "definition": "不以网络位置作为信任依据，每次访问都基于用户身份与设备状态评估。AWS Verified Access 让员工无需 VPN 即可按策略访问内部应用。",
+    "formula": "关联：Verified Access、身份信任提供商、设备信任提供商、Cedar 访问策略",
+    "exam": "题干出现远程员工不用 VPN 访问内部应用、按身份与设备状态授权，选 Verified Access。"
+   },
+   {
     "module": "集成",
     "concept": "消息投递语义",
     "definition": "标准队列至少一次投递，可能重复与乱序；FIFO 队列保证分区内顺序并用去重标识；消费端必须幂等。",
     "formula": "关联：At-Least-Once、Exactly-Once、Idempotency Key、Message Group",
     "exam": "题干问重复扣款或重复下单，答案通常是消费端幂等而不是换队列类型。"
+   },
+   {
+    "module": "集成",
+    "concept": "旁路缓存与直写",
+    "definition": "旁路缓存在读取未命中时回源并写入缓存，只缓存被访问过的数据；直写在写数据库时同步写缓存，数据新鲜但会缓存冷数据。两者常配合 TTL 使用。",
+    "formula": "命中率 = 缓存命中次数 ÷ 总读取次数",
+    "exam": "题干强调缓存数据不能过期选直写，强调节省内存只缓存热点选旁路缓存。"
    },
    {
     "module": "运营",
@@ -975,6 +1600,13 @@
     "definition": "部署失败需回滚或热修的比例，是衡量交付能力的关键指标之一，需与部署频率、前置时间与恢复时间一起看。",
     "formula": "变更失败率 = 失败部署数 ÷ 总部署数",
     "exam": "问如何衡量 DevOps 效果，答案是多指标组合，不能只看部署频率。"
+   },
+   {
+    "module": "运营",
+    "concept": "指数退避与抖动",
+    "definition": "重试等待时间随失败次数指数增长并加入随机抖动，避免大量客户端同步重试形成重试风暴，同时设置重试次数上限。",
+    "formula": "等待时间 = random(0, min(上限, 基数 × 2^重试次数))",
+    "exam": "题干出现下游刚恢复又被重试流量压垮，答案是指数退避加抖动并配合断路器。"
    }
   ]
  },
@@ -1024,6 +1656,20 @@
     "trap": "知识频繁更新却选择微调；把整篇文档塞进上下文导致成本失控。"
    },
    {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "混合 DNS、入口与边缘",
+    "know": "Resolver 入站与出站端点的方向、转发规则与 Route 53 Profiles 共享、IPAM 地址池与 IPv6 双栈、API Gateway 私有 API 与使用计划、ALB 与 NLB 与 GWLB 的分工、CloudFront Functions 与 Lambda@Edge 的事件与能力边界。",
+    "priority": "高",
+    "trap": "把入站端点与出站端点方向选反；把 API 密钥当成认证手段；需要访问网络的边缘逻辑选了 CloudFront Functions。"
+   },
+   {
+    "domain": "Domain 1：为云构建的架构设计与实现",
+    "topic": "数据库、缓存、流处理与 Agent",
+    "know": "按访问模式选专用数据库、DAX 只加速最终一致读、旁路缓存与直写、Kinesis 分区键有序与重放、Firehose 零运维投递、MSK 承接 Kafka 生态、AgentCore 的 Runtime、Gateway、Memory、Identity 与 Policy 分工。",
+    "priority": "高",
+    "trap": "用 Firehose 做多消费者重放；为强一致读需求配置 DAX；把检索增强与 Agent 工具调用混为一谈。"
+   },
+   {
     "domain": "Domain 2：安全、合规与治理",
     "topic": "权限模型与身份",
     "know": "策略评估顺序与显式拒绝、权限边界只封顶不授权、ABAC 标签条件、访问分析器的外部访问与未使用权限、Identity Center 权限集与 SCIM 同步。",
@@ -1057,6 +1703,13 @@
     "know": "GuardDuty 与 CloudTrail 与 Config 的分工、Security Hub 统一格式与跨区域聚合、Audit Manager 框架证据、Artifact 报告、Guard 与 Hooks 的部署前拦截。",
     "priority": "高",
     "trap": "用 Config 做威胁检测；只靠人工审计而不设强制防护栏。"
+   },
+   {
+    "domain": "Domain 2：安全、合规与治理",
+    "topic": "应用身份、跨账户与 AI 安全",
+    "know": "Cognito 用户池与身份池分工、Verified Permissions 的 Cedar 授权、外部 ID 防混淆代理、Roles Anywhere 与 Pod Identity、RAM 共享 TGW 与子网、ACM 自动续期与 Private CA、Security Lake 的 OCSF、Inspector 持续扫描、Guardrails 与人工审批。",
+    "priority": "高",
+    "trap": "让员工用 Cognito 登录 AWS 账户；给第三方发长期访问密钥；以为 CloudTrail 会记录提示与响应正文。"
    },
    {
     "domain": "Domain 3：成本优化架构设计",
@@ -1094,6 +1747,13 @@
     "trap": "直接缩容打穿峰值；为省小钱去掉跨区冗余导致恢复目标无法达成。"
    },
    {
+    "domain": "Domain 3：成本优化架构设计",
+    "topic": "网络、复制与推理成本细化",
+    "know": "TGW 数据处理费与对等连接的取舍、集中端点 VPC、Origin Shield 与缓存键、复制过滤与副本存储类、Step Functions 标准与快速的计费差异、拆分成本分配数据、Bedrock 服务层级与 SageMaker 推理选型、日志保留与高基数指标。",
+    "priority": "高",
+    "trap": "高频短流程用标准工作流；只给 EKS 节点打标签就想按团队分摊；整桶复制并把副本放在标准存储类。"
+   },
+   {
     "domain": "Domain 4：韧性、迁移与业务连续性",
     "topic": "高可用与静态稳定性",
     "know": "多可用区部署与隐藏单点、静态稳定性要求容量预先就位、不依赖故障时扩容、舱壁与熔断、单元化限制爆炸半径、Route 53 与 Global Accelerator 的切换差异。",
@@ -1110,7 +1770,7 @@
    {
     "domain": "Domain 4：韧性、迁移与业务连续性",
     "topic": "迁移 7R、波次与数据迁移",
-    "know": "七种迁移策略的适用条件、按依赖聚类划分波次、应用发现与迁移中心的进度汇总、DMS 加模式转换工具的异构迁移、持续复制缩短停机、离线设备适用带宽不足。",
+    "know": "七种迁移策略的适用条件、按依赖聚类划分波次、AWS Transform 的发现评估与波次规划、DMS 加模式转换工具的异构迁移、持续复制缩短停机、带宽不足时用 Data Transfer Terminal 物理上传。",
     "priority": "高",
     "trap": "按部门而非依赖分波；用文件同步工具迁数据库。"
    },
@@ -1120,6 +1780,13 @@
     "know": "AWS Backup 跨区域跨账户副本、Vault Lock 合规模式不可撤销、恢复测试验证应用可用性、FIS 实验模板与停止条件、Resilience Hub 评分、ARC 路由控制与区域移位。",
     "priority": "中",
     "trap": "只看备份任务成功率就认为可恢复；演练不设停止条件。"
+   },
+   {
+    "domain": "Domain 4：韧性、迁移与业务连续性",
+    "topic": "持续复制、防勒索与现代化工具",
+    "know": "Elastic Disaster Recovery 的时间点恢复与回切、Transform MGN 的测试启动与切换、AWS Transform 的大型机与 .NET 现代化、Object Lock 两种模式与法律保留、逻辑隔离保管库、全局数据库的切换语义、ARC 区域移位与 Region switch、Storage Gateway 三类网关。",
+    "priority": "高",
+    "trap": "用 Transform MGN 做长期灾备；以为治理模式能挡住管理员删除；把 Storage Gateway 当作一次性批量迁移工具。"
    },
    {
     "domain": "Domain 5：运营卓越与自动化",
@@ -1145,9 +1812,16 @@
    {
     "domain": "Domain 5：运营卓越与自动化",
     "topic": "运维与事件响应自动化",
-    "know": "会话管理替代堡垒机、补丁基线与维护窗口、自动化运行手册的审批与速率控制、EventBridge 触发处置链路、事件管理器的寻呼与时间线、服务目录的启动约束。",
+    "know": "会话管理替代堡垒机、补丁基线与维护窗口、自动化运行手册的审批与速率控制、EventBridge 触发处置链路、OpsCenter 集中跟踪运维事项、服务目录的启动约束。",
     "priority": "高",
     "trap": "自动化处置动作不幂等导致重复隔离；取证前先重启或终止实例。"
+   },
+   {
+    "domain": "Domain 5：运营卓越与自动化",
+    "topic": "密钥、供应链安全与体验监控",
+    "know": "Secrets Manager 轮换与动态引用、ECR 增强扫描与 Signer 验签、Bedrock Evaluations 发布门禁、订阅过滤器跨账户聚合日志、Synthetics 与 RUM、Model Monitor 漂移检测、指数退避与断路器、Service Quotas 告警与容量预留。",
+    "priority": "高",
+    "trap": "在模板里写明文或只依赖 NoEcho；以为配额充足就一定有容量；重试不加抖动造成重试风暴。"
    }
   ]
  },

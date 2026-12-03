@@ -1,0 +1,1055 @@
+{
+ "mappings": [
+  {
+   "q": 451,
+   "sheet": "01_架构设计与实现",
+   "row": 2,
+   "title": "集中式网络与 Transit Gateway",
+   "confidence": "high"
+  },
+  {
+   "q": 452,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "high"
+  },
+  {
+   "q": 453,
+   "sheet": "05_运营卓越与自动化",
+   "row": 6,
+   "title": "DevSecOps 安全门禁与制品签名",
+   "confidence": "high"
+  },
+  {
+   "q": 454,
+   "sheet": "05_运营卓越与自动化",
+   "row": 1,
+   "title": "CloudFormation 与多账户部署",
+   "confidence": "high"
+  },
+  {
+   "q": 455,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "high"
+  },
+  {
+   "q": 456,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "low",
+   "gap": "Amazon RDS Proxy"
+  },
+  {
+   "q": 457,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 458,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "high"
+  },
+  {
+   "q": 459,
+   "sheet": "03_成本优化架构",
+   "row": 7,
+   "title": "对象与块存储成本分层",
+   "confidence": "high"
+  },
+  {
+   "q": 460,
+   "sheet": "02_安全合规与治理",
+   "row": 2,
+   "title": "集中身份与联合访问",
+   "confidence": "high"
+  },
+  {
+   "q": 461,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "high"
+  },
+  {
+   "q": 462,
+   "sheet": "03_成本优化架构",
+   "row": 6,
+   "title": "数据库成本优化",
+   "confidence": "high"
+  },
+  {
+   "q": 463,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "high"
+  },
+  {
+   "q": 464,
+   "sheet": "01_架构设计与实现",
+   "row": 2,
+   "title": "集中式网络与 Transit Gateway",
+   "confidence": "medium"
+  },
+  {
+   "q": 465,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "medium"
+  },
+  {
+   "q": 466,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "low",
+   "gap": "Amazon RDS Proxy"
+  },
+  {
+   "q": 467,
+   "sheet": "01_架构设计与实现",
+   "row": 7,
+   "title": "应用入口：API Gateway 与负载均衡",
+   "confidence": "high"
+  },
+  {
+   "q": 468,
+   "sheet": "03_成本优化架构",
+   "row": 13,
+   "title": "无服务器与容器成本",
+   "confidence": "medium"
+  },
+  {
+   "q": 469,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "high"
+  },
+  {
+   "q": 470,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 471,
+   "sheet": "03_成本优化架构",
+   "row": 5,
+   "title": "预留实例与 Spot 竞价",
+   "confidence": "medium"
+  },
+  {
+   "q": 472,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "medium"
+  },
+  {
+   "q": 473,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "high"
+  },
+  {
+   "q": 474,
+   "sheet": "02_安全合规与治理",
+   "row": 3,
+   "title": "跨账户访问与临时凭证",
+   "confidence": "high"
+  },
+  {
+   "q": 475,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 476,
+   "sheet": "04_韧性与迁移",
+   "row": 14,
+   "title": "服务器直接搬迁：AWS Transform MGN",
+   "confidence": "high"
+  },
+  {
+   "q": 477,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 478,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 479,
+   "sheet": "04_韧性与迁移",
+   "row": 8,
+   "title": "灾难恢复策略与恢复目标",
+   "confidence": "high"
+  },
+  {
+   "q": 480,
+   "sheet": "05_运营卓越与自动化",
+   "row": 1,
+   "title": "CloudFormation 与多账户部署",
+   "confidence": "medium"
+  },
+  {
+   "q": 481,
+   "sheet": "05_运营卓越与自动化",
+   "row": 16,
+   "title": "自动故障恢复与安全重试",
+   "confidence": "medium"
+  },
+  {
+   "q": 482,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "high"
+  },
+  {
+   "q": 483,
+   "sheet": "03_成本优化架构",
+   "row": 4,
+   "title": "Savings Plans 承诺折扣",
+   "confidence": "high"
+  },
+  {
+   "q": 484,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "high"
+  },
+  {
+   "q": 485,
+   "sheet": "03_成本优化架构",
+   "row": 8,
+   "title": "块存储选型与快照保留",
+   "confidence": "medium"
+  },
+  {
+   "q": 486,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 487,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "high"
+  },
+  {
+   "q": 488,
+   "sheet": "03_成本优化架构",
+   "row": 4,
+   "title": "Savings Plans 承诺折扣",
+   "confidence": "high"
+  },
+  {
+   "q": 489,
+   "sheet": "05_运营卓越与自动化",
+   "row": 18,
+   "title": "服务配额与容量规划",
+   "confidence": "high"
+  },
+  {
+   "q": 490,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 491,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "high"
+  },
+  {
+   "q": 492,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "medium"
+  },
+  {
+   "q": 493,
+   "sheet": "03_成本优化架构",
+   "row": 7,
+   "title": "对象与块存储成本分层",
+   "confidence": "low",
+   "gap": "Amazon S3 Storage Lens"
+  },
+  {
+   "q": 494,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 495,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 496,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "low",
+   "gap": "Amazon RDS Proxy"
+  },
+  {
+   "q": 497,
+   "sheet": "01_架构设计与实现",
+   "row": 5,
+   "title": "混合 DNS：Route 53 Resolver",
+   "confidence": "medium"
+  },
+  {
+   "q": 498,
+   "sheet": "02_安全合规与治理",
+   "row": 10,
+   "title": "数据分类与数据驻留",
+   "confidence": "high"
+  },
+  {
+   "q": 499,
+   "sheet": "05_运营卓越与自动化",
+   "row": 1,
+   "title": "CloudFormation 与多账户部署",
+   "confidence": "high"
+  },
+  {
+   "q": 500,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "EC2 placement groups"
+  },
+  {
+   "q": 501,
+   "sheet": "05_运营卓越与自动化",
+   "row": 4,
+   "title": "CI/CD 流水线与制品管理",
+   "confidence": "high"
+  },
+  {
+   "q": 502,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "high"
+  },
+  {
+   "q": 503,
+   "sheet": "05_运营卓越与自动化",
+   "row": 11,
+   "title": "跨账户日志聚合与归档",
+   "confidence": "medium"
+  },
+  {
+   "q": 504,
+   "sheet": "03_成本优化架构",
+   "row": 5,
+   "title": "预留实例与 Spot 竞价",
+   "confidence": "high"
+  },
+  {
+   "q": 505,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "low",
+   "gap": "S3 Multi-Region Access Points"
+  },
+  {
+   "q": 506,
+   "sheet": "05_运营卓越与自动化",
+   "row": 5,
+   "title": "变更与发布策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 507,
+   "sheet": "01_架构设计与实现",
+   "row": 6,
+   "title": "VPC 地址规划与 IPv6 双栈",
+   "confidence": "high"
+  },
+  {
+   "q": 508,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "high"
+  },
+  {
+   "q": 509,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "high"
+  },
+  {
+   "q": 510,
+   "sheet": "02_安全合规与治理",
+   "row": 7,
+   "title": "跨账户资源共享：AWS RAM",
+   "confidence": "high"
+  },
+  {
+   "q": 511,
+   "sheet": "01_架构设计与实现",
+   "row": 2,
+   "title": "集中式网络与 Transit Gateway",
+   "confidence": "medium"
+  },
+  {
+   "q": 512,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "high"
+  },
+  {
+   "q": 513,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "medium"
+  },
+  {
+   "q": 514,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "high"
+  },
+  {
+   "q": 515,
+   "sheet": "02_安全合规与治理",
+   "row": 11,
+   "title": "传输加密与证书管理：ACM 与 Private CA",
+   "confidence": "medium"
+  },
+  {
+   "q": 516,
+   "sheet": "04_韧性与迁移",
+   "row": 8,
+   "title": "灾难恢复策略与恢复目标",
+   "confidence": "medium"
+  },
+  {
+   "q": 517,
+   "sheet": "01_架构设计与实现",
+   "row": 7,
+   "title": "应用入口：API Gateway 与负载均衡",
+   "confidence": "high"
+  },
+  {
+   "q": 518,
+   "sheet": "01_架构设计与实现",
+   "row": 3,
+   "title": "私有服务访问：PrivateLink 与 VPC Lattice",
+   "confidence": "high"
+  },
+  {
+   "q": 519,
+   "sheet": "04_韧性与迁移",
+   "row": 1,
+   "title": "多可用区高可用",
+   "confidence": "high"
+  },
+  {
+   "q": 520,
+   "sheet": "02_安全合规与治理",
+   "row": 2,
+   "title": "集中身份与联合访问",
+   "confidence": "high"
+  },
+  {
+   "q": 521,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "high"
+  },
+  {
+   "q": 522,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 523,
+   "sheet": "01_架构设计与实现",
+   "row": 3,
+   "title": "私有服务访问：PrivateLink 与 VPC Lattice",
+   "confidence": "medium"
+  },
+  {
+   "q": 524,
+   "sheet": "05_运营卓越与自动化",
+   "row": 17,
+   "title": "治理自动化与持续改进",
+   "confidence": "medium"
+  },
+  {
+   "q": 525,
+   "sheet": "02_安全合规与治理",
+   "row": 18,
+   "title": "负责任 AI 与 AI 访问控制",
+   "confidence": "high"
+  },
+  {
+   "q": 526,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "medium"
+  },
+  {
+   "q": 527,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "high"
+  },
+  {
+   "q": 528,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 529,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "medium"
+  },
+  {
+   "q": 530,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "high"
+  },
+  {
+   "q": 531,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "high"
+  },
+  {
+   "q": 532,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "low",
+   "gap": "IAM database authentication"
+  },
+  {
+   "q": 533,
+   "sheet": "05_运营卓越与自动化",
+   "row": 1,
+   "title": "CloudFormation 与多账户部署",
+   "confidence": "high"
+  },
+  {
+   "q": 534,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "Elastic Fabric Adapter and HPC cluster design"
+  },
+  {
+   "q": 535,
+   "sheet": "05_运营卓越与自动化",
+   "row": 3,
+   "title": "基础设施代码中的密钥管理",
+   "confidence": "high"
+  },
+  {
+   "q": 536,
+   "sheet": "04_韧性与迁移",
+   "row": 4,
+   "title": "全球数据库：Aurora Global Database 与 DynamoDB 全局表",
+   "confidence": "high"
+  },
+  {
+   "q": 537,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "high"
+  },
+  {
+   "q": 538,
+   "sheet": "03_成本优化架构",
+   "row": 7,
+   "title": "对象与块存储成本分层",
+   "confidence": "medium"
+  },
+  {
+   "q": 539,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 540,
+   "sheet": "01_架构设计与实现",
+   "row": 1,
+   "title": "多账户策略与 Landing Zone",
+   "confidence": "medium"
+  },
+  {
+   "q": 541,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "medium"
+  },
+  {
+   "q": 542,
+   "sheet": "02_安全合规与治理",
+   "row": 3,
+   "title": "跨账户访问与临时凭证",
+   "confidence": "high"
+  },
+  {
+   "q": 543,
+   "sheet": "01_架构设计与实现",
+   "row": 5,
+   "title": "混合 DNS：Route 53 Resolver",
+   "confidence": "high"
+  },
+  {
+   "q": 544,
+   "sheet": "01_架构设计与实现",
+   "row": 2,
+   "title": "集中式网络与 Transit Gateway",
+   "confidence": "high"
+  },
+  {
+   "q": 545,
+   "sheet": "04_韧性与迁移",
+   "row": 1,
+   "title": "多可用区高可用",
+   "confidence": "medium"
+  },
+  {
+   "q": 546,
+   "sheet": "01_架构设计与实现",
+   "row": 6,
+   "title": "VPC 地址规划与 IPv6 双栈",
+   "confidence": "low",
+   "gap": "VPC DHCP options set and Amazon Time Sync Service"
+  },
+  {
+   "q": 547,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "medium"
+  },
+  {
+   "q": 548,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 549,
+   "sheet": "02_安全合规与治理",
+   "row": 4,
+   "title": "应用身份：Cognito 与 Verified Permissions",
+   "confidence": "medium"
+  },
+  {
+   "q": 550,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "medium"
+  },
+  {
+   "q": 551,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "high"
+  },
+  {
+   "q": 552,
+   "sheet": "04_韧性与迁移",
+   "row": 4,
+   "title": "全球数据库：Aurora Global Database 与 DynamoDB 全局表",
+   "confidence": "high"
+  },
+  {
+   "q": 553,
+   "sheet": "01_架构设计与实现",
+   "row": 8,
+   "title": "边缘计算：CloudFront Functions 与 Lambda@Edge",
+   "confidence": "medium"
+  },
+  {
+   "q": 554,
+   "sheet": "01_架构设计与实现",
+   "row": 3,
+   "title": "私有服务访问：PrivateLink 与 VPC Lattice",
+   "confidence": "high"
+  },
+  {
+   "q": 555,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "high"
+  },
+  {
+   "q": 556,
+   "sheet": "03_成本优化架构",
+   "row": 10,
+   "title": "内容分发与 Origin Shield",
+   "confidence": "medium"
+  },
+  {
+   "q": 557,
+   "sheet": "01_架构设计与实现",
+   "row": 4,
+   "title": "混合云连接：Direct Connect 与 Site-to-Site VPN",
+   "confidence": "low",
+   "gap": "AWS Client VPN"
+  },
+  {
+   "q": 558,
+   "sheet": "03_成本优化架构",
+   "row": 6,
+   "title": "数据库成本优化",
+   "confidence": "medium"
+  },
+  {
+   "q": 559,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "high"
+  },
+  {
+   "q": 560,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "low",
+   "gap": "AWS Elastic Beanstalk"
+  },
+  {
+   "q": 561,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "medium"
+  },
+  {
+   "q": 562,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "high"
+  },
+  {
+   "q": 563,
+   "sheet": "02_安全合规与治理",
+   "row": 16,
+   "title": "合规证据与持续审计",
+   "confidence": "high"
+  },
+  {
+   "q": 564,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "high"
+  },
+  {
+   "q": 565,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "low",
+   "gap": "Amazon RDS Proxy"
+  },
+  {
+   "q": 566,
+   "sheet": "05_运营卓越与自动化",
+   "row": 3,
+   "title": "基础设施代码中的密钥管理",
+   "confidence": "high"
+  },
+  {
+   "q": 567,
+   "sheet": "05_运营卓越与自动化",
+   "row": 11,
+   "title": "跨账户日志聚合与归档",
+   "confidence": "high"
+  },
+  {
+   "q": 568,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "medium"
+  },
+  {
+   "q": 569,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 570,
+   "sheet": "04_韧性与迁移",
+   "row": 6,
+   "title": "集中备份与不可变恢复点",
+   "confidence": "high"
+  },
+  {
+   "q": 571,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "AWS Outposts"
+  },
+  {
+   "q": 572,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "high"
+  },
+  {
+   "q": 573,
+   "sheet": "01_架构设计与实现",
+   "row": 4,
+   "title": "混合云连接：Direct Connect 与 Site-to-Site VPN",
+   "confidence": "medium"
+  },
+  {
+   "q": 574,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "medium"
+  },
+  {
+   "q": 575,
+   "sheet": "04_韧性与迁移",
+   "row": 17,
+   "title": "应用现代化路径",
+   "confidence": "high"
+  },
+  {
+   "q": 576,
+   "sheet": "04_韧性与迁移",
+   "row": 6,
+   "title": "集中备份与不可变恢复点",
+   "confidence": "high"
+  },
+  {
+   "q": 577,
+   "sheet": "04_韧性与迁移",
+   "row": 10,
+   "title": "持续复制灾备：Elastic Disaster Recovery",
+   "confidence": "high"
+  },
+  {
+   "q": 578,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "medium"
+  },
+  {
+   "q": 579,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "medium"
+  },
+  {
+   "q": 580,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "medium"
+  },
+  {
+   "q": 581,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "high"
+  },
+  {
+   "q": 582,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "high"
+  },
+  {
+   "q": 583,
+   "sheet": "03_成本优化架构",
+   "row": 7,
+   "title": "对象与块存储成本分层",
+   "confidence": "medium"
+  },
+  {
+   "q": 584,
+   "sheet": "04_韧性与迁移",
+   "row": 8,
+   "title": "灾难恢复策略与恢复目标",
+   "confidence": "high"
+  },
+  {
+   "q": 585,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "low",
+   "gap": "IAM Access Analyzer"
+  },
+  {
+   "q": 586,
+   "sheet": "04_韧性与迁移",
+   "row": 12,
+   "title": "迁移策略 7R",
+   "confidence": "medium"
+  },
+  {
+   "q": 587,
+   "sheet": "02_安全合规与治理",
+   "row": 11,
+   "title": "传输加密与证书管理：ACM 与 Private CA",
+   "confidence": "high"
+  },
+  {
+   "q": 588,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "low",
+   "gap": "S3 Transfer Acceleration and multipart upload"
+  },
+  {
+   "q": 589,
+   "sheet": "01_架构设计与实现",
+   "row": 5,
+   "title": "混合 DNS：Route 53 Resolver",
+   "confidence": "high"
+  },
+  {
+   "q": 590,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 591,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "high"
+  },
+  {
+   "q": 592,
+   "sheet": "02_安全合规与治理",
+   "row": 7,
+   "title": "跨账户资源共享：AWS RAM",
+   "confidence": "high"
+  },
+  {
+   "q": 593,
+   "sheet": "04_韧性与迁移",
+   "row": 4,
+   "title": "全球数据库：Aurora Global Database 与 DynamoDB 全局表",
+   "confidence": "medium"
+  },
+  {
+   "q": 594,
+   "sheet": "05_运营卓越与自动化",
+   "row": 16,
+   "title": "自动故障恢复与安全重试",
+   "confidence": "medium"
+  },
+  {
+   "q": 595,
+   "sheet": "02_安全合规与治理",
+   "row": 13,
+   "title": "威胁检测与安全响应",
+   "confidence": "high"
+  },
+  {
+   "q": 596,
+   "sheet": "03_成本优化架构",
+   "row": 6,
+   "title": "数据库成本优化",
+   "confidence": "high"
+  },
+  {
+   "q": 597,
+   "sheet": "05_运营卓越与自动化",
+   "row": 5,
+   "title": "变更与发布策略",
+   "confidence": "high"
+  },
+  {
+   "q": 598,
+   "sheet": "03_成本优化架构",
+   "row": 5,
+   "title": "预留实例与 Spot 竞价",
+   "confidence": "high"
+  }
+ ]
+}

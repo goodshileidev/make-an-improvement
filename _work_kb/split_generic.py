@@ -4,6 +4,19 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 SRC, OUTDIR = sys.argv[1], sys.argv[2]
+# 可选第 3 个参数：qbank_bundle.json（题库匹配结果），有则在知识点表底部附「相关考题与考点」
+QB = None
+if len(sys.argv) > 3 and sys.argv[3]:
+    import json
+    QB = json.load(open(sys.argv[3], encoding="utf-8"))
+C_QHDR = "E2EFDA"
+
+
+def qitems(sheet, idx):
+    """题库模式下，知识点领域表返回该行匹配的考题列表；辅助表或无题库返回 None。"""
+    if not QB or sheet not in QB["sheets"]:
+        return None
+    return QB["items"].get(sheet, {}).get(str(idx), [])
 NOSPLIT = {"00_学习导航"}
 GROUP_COLS = ["考试领域", "领域权重", "知识模块"]
 TITLE_COLS = ["AWS 服务/技术", "知识点/技术", "审计对象/流程/技术", "概念/技术",
@@ -108,8 +121,9 @@ def make_catalog(wb, sheet, entries, group_cols):
     ws["A3"] = note
     style_cell(ws["A3"], size=9, color="7F7F7F", border=False)
     ws.row_dimensions[3].height = 16
+    has_q = QB is not None and sheet in QB["sheets"]
     headers = ["序号", "分组（知识模块/主题）", "知识点（工作表）",
-               "学习优先级", "学习状态"]
+               "学习优先级", "学习状态"] + (["题库考题数"] if has_q else [])
     for i, h in enumerate(headers, 1):
         c = ws.cell(4, i, h)
         style_cell(c, bold=True, color="FFFFFF", fill=C_HEAD, align="center")
@@ -119,9 +133,11 @@ def make_catalog(wb, sheet, entries, group_cols):
         group_label = " / ".join(e["fields"].get(c, "") for c in group_cols
                                  if e["fields"].get(c))
         vals = [idx, group_label, e["sheet"], e["priority"], e["status"]]
+        if has_q:
+            vals.append(len(qitems(sheet, e["idx"])))
         for j, v in enumerate(vals, 1):
             c = ws.cell(r, j, v)
-            style_cell(c, size=10, align="center" if j in (1, 4, 5) else "left")
+            style_cell(c, size=10, align="center" if j in (1, 4, 5, 6) else "left")
             if idx % 2 == 0:
                 c.fill = PatternFill("solid", fgColor="F7FAFD")
         link = ws.cell(r, 3)
@@ -130,7 +146,7 @@ def make_catalog(wb, sheet, entries, group_cols):
         ws.row_dimensions[r].height = max(
             15 * est_lines(group_label, 26), 20)
     ws.freeze_panes = "A5"
-    ws.auto_filter.ref = f"A4:E{4 + len(entries)}"
+    ws.auto_filter.ref = f"A4:{'F' if has_q else 'E'}{4 + len(entries)}"
 
 def make_row_sheet(wb, e, group_cols):
     ws = wb.create_sheet(e["sheet"])
@@ -164,7 +180,49 @@ def make_row_sheet(wb, e, group_cols):
             ws.cell(r, c).border = BORDER
         ws.row_dimensions[r].height = min(15 * est_lines(v, 140) + 6, 400)
         r += 1
+    qs = qitems(e["src_sheet"], e["idx"])
+    if qs is not None:
+        add_questions(ws, r + 1, qs)
     return ws
+
+
+def qlabel(q):
+    return q.get("label") or f"Q{q['number']}"
+
+
+def add_questions(ws, r, qs):
+    ws.column_dimensions["E"].width = 62
+    if not qs:
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=5)
+        ws.cell(r, 1, "本知识点暂无匹配的题库考题。")
+        style_cell(ws.cell(r, 1), size=10, color="808080", border=False)
+        return
+    ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=5)
+    ws.cell(r, 1, f"相关考题与考点（自动匹配自{QB['source']}，共 {len(qs)} 题）")
+    style_cell(ws.cell(r, 1), bold=True, size=12, color=C_TITLE, fill=C_QHDR)
+    ws.row_dimensions[r].height = 22
+    r += 1
+    low = [q for q in qs if q["confidence"] == "low"]
+    if low:
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=5)
+        gaps = "；".join(f"{qlabel(q)}（{q['gap']}）" if q.get("gap") else qlabel(q) for q in low)
+        ws.cell(r, 1, "注：以下为低置信度匹配（知识库暂无该服务/概念的独立条目，已归入最接近的考点），仅供参考：" + gaps)
+        style_cell(ws.cell(r, 1), size=9, color="7F7F7F", border=False)
+        ws.row_dimensions[r].height = max(15 * est_lines(ws.cell(r, 1).value, 200), 16)
+        r += 1
+    heads = ["题号", "题目与选项（英文原文）", "正确答案", "题目与选项（中文译文）", "解析（英文原文 / 中文译文）"]
+    for i, h in enumerate(heads, 1):
+        style_cell(ws.cell(r, i, h), bold=True, color="FFFFFF", fill=C_HEAD, align="center")
+    ws.row_dimensions[r].height = 20
+    r += 1
+    for q in qs:
+        tag = {"high": "", "medium": "\n（中置信）", "low": "\n（低置信）"}[q["confidence"]]
+        vals = [f"{qlabel(q)}\n{q['type']}{tag}", q["en"], q["answer"], q["cn"], q["explanation"]]
+        for i, v in enumerate(vals, 1):
+            style_cell(ws.cell(r, i, v), size=10, align="center" if i in (1, 3) else "left")
+        lines = max(est_lines(q["en"], 78), est_lines(q["cn"], 66), est_lines(q["explanation"], 66))
+        ws.row_dimensions[r].height = min(14 * lines + 6, 409)
+        r += 1
 
 src_wb = openpyxl.load_workbook(SRC)
 os.makedirs(OUTDIR, exist_ok=True)
@@ -201,7 +259,7 @@ for sheet in src_wb.sheetnames:
             n += 1
         used.add(name)
         entries.append({
-            "idx": len(entries) + 1, "header": header, "fields": fields,
+            "idx": len(entries) + 1, "header": header, "fields": fields, "src_sheet": sheet,
             "title": title, "sheet": name,
             "group": " / ".join(str(fields.get(c, "")) for c in group_cols
                                 if fields.get(c)) or title,

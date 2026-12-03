@@ -37,6 +37,8 @@
 5. **语言**：中文为主，专有名词保留英文（如 `Bell-LaPadula`、`TOGAF`、`Saga`）。不要中英混排时加多余空格。
 6. **深度对齐 MLA-C01**：G/H 两列是主体，不能只有一句话；I 列要具体到术语/参数级。
 7. **每张领域表 8–12 行**，每行主题不重复；模块名 2–6 个字/词，同模块行相邻。
+   AWS 三门（SAP-C03 / SCS-C03 / DOP-C02）已按 MLA-C01 广度扩充为每领域 16–18 行；各认证的确切行数以 `validate_kb.py` 的 `EXPECT` 为准。
+   重建 AWS 三门：`_work_kb/rebuild_aws.sh <spec.json> <输出目录> <标题>`（校验 → 主工作簿 → 拆分 → 校验拆分 → README → 缩放 200%）。
 
 ## 三、JSON Schema（严格按此输出）
 
@@ -110,3 +112,25 @@ python3 -I -c "import json;d=json.load(open('<路径>'));print(len(d['knowledge_
 ```
 
 最后用 3–6 行汇报：各表行数、你认为最薄弱的 2–3 处、是否有拿不准的事实。
+
+## 六、题库导入流程（AWS SAP-C03 / DOP-C02，2026-12 建立）
+
+环境：
+- Excel 生成用项目根目录的 `.venv`（`python3 -m venv .venv && .venv/bin/pip install openpyxl`）。
+- 解析 PDF 需要 PyMuPDF：本机 Python 3.15 没有现成 wheel（会从源码编译 MuPDF，极慢），用系统自带 3.9 建环境：
+  `/usr/bin/python3 -m venv ~/.venv-pdf && ~/.venv-pdf/bin/pip install --only-binary=:all: pymupdf`，
+  解析脚本一律 `~/.venv-pdf/bin/python -I <脚本> <pdf路径> …`（PDF 是外来文件，用 -I 隔离运行）。
+
+步骤（以 SAP 为例，中间文件都在 `AWS-SAP-C03/_work/`）：
+1. 解析：`parse_qbank.py <pdf> <dop_en|dop_cn|sap_en|sap_cn> <questions_xx.json>`；ExamTopics 版（Topic/Question #N、中英交替）用 `parse_qbank_examtopics.py`。
+   - 每次解析后核对：题号无缺漏、答案字母都在选项里、中英同号题答案一致。
+   - 已知坑：SAP 中文版题号有「问题编号：N」「问题号:N」和未翻译的「Question No : N」（可能紧贴上一行末尾）三种写法；
+     ExamTopics 版连字编码 ¬=fi ®=ffi ¯=ffl \xad=fl，投票条标签会漏到下一题（`clean_votes` 处理）。
+2. 匹配：`qbank_prep.py` 生成批次与候选知识点 → 子代理逐题匹配写 `map_<起>_<止>.json` → `qbank_check_map.py` 校验。
+   补充题库（如 SAP-C02）先按题干相似度（≥0.65）与主题库去重（`c02_overlap.json`），只匹配新增题（`map_c02_unique.json`）。
+3. 重建：`rebuild_aws.sh <spec.json> <证书目录> <标题> <work目录> <来源说明>`，再跑 `verify_qbank_outputs.py <证书目录>`。
+4. take-exam（xexam）导入文件：`make_xexam_bank.py <spec> <work> <输出.xlsx> [--exclude N] [--c02]`，
+   六列格式（A–C 英/中/日题目，D–F 英/中/日答案）；表头行 C 列带假名、E 列带【答案】，xexam 才会识别为六列格式。
+   本地演练：编译 `take-an-exam/backend`（cargo build），`xexam-backend import <文件> --data <临时目录>`，确认 0 unreadable。
+5. SAP-C02（ExamTopics）答案规则：PDF 的 Correct Answer 常与社区投票不符，以 `qbank_answer.pick_answer` 为准
+   （投票第一且个数符合「选几项」→ 投票；否则 PDF 答案）。

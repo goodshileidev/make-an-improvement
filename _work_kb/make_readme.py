@@ -48,6 +48,6 @@ if os.path.isdir(os.path.join(OUTDIR, "知识库拆分")):
     lines.append("主工作簿仍是内容源；拆分版便于按知识点逐个学习、单独标记进度。")
     lines.append("明细见 `知识库拆分/README.txt`。")
     lines.append("")
-lines.append("生成日期：2026-11-14")
+lines.append(f"生成日期：{__import__('datetime').date.today().isoformat()}")
 open(os.path.join(OUTDIR, "README.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("wrote", os.path.join(OUTDIR, "README.txt"))

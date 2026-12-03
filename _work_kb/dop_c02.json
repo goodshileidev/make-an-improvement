@@ -10,37 +10,37 @@
       "name": "Domain 1：SDLC 自动化",
       "weight": "22%",
       "goal": "建立从代码提交到生产发布的自动化交付能力",
-      "content": "CodePipeline、CodeBuild、CodeDeploy、CodeArtifact、ECR、部署策略、分支策略、流水线安全与回滚"
+      "content": "CodePipeline、CodeBuild、CodeDeploy、CodeConnections、CodeArtifact、ECR、自动化测试分层、部署策略、Elastic Beanstalk、ECS 与 SAM 渐进部署、分支策略、流水线安全与回滚"
     },
     {
       "name": "Domain 2：配置管理与基础设施即代码",
       "weight": "17%",
       "goal": "用代码定义并持续维持基础设施的期望状态",
-      "content": "CloudFormation、StackSets、CDK、Systems Manager、Parameter Store、Secrets Manager、Image Builder、IaC 测试"
+      "content": "CloudFormation 与 StackSets、自定义资源与辅助脚本、UpdatePolicy、Hooks、CDK、Systems Manager、AppConfig、Parameter Store、Secrets Manager、Image Builder、Service Catalog、Organizations 与 Control Tower、IaC 测试"
     },
     {
       "name": "Domain 3：弹性云方案",
       "weight": "15%",
       "goal": "设计可扩缩、可隔离、可容灾的云架构",
-      "content": "多可用区与多区域、Auto Scaling、容器与无服务器弹性、队列解耦、缓存与 CDN、数据层容灾、混沌工程"
+      "content": "多可用区与多区域、Route 53 与 ARC、负载均衡、Auto Scaling、容器与无服务器弹性、队列解耦、缓存与 CDN、数据库故障转移、S3 复制、AWS Backup、Elastic Disaster Recovery、混沌工程"
     },
     {
       "name": "Domain 4：监控与日志",
       "weight": "15%",
       "goal": "建立指标、日志、追踪与告警的可观测体系",
-      "content": "CloudWatch、CloudTrail、X-Ray、OpenTelemetry、集中日志、SLI/SLO、健康检查、日志成本"
+      "content": "CloudWatch 指标、代理、异常检测与指标流、CloudWatch Logs 与实时日志管道、日志加密、CloudTrail、X-Ray、容器可观测性、跨账户可观测性、SLI/SLO、健康检查、日志成本"
     },
     {
       "name": "Domain 5：事件与事故响应",
       "weight": "14%",
       "goal": "把告警转化为可执行、可复盘的事故响应",
-      "content": "EventBridge、Lambda、SSM Automation、OpsCenter、Incident Manager、根因分析、安全事件响应、DR 演练"
+      "content": "EventBridge、AWS Health、Kinesis、Lambda、Step Functions、Config 自动修复、Run Command 与 Session Manager、OpsCenter、Incident Manager、容器与 Auto Scaling 排障、服务配额、安全事件响应、DR 演练"
     },
     {
       "name": "Domain 6：安全与合规",
       "weight": "17%",
       "goal": "以最小权限、可审计、可验证的方式满足合规要求",
-      "content": "IAM、跨账户角色、Secrets Manager、KMS、ACM、Config、Security Hub、SCP、Inspector、Patch Manager"
+      "content": "IAM、Identity Center、Access Analyzer、跨账户角色、Secrets Manager、KMS、ACM、S3 数据保护、Macie、Config、Security Hub、安全组与网络 ACL、WAF、Shield、Network Firewall、Inspector、Patch Manager"
     }
   ],
   "nav_notes": [
@@ -75,7 +75,7 @@
           "en": "AWS CodeBuild",
           "l4": "buildspec 阶段、构建环境、测试报告、缓存、VPC 配置、敏感变量",
           "desc": "CodeBuild 是无服务器的托管构建服务，按 buildspec.yml 定义的阶段执行编译、单元测试、静态扫描与打包，构建环境由 AWS 托管或自定义镜像提供，按实际构建分钟计费，无需维护构建机。",
-          "l5": "buildspec 分 install、pre_build、build、post_build 四个阶段，支持 artifacts、cache、reports 与环境变量。敏感变量用 parameter-store 或 secrets-manager 引用，避免写进明文。构建 Docker 镜像需开启 privilegedMode；访问私有资源需配置 vpcConfig。缓存可选 S3 或本地，超时默认六十分钟、最长八小时。测试报告可生成 JUnit 或覆盖率格式并在控制台展示。",
+          "l5": "buildspec 分 install、pre_build、build、post_build 四个阶段，支持 artifacts、cache、reports 与环境变量。敏感变量用 parameter-store 或 secrets-manager 引用，避免写进明文。构建 Docker 镜像需开启 privilegedMode；访问私有资源需配置 vpcConfig。缓存可选 S3 或本地，超时默认六十分钟、最长三十六小时。测试报告可生成 JUnit 或覆盖率格式并在控制台展示。",
           "terms": "buildspec.yml、phases、artifacts、cache、reports、privilegedMode、vpcConfig、parameter-store、secrets-manager、Compute Type",
           "scenario": "每次提交要跑单元测试、生成测试报告并把 jar 包上传到 S3，供后续部署阶段使用。",
           "exam_tip": "题干出现 buildspec、构建阶段、构建缓存、测试报告、构建镜像选 CodeBuild；构建超时先查 timeoutInMinutes 与 VPC 配置，拉取私有镜像失败先查 ECR 权限与 NAT，缓存未命中查 S3 缓存桶权限。",
@@ -98,6 +98,34 @@
           "note": ""
         },
         {
+          "module": "持续集成与交付",
+          "concept": "CodeDeploy 与 Auto Scaling 组集成",
+          "en": "CodeDeploy Integration with EC2 Auto Scaling",
+          "l4": "部署组关联 Auto Scaling 组、扩容自动部署、启动生命周期钩子、扩缩进程挂起、终止钩子、蓝绿复制组",
+          "desc": "CodeDeploy 部署组可以直接关联 Auto Scaling 组，新扩出的实例会通过生命周期钩子自动安装最近一次成功的修订版本，保证弹性扩容后的实例与集群其余部分版本一致；蓝绿部署还能自动复制原 Auto Scaling 组生成替换环境。",
+          "l5": "关联后 CodeDeploy 在 Auto Scaling 组上注册启动生命周期钩子，实例先完成部署再投入服务，部署失败则实例被终止并重新拉起。若发布进行中发生扩容，新实例拿到的是上一次成功的修订而非正在发布的版本，官方建议发布期间挂起扩缩进程，或发布后再部署一次。终止钩子让缩容实例先执行 ApplicationStop 再终止。蓝绿模式可自动复制 Auto Scaling 组作为替换环境。",
+          "terms": "Auto Scaling Group Association、Launch Lifecycle Hook、Termination Hook、Last Successful Revision、Suspend Processes、Copy Auto Scaling Group、BlueGreenDeploymentConfiguration、CodeDeploy Agent",
+          "scenario": "Auto Scaling 组在发布窗口内因流量上涨扩容，新实例跑的却是旧版本，线上出现新旧版本混跑。",
+          "exam_tip": "题干出现扩容后实例版本不一致、发布中触发扩容，答案是发布期间挂起扩缩进程或发布后重新部署；出现新实例反复启动又被终止，先查 CodeDeploy 钩子部署是否失败；缩容前需要优雅停服选终止钩子。",
+          "confusion": "用户数据脚本只在启动时执行且不回传部署结果，CodeDeploy 生命周期钩子能把部署成败纳入实例是否投入服务的判定。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "自动化测试",
+          "concept": "流水线自动化测试分层",
+          "en": "Automated Testing in CI/CD Pipelines",
+          "l4": "单元测试、集成测试、验收与界面测试、安全扫描、负载测试、覆盖率报告、退出码门禁",
+          "desc": "自动化测试按反馈速度与成本分层放进流水线：提交与拉取请求阶段跑单元测试与静态扫描，部署到临时或测试环境后跑集成、验收与界面测试，预生产阶段跑负载与性能测试，任何一层失败都应阻断制品继续晋级到下一环境。",
+          "l5": "CodeBuild 以命令退出码判定成败，任一命令返回非零即令该阶段失败，因此测试框架必须在用例失败时返回非零。reports 段可上传 JUnit、Cucumber 等测试报告与 JaCoCo、Cobertura 等覆盖率报告，覆盖率门槛需在构建命令中判断。批量构建可用构建矩阵或构建图并行跑多套测试。流水线可用 Lambda 调用动作或 CodeBuild 对已部署环境做冒烟与接口测试，负载测试可用 Distributed Load Testing on AWS 方案，代码审查可接 CodeGuru Reviewer。",
+          "terms": "Unit Test、Integration Test、Acceptance Test、UI Test、SAST、DAST、Exit Code、Report Group、Code Coverage、Batch Build、Build Matrix、Distributed Load Testing on AWS、Amazon CodeGuru Reviewer",
+          "scenario": "团队希望拉取请求阶段几分钟内给出单元测试结果，合并后再在临时环境跑完整集成测试，覆盖率低于门槛时禁止合并。",
+          "exam_tip": "题干出现拉取请求触发测试、测试报告与覆盖率展示选 CodeBuild 报告组；测试失败流水线却继续，先查测试命令是否返回非零退出码；出现大规模压测选分布式负载测试方案；快测试放前段、慢测试放后段是正确的分层思路。",
+          "confusion": "单元测试验证代码逻辑无需部署，集成与验收测试需要真实环境；压测验证容量上限，混沌实验验证故障恢复，两者目的不同。",
+          "priority": "高",
+          "note": "Amazon CodeGuru Reviewer 自 2025 年 11 月 7 日起不再接受新的仓库关联，CodeGuru Security 已于 2025 年 11 月下线；题目中的自动代码审查与安全扫描可按通用 SAST 环节理解。"
+        },
+        {
           "module": "部署策略",
           "concept": "蓝绿金丝雀滚动与全量部署",
           "en": "Deployment Strategies",
@@ -108,6 +136,62 @@
           "scenario": "支付服务要求新版本先承接百分之十流量观察十分钟，指标正常后再全量，异常时秒级回退。",
           "exam_tip": "题干出现先少量流量、观察后放量选金丝雀；出现两套环境、切 DNS 或负载均衡选蓝绿；出现按批次替换同一批实例选滚动；出现停机最短、可接受风险选全量。",
           "confusion": "蓝绿是环境级切换，可整体回退；金丝雀是流量级渐进，回退只需把权重调回零。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "部署策略",
+          "concept": "可变与不可变部署模式",
+          "en": "Mutable vs Immutable Deployment",
+          "l4": "就地更新、替换式更新、不可变实例、实例刷新、黄金镜像、状态外置、共享存储",
+          "desc": "可变部署在原有服务器上就地升级软件，速度快、成本低，但容易产生配置漂移且回滚困难；不可变部署每次都用新镜像或新实例替换旧实例，环境一致、回滚即切回旧资源，代价是发布更慢并需要临时额外容量。",
+          "l5": "就地更新常见于 CodeDeploy 就地部署、SSM Run Command 或配置管理工具；不可变方式包括烘焙新 AMI 后做 Auto Scaling 实例刷新、CloudFormation 替换式更新、Beanstalk 不可变部署与容器镜像替换。不可变的前提是把状态移出实例：会话放 ElastiCache 或 DynamoDB，文件放 S3 或 EFS，数据库独立部署。EBS 卷绑定单个可用区，多实例跨可用区共享文件应选 EFS。实例刷新可设最小健康百分比、检查点与跳过匹配实例，并支持失败自动回滚。",
+          "terms": "In-Place Deployment、Immutable Infrastructure、Instance Refresh、MinHealthyPercentage、Checkpoint、Skip Matching、Auto Rollback、Golden AMI、Amazon EFS、Externalized State",
+          "scenario": "生产实例长期就地打补丁导致配置各不相同，团队决定改为每次发布都烘焙新镜像并滚动替换全部实例。",
+          "exam_tip": "题干出现消除配置漂移、环境一致、回滚即替换选不可变部署；出现发布最快、成本最低、可接受短暂不一致选就地更新；出现多实例共享上传文件选 EFS 而非 EBS；新 AMI 滚动上线选实例刷新。",
+          "confusion": "不可变部署替换的是计算资源，数据层仍需独立管理；滚动更新可以是可变也可以是不可变，关键看是否就地修改。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "部署策略",
+          "concept": "Elastic Beanstalk 部署策略",
+          "en": "AWS Elastic Beanstalk Deployment Policies",
+          "l4": "一次性、滚动、滚动加额外批次、不可变、流量拆分、蓝绿交换 URL、.ebextensions、平台钩子",
+          "desc": "Elastic Beanstalk 托管应用运行环境并内置多种部署策略，从一次性全量更新到滚动、滚动加额外批次、不可变与流量拆分，团队按停机容忍度、容量要求、回滚速度与成本选择，无需自建部署脚本；蓝绿则通过克隆环境并交换 URL 实现。",
+          "l5": "一次性最快但会短暂停机；滚动按批次更新，期间容量下降；滚动加额外批次先扩出一批新实例保持满容量；不可变在临时 Auto Scaling 组中启动全新实例，健康后并入原组，回滚只需终止新实例；流量拆分把指定百分比流量导向新实例并在评估期观察。蓝绿需克隆环境后交换环境 URL，数据库应与环境解耦，否则删除旧环境会连带删库。",
+          "terms": "All at once、Rolling、Rolling with additional batch、Immutable、Traffic Splitting、Evaluation Time、Swap Environment URLs、.ebextensions、.platform hooks、Saved Configuration、Worker Environment",
+          "scenario": "运行在 Elastic Beanstalk 上的订单服务要求发布期间容量不下降，且新版本失败时能最快回退。",
+          "exam_tip": "题干出现不能降低容量选滚动加额外批次或不可变；出现最快回滚、新旧实例完全隔离选不可变；出现按百分比流量评估新版本选流量拆分；出现两个环境切换 CNAME 选蓝绿交换 URL；出现删除环境连带删库风险选把 RDS 解耦到环境之外。",
+          "confusion": "不可变是同一环境内替换实例，蓝绿是两个独立环境交换域名；流量拆分按百分比放量，滚动按批次替换实例。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "部署策略",
+          "concept": "ECS 部署控制器与断路器",
+          "en": "Amazon ECS Deployment Controllers and Circuit Breaker",
+          "l4": "滚动更新、最小健康百分比、最大百分比、部署断路器、告警回滚、CodeDeploy 蓝绿、原生蓝绿与渐进部署",
+          "desc": "ECS 服务的发布方式由部署控制器决定：默认滚动更新按最小健康百分比与最大百分比替换任务，部署断路器在新任务持续无法达到稳定状态时自动停止并回滚；蓝绿可交给 CodeDeploy，也可使用 ECS 原生的蓝绿、线性与金丝雀策略。",
+          "l5": "最小健康百分比决定发布时至少保留多少运行任务，最大百分比决定最多可同时运行多少任务。断路器开启回滚后，新任务反复启动失败或健康检查不过时，服务回到上一次成功的部署；也可配置 CloudWatch 告警触发回滚。CodeDeploy 蓝绿使用生产与测试两个监听器和两个目标组，钩子包括 AfterAllowTestTraffic。ECS 原生蓝绿支持烘焙时间与 Lambda 生命周期钩子，钩子失败即回滚。",
+          "terms": "Deployment Controller、Rolling Update、minimumHealthyPercent、maximumPercent、Deployment Circuit Breaker、Alarm-Based Rollback、CODE_DEPLOY、Test Listener、Bake Time、Lifecycle Hook、healthCheckGracePeriodSeconds",
+          "scenario": "新镜像因配置缺失导致任务启动即退出，服务一直卡在部署中，团队希望自动识别失败并回到上一版本。",
+          "exam_tip": "题干出现部署卡住、任务反复启动失败要自动回滚选部署断路器并开启回滚；出现业务指标恶化时回滚选 CloudWatch 告警回滚；出现先经测试监听器验证再切生产流量选 CodeDeploy 蓝绿或 ECS 原生蓝绿；集群容量不足以多起任务时调低最小健康百分比。",
+          "confusion": "断路器判断任务能否达到稳定状态，告警回滚判断业务指标是否恶化，两者可同时启用。",
+          "priority": "高",
+          "note": "ECS 原生蓝绿部署于 2025 年 7 月发布，原生线性与金丝雀策略于 2025 年 10 月发布；较早的题库通常只把 ECS 蓝绿与金丝雀归到 CodeDeploy。"
+        },
+        {
+          "module": "部署策略",
+          "concept": "SAM 与 Lambda 别名渐进部署",
+          "en": "AWS SAM and Lambda Alias Traffic Shifting",
+          "l4": "函数版本、别名、加权路由、AutoPublishAlias、DeploymentPreference、流量前后钩子、告警回滚",
+          "desc": "Lambda 版本是函数代码与配置的不可变快照，别名是指向版本的可变指针，可按权重把流量分到两个版本。SAM 模板声明 AutoPublishAlias 与 DeploymentPreference 后，会自动发布新版本并借助 CodeDeploy 按金丝雀或线性方式把别名流量逐步切到新版本。",
+          "l5": "每次发布生成递增版本号，加权别名的两个版本都必须是已发布版本，不能指向 $LATEST，因此生产调用方应调用别名。DeploymentPreference 的 Type 可选 Canary10Percent5Minutes、Linear10PercentEvery1Minute、AllAtOnce 等，Alarms 指定 CloudWatch 告警，任一告警触发即回滚；Hooks 中的 PreTraffic 与 PostTraffic 指向验证函数，函数必须回调 CodeDeploy 报告成功或失败。SAM 用 sam build 与 sam deploy 打包部署，转换后本质仍是 CloudFormation 栈。预置并发配置在别名或版本上，切换前要确保新版本已预热。",
+          "terms": "Lambda Version、Alias、$LATEST、Routing Config、AutoPublishAlias、DeploymentPreference、Canary10Percent5Minutes、PreTraffic Hook、PostTraffic Hook、PutLifecycleEventHookExecutionStatus、sam deploy",
+          "scenario": "无服务器订单接口每次发布都要先放百分之十流量观察五分钟，期间错误率告警触发即自动退回旧版本。",
+          "exam_tip": "题干出现 Lambda 渐进发布并按告警自动回滚选 SAM DeploymentPreference 加 CodeDeploy；出现切流量前先跑验证函数选 PreTraffic 钩子；调用方直接用 $LATEST 无法灰度，应改为调用别名；手工灰度可直接给别名设置附加版本权重。",
+          "confusion": "版本不可变而别名可变；别名权重是分流机制，CodeDeploy 负责按配置自动调整权重并在告警时回滚。",
           "priority": "高",
           "note": ""
         },
@@ -152,6 +236,20 @@
           "confusion": "Trunk-based 靠特性开关隔离未完成代码，GitFlow 靠分支隔离，前者集成频率更高。",
           "priority": "中",
           "note": ""
+        },
+        {
+          "module": "代码与分支",
+          "concept": "源码仓库与 CodeConnections 集成",
+          "en": "Source Repositories and AWS CodeConnections",
+          "l4": "CodeCommit 仓库、CodeConnections 连接、GitHub 与 GitLab、触发器过滤、完整克隆、拉取请求构建、审批规则",
+          "desc": "流水线的源可以是 CodeCommit、S3、ECR，或经 AWS CodeConnections 接入的 GitHub、GitLab、Bitbucket 等第三方仓库。连接资源由管理员在控制台完成一次授权握手后，可被 CodePipeline、CodeBuild 等多个服务复用，避免在流水线或构建脚本中保存个人访问令牌。",
+          "l5": "连接创建后处于待定状态，需在控制台完成第三方应用授权才可用；自托管 GitLab 或 GitHub Enterprise Server 需创建主机资源。V2 流水线触发器可按分支、文件路径、标签与拉取请求事件过滤。源动作默认只输出代码压缩包，需要 git 元数据时选完整克隆，由 CodeBuild 借连接权限拉取。CodeBuild 可用 Webhook 对拉取请求自动构建。CodeCommit 可用审批规则模板强制合并前审批，用 IAM 条件限制向主干推送。",
+          "terms": "AWS CodeConnections、Connection、Host、CodeStarSourceConnection、Full Clone、Trigger Filter、Webhook、AWS CodeCommit、Approval Rule Template、codecommit:References、Git Sync",
+          "scenario": "公司代码托管在 GitHub，安全团队要求流水线不保存个人访问令牌，且只有修改 services 目录的合并才触发生产流水线。",
+          "exam_tip": "题干出现 GitHub 或 GitLab 接入流水线且不保存令牌选 CodeConnections；连接一直处于待定状态需在控制台完成握手；需要 git 历史或标签选完整克隆；按目录或分支触发选 V2 触发器过滤；限制直接推送主干选 IAM 条件或审批规则。",
+          "confusion": "CodeConnections 负责与第三方仓库的授权连接，CodePipeline 负责编排；GitHub Actions 用 OIDC 联合是反方向，由外部调用 AWS。",
+          "priority": "高",
+          "note": "AWS CodeStar Connections 于 2024 年更名为 AWS CodeConnections，CodeStar 服务本身已于 2024 年 7 月停止；CodeCommit 曾于 2024 年 7 月停止接纳新客户，2025 年 11 月 24 日 AWS 宣布其恢复完全正式可用。现行考纲的服务清单未单列 CodeCommit。"
         },
         {
           "module": "流水线安全",
@@ -230,6 +328,48 @@
           "note": ""
         },
         {
+          "module": "CloudFormation",
+          "concept": "CloudFormation 自定义资源、宏与模块",
+          "en": "CloudFormation Custom Resources, Macros and Modules",
+          "l4": "Lambda 支持的自定义资源、ServiceToken、请求类型、响应 URL、宏与转换、模块、注册表扩展",
+          "desc": "原生资源类型无法满足需求时，CloudFormation 提供三类扩展：自定义资源在栈操作时调用 Lambda 或 SNS 执行任意逻辑，宏在部署前改写模板片段，模块把常用资源组合注册为可复用组件，让模板覆盖查询外部值、清空桶、标准化组件等复杂场景。",
+          "l5": "自定义资源用 Custom 前缀类型声明，ServiceToken 指向 Lambda 函数或 SNS 主题，栈在创建、更新、删除时分别发送 Create、Update、Delete 请求，处理方必须向预签名 S3 URL 回传 SUCCESS 或 FAILED 及物理 ID。若函数异常而未回传，栈会一直等待到超时才失败，删除时也可能卡住，因此代码要捕获所有异常并始终响应。宏通过 Transform 引用，AWS::Serverless 与 AWS::Include 是官方提供的转换，自定义宏由 Lambda 处理模板。模块在注册表中以 MODULE 类型发布，可内嵌组织标准配置。",
+          "terms": "Custom::Resource、AWS::CloudFormation::CustomResource、ServiceToken、cfn-response、Pre-signed URL、PhysicalResourceId、Transform、AWS::Serverless、AWS::Include、Macro、Module、CloudFormation Registry",
+          "scenario": "删除栈时需要先清空 S3 桶中的对象，否则桶无法删除，团队希望把清理逻辑写进模板本身。",
+          "exam_tip": "题干出现模板中执行自定义逻辑、查询最新 AMI、删除前清空桶选 Lambda 自定义资源；栈长时间卡在创建中或删除中，先查自定义资源函数是否回传响应；出现部署前批量改写模板选宏；出现组织标准组件复用选模块。",
+          "confusion": "自定义资源在部署时执行逻辑，宏在部署前改写模板文本，模块只做资源组合复用而不执行代码。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "CloudFormation",
+          "concept": "cfn-init 与 cfn-signal 实例引导",
+          "en": "cfn-init, cfn-signal and CreationPolicy",
+          "l4": "AWS::CloudFormation::Init、配置集、cfn-init、cfn-signal、cfn-hup、CreationPolicy、WaitCondition",
+          "desc": "CloudFormation 辅助脚本让模板能声明实例内部的软件配置：cfn-init 读取元数据安装软件包、写文件、启动服务，cfn-signal 把配置结果回报给栈，cfn-hup 监听元数据变化并重新应用，从而确保资源在应用真正就绪后才算创建完成。",
+          "l5": "Init 元数据按 packages、groups、users、sources、files、commands、services 的顺序执行，可用 configSets 控制多组配置的次序。用户数据中先调用 cfn-init，再把它的退出码交给 cfn-signal。实例或 Auto Scaling 组上的 CreationPolicy 指定所需成功信号数量与超时，超时未收齐或收到失败信号时资源创建失败并触发回滚。WaitCondition 配合等待句柄，适合等待外部系统或非实例资源完成。cfn-hup 守护进程按间隔检查元数据更新并执行钩子动作，使更新栈后实例内配置随之改变。",
+          "terms": "AWS::CloudFormation::Init、configSets、cfn-init、cfn-signal、cfn-hup、CreationPolicy、ResourceSignal、Count、Timeout、WaitCondition、WaitConditionHandle、UserData",
+          "scenario": "栈显示实例已创建完成，但应用实际上因软件安装失败没有启动，依赖它的资源已经开始部署。",
+          "exam_tip": "题干出现资源创建完成但应用未就绪、需要等安装完成再继续选 CreationPolicy 加 cfn-signal；栈等待超时失败先查 cfn-signal 是否被调用、信号数量与实例能否访问 CloudFormation 端点；出现更新元数据后实例自动重新配置选 cfn-hup。",
+          "confusion": "CreationPolicy 挂在被等待的资源上，WaitCondition 是独立资源，可等待任意外部信号；用户数据只执行脚本，不会自动回报结果。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "CloudFormation",
+          "concept": "UpdatePolicy 与 Auto Scaling 组更新",
+          "en": "CloudFormation UpdatePolicy for Auto Scaling Groups",
+          "l4": "滚动更新、替换更新、计划动作保护、批次大小、最少在役实例、等待信号、挂起进程、Lambda 别名更新",
+          "desc": "UpdatePolicy 属性决定 CloudFormation 在 Auto Scaling 组的启动模板或子网等属性变化时如何处理现有实例：滚动更新分批替换组内实例，替换更新新建整个组并在成功后删除旧组，从而把基础设施层面的发布节奏直接写进模板。",
+          "l5": "AutoScalingRollingUpdate 用 MaxBatchSize 控制每批数量，MinInstancesInService 保证在役实例下限，PauseTime 与 WaitOnResourceSignals 配合 cfn-signal 等待新实例就绪，SuspendProcesses 可在更新期间暂停健康检查替换等进程以免冲突，MinSuccessfulInstancesPercent 设定成功比例。AutoScalingReplacingUpdate 把 WillReplace 设为真时先建新组，新组达标后才删旧组，失败回滚只需删除新组，更安全但需要双倍容量。AutoScalingScheduledAction 防止更新把计划扩缩调整过的容量重置。CodeDeployLambdaAliasUpdate 用于 Lambda 别名的渐进流量切换。",
+          "terms": "UpdatePolicy、AutoScalingRollingUpdate、MaxBatchSize、MinInstancesInService、PauseTime、WaitOnResourceSignals、SuspendProcesses、AutoScalingReplacingUpdate、WillReplace、AutoScalingScheduledAction、CodeDeployLambdaAliasUpdate",
+          "scenario": "用 CloudFormation 管理的 Web 集群要更新 AMI，要求始终至少两台实例在线，且新实例应用启动成功后才继续下一批。",
+          "exam_tip": "题干出现模板更新 AMI 后分批替换且保留在役实例选 AutoScalingRollingUpdate 加 WaitOnResourceSignals；出现回滚最快、新旧组隔离选 AutoScalingReplacingUpdate；出现更新期间实例被误替换选 SuspendProcesses；只改了启动模板而现有实例不变，多半是没配 UpdatePolicy。",
+          "confusion": "CreationPolicy 管首次创建时等待信号，UpdatePolicy 管更新时如何替换，DeletionPolicy 管删除时如何处置资源。",
+          "priority": "高",
+          "note": ""
+        },
+        {
           "module": "漂移治理",
           "concept": "配置漂移检测与治理",
           "en": "Configuration Drift",
@@ -272,6 +412,20 @@
           "note": ""
         },
         {
+          "module": "配置管理",
+          "concept": "AppConfig 配置与功能开关",
+          "en": "AWS AppConfig",
+          "l4": "应用、环境、配置文件、功能开关、验证器、部署策略、烘焙时间、告警回滚、AppConfig 代理",
+          "desc": "AWS AppConfig 是 Systems Manager 的配置发布能力，用来在不重新部署代码的情况下安全推送应用配置与功能开关。它在发布前做语法与语义校验，按策略逐步放量，并在 CloudWatch 告警触发时自动回滚，降低错误配置引发故障的风险。",
+          "l5": "配置按应用、环境、配置文件三级组织，内容可存于托管配置存储，或引用 S3、Parameter Store、Secrets Manager 等来源。配置文件分自由格式与功能开关两类。验证器可用 JSON Schema 或 Lambda 函数，校验不通过就不发布。部署策略定义放量比例、间隔与烘焙时间，预置策略包括一次性、线性与金丝雀等；环境绑定告警后，部署或烘焙期间告警即自动回滚。应用通过 AppConfig 代理或 Lambda 扩展拉取并在本地缓存配置。",
+          "terms": "Application、Environment、Configuration Profile、Feature Flag、Hosted Configuration Store、Validator、JSON Schema、Deployment Strategy、Bake Time、AppConfig.Linear50PercentEvery30Seconds、AppConfig Agent、Lambda Extension",
+          "scenario": "新推荐功能要通过开关逐步开启，推送过程中错误率告警时立即回滚，且不能为此重新发布应用。",
+          "exam_tip": "题干出现功能开关、运行时修改配置无需重新部署、错误配置自动回滚选 AppConfig；出现配置发布前校验选验证器；出现按比例逐步推送配置选部署策略；只需存取参数、不需要校验与放量时 Parameter Store 更简单。",
+          "confusion": "AppConfig 负责配置的受控发布与回滚，Parameter Store 负责存储参数，State Manager 负责维持实例上的期望状态。",
+          "priority": "高",
+          "note": "CloudWatch Evidently 已于 2025 年 10 月停止支持，官方建议功能开关迁移到 AppConfig；考纲仍列出的 OpsWorks 已于 2024 年 5 月终止服务，配置管理题优先考虑 Systems Manager 与 AppConfig。"
+        },
+        {
           "module": "参数与密钥",
           "concept": "Parameter Store 与 Secrets Manager",
           "en": "Parameter Store and Secrets Manager",
@@ -312,6 +466,48 @@
           "confusion": "cfn-lint 偏语法与规范，Checkov 与 cfn-nag 偏安全合规，cfn-guard 偏自定义策略断言。",
           "priority": "中",
           "note": ""
+        },
+        {
+          "module": "IaC 测试",
+          "concept": "CloudFormation Hooks 与主动控制",
+          "en": "CloudFormation Hooks and Proactive Controls",
+          "l4": "资源级钩子、栈级与变更集钩子、Guard 钩子、Lambda 钩子、失败与警告模式、Control Tower 主动控制",
+          "desc": "CloudFormation Hooks 在资源创建、更新或删除之前检查配置，发现不合规时直接让操作失败或给出警告，把合规检查从部署后检测前移到部署时拦截。Control Tower 的主动控制就是基于 Hooks 实现的，可在全组织统一启用。",
+          "l5": "Hook 可作用于单个资源、整个栈模板、变更集与 Cloud Control API 操作。托管 Guard 钩子直接引用存放在 S3 中的 Guard 规则，Lambda 钩子调用自定义函数返回通过或失败，也可开发自定义钩子注册到注册表。失败模式设为 FAIL 时阻断操作，设为 WARN 时只记录警告。与流水线中的 cfn-guard 扫描相比，Hooks 在服务端强制执行，绕过流水线直接部署同样会被拦截。Config 规则只能在资源存在后检测，Hooks 属于预防性控制。",
+          "terms": "CloudFormation Hooks、Hook Target、RESOURCE、STACK、CHANGE_SET、CLOUD_CONTROL、Guard Hook、Lambda Hook、FailureMode、FAIL、WARN、Proactive Control",
+          "scenario": "平台团队要求任何人通过 CloudFormation 创建未加密的 RDS 实例都必须在部署时被直接拒绝，而不是事后告警。",
+          "exam_tip": "题干出现部署时拦截不合规资源、不论是否经过流水线都要生效选 CloudFormation Hooks 或 Control Tower 主动控制；只在流水线中扫描模板选 cfn-guard；资源已存在后检测选 Config 规则；在 API 层面禁止某类动作选 SCP。",
+          "confusion": "Hooks 只拦截经 CloudFormation 或 Cloud Control API 发起的变更，控制台直接创建的资源要靠 SCP 或 Config 兜底。",
+          "priority": "中",
+          "note": "栈级与变更集级目标、托管 Guard 钩子与 Lambda 钩子是 2024 年底推出的能力，较早资料只介绍资源级 Hooks。"
+        },
+        {
+          "module": "自助交付",
+          "concept": "Service Catalog 自助交付",
+          "en": "AWS Service Catalog",
+          "l4": "产品组合、产品与版本、启动约束、模板约束、通知约束、标签选项、跨账户共享、预置产品",
+          "desc": "AWS Service Catalog 让平台团队把经过审批的 CloudFormation 或 Terraform 模板发布为产品，放进产品组合并授权给用户自助启动。用户无需拥有底层资源的创建权限，也能按标准配置交付环境，兼顾自助效率与治理合规。",
+          "l5": "管理员创建产品组合并添加产品与版本，再把组合授权给 IAM 用户、组或角色。启动约束指定一个 IAM 角色，由 Service Catalog 代为创建资源，最终用户只需 Service Catalog 权限；模板约束限制参数可选值；通知约束把栈事件发到 SNS；标签选项统一强制打标签。产品组合可共享给其他账户或整个组织，接收方导入后可叠加本地约束。Control Tower 的账户工厂本身就是一个 Service Catalog 产品。",
+          "terms": "Portfolio、Product、Provisioning Artifact、Provisioned Product、Launch Constraint、Template Constraint、Notification Constraint、TagOptions、Portfolio Sharing、AppRegistry",
+          "scenario": "开发团队需要随时自助创建测试数据库，但公司规定只能用指定实例类型且必须加密，开发人员也不能拥有 RDS 管理权限。",
+          "exam_tip": "题干出现自助申请标准化资源、用户没有底层权限、限制可选参数选 Service Catalog；用户因权限不足启动失败，答案是配置启动约束角色；出现组织内共享标准产品选产品组合共享；限制实例类型选模板约束。",
+          "confusion": "Service Catalog 面向最终用户自助交付并控制参数，StackSets 面向管理员批量下发基线，两者可以结合使用。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "多账户治理",
+          "concept": "Organizations 与 Control Tower 账户工厂",
+          "en": "AWS Organizations and Control Tower Account Factory",
+          "l4": "组织单元、落地区、日志归档与审计账户、账户工厂、AFT、CfCT、预防性检测性与主动控制、生命周期事件",
+          "desc": "Organizations 提供多账户的层级结构、整合账单与组织策略；Control Tower 在其上自动搭建落地区，预置日志归档与审计账户、组织单元与控制，并通过账户工厂按标准模板批量创建与入驻新账户，实现多账户环境的标准化开户与持续治理。",
+          "l5": "落地区包含管理账户、安全组织单元下的日志归档与审计账户，并集成 IAM Identity Center。控制分预防性、检测性与主动三类，分别由 SCP 等组织策略、Config 规则与 CloudFormation Hooks 实现。账户工厂通过 Service Catalog 创建账户；AFT 用 Terraform 与 GitOps 流水线批量开户并执行定制；CfCT 用清单把 CloudFormation 模板与 SCP 随开户自动下发。账户创建会产生生命周期事件，可由 EventBridge 触发后续自动化。手工改动受管资源会造成落地区漂移。",
+          "terms": "AWS Organizations、Organizational Unit、Landing Zone、Log Archive Account、Audit Account、Account Factory、Account Factory for Terraform、Customizations for Control Tower、Preventive Control、Detective Control、Proactive Control、CreateManagedAccount、Landing Zone Drift",
+          "scenario": "企业每月新建数十个业务账户，要求开户后自动接入集中日志、启用安全基线并部署组织统一的网络模板。",
+          "exam_tip": "题干出现多账户标准化开户、自动入驻基线选 Control Tower 账户工厂；出现用 Terraform 批量开户选 AFT；出现账户创建后自动部署自定义模板与 SCP 选 CfCT 或监听生命周期事件；出现禁止成员账户关闭 CloudTrail 选预防性控制。",
+          "confusion": "Organizations 只提供账户结构与策略能力，Control Tower 在其上编排落地区、控制与开户流程；SCP 只限制权限不授予权限。",
+          "priority": "高",
+          "note": ""
         }
       ]
     },
@@ -330,6 +526,34 @@
           "scenario": "核心交易系统要求单机房故障不影响服务，同时在大区故障时能在一小时内切换到备用区域。",
           "exam_tip": "题干出现单机房故障、跨可用区容灾选多可用区；出现区域级灾难、跨地理区域切换选多区域；路由题先看健康检查与故障转移策略，再确认数据复制方向。",
           "confusion": "多可用区解决机房级故障，多区域解决区域级灾难，成本与数据一致性复杂度依次上升。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "多可用区与多区域",
+          "concept": "Route 53 路由策略与区域切换",
+          "en": "Route 53 Routing Policies and Application Recovery Controller",
+          "l4": "简单、加权、延迟、故障转移、地理位置、地理邻近、多值应答、别名记录、评估目标健康、可用区转移、路由控制",
+          "desc": "Route 53 通过多种路由策略决定 DNS 返回哪个端点，用于多区域流量分配、就近访问与灾难切换；Application Recovery Controller 进一步提供可控的区域切换开关与可用区转移，让故障切换由明确的操作或自动机制触发，而不只依赖健康检查。",
+          "l5": "加权按比例分流，延迟按最低网络延迟选区域，地理位置按用户所在地返回端点，多值应答返回多个健康地址，故障转移按主备健康状态返回。别名记录指向负载均衡、CloudFront 等资源，可开启评估目标健康。ARC 的可用区转移可临时把负载均衡流量移出故障可用区，路由控制以开关形式切换区域，依赖数据平面而非控制平面，更适合灾难时刻。",
+          "terms": "Weighted Routing、Latency Routing、Failover Routing、Geolocation、Geoproximity、Multivalue Answer、Alias Record、Evaluate Target Health、Route 53 ARC、Zonal Shift、Zonal Autoshift、Routing Control",
+          "scenario": "双区域部署的交易系统平时按就近访问，主区域故障时由值班人员一键把全部流量切到备用区域。",
+          "exam_tip": "题干出现按比例分流选加权；出现就近最低延迟选延迟路由；出现按国家返回不同内容选地理位置；出现主备切换选故障转移；出现可控的一键切区、避免依赖控制平面选 ARC 路由控制；出现单个可用区异常需临时撤流选可用区转移。",
+          "confusion": "地理位置按用户位置匹配规则，延迟路由按实测网络延迟，两者结果可能不同；别名记录可用于区域顶点，CNAME 不能。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "负载均衡",
+          "concept": "负载均衡跨区与后端故障恢复",
+          "en": "ELB Cross-Zone Load Balancing and Backend Recovery",
+          "l4": "跨可用区负载均衡、目标组健康检查、注销延迟、慢启动、5xx 错误码、Auto Scaling 健康检查类型、可用区转移",
+          "desc": "负载均衡器把流量分发到多个可用区的健康目标，是实现可用区级容错与后端故障自动恢复的核心组件。正确配置跨可用区负载均衡、健康检查、注销延迟与 Auto Scaling 健康检查类型，才能在后端实例故障时自动摘除并补充容量。",
+          "l5": "ALB 在负载均衡器级别始终开启跨可用区分发，可在目标组级别关闭；NLB 默认关闭。未开启时各可用区目标数不均会导致负载倾斜。失败达阈值的目标被摘除；注销延迟让在途请求完成再移除，慢启动让新目标逐步加载。502 多为目标返回无效响应，503 多为没有健康目标，504 多为目标处理超时。Auto Scaling 组改用负载均衡健康检查类型后，应用不健康的实例会被替换。",
+          "terms": "Cross-Zone Load Balancing、Target Group、Health Check、HealthyThresholdCount、UnhealthyThresholdCount、Deregistration Delay、Slow Start、HTTP 502、HTTP 503、HTTP 504、ELB Health Check Type、Zonal Shift",
+          "scenario": "两个可用区的实例数量不同，开启健康检查后仍有部分实例过载，同时偶发 504 错误。",
+          "exam_tip": "题干出现可用区之间负载不均选开启跨可用区负载均衡；出现应用已挂但实例未被替换，改用负载均衡健康检查类型；出现发布时在途连接被中断调整注销延迟；出现 503 先查目标组是否还有健康目标，504 先查后端处理耗时与超时设置。",
+          "confusion": "负载均衡健康检查只负责摘除目标，替换实例要靠 Auto Scaling；跨可用区负载均衡解决分布不均，不解决整个可用区故障。",
           "priority": "高",
           "note": ""
         },
@@ -395,13 +619,13 @@
           "en": "SQS and SNS Backpressure",
           "l4": "标准与 FIFO 队列、可见性超时、死信队列、长轮询、发布订阅扇出",
           "desc": "队列用于解耦生产者与消费者，把突发流量缓冲为可处理的积压。SQS 提供标准与 FIFO 两种队列，SNS 提供发布订阅扇出，消费者按自身吞吐拉取，从而形成背压保护下游。",
-          "l5": "标准队列至少一次投递、尽力排序、几乎无限吞吐；FIFO 队列用消息组 ID 保证组内顺序、用去重 ID 保证恰好一次处理，吞吐受批次影响。可见性超时内消息不被重复消费，超时未删除会重新可见；最大接收次数控制重投，超过后进入死信队列。长轮询最长二十秒可降低空轮询成本。消息默认保留四天、最长十四天，单条上限二百五十六 KB。",
+          "l5": "标准队列至少一次投递、尽力排序、几乎无限吞吐；FIFO 队列用消息组 ID 保证组内顺序、用去重 ID 保证恰好一次处理，吞吐受批次影响。可见性超时内消息不被重复消费，超时未删除会重新可见；最大接收次数控制重投，超过后进入死信队列。长轮询最长二十秒可降低空轮询成本。消息默认保留四天、最长十四天，单条上限已于 2025 年 8 月由 256 KiB 提升到 1 MiB，更大载荷仍用扩展客户端库把正文放到 S3。",
           "terms": "Standard Queue、FIFO Queue、MessageGroupId、DeduplicationId、Visibility Timeout、MaxReceiveCount、DLQ、Long Polling、SNS Fanout",
           "scenario": "订单写入后要同时触发库存、通知与审计三个下游，且下游故障时不能阻塞下单主流程。",
           "exam_tip": "题干出现解耦、削峰、失败重试后进死信选 SQS；出现一对多广播、按属性过滤选 SNS；出现严格顺序选 FIFO 加消息组；重复消费先查可见性超时。",
           "confusion": "SQS 是拉取式点对点队列，SNS 是推送式发布订阅，EventBridge 是事件路由总线。",
           "priority": "高",
-          "note": ""
+          "note": "单条消息上限于 2025 年 8 月由 256 KiB 提升到 1 MiB，较早的题目与资料仍按 256 KB 描述。"
         },
         {
           "module": "缓存与加速",
@@ -418,6 +642,20 @@
           "note": ""
         },
         {
+          "module": "缓存与加速",
+          "concept": "CloudFront 源组故障转移",
+          "en": "CloudFront Origin Failover",
+          "l4": "源组、主源与备源、故障转移状态码、连接尝试与超时、源访问控制、多区域 S3 源",
+          "desc": "CloudFront 源组由一个主源和一个备源组成，当主源返回指定错误码或连接超时时，CloudFront 自动把该请求改发到备源，用于在区域级源站故障时保持静态内容与读请求可用，无需修改 DNS 或客户端配置。",
+          "l5": "故障转移条件可选 500、502、503、504、403、404 等状态码，连接尝试次数与连接超时决定多久判定主源不可达。源组只对 GET、HEAD 与 OPTIONS 请求做故障转移，写请求不会切换，因此适合静态站点与读多写少的场景。典型组合是两个区域的 S3 桶通过跨区域复制保持内容一致，再分别作为主备源，并用源访问控制限制桶只允许 CloudFront 读取。CloudFront 本身是全球服务，不需要再做区域级切换。",
+          "terms": "Origin Group、Primary Origin、Secondary Origin、Failover Criteria、Connection Attempts、Connection Timeout、Origin Access Control、S3 Cross-Region Replication、Origin Shield",
+          "scenario": "全球静态站点的主区域 S3 出现故障，要求用户访问不受影响，且不能等待 DNS 缓存过期。",
+          "exam_tip": "题干出现静态内容源站区域故障自动切换、无需改 DNS 选 CloudFront 源组；出现写请求也要切换则源组不适用，应考虑 Route 53 或应用层方案；源站桶要配合跨区域复制保持一致；限制桶只允许 CloudFront 访问选源访问控制。",
+          "confusion": "源组按单个请求即时切换，Route 53 故障转移按健康检查切换 DNS 应答，并受客户端缓存时间影响。",
+          "priority": "中",
+          "note": ""
+        },
+        {
           "module": "数据层弹性",
           "concept": "Aurora 与 DynamoDB 数据层弹性",
           "en": "Data Tier Resilience",
@@ -430,6 +668,62 @@
           "confusion": "多可用区的备用实例不承接读流量，读副本承接读但通常不自动故障转移，Aurora 副本可以。",
           "priority": "高",
           "note": ""
+        },
+        {
+          "module": "数据层弹性",
+          "concept": "数据库故障转移与切换演练",
+          "en": "Database Failover and Switchover Testing",
+          "l4": "RDS 多可用区带故障转移重启、Aurora 副本优先级、全局数据库切换与故障转移、跨区域只读副本提升、端点与 DNS",
+          "desc": "数据库是多可用区与多区域方案中最难切换的一层，需要提前设计并演练故障转移流程。RDS、Aurora 与全局数据库各有不同的切换方式与数据丢失风险，演练要验证 RTO 与 RPO 是否达标，以及应用能否通过端点自动重连。",
+          "l5": "RDS 多可用区可用带故障转移的重启来演练，切换后端点 DNS 指向新主库，应用需处理重连与 DNS 缓存。Aurora 按副本优先级层级选择提升对象，可用 failover-db-cluster 演练。Aurora 全局数据库的切换用于计划内迁移主区域，先同步数据，不丢数据；故障转移用于主区域不可用，可能丢失未复制的数据。RDS 跨区域只读副本提升后成为独立实例，复制中断，切回需重建复制。",
+          "terms": "Reboot with Failover、Promotion Tier、failover-db-cluster、Cluster Endpoint、Global Database Switchover、Global Database Failover、Detach and Promote、Cross-Region Read Replica、Promote Read Replica、AWS FIS",
+          "scenario": "监管要求每季度证明订单库能在区域故障时切到备用区域，并量化实际数据丢失量与恢复时长。",
+          "exam_tip": "题干出现演练多可用区切换选带故障转移重启；出现计划内迁移主区域且不丢数据选全局数据库切换；出现主区域宕机选全局数据库故障转移并评估数据丢失；出现只读副本提升后无法回切，答案是重建复制；应用写死实例地址是常见错因。",
+          "confusion": "切换是计划内操作、零数据丢失；故障转移是计划外操作、可能丢数据；只读副本提升是单向操作，不会自动回切。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "数据层弹性",
+          "concept": "S3 跨区域复制与多区域接入点",
+          "en": "S3 Replication and Multi-Region Access Points",
+          "l4": "跨区域复制、同区域复制、复制时间控制、批量复制、删除标记复制、KMS 加密对象复制、多区域接入点故障转移控制",
+          "desc": "S3 复制把对象异步复制到另一个桶，跨区域复制用于灾难恢复、合规与就近访问，同区域复制用于日志汇聚与账户隔离；多区域接入点提供一个全局端点，把请求路由到多个区域的桶，并可在故障时切换主备区域。",
+          "l5": "复制要求源桶与目标桶都开启版本控制，并为复制配置 IAM 角色；可跨账户并改写副本所有权。新规则默认只复制之后写入的对象，存量对象用批量复制。删除标记可选择复制，指定版本的删除不会复制。KMS 加密对象需在规则中显式启用并授权目标密钥。复制时间控制提供有 SLA 的复制时效。多区域接入点可设主动与被动路由。",
+          "terms": "Cross-Region Replication、Same-Region Replication、Versioning、Replication Rule、S3 Batch Replication、Delete Marker Replication、Replication Time Control、Replica Ownership、Multi-Region Access Point、Failover Controls",
+          "scenario": "关键文档桶需要在另一区域保存实时副本，历史存量对象也要一并复制，且副本归属灾备账户。",
+          "exam_tip": "题干出现跨区域保存副本选跨区域复制并先开版本控制；出现存量对象没复制选批量复制；出现需要可预测复制时效选复制时间控制；出现删除没同步先查删除标记复制；出现单一全局端点与区域故障切换选多区域接入点。",
+          "confusion": "复制是异步副本不是备份，误删或覆盖也会被同步过去，防误删要靠版本控制、对象锁或 AWS Backup。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "备份与灾备",
+          "concept": "AWS Backup 跨区域跨账户备份",
+          "en": "AWS Backup Cross-Region and Cross-Account",
+          "l4": "备份计划、备份规则、备份保管库、跨区域复制、跨账户复制、保管库锁、组织备份策略、恢复测试",
+          "desc": "AWS Backup 用统一的备份计划集中管理 EC2、EBS、RDS、Aurora、DynamoDB、EFS、S3 等资源的备份，支持把恢复点复制到其他区域与其他账户，并用保管库锁防止删除，满足灾备恢复点目标与合规留存要求。",
+          "l5": "备份计划由规则组成，规则定义频率、备份窗口、生命周期与复制动作，资源按标签或资源 ID 纳入计划。恢复点存放在保管库中，保管库有独立的访问策略与 KMS 密钥；跨账户复制需在 Organizations 中启用，并让目标保管库授权来源账户。保管库锁的合规模式在冷静期结束后连管理员也无法删除恢复点或缩短保留期。恢复测试可定期自动还原验证。",
+          "terms": "Backup Plan、Backup Rule、Backup Vault、Recovery Point、Copy Action、Cross-Account Backup、Vault Lock、Governance Mode、Compliance Mode、Backup Policy、Restore Testing、Backup Audit Manager",
+          "scenario": "勒索软件防护要求所有生产数据库备份每天复制到独立灾备账户的另一区域，且任何人都无法提前删除。",
+          "exam_tip": "题干出现集中管理多服务备份、按标签纳管选 AWS Backup；出现复制到另一区域或账户选复制动作；出现防删除、满足监管留存选合规模式保管库锁；出现定期验证可恢复选恢复测试；跨账户复制失败先查组织设置与目标保管库策略。",
+          "confusion": "备份提供时间点恢复能力，S3 复制与全局表提供实时副本但会同步误删，两者互补而不能互相替代。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "备份与灾备",
+          "concept": "Elastic Disaster Recovery 灾备复制",
+          "en": "AWS Elastic Disaster Recovery",
+          "l4": "复制代理、暂存区子网、持续块级复制、时间点恢复、演练启动、恢复实例、故障回切",
+          "desc": "AWS Elastic Disaster Recovery 把本地、其他云或其他 AWS 区域的服务器持续复制到 AWS 的低成本暂存区，平时只保留复制数据与轻量复制服务器，灾难时按启动设置快速拉起恢复实例，以较低成本获得接近热备的恢复能力。",
+          "l5": "源服务器安装复制代理后做持续块级复制，数据写入暂存区子网的复制服务器与低成本 EBS 卷。恢复时按启动模板启动恢复实例，可选最新状态或某个时间点，用于应对勒索软件等数据损坏。演练模式可在不中断复制的情况下启动演练实例。故障解除后可回切到原环境。官方定位为秒级 RPO 与分钟级 RTO，但应用层一致性仍需自行验证。",
+          "terms": "AWS Elastic Disaster Recovery、AWS Replication Agent、Staging Area Subnet、Replication Server、Continuous Block-Level Replication、Point-in-Time Recovery、Drill、Recovery Instance、Launch Template、Failback",
+          "scenario": "本地机房的数十台业务服务器需要以较低成本在 AWS 建立灾备，要求分钟级恢复并能定期无中断演练。",
+          "exam_tip": "题干出现本地或跨区域服务器整机灾备、持续块级复制、低成本暂存区选 Elastic Disaster Recovery；出现恢复到勒索发生前的时间点选时间点恢复；出现不影响生产的演练选演练启动；只需定时备份与还原选 AWS Backup。",
+          "confusion": "Elastic Disaster Recovery 持续复制整台服务器并能快速拉起，AWS Backup 做时间点备份还原，前者 RTO 更短但持续复制成本更高。",
+          "priority": "中",
+          "note": "基于 CloudEndure Disaster Recovery 技术构建，旧资料中的 CloudEndure 灾备即指同类能力。"
         },
         {
           "module": "故障隔离",
@@ -480,6 +774,48 @@
           "note": ""
         },
         {
+          "module": "指标与告警",
+          "concept": "CloudWatch 代理与自定义指标",
+          "en": "CloudWatch Agent and Custom Metrics",
+          "l4": "统一代理、内存与磁盘指标、procstat、StatsD 与 collectd、Parameter Store 配置、PutMetricData、嵌入式指标格式",
+          "desc": "EC2 默认只上报虚拟化层可见的 CPU、网络、磁盘读写等指标，内存使用率、磁盘空间与进程状态需要在实例内安装 CloudWatch 代理采集；应用自定义业务指标则可通过 PutMetricData 接口或嵌入式指标格式日志上报。",
+          "l5": "代理配置定义指标、日志与采集间隔，通常存放在以 AmazonCloudWatch 开头的 Parameter Store 参数中，再用 Systems Manager 批量安装代理并拉取配置，实例角色需附加代理服务器策略。代理可采集内存、磁盘、交换分区与进程指标，接收 StatsD 与 collectd 数据，并附加 Auto Scaling 组名等维度。嵌入式指标格式把指标写进结构化 JSON 日志，由 CloudWatch Logs 异步提取，适合 Lambda 高并发场景；PutMetricData 适合低频上报，受接口配额限制。",
+          "terms": "CloudWatch Agent、amazon-cloudwatch-agent.json、AmazonCloudWatch- Parameter、CloudWatchAgentServerPolicy、mem_used_percent、disk_used_percent、procstat、StatsD、collectd、append_dimensions、PutMetricData、Embedded Metric Format",
+          "scenario": "运维需要对数百台 EC2 的内存与根分区使用率告警，并让 Lambda 函数上报每笔订单的处理耗时。",
+          "exam_tip": "题干出现内存或磁盘空间指标没有数据选安装 CloudWatch 代理；出现批量下发代理配置选 Parameter Store 加 Systems Manager；出现 Lambda 高并发上报业务指标且不想同步调接口选嵌入式指标格式；代理没有数据先查实例角色与代理运行状态。",
+          "confusion": "基础监控与详细监控只改变上报频率，不会新增内存指标；嵌入式指标格式走日志通道，PutMetricData 走指标接口。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "指标与告警",
+          "concept": "CloudWatch 异常检测",
+          "en": "CloudWatch Anomaly Detection",
+          "l4": "异常检测模型、预期值带、标准差带宽、排除时段、上下界比较方式、日志异常检测",
+          "desc": "CloudWatch 异常检测用机器学习模型学习指标的历史规律，包括每日与每周的周期和趋势，生成随时间变化的预期值区间；告警在指标越出区间时触发，适合有明显周期、难以设定固定阈值的指标。",
+          "l5": "启用异常检测后，模型基于历史数据训练并持续更新，生成预期值带，带宽由标准差倍数决定，倍数越大越不敏感。告警比较方式可选高于上界、低于下界或越出任一边界。发布、促销或已知故障时段可设为排除时段，避免污染模型。图表中用异常检测带函数展示区间。CloudWatch Logs 另有日志异常检测，可识别日志模式的异常变化。",
+          "terms": "Anomaly Detection、ANOMALY_DETECTION_BAND、Standard Deviation、Band Width、GreaterThanUpperThreshold、LessThanLowerThreshold、LessThanLowerOrGreaterThanUpperThreshold、Excluded Time Periods、Log Anomaly Detection",
+          "scenario": "网站流量白天高夜间低，固定阈值告警要么夜间漏报要么白天误报，需要按时段自动调整阈值。",
+          "exam_tip": "题干出现指标有日周周期、固定阈值误报多、需要自动学习基线选异常检测告警；出现只关心骤降选低于下界的比较方式；出现促销或发布期间数据会污染模型选排除时段；出现明确的硬性上限仍用静态阈值告警。",
+          "confusion": "异常检测告警的阈值随时间变化，静态阈值告警固定不变；复合告警组合告警状态，可以把异常检测告警作为子告警。",
+          "priority": "中",
+          "note": ""
+        },
+        {
+          "module": "指标与告警",
+          "concept": "CloudWatch 指标流",
+          "en": "CloudWatch Metric Streams",
+          "l4": "指标流、Firehose 投递、S3 与第三方目标、JSON 与 OpenTelemetry 格式、命名空间筛选、附加统计",
+          "desc": "CloudWatch 指标流把指标以近实时方式持续推送到 Kinesis Data Firehose，再投递到 S3 数据湖或第三方监控平台，替代定时调用接口轮询拉取，适合把大量 AWS 指标统一送入外部可观测平台或做长期分析。",
+          "l5": "创建指标流时选择包含或排除的命名空间，输出格式可选 JSON 或 OpenTelemetry，目标是 Firehose 传输流，由其缓冲后写入 S3、HTTP 端点或合作伙伴平台，并可配置百分位等附加统计。指标流按推送的指标更新数计费，筛选范围决定成本。与轮询接口相比，指标流延迟更低，也不受接口调用配额限制。落入 S3 的数据可配合 Glue 与 Athena 做长期分析。原指标仍按原规则保留在 CloudWatch 中。",
+          "terms": "Metric Stream、Kinesis Data Firehose、Include Filter、Exclude Filter、JSON Output Format、OpenTelemetry Format、Additional Statistics、HTTP Endpoint、Glue、Athena",
+          "scenario": "公司统一使用第三方可观测平台，需要把多个账户的 CloudWatch 指标近实时同步过去，而不是定时轮询接口。",
+          "exam_tip": "题干出现指标近实时推送到第三方平台或 S3、避免轮询 GetMetricData 选指标流加 Firehose；出现日志实时转发选订阅过滤器而不是指标流；指标流费用过高时先收窄命名空间筛选范围。",
+          "confusion": "指标流推送指标数据，订阅过滤器推送日志事件，导出任务批量导出历史日志，三者通道与时效不同。",
+          "priority": "中",
+          "note": "Kinesis Data Firehose 已于 2024 年更名为 Amazon Data Firehose，考纲与题目可能仍沿用旧名。"
+        },
+        {
           "module": "日志",
           "concept": "CloudWatch Logs 与 Logs Insights",
           "en": "CloudWatch Logs and Logs Insights",
@@ -491,6 +827,34 @@
           "exam_tip": "题干出现日志聚合查询、按字段统计、快速排错选 Logs Insights；日志未出现在组里先查代理配置、权限与区域，再查订阅过滤是否把它转走。",
           "confusion": "指标过滤器生成指标用于告警，订阅过滤器转发原始日志，Logs Insights 只做查询不改变存储。",
           "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "日志",
+          "concept": "实时日志处理管道",
+          "en": "Real-Time Log Processing Pipeline",
+          "l4": "订阅过滤器、Kinesis Data Streams、Data Firehose、Lambda 转换、OpenSearch、S3 事件通知、动态分区",
+          "desc": "实时日志管道把日志从产生端持续送到检索与分析系统：CloudWatch Logs 订阅过滤器把匹配日志推给 Kinesis、Firehose 或 Lambda，Firehose 负责缓冲、转换并投递到 S3、OpenSearch 等目标；落到 S3 的日志文件还可用事件通知触发后续处理。",
+          "l5": "订阅过滤器按过滤模式选择日志，目标可为 Kinesis Data Streams、Firehose、Lambda 或 OpenSearch，每个日志组最多两个订阅过滤器，也可使用账户级订阅策略。需要多个消费者并发处理或回放时选 Data Streams；只需托管投递时选 Firehose，它按缓冲大小与时间批量投递，可用 Lambda 转换记录、转为 Parquet、按字段动态分区，失败记录可备份到 S3。ALB 访问日志等落到 S3 后，可配置 S3 事件通知触发 Lambda 解析并写入 OpenSearch 或 CloudWatch Logs，再用 OpenSearch Dashboards 检索与可视化。",
+          "terms": "Subscription Filter、Account-Level Subscription Policy、Kinesis Data Streams、Amazon Data Firehose、Buffering Hints、Data Transformation、Record Format Conversion、Dynamic Partitioning、S3 Event Notification、Amazon OpenSearch Service、OpenSearch Dashboards",
+          "scenario": "安全团队要在几秒到几分钟内检索所有应用日志与 ALB 访问日志中的异常请求，并按日期分区长期保存在 S3。",
+          "exam_tip": "题干出现日志近实时检索与可视化选订阅过滤器加 Firehose 投递 OpenSearch；出现多个消费者、需要回放选 Kinesis Data Streams；出现零运维投递到 S3 并转列式格式选 Firehose；出现 S3 上的新日志文件自动处理选 S3 事件通知加 Lambda。",
+          "confusion": "Firehose 是近实时缓冲投递，不支持多消费者回放；Data Streams 保留数据供多个消费者读取，但需要自己编写消费程序。",
+          "priority": "高",
+          "note": "Kinesis Data Firehose 已于 2024 年更名为 Amazon Data Firehose。"
+        },
+        {
+          "module": "日志",
+          "concept": "日志加密与敏感数据保护",
+          "en": "Log Encryption and Data Protection",
+          "l4": "日志组 KMS 加密、密钥策略服务主体、数据保护策略、敏感数据掩码、解除掩码权限、日志采集权限、导出加密",
+          "desc": "日志常含凭证、个人信息等敏感数据，需要同时做到静态加密、传输加密与访问最小化。CloudWatch Logs 支持用客户托管 KMS 密钥加密日志组，并可通过数据保护策略自动识别并掩码敏感字段，只有获授权的人员才能查看原文。",
+          "l5": "CloudWatch Logs 默认已做服务端加密；需要自管密钥时把 KMS 密钥关联到日志组，密钥策略必须允许所在区域的 CloudWatch Logs 服务主体使用，并可用加密上下文限定日志组。数据保护策略用托管数据标识符识别邮箱、信用卡号、凭证等，写入时即掩码，查看原文需要解除掩码权限。采集端角色需有写日志权限。导出到 S3 的日志用 SSE-KMS 加密并用桶策略强制 TLS。",
+          "terms": "KMS Key Association、associate-kms-key、logs.region.amazonaws.com、Encryption Context、Data Protection Policy、Managed Data Identifier、Masking、logs:Unmask、logs:PutLogEvents、SSE-KMS、aws:SecureTransport",
+          "scenario": "审计发现应用日志中出现了用户信用卡号与访问令牌，要求日志仍可用于排错，但普通开发人员只能看到掩码后的内容。",
+          "exam_tip": "题干出现日志中敏感数据自动掩码、限制查看原文选数据保护策略加解除掩码权限；出现日志组关联客户托管密钥失败，先查密钥策略是否授权 CloudWatch Logs 服务主体；出现日志写不进去先查角色的写日志权限与日志组是否存在。",
+          "confusion": "KMS 加密防的是没有密钥权限的访问，掩码防的是有日志读取权限但不应看到原文的人，两者解决不同问题。",
+          "priority": "中",
           "note": ""
         },
         {
@@ -522,6 +886,20 @@
           "note": ""
         },
         {
+          "module": "容器观测",
+          "concept": "容器可观测性与托管 Prometheus",
+          "en": "Container Insights, Managed Prometheus and Managed Grafana",
+          "l4": "Container Insights、增强可观测性、Prometheus 指标、托管 Prometheus 工作区、托管 Grafana、FireLens 与 Fluent Bit、ADOT",
+          "desc": "容器环境的可观测性要覆盖集群、节点、服务、任务或 Pod 多个层级。CloudWatch Container Insights 自动采集 ECS 与 EKS 的性能指标与日志；Amazon Managed Service for Prometheus 托管 Prometheus 兼容的指标存储与查询，Amazon Managed Grafana 提供托管的可视化仪表盘。",
+          "l5": "Container Insights 通过 CloudWatch 代理或 ADOT 采集 CPU、内存、网络、重启次数等指标，性能数据以嵌入式指标格式写入日志组，增强可观测性可细化到容器级别。ECS 日志常用 awslogs 驱动，或用 FireLens 加 Fluent Bit 路由到 CloudWatch、Firehose 或第三方。托管 Prometheus 通过远程写入接收指标，用 PromQL 查询，支持记录规则与告警管理器，无需自管存储扩缩。托管 Grafana 可同时接入 Prometheus、CloudWatch、X-Ray 等数据源，用 IAM Identity Center 或 SAML 做用户认证。",
+          "terms": "Container Insights、Enhanced Observability、ADOT Collector、awslogs、FireLens、Fluent Bit、Amazon Managed Service for Prometheus、Remote Write、PromQL、Alert Manager、Amazon Managed Grafana、Data Source",
+          "scenario": "EKS 团队已有 Prometheus 指标与 Grafana 仪表盘，希望迁到 AWS 托管服务，并在同一视图查看 CloudWatch 指标与追踪数据。",
+          "exam_tip": "题干出现一键启用 ECS 或 EKS 集群级与任务级指标选 Container Insights；出现已有 Prometheus 指标、PromQL、免运维存储选托管 Prometheus；出现多数据源统一仪表盘选托管 Grafana；出现容器日志按规则路由到多个目标选 FireLens。",
+          "confusion": "托管 Prometheus 负责存储与查询指标，托管 Grafana 只负责可视化，Container Insights 是 CloudWatch 原生的容器指标方案。",
+          "priority": "中",
+          "note": ""
+        },
+        {
           "module": "集中日志",
           "concept": "集中日志与跨账户归档",
           "en": "Centralized Logging and Cross-Account Archive",
@@ -532,6 +910,20 @@
           "scenario": "集团要求所有成员账户的 CloudTrail 与 VPC 流日志集中保存七年，且业务账户管理员无法删除。",
           "exam_tip": "题干出现多账户日志汇聚、审计归档、防止日志被删选集中日志账户加对象锁；跨账户订阅失败先查目标授权与 KMS 密钥策略，再查桶策略。",
           "confusion": "集中日志解决汇聚与留存，集中监控解决指标跨账户查看，两者用的授权机制不同。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "跨账户观测",
+          "concept": "跨账户可观测性与仪表盘",
+          "en": "Cross-Account Observability and Dashboards",
+          "l4": "监控账户、源账户、OAM 接收器与链接、跨账户跨区域仪表盘、仪表盘共享、QuickSight 可视化",
+          "desc": "多账户环境需要在一个地方查看所有账户的指标、日志与追踪。CloudWatch 跨账户可观测性让中心监控账户直接查询源账户的遥测数据，仪表盘可跨账户跨区域汇总展示，QuickSight 则基于 Athena 等数据源做面向业务与管理层的分析报表。",
+          "l5": "跨账户可观测性在监控账户中创建接收器，源账户创建链接并选择共享的指标、日志组、追踪等数据，可借助 Organizations 或 StackSets 批量建立链接。建立后监控账户可直接对源账户数据建告警、跑 Logs Insights 查询、查看服务地图，无需复制数据。CloudWatch 仪表盘支持跨区域与跨账户小部件，并可共享给没有 AWS 账户的人员只读查看。QuickSight 适合长期趋势与业务报表，数据常经 Athena 查询 S3。",
+          "terms": "Cross-Account Observability、Monitoring Account、Source Account、Observability Access Manager、Sink、Link、CloudWatch Dashboard、Cross-Region Dashboard、Dashboard Sharing、Amazon QuickSight、Athena",
+          "scenario": "平台团队负责五十个业务账户，希望在一个监控账户里统一查看指标、检索日志，并对跨账户调用链做排错。",
+          "exam_tip": "题干出现中心账户统一查看多账户指标、日志与追踪且不复制数据选 CloudWatch 跨账户可观测性；出现批量让成员账户接入选组织集成或 StackSets；出现给管理层做业务报表选 QuickSight；只需集中存档日志选集中日志账户。",
+          "confusion": "跨账户可观测性是就地查询共享数据，集中日志是把日志复制归档到日志账户，两者常同时存在。",
           "priority": "高",
           "note": ""
         },
@@ -598,6 +990,34 @@
           "note": ""
         },
         {
+          "module": "事件驱动",
+          "concept": "AWS Health 事件集成",
+          "en": "AWS Health Events with EventBridge",
+          "l4": "账户健康事件、问题与计划变更、账户通知、组织视图、委派管理员、Health API、凭证泄露事件",
+          "desc": "AWS Health 提供与本账户资源直接相关的服务事件、计划维护与账户通知，例如实例计划退役、底层硬件故障或检测到访问密钥公开泄露。把这些事件经 EventBridge 接入通知与自动化流程，可以在影响发生前处理，而不是等用户报障。",
+          "l5": "Health 事件以 aws.health 为来源投递到 EventBridge，可按服务、事件类型代码与类别筛选，类别包括问题、计划变更与账户通知；全局事件通常在美国东部区域接收。组织视图可由管理账户或委派管理员汇总全组织事件。Health API 需要商业版或企业版支持计划，EventBridge 集成没有此要求。AWS 发现访问密钥公开泄露时会发出 AWS_RISK_CREDENTIALS_EXPOSED 事件，可触发自动化删除密钥、查询 CloudTrail 中该密钥的近期调用并通知安全团队。",
+          "terms": "AWS Health、aws.health、eventTypeCode、Issue、Scheduled Change、Account Notification、Organizational View、Delegated Administrator、AWS Health API、AWS_RISK_CREDENTIALS_EXPOSED、AWS Health Dashboard",
+          "scenario": "计划维护会让部分实例在两周后退役，团队希望在维护前自动停止再启动这些实例以迁移到新硬件，并通知负责人。",
+          "exam_tip": "题干出现实例计划退役、计划维护自动处理、服务故障通知选 Health 事件加 EventBridge；出现访问密钥在公开仓库泄露后自动响应选 AWS_RISK_CREDENTIALS_EXPOSED 事件触发自动化；出现全组织统一查看健康事件选组织视图；调用 Health API 报错先查支持计划。",
+          "confusion": "AWS Health 反映 AWS 侧影响你资源的事件，CloudWatch 告警反映你自己指标的异常，CloudTrail 记录 API 调用。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "事件驱动",
+          "concept": "Kinesis 事件流处理",
+          "en": "Event Streaming with Kinesis Data Streams",
+          "l4": "分片与分区键、按需与预置模式、数据保留与回放、增强扇出、Lambda 事件源映射、拆分批次、失败目的地",
+          "desc": "Kinesis Data Streams 是持久化、可回放的实时事件流，数据按分区键进入分片并在分片内保持顺序，多个消费者可以独立读取同一份数据。它适合点击流、日志与交易事件等高吞吐有序场景，是与队列、发布订阅并列的事件驱动处理模式。",
+          "l5": "每个分片写入上限约为每秒 1 MB 或 1000 条记录，增强扇出让每个消费者独享读取吞吐。热点分区键会造成单分片限流。数据默认保留二十四小时，最长三百六十五天，可按时间回放。Lambda 事件源映射出错时整批重试并阻塞该分片，需配置最大重试次数、记录最大年龄、出错拆分批次与失败目的地，并可提高并行化因子。",
+          "terms": "Shard、Partition Key、On-Demand Mode、Provisioned Mode、Retention Period、Enhanced Fan-Out、ProvisionedThroughputExceededException、Event Source Mapping、BisectBatchOnFunctionError、MaximumRetryAttempts、On-Failure Destination、ParallelizationFactor、IteratorAge",
+          "scenario": "交易事件需要按账户顺序处理，风控、审计、报表三个系统各自独立消费，并能回放过去三天的数据。",
+          "exam_tip": "题干出现有序处理、多个消费者独立读取、可回放选 Kinesis Data Streams；出现单条坏记录阻塞整个分片选拆分批次加最大重试与失败目的地；出现消费者延迟升高看迭代器年龄并提高并行化因子或分片数；出现写入限流先查热点分区键。",
+          "confusion": "SQS 消息被消费删除后不可回放，Kinesis 在保留期内可供多个消费者重复读取；SNS 是推送扇出，不保存数据。",
+          "priority": "中",
+          "note": ""
+        },
+        {
           "module": "自动修复",
           "concept": "Lambda 与 Step Functions 修复编排",
           "en": "Remediation Orchestration",
@@ -608,6 +1028,34 @@
           "scenario": "检测到实例被标记为隔离后，需要先打快照、再解绑角色、最后通知安全团队，任一步失败要停止并告警。",
           "exam_tip": "题干出现多步修复、失败停止、人工审批选 Step Functions；出现重复事件导致重复操作选幂等设计；修复函数被限流先查预留并发与账户配额。",
           "confusion": "Lambda 适合单步快速修复，Step Functions 适合有状态多步编排，EventBridge 只负责触发不负责流程状态。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "自动修复",
+          "concept": "Config 规则自动修复",
+          "en": "AWS Config Rule Remediation",
+          "l4": "触发类型、托管规则与自定义规则、修复配置、自动与手动修复、重试次数、修复参数、合规包修复",
+          "desc": "AWS Config 规则发现不合规资源后，可通过修复配置关联一个 Systems Manager Automation 文档，以手动或自动方式把资源改回期望状态，形成检测加修复的闭环，是处理非期望状态与持续合规的标准做法。",
+          "l5": "规则触发分配置变更触发与周期触发两种，自定义规则可用 Lambda 或 Guard 编写。修复配置指定 Automation 文档、参数与执行角色，资源 ID 可作为动态参数传入。自动修复可设最大自动尝试次数与重试间隔，失败时资源保持不合规。执行角色需信任 Systems Manager 并具备修改资源的权限。合规包可同时打包规则与修复动作并经组织下发。评估结果也会发到 EventBridge，可接入 Step Functions 等更复杂流程。",
+          "terms": "Configuration Change Trigger、Periodic Trigger、Managed Rule、Custom Lambda Rule、Custom Policy Rule、Remediation Configuration、Automatic Remediation、MaximumAutomaticAttempts、RetryAttemptSeconds、AutomationAssumeRole、AWS-DisableS3BucketPublicReadWrite、Conformance Pack",
+          "scenario": "任何账户中出现对全网开放 22 端口的安全组规则时，需要在几分钟内自动删除该规则并保留合规历史。",
+          "exam_tip": "题干出现检测到不合规资源后自动改回且开发量最少选 Config 规则加自动修复关联 SSM Automation 文档；修复没有执行先查执行角色权限与参数映射；出现需要人工确认再修复选手动修复或 Automation 审批步骤；出现定时检查选周期触发。",
+          "confusion": "Config 修复是在资源产生后纠正，SCP 与 Hooks 是事前阻止；Config 自身不改资源，修改动作由 Automation 文档完成。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "舰队管理",
+          "concept": "Run Command 与 Session Manager",
+          "en": "Systems Manager Run Command and Session Manager",
+          "l4": "命令文档、标签目标、并发与错误阈值、输出到 S3、会话日志、端口转发、混合激活、默认主机管理配置",
+          "desc": "Systems Manager Run Command 无需登录即可对大量托管节点批量执行命令或脚本，Session Manager 提供无需开放入站端口与堡垒机的交互式会话。两者都以 IAM 控制权限并留存审计记录，是响应事件、批量变更配置与安全排障的主要工具。",
+          "l5": "Run Command 按实例 ID、标签或资源组选择目标，用并发数与错误阈值控制速率，错误达到阈值即停止；输出可写入 S3 或 CloudWatch Logs，状态变化可发 SNS 或 EventBridge 事件。Session Manager 由 SSM Agent 建立出站连接，无需入站规则与 SSH 密钥，会话可用 KMS 加密并记录到 S3 或 CloudWatch Logs，还支持端口转发。本地服务器通过混合激活纳管。默认主机管理配置免去逐台附加实例配置文件。私有子网需要 ssm、ssmmessages、ec2messages 接口端点。",
+          "terms": "Run Command、AWS-RunShellScript、Targets、MaxConcurrency、MaxErrors、Session Manager、Session Logging、Port Forwarding、Hybrid Activation、Managed Node、Default Host Management Configuration、VPC Interface Endpoint",
+          "scenario": "安全团队要求关闭所有实例的 22 端口，运维仍需在故障时登录排查，并完整记录每次会话执行的命令。",
+          "exam_tip": "题干出现不开放 SSH、不用堡垒机、记录会话命令选 Session Manager；出现对上千台实例批量执行且要控制失败扩散选 Run Command 的并发与错误阈值；实例不在托管节点列表先查 SSM Agent、实例角色与私有子网端点；本地服务器纳管选混合激活。",
+          "confusion": "Run Command 是一次性批量执行，State Manager 按计划维持状态，Session Manager 是交互式登录，三者都依赖 SSM Agent。",
           "priority": "高",
           "note": ""
         },
@@ -623,7 +1071,7 @@
           "exam_tip": "题干出现推送到 Slack 或 Teams 选 Chatbot；出现值班表、升级、战情室选 Incident Manager；出现创建外部工单、调用工单接口选 EventBridge 加 Lambda；告警未送达先查订阅确认与主题策略。",
           "confusion": "SNS 只负责分发，不负责值班升级；Incident Manager 负责人与流程，Chatbot 负责聊天呈现。",
           "priority": "中",
-          "note": ""
+          "note": "AWS Chatbot 已于 2025 年 2 月更名为 Amazon Q Developer in chat applications；Incident Manager 自 2025 年 11 月 7 日起不再接受新客户，现有客户可继续使用，AWS 建议新用户改用 OpsCenter 或合作伙伴值班工具。"
         },
         {
           "module": "事故管理",
@@ -637,7 +1085,7 @@
           "exam_tip": "题干出现运维事项跟踪、诊断信息收集选 OpsCenter；出现事故分级、值班升级、时间线选 Incident Manager；问如何减少临场决策选预置运行手册；OpsCenter 偏工单。",
           "confusion": "OpsCenter 管运维事项，Incident Manager 管事故响应流程，前者偏工单后者偏战情室。",
           "priority": "中",
-          "note": ""
+          "note": "Incident Manager 自 2025 年 11 月 7 日起不再对新客户开放且不再增加新功能，现有客户可继续使用；考纲仍以 OpsCenter 与 Incident Manager 为考点。"
         },
         {
           "module": "自愈",
@@ -665,6 +1113,48 @@
           "exam_tip": "题干出现谁改了什么选 CloudTrail；出现请求链路哪一跳慢选 X-Ray；出现连接超时、被拒绝选 VPC 流日志；排错顺序先变更后依赖再网络，先看发布时间线。",
           "confusion": "流日志只看网络层元数据，看不到应用错误；CloudTrail 只看 API 调用，看不到网络丢包。",
           "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "根因分析",
+          "concept": "ECS 与 EKS 故障排查",
+          "en": "Troubleshooting Amazon ECS and Amazon EKS",
+          "l4": "任务停止原因、镜像拉取失败、资源初始化错误、内存超限退出码、Pod 事件、CrashLoopBackOff、调度挂起、控制平面日志",
+          "desc": "容器故障通常表现为任务或 Pod 反复重启、卡在挂起状态或无法拉取镜像。排查要从调度与容量、镜像与凭证、网络、资源限制、健康检查几个方向逐层定位，ECS 看服务事件与任务停止原因，EKS 看 Pod 事件与容器日志。",
+          "l5": "ECS 中 CannotPullContainerError 多为执行角色缺少 ECR 权限，或私有子网没有 NAT 与端点；ResourceInitializationError 常见于拉取 Secrets Manager 机密或初始化日志配置失败；退出码 137 通常是内存超限被终止；健康检查宽限期过短会让启动慢的任务被反复替换。EKS 用 kubectl describe 看事件：ImagePullBackOff 查镜像与节点权限，CrashLoopBackOff 查应用日志与探针，Pending 查资源请求与节点容量。Pod 调用 AWS 被拒查 IRSA 或 Pod Identity。ECS Exec 可进入容器调试。",
+          "terms": "stoppedReason、CannotPullContainerError、ResourceInitializationError、Exit Code 137、Task Execution Role、Task Role、healthCheckGracePeriodSeconds、ECS Exec、ImagePullBackOff、CrashLoopBackOff、Pending、IRSA、EKS Pod Identity、Control Plane Logging",
+          "scenario": "新上线的 Fargate 服务任务启动几十秒后就停止，控制台提示无法从私有仓库拉取镜像，服务始终达不到期望数量。",
+          "exam_tip": "题干出现 Fargate 拉取镜像失败选检查执行角色与 ECR 端点或 NAT；出现启动慢的任务被反复替换选延长健康检查宽限期；出现退出码 137 选提高内存限制；出现 Pod 挂起查资源请求与节点扩容；出现容器内应用调用 AWS 被拒查任务角色而非执行角色。",
+          "confusion": "执行角色供 ECS 代理拉镜像、取机密、写日志，任务角色供容器内应用调用 AWS 服务，两者最常被混淆。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "根因分析",
+          "concept": "Auto Scaling 活动与生命周期排查",
+          "en": "Troubleshooting EC2 Auto Scaling Activities",
+          "l4": "扩缩活动历史、启动失败原因、挂起进程、生命周期钩子等待、心跳超时、备用状态、缩容保护、暖池",
+          "desc": "Auto Scaling 故障表现为不扩容、实例启动后很快被终止、反复替换或缩容时误删关键实例。扩缩活动历史记录了每次启动与终止的原因与错误信息，结合挂起进程、生命周期钩子与健康检查设置，通常能快速定位根因。",
+          "l5": "活动历史会给出启动失败原因，如镜像不可用、实例类型在该可用区容量不足、vCPU 配额不足。被挂起的 Launch、Terminate、HealthCheck 等进程会让组停止相应行为。生命周期钩子使实例停在等待状态，超时后按默认结果继续或放弃，需调用完成生命周期动作或发送心跳延长。维护单台实例可置为备用状态，缩容保护防止关键实例被终止，暖池预先初始化实例。",
+          "terms": "Scaling Activity、DescribeScalingActivities、StatusMessage、InsufficientInstanceCapacity、Suspended Processes、Lifecycle Hook、Pending:Wait、Terminating:Wait、HeartbeatTimeout、CompleteLifecycleAction、Standby、Scale-In Protection、Warm Pool",
+          "scenario": "促销期间 Auto Scaling 组持续尝试扩容但实例数不变，同时有实例在启动几分钟后被终止。",
+          "exam_tip": "题干出现不扩容先看活动历史中的失败原因与 vCPU 配额；出现实例长时间停在等待状态查生命周期钩子与完成动作；出现维护期间实例被替换选备用状态或挂起健康检查进程；出现扩容太慢选暖池；出现缩容误删主节点选缩容保护。",
+          "confusion": "挂起进程影响整个组的行为，备用状态与缩容保护只作用于指定实例；暖池缩短启动耗时，但不提高最大容量。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "容量与配额",
+          "concept": "Trusted Advisor 与服务配额监控",
+          "en": "AWS Trusted Advisor and Service Quotas",
+          "l4": "检查类别、服务限制检查、Trusted Advisor 事件、服务配额、使用量指标、配额告警、配额申请模板、Compute Optimizer",
+          "desc": "很多故障并非代码问题，而是触达了服务配额，或存在单点、过度开放的安全组等隐患。Trusted Advisor 按成本、性能、安全、容错、服务限制与运维卓越给出检查建议，Service Quotas 集中查看与申请配额，并能基于使用量指标在接近上限前告警。",
+          "l5": "基本与开发者支持计划只能使用部分核心检查，完整检查与相关接口需要商业版或企业版支持计划。Trusted Advisor 检查状态变化会以事件发到 EventBridge，需在美国东部区域接收。Service Quotas 把许多服务的使用量发布到 AWS/Usage 命名空间，可用 SERVICE_QUOTA 指标数学函数计算使用率并告警。组织可配置配额申请模板，新账户创建时自动提交提额申请。Compute Optimizer 基于利用率给出 EC2、EBS、Lambda 等资源的规格建议。",
+          "terms": "AWS Trusted Advisor、Check Category、Service Limits、EventBridge Event、Service Quotas、AWS/Usage、SERVICE_QUOTA、Quota Request Template、AWS Compute Optimizer、Rightsizing",
+          "scenario": "大促扩容时因 vCPU 配额不足导致实例无法启动，团队希望以后在使用率达到八成时就提前告警并申请提额。",
+          "exam_tip": "题干出现接近配额时提前告警选 Service Quotas 使用量指标加 SERVICE_QUOTA 告警；出现新账户自动提额选配额申请模板；出现自动响应 Trusted Advisor 检查结果选 EventBridge 并注意美国东部区域；完整检查不可用先查支持计划；出现规格优化建议选 Compute Optimizer。",
+          "confusion": "Trusted Advisor 做跨领域的最佳实践检查，Service Quotas 管理配额数值与申请，Compute Optimizer 专注资源规格优化。",
+          "priority": "中",
           "note": ""
         },
         {
@@ -744,6 +1234,34 @@
           "note": ""
         },
         {
+          "module": "身份与权限",
+          "concept": "IAM Identity Center 与身份联合",
+          "en": "AWS IAM Identity Center and Identity Federation",
+          "l4": "身份源、外部 IdP、SAML 2.0、SCIM 自动预置、权限集、账户分配、访问门户、属性访问控制、MFA",
+          "desc": "IAM Identity Center 为多账户环境提供统一的人员登录入口：连接企业身份源后，用权限集定义访问权限，再把用户或组分配到账户，用户通过访问门户或命令行获取各账户的临时凭证，免去在每个账户创建 IAM 用户与长期密钥。",
+          "l5": "身份源可选内置目录、Active Directory 或外部 IdP，外部 IdP 通过 SAML 2.0 认证、通过 SCIM 自动同步用户与组。权限集是角色模板，分配到账户后在成员账户中生成受管理的 IAM 角色，这些角色不应手工修改。来自 IdP 的属性可用于属性访问控制。可强制 MFA，并可把管理委派给成员账户。命令行用 aws configure sso 与 aws sso login 获取短期凭证。应用与机器身份仍用 IAM 角色或 IAM 身份提供商联合。",
+          "terms": "IAM Identity Center、Identity Source、External IdP、SAML 2.0、SCIM、Permission Set、Account Assignment、AWSReservedSSO Role、AWS Access Portal、ABAC、aws sso login、Delegated Administrator",
+          "scenario": "公司已用 Okta 管理员工身份，希望员工用同一账号登录八十个 AWS 账户，离职时在 Okta 停用即自动失去全部访问。",
+          "exam_tip": "题干出现多账户集中登录、企业 IdP、自动同步用户与组选 Identity Center 加 SAML 与 SCIM；出现按部门等属性授权选属性访问控制；直接修改成员账户中的 AWSReservedSSO 角色是错误做法，应修改权限集；单个应用的联合登录才考虑 IAM 身份提供商。",
+          "confusion": "权限集是模板，分配后才在账户中生成角色；Identity Center 管人员访问，IAM 角色与 OIDC 联合更多用于机器身份。",
+          "priority": "高",
+          "note": "原名 AWS Single Sign-On，2022 年更名为 IAM Identity Center，旧题可能仍称 AWS SSO。"
+        },
+        {
+          "module": "身份与权限",
+          "concept": "IAM Access Analyzer 访问分析",
+          "en": "IAM Access Analyzer",
+          "l4": "外部访问分析器、信任区域、未使用访问分析、策略校验、策略生成、自定义策略检查、归档规则",
+          "desc": "IAM Access Analyzer 用自动推理分析资源策略与身份权限，找出可被组织或账户之外主体访问的 S3 桶、KMS 密钥、IAM 角色等资源，识别长期未使用的角色、密钥与权限，并能在流水线中校验新策略是否引入不应有的访问。",
+          "l5": "外部访问分析器以账户或组织为信任区域，资源策略允许区域外主体访问即生成发现。未使用访问分析器识别未使用的角色、访问密钥、密码与权限。策略生成基于 CloudTrail 记录的实际调用生成最小权限策略模板。自定义策略检查可在 CI 流水线中判断新策略是否新增访问、是否授予敏感动作或允许公开访问，不满足即让构建失败。",
+          "terms": "IAM Access Analyzer、External Access Analyzer、Zone of Trust、Unused Access Analyzer、Archive Rule、Policy Validation、Policy Generation、CheckNoNewAccess、CheckAccessNotGranted、CheckNoPublicAccess、Finding",
+          "scenario": "安全团队希望在合并请求阶段自动拦截任何会把 S3 桶开放给外部账户的策略变更，并定期清理半年未用的角色。",
+          "exam_tip": "题干出现找出可被外部账户或公开访问的资源选外部访问分析器；出现清理未使用的角色与权限选未使用访问分析；出现根据实际调用生成最小权限策略选策略生成；出现在流水线中阻止权限扩大选自定义策略检查。",
+          "confusion": "Access Analyzer 分析策略可能授予的访问路径，GuardDuty 检测实际发生的可疑行为，Config 评估资源配置是否合规。",
+          "priority": "高",
+          "note": ""
+        },
+        {
           "module": "密钥管理",
           "concept": "Secrets Manager 凭证轮换",
           "en": "Secrets Manager Rotation",
@@ -772,6 +1290,34 @@
           "note": ""
         },
         {
+          "module": "数据保护",
+          "concept": "S3 数据保护与公开访问控制",
+          "en": "S3 Data Protection and Block Public Access",
+          "l4": "阻止公共访问、对象所有权、桶策略、强制 TLS、默认加密、SSE-KMS 与桶密钥、版本控制、MFA 删除",
+          "desc": "S3 是数据泄露的高发点，保护手段包括阻止公共访问、禁用 ACL 统一由桶策略授权、强制传输加密与服务端加密、版本控制防覆盖与误删。DevOps 场景的重点是把这些设置做成默认基线，并自动检测与修复偏离。",
+          "l5": "阻止公共访问可在账户级与桶级开启，新建桶默认开启；对象所有权设为桶所有者强制即禁用 ACL。桶策略对 aws:SecureTransport 为假的请求显式拒绝即可强制 TLS。新对象默认使用 SSE-S3 加密，需自管密钥时用 SSE-KMS，开启桶密钥可显著减少 KMS 请求费用。跨账户读取 SSE-KMS 对象需同时满足桶策略与密钥策略。MFA 删除保护版本删除。需要单租户硬件密钥时可用 CloudHSM 或 KMS 自定义密钥存储。",
+          "terms": "S3 Block Public Access、Object Ownership、BucketOwnerEnforced、Bucket Policy、aws:SecureTransport、SSE-S3、SSE-KMS、DSSE-KMS、S3 Bucket Key、s3:x-amz-server-side-encryption、Versioning、MFA Delete、CloudHSM",
+          "scenario": "审计要求所有账户的桶禁止公开访问、只能通过 TLS 访问、对象必须用公司 KMS 密钥加密，同时控制 KMS 调用成本。",
+          "exam_tip": "题干出现全账户禁止公开桶选账户级阻止公共访问；出现强制 HTTPS 选 aws:SecureTransport 拒绝条件；出现 SSE-KMS 请求量大、费用高选桶密钥；出现跨账户读取加密对象被拒先查 KMS 密钥策略；出现禁用 ACL 选对象所有权的桶所有者强制。",
+          "confusion": "阻止公共访问是覆盖性的护栏，桶策略是具体授权；默认加密只作用于新写入对象，存量对象需重新复制才会改变加密方式。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "数据保护",
+          "concept": "Macie 敏感数据发现",
+          "en": "Amazon Macie",
+          "l4": "自动敏感数据发现、敏感数据发现作业、托管数据标识符、自定义数据标识符、允许列表、策略发现、多账户管理",
+          "desc": "Amazon Macie 持续评估 S3 桶的安全与访问控制，并用机器学习与模式匹配在对象中识别个人信息、财务信息与凭证等敏感数据，帮助组织在大规模存储中找到敏感数据的位置，并据此调整保护措施。",
+          "l5": "Macie 生成两类发现：策略发现反映桶被公开、未加密或共享到外部，敏感数据发现反映对象中的敏感内容。自动敏感数据发现按抽样持续评估全部桶并给出敏感度评分，发现作业可对指定桶一次性或定期全量扫描。自定义数据标识符用正则与关键字匹配业务格式。发现发送到 EventBridge 与 Security Hub。多账户可经 Organizations 委派管理员统一启用。",
+          "terms": "Amazon Macie、Automated Sensitive Data Discovery、Sensitive Data Discovery Job、Managed Data Identifier、Custom Data Identifier、Allow List、Policy Finding、Sensitive Data Finding、Sensitivity Score、Delegated Administrator",
+          "scenario": "数据湖中有数千个 S3 桶，合规团队需要找出含有身份证号与银行卡号的对象，并在出现新发现时自动通知数据所有者。",
+          "exam_tip": "题干出现在 S3 中识别个人身份信息、信用卡号等敏感数据选 Macie；出现业务特有编号格式选自定义数据标识符；出现发现后自动处理选 EventBridge 触发 Lambda；Macie 只扫描 S3，数据库与日志中的敏感数据需要其他方案。",
+          "confusion": "Macie 识别 S3 中的敏感数据，Inspector 扫描软件漏洞，GuardDuty 检测威胁行为，CloudWatch Logs 数据保护负责日志掩码。",
+          "priority": "中",
+          "note": ""
+        },
+        {
           "module": "合规治理",
           "concept": "策略即代码与持续合规",
           "en": "Policy as Code and Compliance",
@@ -783,6 +1329,48 @@
           "exam_tip": "题干出现持续合规评估、自动补救选 Config 规则加补救；出现组织级阻止高风险操作选服务控制策略；出现多标准合规评分选 Security Hub；Config 只检测不阻断创建。",
           "confusion": "Config 评估单个资源配置，Security Hub 聚合多来源发现并评分，服务控制策略是预防性控制。",
           "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "合规治理",
+          "concept": "Security Hub 多账户集中与自动化",
+          "en": "AWS Security Hub Multi-Account Automation",
+          "l4": "委派管理员、集中配置、跨区域聚合、安全标准与控件、自动化规则、自定义操作、ASFF、自动化安全响应方案",
+          "desc": "Security Hub 在多账户多区域环境中把 GuardDuty、Inspector、Macie、Config 与第三方工具的发现汇总到一个管理员账户，用安全标准持续评分，并通过自动化规则与 EventBridge 把发现转化为自动处置，是大规模安全控制的统一视图与自动化入口。",
+          "l5": "管理账户指定委派管理员，集中配置用配置策略统一决定各账户与区域启用哪些标准与控件，新账户自动纳入。跨区域聚合把各区域发现汇集到一个聚合区域。自动化规则在发现进入时按条件修改严重度、工作流状态或将其抑制。发现导入与自定义操作都会产生 EventBridge 事件，可触发 Lambda、Step Functions 或 SSM Automation 修复。官方另有自动化安全响应方案。发现统一采用 ASFF 格式。",
+          "terms": "Delegated Administrator、Central Configuration、Configuration Policy、Cross-Region Aggregation、Security Standard、Control、Automation Rule、Custom Action、Security Hub Findings - Imported、ASFF、Automated Security Response on AWS",
+          "scenario": "两百个账户分布在四个区域，安全团队需要一个视图查看全部发现，并对公开 S3 桶类发现自动修复、对已知例外自动抑制。",
+          "exam_tip": "题干出现多账户多区域统一安全视图选 Security Hub 委派管理员加跨区域聚合；出现新账户自动启用标准选集中配置；出现按条件自动降级或抑制发现选自动化规则；出现分析师一键触发修复选自定义操作加 EventBridge。",
+          "confusion": "Security Hub 负责汇总与评分，本身不检测威胁，检测由 GuardDuty、Inspector、Macie 等完成；自动化规则只改发现属性，修复要靠 EventBridge 下游。",
+          "priority": "高",
+          "note": "2025 年 12 月 AWS 推出新版 Security Hub，原服务更名为 Security Hub CSPM 并继续提供；本行的标准、控件、自动化规则与 ASFF 均属 CSPM 能力，新版发现采用 OCSF 格式。"
+        },
+        {
+          "module": "网络防护",
+          "concept": "安全组与网络 ACL 设计",
+          "en": "Security Groups and Network ACLs",
+          "l4": "有状态与无状态、仅允许与允许拒绝、规则编号顺序、安全组引用、临时端口、网卡级与子网级、集中管理",
+          "desc": "安全组作用于网卡，是有状态的实例级防火墙，只能写允许规则；网络 ACL 作用于子网，是无状态的子网级过滤，支持允许与拒绝并按编号顺序匹配。两者叠加构成 VPC 内的纵深防御，设计与排错都是考纲明确要求的能力。",
+          "l5": "安全组有状态，入站放行后返回流量自动允许，可引用另一个安全组作为来源，实现按层授权且不受 IP 变化影响。网络 ACL 无状态，入站与出站要分别放行，返回流量走临时端口范围，漏放出站临时端口是常见故障；规则从小编号开始匹配，命中即停止，末尾默认拒绝。封禁特定 IP 只能用网络 ACL 或 WAF、Network Firewall，安全组无法写拒绝。Firewall Manager 可跨账户统一下发安全组策略。",
+          "terms": "Security Group、Network ACL、Stateful、Stateless、Rule Number、Ephemeral Ports、Security Group Reference、Default Deny、VPC Flow Logs、AWS Firewall Manager",
+          "scenario": "应用层只允许负载均衡访问，数据库层只允许应用层访问，同时需要立即封禁一个正在扫描的外部 IP。",
+          "exam_tip": "题干出现封禁特定 IP 选网络 ACL 拒绝规则而不是安全组；出现按层授权、实例 IP 经常变化选安全组引用安全组；出现入站已放行但连接仍超时，查网络 ACL 出站临时端口；出现多账户统一安全组基线选 Firewall Manager。",
+          "confusion": "安全组有状态且只能允许，网络 ACL 无状态且可拒绝；规则顺序只对网络 ACL 有意义，安全组规则取并集。",
+          "priority": "高",
+          "note": ""
+        },
+        {
+          "module": "网络防护",
+          "concept": "WAF、Shield 与 Network Firewall",
+          "en": "AWS WAF, AWS Shield and AWS Network Firewall",
+          "l4": "Web ACL、托管规则组、基于速率的规则、WAF 日志、Shield 标准版与高级版、Network Firewall 规则组、检查 VPC、Firewall Manager",
+          "desc": "三者分别覆盖不同层级的网络威胁：AWS WAF 在七层检查 HTTP 请求，防御注入、跨站脚本与恶意爬虫；Shield 防护 DDoS 攻击；Network Firewall 在 VPC 边界做有状态流量检查与域名过滤，组合使用实现纵深防御。",
+          "l5": "WAF 的 Web ACL 可关联 CloudFront、ALB、API Gateway 等，规则包括托管规则组、IP 集合、地理匹配与基于速率的规则，日志目标名称需以 aws-waf-logs- 开头。Shield 标准版自动免费提供三四层防护，高级版增加 DDoS 响应团队支持、费用保护与更细的检测。Network Firewall 部署在专用防火墙子网，通过路由让流量经过防火墙端点，支持有状态规则组、兼容 Suricata 的规则与域名列表，常与 Transit Gateway 组成集中检查 VPC。Firewall Manager 可跨组织统一下发这些策略。",
+          "terms": "AWS WAF、Web ACL、Managed Rule Group、Rate-Based Rule、IP Set、aws-waf-logs-、AWS Shield Standard、AWS Shield Advanced、Shield Response Team、AWS Network Firewall、Stateful Rule Group、Suricata、Inspection VPC、AWS Firewall Manager",
+          "scenario": "面向公网的 API 遭遇 SQL 注入与高频刷接口，同时要求 VPC 出站流量只能访问白名单域名。",
+          "exam_tip": "题干出现 SQL 注入、跨站脚本、按 IP 频率限流选 WAF；出现大规模 DDoS 且需要专家支持与费用保护选 Shield Advanced；出现 VPC 出站域名过滤、深度包检查选 Network Firewall；出现全组织统一部署这些防护选 Firewall Manager；注意 WAF 不能关联 NLB。",
+          "confusion": "WAF 处理七层 HTTP 请求，Network Firewall 检查 VPC 进出流量，安全组与网络 ACL 只按端口与地址过滤。",
+          "priority": "中",
           "note": ""
         },
         {
@@ -863,6 +1451,11 @@
         "judge": "题干出现替换环境、目标组、负载均衡选 EC2 蓝绿；出现 Lambda 版本、别名、权重选 Lambda 金丝雀；问秒级回退优先选别名权重。"
       },
       {
+        "topic": "Elastic Beanstalk 部署策略",
+        "diff": "一次性最快但会停机；滚动按批次更新，期间容量下降；滚动加额外批次先补一批实例保持满容量；不可变在临时组中启动全新实例，回滚只需删除新实例；流量拆分按百分比把流量导向新实例并评估；蓝绿是克隆环境后交换 URL。",
+        "judge": "要求发布期间容量不降选滚动加额外批次或不可变；要求回滚最快最安全选不可变或蓝绿；要求按百分比验证新版本选流量拆分；成本最低且可接受停机选一次性。"
+      },
+      {
         "topic": "CloudFormation、CDK 与 SAM",
         "diff": "CloudFormation 是原生模板引擎；CDK 用编程语言生成 CloudFormation 模板；SAM 是面向无服务器应用的 CloudFormation 变换，提供函数、接口与事件的简写语法。",
         "judge": "看到 JSON 或 YAML 模板与栈选 CloudFormation；看到 TypeScript 或 Python 定义基础设施选 CDK；看到无服务器应用模型与 sam deploy 选 SAM。"
@@ -878,9 +1471,19 @@
         "judge": "看到多账户多区域统一部署、新账户自动补齐选 StackSets；看到模板过大需要拆分复用选嵌套栈。"
       },
       {
+        "topic": "CreationPolicy、UpdatePolicy 与 DeletionPolicy",
+        "diff": "CreationPolicy 让资源在收到指定数量的成功信号后才算创建完成；UpdatePolicy 决定 Auto Scaling 组等资源在更新时滚动替换还是整体替换；DeletionPolicy 决定删除栈或资源时保留、快照还是删除。",
+        "judge": "要等应用安装完成再继续选 CreationPolicy 加 cfn-signal；模板更新 AMI 后要分批替换实例选 UpdatePolicy；删除栈时要保住数据库选 DeletionPolicy 设为快照或保留。"
+      },
+      {
         "topic": "Parameter Store 与 Secrets Manager",
         "diff": "Parameter Store 适合层级化配置与普通参数，安全字符串可加密但不内置轮换；Secrets Manager 面向敏感凭证，内置轮换、版本阶段与跨区域复制。",
         "judge": "看到自动轮换数据库密码、跨区域复制密钥选 Secrets Manager；看到功能开关、层级配置、成本敏感选 Parameter Store。"
+      },
+      {
+        "topic": "AppConfig 与 Parameter Store",
+        "diff": "Parameter Store 是参数与密钥的存储，读取即生效，没有发布流程；AppConfig 在存储之上提供验证器、部署策略、烘焙时间与告警回滚，还可以直接引用 Parameter Store 作为配置来源。",
+        "judge": "看到功能开关、逐步推送配置、错误配置自动回滚选 AppConfig；看到简单参数读取、层级命名、成本优先选 Parameter Store。"
       },
       {
         "topic": "SSM Automation 与 Lambda 修复",
@@ -891,6 +1494,11 @@
         "topic": "EventBridge、SNS 与 SQS",
         "diff": "EventBridge 按事件内容路由到多种目标并支持归档重放；SNS 是发布订阅广播，支持消息过滤；SQS 是拉取式队列，用于缓冲与解耦。",
         "judge": "看到按事件字段匹配、跨账户事件总线选 EventBridge；看到一对多通知选 SNS；看到削峰、失败重试、死信队列选 SQS。"
+      },
+      {
+        "topic": "Kinesis Data Streams 与 Data Firehose",
+        "diff": "Data Streams 按分片保存数据，支持多个消费者顺序读取与回放，需要自己编写消费逻辑；Firehose 全托管，按缓冲大小或时间把数据投递到 S3、OpenSearch、Redshift 等目标，可做转换但不支持回放。",
+        "judge": "看到自定义实时处理、多个消费者、需要回放选 Data Streams；看到零运维投递到 S3 或 OpenSearch、格式转换与压缩选 Firehose。"
       },
       {
         "topic": "CloudWatch 告警与复合告警",
@@ -923,9 +1531,19 @@
         "judge": "看到关系库跨区域容灾、低复制延迟选 Aurora 全局数据库；看到键值库多区域多活、任意区域写入选 DynamoDB 全局表。"
       },
       {
+        "topic": "AWS Backup 与 Elastic Disaster Recovery",
+        "diff": "AWS Backup 按计划生成时间点恢复点，可跨区域跨账户复制并用保管库锁防删除，恢复需要从备份还原；Elastic Disaster Recovery 对整台服务器做持续块级复制，可快速启动恢复实例，RPO 与 RTO 更短但成本更高。",
+        "judge": "看到合规留存、防删除、按天备份选 AWS Backup；看到本地或跨区域服务器分钟级恢复、持续复制选 Elastic Disaster Recovery。"
+      },
+      {
         "topic": "OIDC 联合与长期访问密钥",
         "diff": "OIDC 联合让外部工作负载用短期令牌换取临时凭证，无需保存长期密钥；长期访问密钥永久有效，泄露后风险持续存在。",
         "judge": "看到 GitHub Actions 部署 AWS、禁止长期密钥选 OIDC 加 AssumeRoleWithWebIdentity；看到密钥泄露处置选禁用并轮换，再改联合。"
+      },
+      {
+        "topic": "安全组与网络 ACL",
+        "diff": "安全组作用于网卡，有状态，只能写允许规则，多条规则取并集；网络 ACL 作用于子网，无状态，可允许也可拒绝，按编号顺序匹配，返回流量需要单独放行。",
+        "judge": "看到封禁特定 IP 选网络 ACL；看到按层授权、引用其他安全组选安全组；看到入站已放行仍不通，查网络 ACL 出站临时端口。"
       }
     ]
   },
@@ -975,6 +1593,13 @@
         "exam": "看到更新前预览影响选变更集；变更集不检测漂移。"
       },
       {
+        "module": "基础设施即代码",
+        "concept": "CreationPolicy 信号",
+        "definition": "资源创建后进入等待，直到在超时时间内收到指定数量的 cfn-signal 成功信号才标记为创建完成，否则创建失败并回滚。",
+        "formula": "成功信号数 ≥ Count 且未超过 Timeout → CREATE_COMPLETE",
+        "exam": "看到栈等待超时失败，先查是否调用 cfn-signal 与实例能否访问 CloudFormation 端点。"
+      },
+      {
         "module": "部署策略",
         "concept": "蓝绿部署",
         "definition": "同时运行旧环境与新环境，验证通过后把流量整体切到新环境，旧环境保留以便快速回退。",
@@ -989,11 +1614,32 @@
         "exam": "看到百分之五或十流量先验证选金丝雀。"
       },
       {
+        "module": "部署策略",
+        "concept": "不可变部署",
+        "definition": "每次发布都用新镜像或新实例替换旧资源，而不是在原服务器上修改，环境一致，回滚只需切回旧资源。",
+        "formula": "新镜像 → 新实例 → 健康检查 → 切换流量 → 下线旧实例",
+        "exam": "看到消除配置漂移、替换而非修改选不可变部署。"
+      },
+      {
+        "module": "部署策略",
+        "concept": "最小健康百分比与最大百分比",
+        "definition": "ECS 滚动更新时，最小健康百分比规定至少保留的运行任务比例，最大百分比规定最多可同时运行的任务比例。",
+        "formula": "期望数 × 最小健康百分比 ≤ 运行任务数 ≤ 期望数 × 最大百分比",
+        "exam": "看到发布期间容量不能下降，最小健康百分比设为 100；集群资源不足以多起任务时调低最小健康百分比。"
+      },
+      {
         "module": "弹性设计",
         "concept": "目标跟踪扩缩",
         "definition": "围绕一个指标维持目标值，由服务自动计算所需容量并调整，避免手动设阈值。",
         "formula": "目标值 + 指标 → 自动调整容量",
         "exam": "看到维持 CPU 百分之五十、自动算容量选目标跟踪。"
+      },
+      {
+        "module": "弹性设计",
+        "concept": "跨可用区负载均衡",
+        "definition": "开启后负载均衡器各节点把流量均分给所有可用区的已注册目标；关闭时先按可用区均分，再在区内分配，目标数不均会造成倾斜。",
+        "formula": "开启：按全部目标均分；关闭：按可用区均分后区内均分",
+        "exam": "看到各可用区实例数不同导致部分实例过载，选开启跨可用区负载均衡。"
       },
       {
         "module": "解耦设计",
@@ -1031,6 +1677,13 @@
         "exam": "看到稳定性目标与发布取舍选错误预算；燃烧率用于告警。"
       },
       {
+        "module": "可观测性",
+        "concept": "异常检测带",
+        "definition": "异常检测模型根据历史规律给出的预期值区间，带宽由标准差倍数决定，指标越出区间即视为异常。",
+        "formula": "预期区间 = 模型预测值 ± N 个标准差",
+        "exam": "看到周期性指标、固定阈值误报多选异常检测；倍数越大越不敏感。"
+      },
+      {
         "module": "灾备",
         "concept": "RPO 与 RTO",
         "definition": "恢复点目标是可容忍的数据丢失时间，恢复时间目标是恢复服务所需时长，二者由备份频率与切换架构决定。",
@@ -1043,6 +1696,13 @@
         "definition": "最小权限只授予必要动作与资源；权限边界给角色设权限上限，本身不授予权限。",
         "formula": "有效权限 = 身份策略 ∩ 权限边界 ∩ 服务控制策略 − 显式拒绝",
         "exam": "看到限制角色最大权限选权限边界；看到组织级限制选服务控制策略。"
+      },
+      {
+        "module": "多账户治理",
+        "concept": "落地区",
+        "definition": "按最佳实践预先搭建的多账户基础环境，包含管理账户、日志归档与审计账户、组织单元、身份中心与基线控制。",
+        "formula": "管理账户 + 安全组织单元（日志归档、审计）+ 业务组织单元 + 控制 + 身份中心",
+        "exam": "看到一键搭建多账户基线环境选 Control Tower 落地区；新账户入驻选账户工厂。"
       }
     ]
   },
@@ -1092,6 +1752,13 @@
         "trap": "镜像存在但拉取失败，多半是跨账户仓库策略或加密镜像的密钥权限。"
       },
       {
+        "domain": "Domain 1：SDLC 自动化",
+        "topic": "Lambda 渐进发布与自动回滚",
+        "know": "SAM 中设置 AutoPublishAlias 与 DeploymentPreference，选择 Canary 或 Linear 类型并绑定 CloudWatch 告警；PreTraffic 钩子先跑验证函数；回滚由 CodeDeploy 把别名权重调回旧版本。",
+        "priority": "高",
+        "trap": "调用方指向 $LATEST 无法灰度；验证函数不回调 CodeDeploy 会让部署超时失败。"
+      },
+      {
         "domain": "Domain 2：配置管理与基础设施即代码",
         "topic": "CloudFormation 更新失败与回滚",
         "know": "看事件列表定位第一个失败资源；更新回滚失败时用继续回滚并指定跳过资源；资源替换导致数据丢失要提前用保留策略或快照。",
@@ -1118,6 +1785,13 @@
         "know": "漂移检测只报告不修复；持续合规用 Config 规则，自动修复用补救关联 Systems Manager Automation；漂移修复可重新部署模板或导入资源。",
         "priority": "高",
         "trap": "把漂移检测当成自动修复是常见错误。"
+      },
+      {
+        "domain": "Domain 2：配置管理与基础设施即代码",
+        "topic": "cfn-signal 超时与 UpdatePolicy 滚动更新",
+        "know": "CreationPolicy 或 WaitOnResourceSignals 等待超时，先查用户数据是否执行 cfn-init 与 cfn-signal、实例能否访问 CloudFormation 端点、Count 是否与实例数一致；滚动更新用 MinInstancesInService 保证在役容量。",
+        "priority": "高",
+        "trap": "私有子网没有 NAT 或接口端点时信号发不出去，栈超时回滚看起来像应用问题。"
       },
       {
         "domain": "Domain 3：弹性云方案",
@@ -1148,6 +1822,13 @@
         "trap": "DNS 切换成功不代表可用，数据复制方向与写入端点要先确认。"
       },
       {
+        "domain": "Domain 3：弹性云方案",
+        "topic": "跨区域跨账户备份与恢复",
+        "know": "AWS Backup 规则加复制动作把恢复点复制到灾备账户与区域；跨账户需在组织中启用并授权目标保管库；合规模式保管库锁防删除；用恢复测试定期验证可恢复性。",
+        "priority": "高",
+        "trap": "S3 复制与 DynamoDB 全局表会同步误删与被加密的数据，不能替代时间点备份。"
+      },
+      {
         "domain": "Domain 4：监控与日志",
         "topic": "CloudWatch 告警不触发",
         "know": "查指标命名空间与维度是否匹配、周期与评估周期数、触发所需数据点数、缺失数据处理；看告警历史与状态原因；复合告警查子告警状态。",
@@ -1176,6 +1857,13 @@
         "trap": "把日志永久保留在 CloudWatch 是最常见的成本浪费。"
       },
       {
+        "domain": "Domain 4：监控与日志",
+        "topic": "内存与磁盘指标缺失",
+        "know": "内存与磁盘空间不在 EC2 默认指标中，需要安装 CloudWatch 代理；配置存放在 Parameter Store 并用 Systems Manager 批量下发；实例角色附加代理策略；Lambda 业务指标用嵌入式指标格式。",
+        "priority": "高",
+        "trap": "开启详细监控只把频率提高到一分钟，并不会出现内存指标。"
+      },
+      {
         "domain": "Domain 5：事件与事故响应",
         "topic": "EventBridge 规则不触发",
         "know": "查事件总线是否正确、事件模式字段名与大小写、来源与详情类型是否匹配、目标角色权限与死信队列；跨账户查总线资源策略。",
@@ -1197,6 +1885,13 @@
         "trap": "OpsCenter 不是事故战情室，别与 Incident Manager 混用。"
       },
       {
+        "domain": "Domain 5：事件与事故响应",
+        "topic": "AWS Health 与凭证泄露自动响应",
+        "know": "Health 事件经 EventBridge 触发自动化；AWS_RISK_CREDENTIALS_EXPOSED 事件可触发 Step Functions 删除密钥、查询 CloudTrail 近期调用并通知安全团队；组织视图汇总全组织事件；Health API 需要商业版及以上支持计划。",
+        "priority": "高",
+        "trap": "只删除泄露的密钥而不查 CloudTrail，会漏掉攻击者已经创建的用户、角色或资源。"
+      },
+      {
         "domain": "Domain 6：安全与合规",
         "topic": "IAM 拒绝访问排错",
         "know": "按服务控制策略、资源策略、身份策略、权限边界、会话策略顺序查；看 CloudTrail 错误码与事件源；注意传递角色与 KMS 密钥策略。",
@@ -1216,6 +1911,13 @@
         "know": "Config 规则评估资源，合规包批量下发，组织规则覆盖成员账户；自动修复用 Systems Manager Automation；Security Hub 汇总标准评分；服务控制策略做预防。",
         "priority": "高",
         "trap": "Config 规则只检测，不自动修复，必须配补救动作。"
+      },
+      {
+        "domain": "Domain 6：安全与合规",
+        "topic": "多账户人员访问与外部访问发现",
+        "know": "人员登录用 Identity Center 连接外部 IdP，SAML 认证加 SCIM 同步，权限集分配到账户；调整权限改权限集；用 Access Analyzer 持续发现可被外部访问的资源与未使用权限。",
+        "priority": "高",
+        "trap": "为每个账户建 IAM 用户或共享长期密钥是错误选项；手工改 AWSReservedSSO 角色会被覆盖。"
       }
     ]
   },

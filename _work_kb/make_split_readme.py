@@ -43,6 +43,6 @@ for s in wb.sheetnames:
         lines.append("  " + pad(s + ".xlsx", 36)
                      + f"{n} 个条目，拆为 1 张目录 + {n} 张工作表")
 lines.append("")
-lines.append(f"生成日期：2026-11-14")
+lines.append(f"生成日期：{__import__('datetime').date.today().isoformat()}")
 open(os.path.join(OUTDIR, "README.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("wrote", os.path.join(OUTDIR, "README.txt"))

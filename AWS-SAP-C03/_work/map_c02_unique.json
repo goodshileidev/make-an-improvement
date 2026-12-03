@@ -1,0 +1,682 @@
+{
+ "mappings": [
+  {
+   "q": 6,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "medium",
+   "note": "image"
+  },
+  {
+   "q": 18,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 20,
+   "sheet": "03_成本优化架构",
+   "row": 7,
+   "title": "对象与块存储成本分层",
+   "confidence": "high"
+  },
+  {
+   "q": 55,
+   "sheet": "03_成本优化架构",
+   "row": 2,
+   "title": "成本分配与分摊机制",
+   "confidence": "high"
+  },
+  {
+   "q": 57,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 73,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "AWS IoT Core"
+  },
+  {
+   "q": 77,
+   "sheet": "01_架构设计与实现",
+   "row": 2,
+   "title": "集中式网络与 Transit Gateway",
+   "confidence": "high"
+  },
+  {
+   "q": 78,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "Amazon SES SMTP interface"
+  },
+  {
+   "q": 94,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "Amazon Textract"
+  },
+  {
+   "q": 101,
+   "sheet": "02_安全合规与治理",
+   "row": 3,
+   "title": "跨账户访问与临时凭证",
+   "confidence": "medium"
+  },
+  {
+   "q": 106,
+   "sheet": "04_韧性与迁移",
+   "row": 17,
+   "title": "应用现代化路径",
+   "confidence": "low",
+   "gap": "AWS App2Container"
+  },
+  {
+   "q": 114,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "medium"
+  },
+  {
+   "q": 122,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "medium"
+  },
+  {
+   "q": 138,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 140,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "Amazon SES templated email"
+  },
+  {
+   "q": 144,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "low",
+   "gap": "Amazon FSx for Windows File Server operations"
+  },
+  {
+   "q": 156,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 157,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "AWS IoT Greengrass edge ML inference"
+  },
+  {
+   "q": 176,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "Amazon Connect and Pinpoint"
+  },
+  {
+   "q": 178,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "low",
+   "gap": "AWS Data Exchange"
+  },
+  {
+   "q": 184,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "medium"
+  },
+  {
+   "q": 187,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "medium"
+  },
+  {
+   "q": 193,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "low",
+   "gap": "Amazon FSx for Windows File Server operations"
+  },
+  {
+   "q": 198,
+   "sheet": "01_架构设计与实现",
+   "row": 4,
+   "title": "混合云连接：Direct Connect 与 Site-to-Site VPN",
+   "confidence": "high"
+  },
+  {
+   "q": 209,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "AWS IoT Core"
+  },
+  {
+   "q": 212,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "high"
+  },
+  {
+   "q": 229,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "medium"
+  },
+  {
+   "q": 237,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "low",
+   "gap": "AWS IoT Core"
+  },
+  {
+   "q": 241,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "medium"
+  },
+  {
+   "q": 252,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "low",
+   "gap": "Aurora database activity streams"
+  },
+  {
+   "q": 253,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "high"
+  },
+  {
+   "q": 258,
+   "sheet": "02_安全合规与治理",
+   "row": 4,
+   "title": "应用身份：Cognito 与 Verified Permissions",
+   "confidence": "medium"
+  },
+  {
+   "q": 269,
+   "sheet": "05_运营卓越与自动化",
+   "row": 17,
+   "title": "治理自动化与持续改进",
+   "confidence": "high"
+  },
+  {
+   "q": 280,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "Amazon AppStream 2.0"
+  },
+  {
+   "q": 291,
+   "sheet": "03_成本优化架构",
+   "row": 5,
+   "title": "预留实例与 Spot 竞价",
+   "confidence": "high"
+  },
+  {
+   "q": 295,
+   "sheet": "03_成本优化架构",
+   "row": 17,
+   "title": "成本与性能权衡",
+   "confidence": "medium"
+  },
+  {
+   "q": 298,
+   "sheet": "04_韧性与迁移",
+   "row": 8,
+   "title": "灾难恢复策略与恢复目标",
+   "confidence": "medium"
+  },
+  {
+   "q": 300,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 321,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "low",
+   "gap": "EC2 Instance Connect"
+  },
+  {
+   "q": 328,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 329,
+   "sheet": "05_运营卓越与自动化",
+   "row": 1,
+   "title": "CloudFormation 与多账户部署",
+   "confidence": "high"
+  },
+  {
+   "q": 331,
+   "sheet": "04_韧性与迁移",
+   "row": 15,
+   "title": "数据迁移工具选型",
+   "confidence": "high"
+  },
+  {
+   "q": 333,
+   "sheet": "04_韧性与迁移",
+   "row": 8,
+   "title": "灾难恢复策略与恢复目标",
+   "confidence": "high"
+  },
+  {
+   "q": 339,
+   "sheet": "04_韧性与迁移",
+   "row": 14,
+   "title": "服务器直接搬迁：AWS Transform MGN",
+   "confidence": "medium"
+  },
+  {
+   "q": 348,
+   "sheet": "05_运营卓越与自动化",
+   "row": 14,
+   "title": "系统管理与补丁自动化",
+   "confidence": "medium"
+  },
+  {
+   "q": 349,
+   "sheet": "05_运营卓越与自动化",
+   "row": 4,
+   "title": "CI/CD 流水线与制品管理",
+   "confidence": "low",
+   "gap": "AWS CodeArtifact"
+  },
+  {
+   "q": 353,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 360,
+   "sheet": "05_运营卓越与自动化",
+   "row": 17,
+   "title": "治理自动化与持续改进",
+   "confidence": "high"
+  },
+  {
+   "q": 364,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 371,
+   "sheet": "02_安全合规与治理",
+   "row": 4,
+   "title": "应用身份：Cognito 与 Verified Permissions",
+   "confidence": "high"
+  },
+  {
+   "q": 373,
+   "sheet": "02_安全合规与治理",
+   "row": 6,
+   "title": "组织级防护栏：SCP 与 RCP",
+   "confidence": "high"
+  },
+  {
+   "q": 376,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 386,
+   "sheet": "05_运营卓越与自动化",
+   "row": 17,
+   "title": "治理自动化与持续改进",
+   "confidence": "high"
+  },
+  {
+   "q": 394,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "high"
+  },
+  {
+   "q": 395,
+   "sheet": "04_韧性与迁移",
+   "row": 4,
+   "title": "全球数据库：Aurora Global Database 与 DynamoDB 全局表",
+   "confidence": "high"
+  },
+  {
+   "q": 402,
+   "sheet": "02_安全合规与治理",
+   "row": 2,
+   "title": "集中身份与联合访问",
+   "confidence": "low",
+   "gap": "Amazon WorkSpaces"
+  },
+  {
+   "q": 403,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "Amazon Connect"
+  },
+  {
+   "q": 414,
+   "sheet": "02_安全合规与治理",
+   "row": 5,
+   "title": "工作负载身份：IAM Roles Anywhere 与 Pod Identity",
+   "confidence": "low",
+   "gap": "AWS IoT Core fleet provisioning"
+  },
+  {
+   "q": 417,
+   "sheet": "04_韧性与迁移",
+   "row": 7,
+   "title": "防勒索与不可变数据保护",
+   "confidence": "high"
+  },
+  {
+   "q": 422,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "medium"
+  },
+  {
+   "q": 433,
+   "sheet": "01_架构设计与实现",
+   "row": 12,
+   "title": "数据库选型与专用数据库",
+   "confidence": "medium"
+  },
+  {
+   "q": 443,
+   "sheet": "01_架构设计与实现",
+   "row": 14,
+   "title": "流式与批量分析管道",
+   "confidence": "high"
+  },
+  {
+   "q": 445,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "Amazon EKS on AWS Outposts"
+  },
+  {
+   "q": 447,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "high"
+  },
+  {
+   "q": 450,
+   "sheet": "03_成本优化架构",
+   "row": 1,
+   "title": "成本可视化与预算告警",
+   "confidence": "medium"
+  },
+  {
+   "q": 453,
+   "sheet": "04_韧性与迁移",
+   "row": 6,
+   "title": "集中备份与不可变恢复点",
+   "confidence": "high"
+  },
+  {
+   "q": 455,
+   "sheet": "04_韧性与迁移",
+   "row": 18,
+   "title": "遗留系统现代化：AWS Transform",
+   "confidence": "high"
+  },
+  {
+   "q": 456,
+   "sheet": "03_成本优化架构",
+   "row": 5,
+   "title": "预留实例与 Spot 竞价",
+   "confidence": "high"
+  },
+  {
+   "q": 458,
+   "sheet": "05_运营卓越与自动化",
+   "row": 8,
+   "title": "可观测性三支柱",
+   "confidence": "high"
+  },
+  {
+   "q": 461,
+   "sheet": "01_架构设计与实现",
+   "row": 11,
+   "title": "存储与湖仓架构",
+   "confidence": "medium"
+  },
+  {
+   "q": 466,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 470,
+   "sheet": "02_安全合规与治理",
+   "row": 12,
+   "title": "网络与边界防护",
+   "confidence": "low",
+   "gap": "WorkSpaces IP access control groups"
+  },
+  {
+   "q": 471,
+   "sheet": "01_架构设计与实现",
+   "row": 7,
+   "title": "应用入口：API Gateway 与负载均衡",
+   "confidence": "high"
+  },
+  {
+   "q": 472,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "medium"
+  },
+  {
+   "q": 477,
+   "sheet": "04_韧性与迁移",
+   "row": 12,
+   "title": "迁移策略 7R",
+   "confidence": "medium"
+  },
+  {
+   "q": 481,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 485,
+   "sheet": "01_架构设计与实现",
+   "row": 10,
+   "title": "可扩展性与弹性设计",
+   "confidence": "medium"
+  },
+  {
+   "q": 486,
+   "sheet": "04_韧性与迁移",
+   "row": 2,
+   "title": "多区域架构与流量调度",
+   "confidence": "medium"
+  },
+  {
+   "q": 487,
+   "sheet": "04_韧性与迁移",
+   "row": 13,
+   "title": "迁移评估与组合发现",
+   "confidence": "high"
+  },
+  {
+   "q": 489,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "low",
+   "gap": "RDS Proxy"
+  },
+  {
+   "q": 490,
+   "sheet": "01_架构设计与实现",
+   "row": 3,
+   "title": "私有服务访问：PrivateLink 与 VPC Lattice",
+   "confidence": "high"
+  },
+  {
+   "q": 491,
+   "sheet": "01_架构设计与实现",
+   "row": 9,
+   "title": "计算服务选型：EC2、ECS、EKS 与 Lambda",
+   "confidence": "medium"
+  },
+  {
+   "q": 493,
+   "sheet": "05_运营卓越与自动化",
+   "row": 4,
+   "title": "CI/CD 流水线与制品管理",
+   "confidence": "high"
+  },
+  {
+   "q": 494,
+   "sheet": "04_韧性与迁移",
+   "row": 16,
+   "title": "混合存储：AWS Storage Gateway",
+   "confidence": "high"
+  },
+  {
+   "q": 495,
+   "sheet": "02_安全合规与治理",
+   "row": 8,
+   "title": "加密与密钥管理",
+   "confidence": "high"
+  },
+  {
+   "q": 505,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "AWS IoT Core"
+  },
+  {
+   "q": 508,
+   "sheet": "05_运营卓越与自动化",
+   "row": 17,
+   "title": "治理自动化与持续改进",
+   "confidence": "high"
+  },
+  {
+   "q": 512,
+   "sheet": "04_韧性与迁移",
+   "row": 16,
+   "title": "混合存储：AWS Storage Gateway",
+   "confidence": "medium"
+  },
+  {
+   "q": 515,
+   "sheet": "04_韧性与迁移",
+   "row": 14,
+   "title": "服务器直接搬迁：AWS Transform MGN",
+   "confidence": "medium"
+  },
+  {
+   "q": 521,
+   "sheet": "01_架构设计与实现",
+   "row": 3,
+   "title": "私有服务访问：PrivateLink 与 VPC Lattice",
+   "confidence": "medium"
+  },
+  {
+   "q": 523,
+   "sheet": "05_运营卓越与自动化",
+   "row": 8,
+   "title": "可观测性三支柱",
+   "confidence": "low",
+   "gap": "Amazon SES event logging"
+  },
+  {
+   "q": 526,
+   "sheet": "01_架构设计与实现",
+   "row": 15,
+   "title": "解耦与事件驱动集成",
+   "confidence": "low",
+   "gap": "AWS IoT Core"
+  },
+  {
+   "q": 527,
+   "sheet": "02_安全合规与治理",
+   "row": 1,
+   "title": "IAM 权限评估与最小权限",
+   "confidence": "low",
+   "gap": "S3 Access Points"
+  }
+ ]
+}
