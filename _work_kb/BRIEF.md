@@ -134,3 +134,14 @@ python3 -I -c "import json;d=json.load(open('<路径>'));print(len(d['knowledge_
    本地演练：编译 `take-an-exam/backend`（cargo build），`xexam-backend import <文件> --data <临时目录>`，确认 0 unreadable。
 5. SAP-C02（ExamTopics）答案规则：PDF 的 Correct Answer 常与社区投票不符，以 `qbank_answer.pick_answer` 为准
    （投票第一且个数符合「选几项」→ 投票；否则 PDF 答案）。
+6. 不经网页、直接写入线上 take-exam 的 SQLite（2026-12-03 用此法导入了 SAP-C03 597 题、SAP-C02 补充 92 题，即题库 4、5）。
+   线上库在 ai-dev-server（`ssh ai-dev-server`）的容器 `xexam-backend`，数据卷 `xexam_backend_data:/data/xexam.db`（WAL）。
+   159 根分区已满，文件只经容器 `/tmp`（tmpfs）中转；服务端不缓存题库，写完刷新页面即可，不用重启。脚本在 `_work_kb/xexam_live/`：
+   1. 备份：`backup_db.sh` 取一致副本到本机（含 admin 密码哈希，不要外传）。
+   2. 导入：`ssh ai-dev-server "docker exec -i xexam-backend sh -c 'mkdir -p /tmp/imp && cat > \"/tmp/imp/<文件名>.xlsx\" && xexam-backend import \"/tmp/imp/<文件名>.xlsx\" --data /data; rm -rf /tmp/imp'" < <文件名>.xlsx`
+      （题库名取自文件名；中文文件名可先 base64 再在容器里解码，避免引号问题。）
+   3. **坑**：命令行导入建的是旧式题库（`legacy_ids=1`，题号不带题库前缀），再导第二个文件会更新并停用这个题库的题目。
+      所以每导完一个就转换：`query_banks.sh` 取题号 → `legacy_to_scoped.py <json> <题库id> <题数> <run.sh>` →
+      `ssh ai-dev-server 'docker run --rm -i --tmpfs /tmp:rw,mode=1777 -v xexam_backend_data:/data alpine:3.21 sh -s' < run.sh`。
+      转换后与网页「新建题库」导入完全一致，以后可在网页上「更新已有题库」。
+   4. 核对：题库表 legacy_ids=0、题数对；旧题库、考试记录、用户与备份相比无变化；`docker logs --since 15m xexam-backend` 无错误。
