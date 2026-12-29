@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识库缺口补全精讲 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>知识库缺口补全精讲</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a><a href="14_知识库96考点覆盖全检.html">14 覆盖全检</a><a href="15_知识库缺口补全精讲.html" class="active">15 缺口精讲</a></div></nav>
+<main><article class="card md-body"><h1 id="10-38">知识库缺口补全精讲：把 10 个未说明 + 38 个部分说明的考点接回主脉络</h1>
+<blockquote>
+<p>来源：<code>14_知识库96考点覆盖全检.md</code> 发现 96 个知识点中 10 个未说明、38 个仅部分说明。这份文档不再堆名词，而是按“<strong>这个知识点为什么存在 → 它在解决什么矛盾 → 怎么运作 → 考试怎么判断 → 和什么容易混</strong>”逐个串起来。</p>
+<p>阅读建议：每篇先读粗体的“问题/矛盾”，再读机制和选择；遇到错题时把具体题号套回这篇的逻辑，而不是背选项。</p>
+</blockquote>
+<hr />
+<h1 id="domain-1sdlc">一、Domain 1：SDLC 自动化</h1>
+<p><strong>先看这个领域的脉络</strong>：代码从提交到上线要经过“源码/分支 → 编排 → 构建测试 → 制品 → 部署 → 回滚/变更管理”。每个知识点都在这条链上回答一个矛盾：<strong>怎么让发布更快、更安全、可回滚，同时不把状态和风险绑死在机器上</strong>。</p>
+<h2 id="1-vs">1. 可变 vs 不可变部署：为什么要替换实例而不是改实例？</h2>
+<p><strong>矛盾</strong>：直接登录旧机器改代码/配置（可变/就地更新）很快，但会形成“每台机器配置都不一样”的雪花服务器，出问题不知道回滚到哪，还容易漂移。完全替换机器/镜像（不可变）可重复、可回滚，但必须先把状态移出机器。</p>
+<p><strong>机制</strong>：
+- <strong>就地更新（Mutable）</strong>：CodeDeploy in-place、SSM Run Command、配置管理工具直接改现有实例；适合简单小改动，但回滚靠反向脚本/上一版本重新部署，状态容易污染。
+- <strong>不可变部署（Immutable）</strong>：先烘焙新的 AMI（EC2 Image Builder/Golden AMI）或新容器镜像，然后启动新实例、健康检查通过后再替换旧的（ASG <strong>Instance Refresh</strong>、CloudFormation 替换式更新、Elastic Beanstalk Immutable、ECS/EKS 滚动新任务）。失败时只需保留旧实例，回滚自然。
+- <strong>不可变的前提</strong>：应用实例必须无状态，状态外置：会话放 ElastiCache/DynamoDB，文件放 S3/EFS，数据库独立。<strong>EBS 卷只属于单个 AZ</strong>，多实例跨 AZ 共享文件要选 EFS。
+- <strong>Instance Refresh</strong> 可调 MinHealthyPercentage、Checkpoint、跳过匹配实例，并支持失败自动回滚。
+- <strong>易混</strong>：滚动更新既可以是可变也可以是不可变，关键看是否“就地修改”；不可变部署替换的是计算层，数据层仍需单独备份/复制。</p>
+<h2 id="2-elastic-beanstalk">2. Elastic Beanstalk 部署策略：六种方式为什么并存？</h2>
+<p><strong>矛盾</strong>：同一个应用，要么要求最快上线、要么要求不中断、要么要求失败少影响用户；不同策略是在“停机时间、容量、成本、回滚速度”之间取不同平衡。</p>
+<ul>
+<li><strong>All at once</strong>：一次性替换所有实例，最快但有短暂停机，回滚需重新部署。</li>
+<li><strong>Rolling</strong>：按批次替换；期间总容量下降，但无额外成本。</li>
+<li><strong>Rolling with additional batch</strong>：先扩容一批新实例，保证容量不下降，成本更高。</li>
+<li><strong>Immutable</strong>：在临时 ASG 启动全新实例，健康后并入原 ASG；失败只需终止新实例，回滚快，但部署时间更长、成本更高。</li>
+<li><strong>Traffic Splitting</strong>：把指定百分比流量导向新版本，在 Evaluation Time 内观察，适合渐进发布。</li>
+<li><strong>Blue/Green</strong>：克隆新环境，健康后交换环境 URL（CNAME swap）；新旧环境各自独立，数据库必须与应用环境解耦（否则删旧环境会连带删数据库）。</li>
+<li>配置/扩展用 <code>.ebextensions</code>、平台钩子 <code>.platform</code>，容量用 Saved Configuration，后台任务用 Worker Environment。</li>
+<li><strong>易混</strong>：Rolling 按批次替换；Immutable 是同环境内整批新实例；Blue/Green 是两套独立环境换域名；Traffic Splitting 按百分比导流。</li>
+</ul>
+<h2 id="3-codedeploy-auto-scaling">3. CodeDeploy 与 Auto Scaling 组集成：为什么扩容的新实例会和线上版本不一致？</h2>
+<p><strong>矛盾</strong>：ASG 会根据负载随时扩缩，CodeDeploy 负责把应用版本装到实例上；两种自动化撞在一起，最容易出现“发布窗口内扩出来的机器跑了旧版本”。</p>
+<p><strong>机制</strong>：
+- 部署组关联 ASG 后，CodeDeploy 在 ASG 上注册<strong>启动生命周期钩子</strong>：新实例先完成部署（或验证通过）才进入 InService，失败则实例被终止重新拉起。
+- <strong>关键陷阱</strong>：如果部署正在进行时 ASG 扩出新实例，新实例拿到的是<strong>上一次成功修订（Last Successful Revision）</strong>，不是正在发布的版本；就会新旧版本混跑。官方建议：发布期间<strong>挂起 ASG 的扩缩进程（Suspend Processes）</strong>，或发布结束后再补一次部署。
+- <strong>终止生命周期钩子</strong>：缩容时先执行 ApplicationStop 等钩子，再终止实例，让服务优雅下线。
+- 蓝绿模式下 CodeDeploy 可以自动复制原 ASG 作为替换环境，然后切换流量/目标组。
+- <strong>和 UserData 区别</strong>：UserData 只负责首次启动脚本，且不会回传部署结果；生命周期钩子能把“部署是否成功”纳入实例是否投入服务的判断。
+- 实操排错：扩容失败先看 Scaling Activity/StatusMessage，再看实例是否满足部署组标签、网络是否可达 CodeDeploy endpoint、实例 profile 权限、钩子脚本日志。</p>
+<h2 id="4">4. 流水线自动化测试分层：为什么测试要分层，而不是全放一个阶段？</h2>
+<p><strong>矛盾</strong>：测试越接近真实环境越可信，但越慢越贵；要求每次提交都跑端到端测试会拖垮反馈速度。所以按“速度 vs 真实度”分层，越早越快，越晚越真实，并作为部署门禁。</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>验证什么</th>
+<th>哪里跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单元测试</td>
+<td>单个函数/类逻辑，无需部署</td>
+<td>CodeBuild，分钟级快速反馈</td>
+</tr>
+<tr>
+<td>集成测试</td>
+<td>服务/API/数据库/队列真实交互</td>
+<td>CodeBuild 部署到测试环境后调用</td>
+</tr>
+<tr>
+<td>验收/UI 测试</td>
+<td>业务流程与页面</td>
+<td>部署测试环境后，Lambda action 或测试框架</td>
+</tr>
+<tr>
+<td>安全扫描</td>
+<td>SAST/DAST、镜像扫描、依赖漏洞</td>
+<td>CodeBuild/CodePipeline 门禁；ECR scanning/Inspector</td>
+</tr>
+<tr>
+<td>负载/容量测试</td>
+<td>吞吐/延迟/崩溃点</td>
+<td>CodeBuild 或 Distributed Load Testing；与冒烟测试分开</td>
+</tr>
+<tr>
+<td>覆盖率/报告</td>
+<td>测试质量趋势</td>
+<td>CodeBuild <code>reports</code> 段上传 JUnit/Cucumber/JaCoCo/Cobertura</td>
+</tr>
+<tr>
+<td>退出码门禁</td>
+<td>是否允许进入下一阶段</td>
+<td><strong>CodeBuild 以命令退出码判定成败</strong>，非零即失败</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>并行加速可用构建矩阵/构建图；生产发布前用 Manual Approval 或 Lambda action 校验测试结果。</li>
+<li><strong>易错</strong>：压测验证“容量上限”，混沌实验验证“故障恢复能力”，两者目的不同；Load test 不是单元测试。</li>
+</ul>
+<h2 id="5-ecs">5. ECS 部署控制器与断路器：发布失败时怎么自动止损？</h2>
+<p><strong>矛盾</strong>：ECS 发布要兼顾“保留足够在线任务”和“允许新任务启动验证”；如果新版本代码/镜像坏了，不能靠人盯着回滚。</p>
+<ul>
+<li><strong>滚动更新参数</strong>：<code>minimumHealthyPercent</code> 决定发布时至少保留多少运行任务（保可用性），<code>maximumPercent</code> 决定最多允许同时运行多少任务（保发布并发/启动新版本）。</li>
+<li><strong>部署断路器（Deployment Circuit Breaker）</strong>：开启后，如果新任务反复启动失败或健康检查不稳定，ECS 自动回滚到上一次成功部署；它判断的是<strong>任务能否达到稳定状态</strong>。</li>
+<li><strong>告警回滚</strong>：CloudWatch alarm 关联 service deployment，当业务指标（延迟/错误率）恶化时触发回滚；它判断的是<strong>业务指标</strong>，可与断路器同时开启。</li>
+<li><strong>CodeDeploy 蓝绿</strong>：生产/测试两个监听器和两个目标组；生命周期钩子包含 AfterAllowTestTraffic；流量先到测试监听器验证，再切生产。</li>
+<li><strong>ECS 原生蓝绿/渐进</strong>：支持烘焙时间（bake time）等新能力与 Lambda 生命周期钩子；钩子失败自动回滚。</li>
+<li><strong>易错</strong>：<code>minimumHealthyPercent</code> 和 <code>maximumPercent</code> 是相对期望任务数的百分比，不是固定实例数量；它们不是部署策略本身。</li>
+</ul>
+<h2 id="6-sam-lambda-latest">6. SAM 与 Lambda 别名渐进部署：为什么不能直接用 <code>$LATEST</code> 发线上？</h2>
+<p><strong>矛盾</strong>：Lambda 的 <code>$LATEST</code> 是可变的——每次更新代码就立刻影响全部调用方，无法灰度也无法精确回滚。</p>
+<ul>
+<li><strong>Version（版本）</strong>：发布时生成的不可变代码+配置快照；<strong>Alias（别名）</strong> 是指向某个版本的命名指针（如 <code>prod</code>），可配置 <strong>Routing Config（加权路由）</strong> 把 90% 流量指旧版本、10% 指新版本。</li>
+<li><strong>客户端应调用别名 ARN</strong>，不要调用 <code>$LATEST</code>；这样发布时只切别名权重。</li>
+<li><strong>SAM</strong>：<code>AutoPublishAlias</code> 自动创建新版本并把别名切过去；<code>DeploymentPreference</code> 可配置 Canary/Linear/AllAtOnce、EvaluationPeriod、<strong>BeforeAllowTraffic/AfterAllowTraffic 钩子</strong>，并可绑定 CloudWatch alarm 失败自动回滚；SAM 底层仍生成 CloudFormation 和 CodeDeploy 部署。</li>
+<li><strong>易错</strong>：<code>$LATEST</code> 不能固定版本；权重路由是 alias 的 RoutingConfig，不是 API Gateway stage canary（后者是另一层）。</li>
+</ul>
+<h2 id="7-codeconnections-githubgitlab">7. 源码仓库与 CodeConnections 集成：项目怎么从 GitHub/GitLab 触发流水线？</h2>
+<p><strong>矛盾</strong>：代码可能不在 AWS 内（GitHub/GitLab/Bitbucket），“仓库 → 流水线”需要身份连接、事件触发和分支权限，不能把长期凭据写进脚本。</p>
+<ul>
+<li><strong>AWS CodeCommit</strong>：原生 Git 仓库；分支保护不是靠“给 feature 分支加 Allow”，而是在 IAM 策略<strong>显式 Deny</strong> <code>codecommit:GitPush</code>/<code>PutFile</code> 到受保护主分支（条件引用分支名）；审批规则模板（approval rule template）用于限制合并 PR。</li>
+<li><strong>AWS CodeConnections</strong>（旧称 CodeStar Connections）：把外部 Git 源连接到 AWS 的托管连接资源（Connection/Host）；CodePipeline source action 使用 connection ARN，不再维护 webhook secret。</li>
+<li><strong>触发</strong>：CodeCommit 事件可由 EventBridge 规则匹配分支推送/PR 事件 → Lambda/CodePipeline；外部仓库可由 CodeConnections/webhook 或 CodePipeline V2 pull request trigger 触发；分支过滤用 <code>Trigger</code>/branch filter。</li>
+<li><strong>构建细节</strong>：需要完整 Git 历史时启用 <strong>Full Clone</strong>；PR 验证可让 CodeBuild 以 PR 事件触发构建；PR 与主分支使用不同流水线/触发条件（Q410：PR PARALLEL，主分支 QUEUED）。</li>
+<li><strong>易错</strong>：流水线不启动，先看触发器是否存在（EventBridge 规则/连接/webhook/分支过滤），不要先怀疑服务角色只读权限（那只导致执行失败而不是完全无触发，Q16）。</li>
+</ul>
+<h2 id="8-change-set">8. 基础设施变更流水线与回滚：为什么要 Change Set + 人工审批？</h2>
+<p><strong>矛盾</strong>：CloudFormation 更新可能替换/删除生产资源（如替换 RDS、删旧资源）；直接 <code>UpdateStack</code> 风险大，需要预览、审批和失败回滚。</p>
+<p><strong>机制</strong>：
+- <strong>Change Set</strong>：先提交新模板生成变更集，列出对每个资源是 Add/Modify/Remove、是否 Replacement；审批通过后 <code>ExecuteChangeSet</code> 才真正执行。
+- <strong>Capabilities</strong>：模板包含 IAM 资源需声明 <code>CAPABILITY_IAM</code>/<code>CAPABILITY_NAMED_IAM</code>；含宏/嵌套转换需 <code>CAPABILITY_AUTO_EXPAND</code>，否则执行会被拒。
+- <strong>流水线编排</strong>：CodePipeline 调 CodeBuild 测试/打包 → CodePipeline CloudFormation action 创建 change set（不自动执行）→ Manual Approval → 执行 change set → 调 CodeDeploy 部署应用（Q58）。
+- <strong>失败回滚</strong>：栈默认更新失败回滚到上一稳定状态；如果状态是 <code>UPDATE_ROLLBACK_FAILED</code>，可排查后 <code>ContinueUpdateRollback</code>，跳过无法恢复的资源（<code>ResourcesToSkip</code>），修复后再继续；模板/制品版本保存在源码库/S3，确保可重复。
+- <strong>易错</strong>：Change Set 只是预览，不执行就无效；审批要在 ExecuteChangeSet 之前；不要用直接 UpdateStack 绕过审批。</p>
+<hr />
+<h1 id="domain-2-iac">二、Domain 2：配置管理与 IaC</h1>
+<p><strong>脉络</strong>：IaC 的目标是“可重复、可审查、可治理”，不只是写模板。CloudFormation 管声明式执行，CDK 提升开发效率，AppConfig 管运行时配置发布，测试工具和 Hooks 管“变更前把风险拦住”。</p>
+<h2 id="9">9. 变更集与嵌套栈：大模板怎么拆、跨栈怎么引用？</h2>
+<ul>
+<li><strong>Change Set</strong>：预览资源变更（Add/Modify/Remove/Replacement），避免盲目更新；与“嵌套栈”是两个概念（Change Set 是变更预览，嵌套栈是模板组织方式）。</li>
+<li><strong>嵌套栈（Nested Stack）</strong>：父栈用 <code>AWS::CloudFormation::Stack</code> 引用子模板 URL，传入参数，子栈输出可被父栈 <code>GetAtt</code>；把大系统拆成有独立生命周期的子模块（网络、数据库、应用），但共享栈操作/回滚，父栈删除会删子栈（受删除策略影响）。</li>
+<li><strong>跨栈引用</strong>：用 <code>Export</code> 输出 + <code>Fn::ImportValue</code> 引用；缺点是导出值被其他栈引用时不能随意修改/删除（要更新所有引用者），强耦合。</li>
+<li><strong>对比</strong>：嵌套栈解决“模板太大/职责拆分”，StackSets 解决“同一模板跨多个账户/区域”，Change Set 解决“我要先看这次改什么”。</li>
+<li><strong>易错</strong>：Export 只能在同区域引用；嵌套栈不是跨账户部署机制。</li>
+</ul>
+<h2 id="10-aws-cdk-cdk-pipelines-cloudformation">10. AWS CDK 与 CDK Pipelines：它和 CloudFormation 是什么关系？</h2>
+<p><strong>矛盾</strong>：直接写 YAML 模板繁琐、难复用，CDK 让开发者用编程语言生成模板，但仍走 CloudFormation 的部署模型。</p>
+<ul>
+<li><strong>Construct 层级</strong>：L1 是原生 CloudFormation 资源（<code>Cfn*</code>）；L2 是高层便捷封装（如 Bucket、Function）；L3 是模式化组合（如 CDK Pipelines、ECS patterns）。</li>
+<li><strong><code>cdk synth</code></strong>：在本地把代码合成 CloudFormation 模板；<strong>它不会部署</strong>。</li>
+<li><strong><code>cdk bootstrap</code></strong>：首次在目标账户/区域创建 <strong>CDKToolkit 栈</strong>（S3 暂存桶、ECR 仓库、部署角色等），用于存放 CDK 资产。</li>
+<li><strong>CDK Pipelines</strong>：流水线本身也用 CDK 定义；<strong>Self-Mutation</strong> 指流水线先检测自己的定义是否变化，若有变化先更新流水线再继续；用 Stage/Wave 编排跨账户顺序/并行；跨账户部署需在目标账户 bootstrap 并信任工具账户，资产通过 S3/ECR 发布。</li>
+<li><strong>易错</strong>：CDK 最终生成 CloudFormation 模板，不是绕过 CloudFormation 的另一套引擎；没 bootstrap 会缺资产桶/角色导致部署失败。</li>
+</ul>
+<h2 id="11-appconfig-parameter-store">11. AppConfig 配置与功能开关：为什么不直接改 Parameter Store 或重新部署？</h2>
+<p><strong>矛盾</strong>：应用需要“改配置不重新发版”，但又怕配错导致全量事故；需要验证、渐进放量、监控、回滚的一套配置生命周期。</p>
+<ul>
+<li><strong>三级结构</strong>：Application → Environment → Configuration Profile；配置内容可以托管在 AppConfig，也可以引用 S3、Parameter Store、Secrets Manager。</li>
+<li><strong>两类配置</strong>：自由格式（JSON/YAML/文本）和 <strong>Feature Flag</strong>（功能开关）。</li>
+<li><strong>Validator</strong>：JSON Schema 或 Lambda 校验器，不通过直接阻止发布。</li>
+<li><strong>部署策略</strong>：一次性、线性（如每 30 秒放 50%）、金丝雀等；带 <strong>Bake Time（烘焙时间）</strong> 观察；环境可关联 CloudWatch alarm，部署/烘焙期告警自动回滚。</li>
+<li><strong>运行时</strong>：应用通过 <strong>AppConfig Agent</strong> 或 Lambda Extension 拉取并本地缓存；避免每次请求都去 API。</li>
+<li><strong>对比</strong>：Parameter Store 是“参数存储”，不是受控发布/回滚；State Manager 是维持实例期望状态（脚本/软件），不是应用配置放量；AppConfig 管配置变更的发布风险。</li>
+<li><strong>易错</strong>：AppConfig 不是 Secrets Manager，不负责密钥轮换；配置发布失败回滚由部署策略+alarm 实现。</li>
+</ul>
+<h2 id="12-iac">12. IaC 测试与合规校验：工具这么多，各在哪一层？</h2>
+<p><strong>矛盾</strong>：模板语法错、资源属性写错、安全配置不安全、组织策略不合规是四类不同问题；一个工具不能全包，要把它们放在流水线不同阶段。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>检查什么</th>
+<th>位置/时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cfn-lint</strong></td>
+<td>模板语法、资源属性合法性、最佳实践</td>
+<td>提交前/本地、CI 最先跑（快）</td>
+</tr>
+<tr>
+<td><strong>Checkov / cfn-nag</strong></td>
+<td>静态安全检查：公开桶、开放 SG、未加密卷等</td>
+<td>CI 阶段/PR 门禁</td>
+</tr>
+<tr>
+<td><strong>cfn-guard</strong></td>
+<td>用策略即代码写自定义断言（组织规则）</td>
+<td>CI 或 CloudFormation Hook；失败阻断</td>
+</tr>
+<tr>
+<td><strong>cdk-nag</strong></td>
+<td>CDK 合成阶段检查 CDK 生成模板</td>
+<td>CDK 项目 <code>synth</code> 时</td>
+</tr>
+<tr>
+<td><strong>taskcat</strong></td>
+<td>多区域/多场景集成测试</td>
+<td>发布前较慢的集成测试阶段</td>
+</tr>
+<tr>
+<td><strong>validate-template API</strong></td>
+<td>只有模板语法/结构校验</td>
+<td>快速预检，不能替代安全/策略检查</td>
+</tr>
+</tbody>
+</table>
+<p><strong>组织方式</strong>：流水线顺序一般 <code>cfn-lint / cdk-nag</code>（快速语法）→ <code>Checkov / cfn-nag</code>（安全）→ <code>cfn-guard</code>（组织策略断言）→ 部署到测试环境 → <code>taskcat</code>/集成测试 → 生产审批。<strong>易错</strong>：cfn-lint 通过不代表安全合规；cfn-guard 不是运行时 Config 规则。</p>
+<hr />
+<h1 id="domain-3">三、Domain 3：弹性云方案</h1>
+<p><strong>脉络</strong>：稳定性问题分四个层次：<strong>AZ 内故障（多 AZ）、区域级故障（多 Region/DR）、实例/服务扩缩（ASG/ECS/EKS/Serverless）、依赖故障（缓存/队列/数据库/限流熔断）</strong>。先用隔离和冗余把爆炸半径缩小，再用扩缩与背压应对容量波动。</p>
+<h2 id="13-az-region">13. 多可用区与多区域架构：多 AZ 和多 Region 分别在防什么？</h2>
+<ul>
+<li><strong>AZ 隔离</strong>：一个 Region 内多个 AZ 是独立机房/电力/网络故障域；Multi-AZ 解决单 AZ 故障，成本较低：LB 跨 AZ 分发、RDS Multi-AZ 同步备用、ASG 跨 AZ、Aurora 存储跨 3 AZ 复制。</li>
+<li><strong>多 Region</strong>：解决区域级灾难、全球低延迟、数据驻留/合规；复制是异步的（S3 CRR、Aurora Global Database、DynamoDB Global Tables、AWS Backup 跨区复制），切换靠 Route 53 failover/latency/Global Accelerator/应用逻辑。</li>
+<li><strong>选择依据</strong>：RTO/RPO 要求越高、越倾向多 Region 主动-主动（成本/复杂度最高）；单 Region 多 AZ 是大多数高可用基线；Data corruption 需要时间点恢复（Backup/PITR）而不是仅复制。</li>
+<li><strong>关系</strong>：多 Region 的复制通常建立在多 AZ 基础上；不要以为 Multi-AZ 能防 Region 级灾难。</li>
+</ul>
+<h2 id="14-route-53-dns">14. Route 53 路由策略与区域切换：DNS 层怎么选流量？</h2>
+<p><strong>矛盾</strong>：DNS 是用户到应用的第一跳，选错策略会导致延迟/单点/无法故障转移；不同策略表达不同业务意图。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>逻辑</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple</td>
+<td>单记录默认</td>
+<td>单端点</td>
+</tr>
+<tr>
+<td>Weighted</td>
+<td>按权重拆分</td>
+<td>A/B/灰度、蓝绿小流量</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>按用户到 Region 网络延迟选最近记录</td>
+<td>多区域低延迟主动-主动</td>
+</tr>
+<tr>
+<td>Failover</td>
+<td>主记录健康检查失败切备记录</td>
+<td>主备 DR</td>
+</tr>
+<tr>
+<td>Geolocation</td>
+<td>按用户地理位置（国家/洲）</td>
+<td>数据驻留/本地内容</td>
+</tr>
+<tr>
+<td>Geoproximity</td>
+<td>按地理距离 + Bias 调整流量</td>
+<td>精细区域流量分配</td>
+</tr>
+<tr>
+<td>Multivalue Answer</td>
+<td>返回多个健康记录给客户端轮询（类似 DNS 负载均衡）</td>
+<td>简单多节点、不替代 ELB</td>
+</tr>
+<tr>
+<td>Alias</td>
+<td>指向 AWS 资源（ALB/CloudFront/S3 API）</td>
+<td>云资源别名、支持 apex</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Health Check</strong>：端点健康检查、<strong>Calculated Health Check</strong>（组合多个检查）、CloudWatch alarm health check；可关联 Route 53 failover。TTL 影响缓存切换速度（失败切换受 TTL 影响）。</li>
+<li><strong>ARC zonal shift / routing control</strong>：应用恢复控制器做 AZ/单元格级流量转移（如 Q274 把某 AZ 流量移走）；zonal shift 作用于支持的 ALB/NLB 等资源，routing control 用于更大范围流量切换。</li>
+<li><strong>易混</strong>：Route 53 failover 是 DNS 层（TTL/健康检查）；ALB target group 切换是应用入口层；Global Accelerator 是 anycast IP/入口层，不是 DNS 记录策略。</li>
+</ul>
+<h2 id="15-lb-502503504">15. 负载均衡跨区与后端故障恢复：为什么开了 LB 还会 502/503/504 或流量不均？</h2>
+<p><strong>矛盾</strong>：LB 只把请求发给它认为健康的目标；健康判断、跨 AZ 分发、连接优雅退出、应用健康与实例状态不一致，都会造成“LB 正常但用户体验差”。</p>
+<ul>
+<li><strong>跨可用区负载均衡（Cross-Zone Load Balancing）</strong>：ALB 在负载均衡器级总是开启，可在<strong>目标组级关闭</strong>；NLB 默认关闭。未开启时每个 AZ 只分配本 AZ 目标，AZ 间实例数不均会造成倾斜（同时跨 AZ 数据费不同）。</li>
+<li><strong>健康检查</strong>：HealthyThreshold/UnhealthyThreshold/Interval/Timeout；健康目标才进轮转；但 LB 健康检查只“摘除”，不会“替换”实例——替换需要 <strong>ASG 健康检查类型 = ELB</strong>（Q359：应用错误但 ASG 认为 EC2 健康，因为用的是 EC2 健康检查）。</li>
+<li><strong>注销延迟（Deregistration Delay）</strong>：实例被摘除前等待在途请求完成，避免滚动发布断开连接；<strong>Slow Start</strong> 让新目标逐步升温。</li>
+<li><strong>502 Bad Gateway</strong>：目标返回无效/损坏响应；<strong>503 Service Unavailable</strong>：没有健康目标；<strong>504 Gateway Timeout</strong>：目标处理超时（后端慢/超时设置）。</li>
+<li><strong>Zonal Shift</strong>：AWS 应用恢复控制器把流量从故障 AZ 移走；Q274 关闭 target group 的跨区负载均衡（让各 AZ 本地流量）+ zonal shift，避免故障 AZ 继续接收跨区流量。</li>
+<li><strong>Auto Scaling 健康检查类型</strong>：EC2（只看实例系统状态）vs ELB（应用/LB 健康检查）；要让应用出错实例被替换，必须用 ELB 健康检查类型。</li>
+</ul>
+<h2 id="16-ec2-auto-scaling">16. EC2 Auto Scaling：扩容、替换、刷新到底谁负责？</h2>
+<ul>
+<li><strong>启动模板（Launch Template）</strong>：实例配置（AMI、实例类型、安全组、UserData、IAM profile、EBS 映射），ASG 引用。</li>
+<li><strong>扩缩策略</strong>：<strong>Target Tracking</strong>（保持某指标目标，如平均 CPU 50%）、<strong>Step Scaling</strong>（按阈值分档扩缩）、<strong>Scheduled Scaling</strong>（已知时间点）、<strong>Predictive Scaling</strong>（预测负载提前扩）；冷却时间（Cooldown）防止频繁抖动。</li>
+<li><strong>健康检查与替换</strong>：ASG 定期检查实例；类型 EC2 或 ELB；不健康时终止并替换（注意 Grace Period 给启动时间）。</li>
+<li><strong>生命周期钩子</strong>：Launch（实例 pending:wait）让你先做初始化/许可证/数据处理再 InService；Terminate 让缩容前优雅停服；心跳超时（Heartbeat Timeout）后默认继续或放弃。</li>
+<li><strong>Warm Pool</strong>：提前准备已初始化实例，缩短冷启动；Stopped 比 Running 省钱；从 warm pool 取实例可配合 lifecycle hook。</li>
+<li><strong>Instance Refresh</strong>：用新启动模板批量替换 ASG 实例，适合不可变部署/AMI 更新；有 MinHealthyPercentage、Checkpoint、Skip Matching、失败回滚。</li>
+<li><strong>Standby / Scale-in Protection</strong>：Standby 把实例移出服务但不终止（排查/打补丁）；Scale-in Protection 防止缩容删掉正在处理任务的实例。</li>
+<li><strong>易错</strong>：ASG 只负责“实例数量/替换”，不负责容器 Pod 级别扩缩；EC2 health check 不检查应用是否正常（要 ELB health check）。</li>
+</ul>
+<h2 id="17-application-auto-scaling-lambda">17. Application Auto Scaling 与 Lambda 并发：谁在扩、扩什么？</h2>
+<p><strong>矛盾</strong>：Lambda 是按请求触发的无服务器，不是“实例数”，它面临的是<strong>并发上限与冷启动</strong>；其他服务（ECS 服务、DynamoDB、Aurora、Spot Fleet）需要由 Application Auto Scaling 统一扩缩。</p>
+<ul>
+<li><strong>Application Auto Scaling</strong>：先注册 <strong>Scalable Target</strong>（服务/资源 ID、min/max capacity），再 <code>PutScalingPolicy</code> 配置 Target Tracking/Step/Scheduled；与 EC2 Auto Scaling 是不同服务（一个扩目标资源容量，一个扩 EC2 实例数）。</li>
+<li><strong>Lambda 并发</strong>：</li>
+<li><strong>Account/Region 并发配额</strong>：默认账户级上限，需申请提升；</li>
+<li><strong>Reserved Concurrency（预留并发）</strong>：给函数预留上限/容量，阻止其他函数占用；设置为 0 可停用函数；它是上限也是预留；</li>
+<li><strong>Provisioned Concurrency（预置并发）</strong>：提前初始化执行环境，消除冷启动，用于延迟敏感 API；</li>
+<li>异步调用队列/重试和事件源映射并发影响吞吐；<code>ReportBatchItemFailures</code> 配合 SQS/Kinesis 做部分批次失败重试。</li>
+<li><strong>数据库连接耗尽</strong>：Lambda 并发上升会创建大量数据库连接 → <strong>RDS Proxy</strong> 池化复用连接、可选 reader endpoint、最大连接百分比（Q211/Q465）。</li>
+<li><strong>易错</strong>：Reserved Concurrency 不是“预留资源保证一定会被用”，而是限制/隔离该函数并保证它最多用这么多；Provisioned Concurrency 才有预热实例；Application Auto Scaling 扩 Lambda 的是 provisioned concurrency，不是函数副本。</li>
+</ul>
+<h2 id="18-ecs-eks-pod">18. ECS 与 EKS 容器弹性：Pod 扩缩与节点扩缩是两层</h2>
+<ul>
+<li><strong>ECS Service Auto Scaling</strong>：对 ECS 服务设置 min/max task 和目标指标（CPU、内存、ALBRequestCountPerTarget 等）；<strong>Capacity Provider</strong> 管理底层容量（FARGATE、FARGATE_SPOT、EC2 ASG），Fargate Spot 便宜但可被回收。</li>
+<li><strong>EKS 三层扩缩</strong>：
+  1. <strong>HPA（Horizontal Pod Autoscaler）</strong>：调 Pod 副本数，按 CPU/内存/自定义指标；分母是 requests；
+  2. <strong>VPA（Vertical Pod Autoscaler）</strong>：调 Pod requests/limits，消除 requests 不准确导致 HPA 误判（Q162）；
+  3. <strong>Cluster Autoscaler / Karpenter</strong>：Pod 调度不下时扩容节点，空闲时缩容；Karpenter 可更快按 Pod 需求选择实例类型、整合节点。</li>
+<li><strong>Fargate vs EC2</strong>：Fargate 无节点，不用管理节点扩缩；EKS Fargate 需用 sidecar/受支持的采集方式。</li>
+<li><strong>指标采集</strong>：CloudWatch agent sidecar 抓 JVM 9404 端口 / ADOT sidecar→Prometheus；指标驱动 step/target tracking。</li>
+<li><strong>易错</strong>：HPA/VPA/Cluster Autoscaler 不是互相替代；HPA 不修 requests 过低；ECS 的 ALBRequestCountPerTarget 与 Service Auto Scaling 联动。</li>
+</ul>
+<h2 id="19-sqs-sns">19. SQS 与 SNS 队列背压：为什么需要队列缓冲与死信？</h2>
+<p><strong>矛盾</strong>：上游流量突发 vs 下游处理能力有限；同步调用会让请求堆积/雪崩，直接丢消息会丢业务。</p>
+<ul>
+<li><strong>SQS 队列</strong>：生产者和消费者解耦；消息在队列中等待，消费者按自己的速度拉取；队列本身就是<strong>背压缓冲</strong>。</li>
+<li><strong>Standard</strong>：高吞吐、至少一次、尽力有序、可能重复；靠幂等消费 + DLQ；</li>
+<li><strong>FIFO</strong>：按 Message Group 严格有序、5 分钟去重（DeduplicationId 或 content-based）、恰好一次语义，吞吐低于 Standard；顺序/去重需要付出代价。</li>
+<li><strong>Visibility Timeout</strong>：消费者收到后消息暂时不可见；未删除/超时后重新可见；默认 30 秒最大 12 小时；处理完 <code>DeleteMessage</code>，长任务需延长/续期。</li>
+<li><strong>DLQ（死信队列）</strong>：设置 <code>maxReceiveCount</code>，消息被多次失败后转 DLQ，避免无限重试；也方便排查。</li>
+<li><strong>长轮询</strong>：<code>WaitTimeSeconds</code> 减少空轮询和成本；<strong>延迟队列</strong>可延后投递。</li>
+<li><strong>SNS 发布/订阅</strong>：主题 fan-out 到多个 SQS 队列/Lambda/HTTP/Email；<strong>Message Filtering</strong> 让订阅者按消息属性只收需要的类别；SNS+SQS 组合实现解耦广播 + 缓冲。</li>
+<li><strong>扩缩消费者</strong>：用队列深度（ApproximateNumberOfMessagesVisible / Kinesis lag）扩消费者，但注意 Lambda 并发上限和下游 DB 连接（用 RDS Proxy）。</li>
+<li><strong>易错</strong>：SQS 标准队列不保证顺序；FIFO 的 MessageGroupId 决定哪些消息保序；EventBridge DLQ 只支持 standard SQS（不是 FIFO）。</li>
+</ul>
+<h2 id="20-cdn-ttl">20. 缓存与 CDN 加速：TTL、缓存键、缓存穿透怎么理解？</h2>
+<p><strong>矛盾</strong>：数据库/源站扛不住重复请求；缓存能降延迟降负载，但缓存一致性/过期/雪崩是代价。</p>
+<ul>
+<li><strong>缓存模式</strong>：<strong>Cache-Aside</strong>（应用先读缓存，miss 读 DB 再回填）、Read-Through、Write-Through/Write-Behind；TTL 决定一致性与命中率平衡；热点 key 需过期抖动/互斥重建，避免 <strong>Thundering Herd（缓存击穿/惊群）</strong>。</li>
+<li><strong>缓存键</strong>：CloudFront/缓存系统按 URL path + query string + headers/cookies（按需配置）作为缓存键；键设计错会导致命中率低或缓存污染/数据泄露。</li>
+<li><strong>ElastiCache</strong>：Redis（数据结构/持久化/复制/集群）vs Memcached（简单内存缓存）；用于会话、热点数据、限流计数器等。</li>
+<li><strong>CloudFront</strong>：全球边缘节点缓存静态/动态内容；<strong>Origin Shield</strong> 增加一层区域集中缓存，减少源站回源并提升可用性（Q421）；TTL 按 Cache Behavior；签名 URL/Cookie 做私有内容；OAC 限制 S3 仅 CloudFront 可访问；源故障转移用 Origin Group。</li>
+<li><strong>易错</strong>：CDN 缓存的是 HTTP 响应，不是数据库查询结果；ElastiCache 是 VPC 内缓存，不是全球 CDN；缓存失效/版本化 URL 比逐条 purge 更常见。</li>
+</ul>
+<h2 id="21-cloudfront-route-53-failover">21. CloudFront 源组故障转移：和 Route 53 failover 有什么不同？</h2>
+<ul>
+<li><strong>Origin Group</strong>：在一个 CloudFront distribution 内定义 Primary Origin + Secondary Origin；配置 <strong>Failover Criteria</strong>（哪些 HTTP 状态码如 500/502/503/504 视为失败）、连接尝试次数/超时；主源失败时 CloudFront 自动切到备源。</li>
+<li><strong>多区域 S3 源</strong>：主桶某区 + DR 桶另一区，配合 S3 跨区复制；CloudFront 通过 Origin Group 在同一域名下切换，避免 DNS 传播延迟。</li>
+<li><strong>OAC（Origin Access Control）</strong>：限制 S3 桶只允许 CloudFront 服务主体访问，替代旧 OAI；比公开桶安全。</li>
+<li><strong>对比 Route 53</strong>：Route 53 failover 是 DNS 级（客户端缓存 TTL、切换需要重新解析）；CloudFront Origin Group 是 CDN 边缘回源级（对用户透明、更快）；Global Accelerator 是 anycast IP 入口负载均衡。</li>
+<li><strong>易错</strong>：Origin Group 是同一个 distribution 内主备源，不是多分发 + 延迟路由（Q421 的多分发方案运维更重）。</li>
+</ul>
+<h2 id="22-aurora-dynamodb-ha">22. Aurora 与 DynamoDB 数据层弹性：复制、HA、备份不是同一件事</h2>
+<ul>
+<li><strong>RDS Multi-AZ</strong>：主实例同步复制到另一 AZ 的 standby；故障自动 failover，standby 平时不服务读；解决 AZ 级 HA。</li>
+<li><strong>Read Replica</strong>：异步复制，用于读扩展；不是自动故障转移目标（可手动/某些 engine 提升）；跨区域读副本用于 DR/读就近。</li>
+<li><strong>Aurora</strong>：存储跨 3 AZ 多副本（6 份）；一个 writer + 多个 reader（可跨 AZ），故障时 reader 可被提升（Promotion Tier 控制优先级）；<strong>Aurora Global Database</strong> 跨 Region 异步复制，用于 DR（Global failover/switchover）。</li>
+<li><strong>DynamoDB</strong>：由服务跨 AZ 复制；<strong>Global Tables</strong> 做多 Region 多主（active-active）复制，解决全球读写与区域 DR；需注意冲突合并策略。</li>
+<li><strong>备份</strong>：PITR 连续备份（Amazon DynamoDB/RDS 保留期），AWS Backup 跨账户/区域复制 + Vault Lock；备份防误删/勒索，复制防区域故障，二者不同。</li>
+<li><strong>易错</strong>：Multi-AZ 不是读扩展；Read Replica 不是自动 HA；Global Tables 是多主异步，与 DynamoDB Streams 不同。</li>
+</ul>
+<h2 id="23">23. 数据库故障转移与切换演练：为什么“演练”不能只停实例？</h2>
+<ul>
+<li><strong>RDS Multi-AZ</strong>：<code>Reboot with Failover</code> 主动把主实例切到 standby，用来验证应用重连/端点切换；端点 DNS 自动指向新主。</li>
+<li><strong>Aurora</strong>：reader 有 Promotion Tier（tier 0/1/…，优先级高先提升）；<code>failover-db-cluster</code> 触发 cluster 故障转移；应用应使用 <strong>cluster endpoint</strong>（写）和 <strong>reader endpoint</strong>（读），而不是写死实例 endpoint。</li>
+<li><strong>Aurora Global Database</strong>：<strong>Switchover（计划内切换，控制数据丢失）</strong> vs <strong>Failover（区域故障紧急提升二级区域）</strong>；完成后应用切到新区域 endpoint，DNS/Route 53 可做流量切换。</li>
+<li><strong>跨区域 read replica</strong>：可手动 promote 为独立主库；RPO 取决于异步复制延迟。</li>
+<li><strong>演练要点</strong>：先确认 RTO/RPO、数据同步状态、DNS TTL、连接池重连；不要在生产随机重启主库；用 Health Check/Route 53 failover + 数据库切换联合演练；验证回切方案。</li>
+<li><strong>易错</strong>：failover 是故障触发，switchover 是计划内；应用连接 endpoint 才不会因实例更换而断。</li>
+</ul>
+<h2 id="24-elastic-disaster-recoveryaws-drs-aws-backup">24. Elastic Disaster Recovery（AWS DRS）：和 AWS Backup 区别是什么？</h2>
+<p><strong>矛盾</strong>：传统 backup 恢复慢（小时级），关键业务需要秒级 RPO、分钟级 RTO 把整台服务器在另一区/账户拉起来；但又不想长期维持完整热备。</p>
+<ul>
+<li><strong>复制</strong>：在源服务器（本地/其他云/EC2）安装 <strong>AWS Replication Agent</strong>，持续把磁盘块级变化复制到 AWS 的 <strong>Staging Area Subnet</strong>（暂存区子网）里的 Replication Server，写入低成本 EBS 卷。</li>
+<li><strong>恢复</strong>：恢复时按 <strong>Launch Template</strong> 配置启动 <strong>Recovery Instance</strong>；可选最新状态或某个 <strong>Point-in-Time</strong>（应对勒索软件/逻辑损坏）；启动后应用接管。</li>
+<li><strong>Drill</strong>：演练模式在不中断持续复制的情况下启动演练实例，验证可用性；故障解除后可 <strong>Failback</strong> 回原环境。</li>
+<li><strong>对比</strong>：AWS Backup 是基于时间点备份/恢复（RTO 较长、成本低）；DRS 持续块级复制，RTO 分钟级，适合整机迁移/DR；两者可配合（DRS 日常复制 + Backup 长期留存）。</li>
+<li><strong>易错</strong>：DRS 不是数据库级复制（应用一致性需自行保证/脚本）；它不是 S3 CRR/AWS Backup 的同义词。</li>
+</ul>
+<h2 id="25">25. 故障隔离与混沌工程：系统怎么在依赖故障时不一起死？</h2>
+<p><strong>矛盾</strong>：分布式系统里故障是常态；如果一个依赖变慢/不可用导致所有线程池/连接池占满，故障会级联放大。</p>
+<ul>
+<li><strong>隔离与稳定模式</strong>：</li>
+<li><strong>Bulkhead（舱壁）</strong>：把不同依赖/租户的线程池/连接池隔离，故障不扩散；</li>
+<li><strong>Cell-Based Architecture</strong>：把用户/数据分到独立 cell（全栈分片），一个 cell 故障不影响其他；</li>
+<li><strong>Timeout</strong>：给每个调用设上限，避免无限等待；</li>
+<li><strong>Retry + Backoff + Jitter</strong>：对暂时性错误重试，指数退避和抖动避免重试风暴；</li>
+<li><strong>Circuit Breaker</strong>：连续失败后熔断快速失败，恢复后再探测；</li>
+<li><strong>Rate Limiting / Load Shedding</strong>：保护系统不过载。</li>
+<li><strong>混沌工程 / AWS FIS</strong>：用 experiment template 定义 <strong>action</strong>（延迟、丢包、CPU 压力、AZ 故障等）、目标资源、持续时间、<strong>Stop Condition</strong>（CloudWatch alarm 达标就停止，防止测试本身造成事故）；Game Day 验证假设；CodePipeline 集成可通过 Lambda action 调 <code>StartExperiment</code>（Q375）。</li>
+<li><strong>易错</strong>：FIS 是注入故障验证韧性，不是常规部署工具；没有 stop condition 的混沌实验很危险；重试不能替代超时/熔断。</li>
+</ul>
+<hr />
+<h1 id="domain-4">四、Domain 4：监控与日志</h1>
+<p><strong>脉络</strong>：两条数据流：<strong>Metrics（数值指标）→ 告警/仪表盘/自动扩缩</strong>，<strong>Logs（事件记录）→ 查询/转发/归档</strong>；再叠加 <strong>Traces（X-Ray/OTel）</strong> 定位调用链，<strong>Synthetic</strong> 做主动检查，<strong>CloudTrail</strong> 单独做 API 审计。先把“数据从哪来、去哪、怎么用”分清。</p>
+<h2 id="26-cloudwatch">26. CloudWatch 指标与维度：一个指标到底怎么被唯一确定？</h2>
+<ul>
+<li><strong>Namespace</strong>：指标所属服务的命名空间（如 <code>AWS/EC2</code>、自定义 namespace）——隔离不同来源。</li>
+<li><strong>Metric + Dimensions</strong>：指标名 + 维度键值对定位时间序列；如 EC2 的 <code>InstanceId</code>、AutoScalingGroupName；维度太少无法下钻，太多导致指标爆炸（成本）。</li>
+<li><strong>Statistic/Period</strong>：Average、Sum、Minimum、Maximum、SampleCount、Extended Statistics（p99）；Period 是聚合时间窗口。</li>
+<li><strong>高分辨率</strong>：标准 60 秒；高分辨率 1 秒；明细监控（Detailed Monitoring）EC2 为 1 分钟（Basic 5 分钟）。</li>
+<li><strong>指标数学（Metric Math）</strong>：在告警/仪表盘中组合多个指标，如错误率=错误数/请求数。</li>
+<li><strong>数据保留</strong>：粒度越细保留越短（大致 1 分钟点 15 天、5 分钟 63 天、1 小时 455 天；高分辨率更短），长期要看 S3/指标流归档。</li>
+<li><strong>易错</strong>：CloudWatch 不会自动采集 EC2 内存/磁盘（需 agent）；指标维度选择影响聚合与告警匹配。</li>
+</ul>
+<h2 id="27-cloudwatch-m-of-n">27. CloudWatch 告警与复合告警：为什么 M of N 和缺失数据这么重要？</h2>
+<p><strong>矛盾</strong>：单个数据点抖动不代表故障，不能一超标就告警；数据缺失可能是监控断线，也可能是服务空载，必须定义怎么处理。</p>
+<ul>
+<li><strong>Alarm State</strong>：OK / ALARM / INSUFFICIENT_DATA；评价周期 <code>EvaluationPeriods</code> + <code>DatapointsToAlarm</code>（M of N，例如 12 个 1 小时点里 3 个超标）；<code>Period</code> 与 <code>Statistic</code>；Q141 就是 3 out of 12 + EC2 stop。</li>
+<li><strong>TreatMissingData</strong>：<code>missing</code>（维持状态/视为缺失）、<code>notBreaching</code>（不触发）、<code>breaching</code>（按超标）、<code>ignore</code>；Q141 要求缺数据继续运行→notBreaching；绝不能选 breaching。</li>
+<li><strong>告警动作</strong>：SNS、EC2 stop/terminate/recover、Auto Scaling、SSM OpsItem/Incident；动作按状态变化触发。</li>
+<li><strong>复合告警（Composite Alarm）</strong>：用 AND/OR/AT_LEAST 组合多个子告警，抑制维护窗口/关联告警，减少噪声；适合“错误率高 AND 延迟高”等组合条件。</li>
+<li><strong>易错</strong>：Alarm 的 Period 是统计窗口，不等于 EC2 指标采集频度；TreatMissingData 与 EvaluationPeriods 配置错会导致漏报/误停实例。</li>
+</ul>
+<h2 id="28-cloudwatch">28. CloudWatch 代理与自定义指标：为什么不能只靠默认指标？</h2>
+<p><strong>矛盾</strong>：EC2 默认只给 CPU/网络等虚拟化层指标，看不到内存、磁盘使用率、进程数；业务还需要自定义指标（订单数、队列深度等）。</p>
+<ul>
+<li><strong>CloudWatch Agent（统一 agent）</strong>：采集 OS 指标（内存、磁盘、swap、网络）、日志（logs 收集）、procstat（进程监控）；支持 StatsD/collectd 协议。配置文件来自本地或 <strong>SSM Parameter Store</strong>（<code>AmazonCloudWatch-</code> 参数）；EC2 需实例 profile 权限，on-prem 也能装。</li>
+<li><strong>自定义指标</strong>：通过 <code>PutMetricData</code> 发送，带 namespace/dimensions/unit/StorageResolution；可由 Lambda/应用/日志 Metric Filter 生成。</li>
+<li><strong>区别</strong>：agent 是“采集器”，把数据送 CloudWatch；<code>PutMetricData</code> 是 API；Metric Filter 是“从日志生成指标”；EC2 detailed monitoring 只是让内置指标变 1 分钟，不采内存。</li>
+<li><strong>易错</strong>：Q300 要 NetworkIn（默认指标，60 秒需要 detailed）+ memory（agent）；不要以为开了 detailed monitoring 就有内存。</li>
+</ul>
+<h2 id="29">29. 集中日志与跨账户归档：日志怎么跨账户汇聚且不被业务管理员删掉？</h2>
+<p><strong>矛盾</strong>：每个业务账户各自保留日志，安全团队无法统一审计，业务管理员还可能删日志掩盖问题；需要独立日志归档账户 + 不可篡改保留。</p>
+<p><strong>典型架构</strong>：
+1. <strong>Log Archive Account</strong>：专用账户，S3 桶开启版本控制、<strong>Object Lock</strong>（WORM 防删/防改）、KMS 加密、生命周期；桶策略只允许写入、禁止业务账户改删。
+2. <strong>CloudWatch Logs 跨账户订阅</strong>：源账户日志组设置 <strong>Subscription Filter</strong> → 目标账户的 <strong>Destination</strong>（或 Kinesis Data Firehose/Stream）；目标账户 Destination policy/KMS 授权来源账户写入；Firehose 再写 S3。
+3. <strong>CloudTrail organization trail</strong>：管理账户创建，自动覆盖所有成员账户，投递到 Log Archive 的 S3（可同时 CloudWatch Logs）。
+4. <strong>集中查询</strong>：Athena 查询 S3、OpenSearch 搜索、Security Lake；注意 KMS key policy 允许各账户加密/解密。
+5. <strong>CloudWatch 跨账户 observability（OAM）</strong> 是另一种：不复制日志/指标，中心账户直接查询源账户数据（下节）。
+- <strong>易错</strong>：跨账户订阅失败先查 Destination policy/KMS；集中日志不是 CloudWatch 跨账户查询（后者不落同一个桶）。</p>
+<h2 id="30-oamquicksight">30. 跨账户可观测性与仪表盘：OAM、QuickSight 各自解决什么？</h2>
+<ul>
+<li><strong>CloudWatch Cross-Account Observability（OAM）</strong>：中心 <strong>Monitoring Account</strong> 创建 <strong>Sink</strong>；各 <strong>Source Account</strong> 创建 <strong>Link</strong> 关联 sink ARN，共享指定指标、日志组、X-Ray traces；中心可直接建 cross-account dashboard/alarm/Logs Insights 查询，数据不复制；常配 Organizations/StackSets 批量接线。</li>
+<li><strong>CloudWatch 跨区域/跨账户 Dashboard</strong>：仪表盘可添加不同账户/区域的小部件；Dashboard Sharing 可给无 AWS 账户用户只读分享。</li>
+<li><strong>QuickSight + Athena + S3</strong>：面向 BI/管理层报表/长期趋势，不是实时运维监控（Q243）；需要数据先落 S3/Glue 编目，Athena 查询，QuickSight 可视化。</li>
+<li><strong>集中日志归档 vs 跨账户观测</strong>：归档是“复制到中心账户保存”，OAM 是“中心账户直接查源数据”；两者常并存。</li>
+<li><strong>易错</strong>：OAM 是 CloudWatch 数据共享，不是 CloudTrail/Config 聚合器；QuickSight 不是看实时指标告警的默认服务。</li>
+</ul>
+<h2 id="31-sli-slo">31. SLI / SLO 与业务指标监控：可靠性怎么量化？</h2>
+<ul>
+<li><strong>SLI（Service Level Indicator）</strong>：可测量的服务质量指标，例如可用性=成功请求数/总请求数；延迟=响应时间低于阈值的请求占比；吞吐/错误率等。它必须从用户视角定义。</li>
+<li><strong>SLO（Service Level Objective）</strong>：内部目标，含指标、目标值、时间窗口、统计口径（如 30 天可用性 99.9%）。<strong>SLA</strong> 是对外合同的承诺（通常低于内部 SLO，留缓冲）。</li>
+<li><strong>Error Budget</strong>：允许的不可靠预算 = 1 - SLO；预算消耗完说明发布需暂停/优先稳定性。</li>
+<li><strong>Burn Rate</strong>：预算消耗速率；多窗口多燃烧率告警（如 1 小时消耗过快 + 6 小时持续消耗）比静态阈值更早发现重大故障。</li>
+<li><strong>业务指标</strong>：订单/分钟、支付成功率等；可用 <strong>Embedded Metric Format（EMF）</strong> 把结构化日志直接变成 CloudWatch 自定义指标（不必写 Metric Filter 解析日志），再配 dashboard/alarm。</li>
+<li><strong>易错</strong>：SLI 是测量、SLO 是目标、SLA 是合同；EMF 是日志结构化发指标的方式，不是日志存储。</li>
+</ul>
+<h2 id="32">32. 日志保留导出与成本优化：日志越来越贵怎么治？</h2>
+<p><strong>矛盾</strong>：日志量随时间线性涨，CloudWatch Logs 存储/查询按量收费；全部保留和全部查询很贵，全删又不满足审计/排障。</p>
+<ul>
+<li><strong>保留策略（Retention）</strong>：每个 Log Group 设置 retention（默认 <strong>Never expire</strong>，会无限增长；按合规/排障需要设 7/30/90 天等）。</li>
+<li><strong>导出任务（Export Task）</strong>：把历史日志导出到 S3（异步、有 12 小时限制? 主要是一次性/批量归档）；实时流走 <strong>Subscription Filter → Firehose → S3</strong>。</li>
+<li><strong>S3 分层</strong>：Firehose 可做 Lambda 转换（如 gzip/Parquet），S3 生命周期转 Infrequent Access/Glacier/过期删除。</li>
+<li><strong>云日志类</strong>：CloudWatch Logs <strong>Infrequent Access</strong> 存储类适合偶尔查询、降低存储成本（部分功能受限）。</li>
+<li><strong>查询成本</strong>：Athena + 压缩/列式 Parquet + <strong>分区投影</strong>减少扫描量；CloudWatch Logs Insights 控制扫描时间范围/字段。</li>
+<li><strong>源头减量</strong>：调整日志级别、过滤无用日志、采样、指标化汇总（metric filter/EMF）替代全文日志。</li>
+<li><strong>易错</strong>：Retention 只影响 CloudWatch Logs 内保留，不会自动导出到 S3；Export Task 不是实时；日志导出到 S3 仍要自己管生命周期/加密/权限。</li>
+</ul>
+<h2 id="33-lbroute53synthetics">33. 健康检查与合成监控：为什么需要 LB/Route53/Synthetics 多层检查？</h2>
+<p><strong>矛盾</strong>：不同检查看到的故障面不同：DNS 层不知道后端应用是否正常、LB 健康检查不知道完整用户旅程、指标告警是事后被动；需要分层主动探测。</p>
+<ul>
+<li><strong>Route 53 Health Check</strong>：从全球检查点探测端点（HTTP/HTTPS/TCP）、<strong>Calculated Health Check</strong> 合并子检查、CloudWatch Alarm Health Check（由指标阈值驱动）；和 failover 路由搭配做区域切换。</li>
+<li><strong>Target Group Health Check</strong>：ALB/NLB 对每个 target 的 path/port/expected status/interval/timeout/healthy/unhealthy threshold；不健康目标被摘除。</li>
+<li><strong>ASG 健康检查类型</strong>：ELB（使用 LB 健康判断）会在应用不健康时替换实例；EC2 只看虚拟化层。</li>
+<li><strong>CloudWatch Synthetics Canary</strong>：定时运行脚本模拟浏览器用户旅程/API 调用/断言；输出 pass/fail、延迟、截图/日志/harness；可配 alarm；用于部署后切流量前验证/回滚（Q416）。</li>
+<li><strong>易错</strong>：ALB health check 不模拟多步业务；Route 53 Health Check 不替代 LB；Canary 不等于负载测试（负载测试看容量极限，Canary 看功能可用性）。</li>
+</ul>
+<hr />
+<h1 id="domain-5">五、Domain 5：事件响应</h1>
+<p><strong>脉络</strong>：先“发现异常”（监控/告警）→ 判断并分级（Incident/OpsCenter）→ 编排响应（Runbook/Automation/Step Functions）→ 修复/回滚/自愈 → 根因与复盘/演练。事件响应题的核心是<strong>在压力下按流程、最小权限、可审计地恢复服务</strong>。</p>
+<h2 id="34-run-command-session-manager-ssh-key">34. Run Command 与 Session Manager：远程运维为什么不再需要堡垒机和 SSH key？</h2>
+<p><strong>矛盾</strong>：SSH 到机器需要开放入站端口、管理密钥、开公网/堡垒机；机器可能在私网/本地机房，且需要批量操作。</p>
+<ul>
+<li><strong>Run Command</strong>：用 SSM Document 在目标（实例 ID/标签/资源组）批量执行命令；控制 <strong>MaxConcurrency/MaxErrors</strong>、超时、输出到 S3/CloudWatch Logs；一次性执行，不维持状态。</li>
+<li><strong>Session Manager</strong>：无需堡垒机/入站端口/SSH key 的交互 shell（浏览器/CLI）；支持<strong>端口转发</strong>（<code>AWS-StartPortForwardingSession</code> 等文档）；会话日志可送 S3/CloudWatch Logs 审计；权限由 IAM 控制。</li>
+<li><strong>核心依赖</strong>：SSM Agent 出站连接 + instance profile（EC2）或 Hybrid Activation（on-prem）；<strong>Default Host Management Configuration</strong> 可自动把账户内 EC2 纳管。</li>
+<li><strong>对比</strong>：State Manager 负责按计划维持关联状态；Automation 是多步骤 runbook；Patch Manager 专门打补丁；Inventory 收集清单。</li>
+<li><strong>易错</strong>：Run Command/Session Manager 不能用来“调度补丁”（用 Patch Manager/Maintenance Window）；Session Manager 不能批量推补丁（Q118 错项）；访问端口转发不等于开放安全组入站。</li>
+</ul>
+<h2 id="35-cloudwatch">35. 告警到工单与聊天自动化：告警从 CloudWatch 到人/系统怎么闭环？</h2>
+<p><strong>矛盾</strong>：告警产生不等于有人处理；通知渠道太多会淹没在聊天/邮箱里；需要过滤、升级、工单记录和可追踪。</p>
+<ul>
+<li><strong>SNS</strong>：主题订阅协议（Email/SMS/HTTP/HTTPS/Lambda/SQS）；<strong>Subscription Message Filtering</strong> 按消息属性筛选，让不同团队只收自己关心的告警；SNS 是 fan-out 广播。</li>
+<li><strong>AWS Chatbot</strong>：把 SNS/EventBridge 消息接入 Slack/Microsoft Teams，支持通道内审批/命令（受权限约束）。</li>
+<li><strong>Incident Manager</strong>：Response Plan 定义联系人与<strong>升级策略（Escalation）</strong>、通知渠道；与 CloudWatch Alarm/EventBridge 集成创建 Incident。</li>
+<li><strong>工单/变更</strong>：EventBridge → Lambda 调 ServiceNow/Jira API；OpsCenter OpsItem 记录状态/严重度/关联资源；EventBridge 规则可以做事件路由与归档重放。</li>
+<li><strong>易错</strong>：SNS 直接发邮件给多人没有过滤/升级/Owner；Chatbot 需要 IAM 权限与配置；订阅筛选靠消息属性，不是 SQL。</li>
+</ul>
+<h2 id="36-runbook">36. 事故分级与运行手册：为什么要分级、要 Runbook？</h2>
+<p><strong>矛盾</strong>：不同故障的影响面和紧急度不同，统一按最高级别响应会浪费资源，按最低级别会让重大事故没人管；响应要靠预先定义的角色/流程，而不是临场发挥。</p>
+<ul>
+<li><strong>OpsCenter / OpsItem</strong>：记录运维事项的状态、严重度、来源、关联资源；可配置 runbook 自动收集诊断信息；适合日常运维事项/工单。</li>
+<li><strong>Incident Manager</strong>：面向事故响应，记录事故时间线（Timeline）、影响范围、参与人、沟通记录；支持 <strong>Severity</strong> 分级、<strong>Response Plan</strong> 自动通知/升级、事后分析；偏“战情室”流程。</li>
+<li><strong>运行手册（Runbook）</strong>：自动步骤可用 SSM Automation 文档（可审批/条件/调 API）；人工步骤文档需包含负责人、验证标准、回滚路径。事故等级决定通知范围/响应时限（如 SEV1 全公司/立即）。</li>
+<li><strong>易错</strong>：OpsCenter 是事项管理，Incident Manager 是事故响应；Runbook 不是只写“重启服务”，要有验证和回滚；事故严重度按业务影响不是按技术难度。</li>
+</ul>
+<h2 id="37">37. 自愈与故障转移：什么该自动恢复，什么不能盲目重启？</h2>
+<p><strong>矛盾</strong>：自动恢复减少 MTTR，但如果反复重启坏的实例/主库会扩大故障（例如 OOM 循环、数据不一致），需要健康判断与隔离。</p>
+<ul>
+<li><strong>实例自愈</strong>：ASG 健康检查类型 ELB + Replace Unhealthy 自动替换不健康实例（注意 health check grace period 让启动慢的应用不被误杀）；EC2 底层硬件故障用 <strong>CloudWatch StatusCheckFailed_System + EC2 Auto Recovery</strong>（保留实例/EBS），不使用 ASG 时也能恢复。</li>
+<li><strong>应用/服务自愈</strong>：ECS 部署断路器/health check 重启任务；Lambda 异步重试/DLQ；Step Functions 重试/补偿；EventBridge→Lambda/SSM Automation 根据告警/事件修复。</li>
+<li><strong>数据库/区域自愈</strong>：Aurora/RDS Multi-AZ 自动 failover；Route 53 failover 到健康区域；Aurora Global Database 手动/自动化提升；S3 多区域接入点切换。</li>
+<li><strong>安全自愈</strong>：GuardDuty finding→EventBridge→Lambda 隔离/终止；Config 发现不合规→SSM Automation 修复。</li>
+<li><strong>护栏</strong>：健康检查阈值/Grace Period、断路器、alarm rollback、幂等（重复事件不重复执行）、停止条件；避免无限重启循环。</li>
+<li><strong>易错</strong>：ASG 健康检查用 EC2 不会替换应用挂掉的实例；EC2 Auto Recovery 只适合实例/硬件级故障，不能修复应用配置错误。</li>
+</ul>
+<h2 id="38">38. 根因分析与故障定位：排错顺序怎么建立？</h2>
+<p><strong>矛盾</strong>：故障现象（延迟高/5xx）只是一层；原因可能在 API 变更、配置、网络、依赖、容量、权限；没有数据链会靠猜。</p>
+<ul>
+<li><strong>先看变更/事件</strong>：CloudTrail Event History/org trail 查谁改了什么 API；AWS Health 查区域服务事件；CloudFormation/Config 时间线查配置变化。</li>
+<li><strong>再看链路/指标</strong>：CloudWatch 指标/告警、X-Ray/OpenTelemetry service map 找慢环节；Container Insights/Prometheus 看容器资源；Lambda metrics/logs。</li>
+<li><strong>网络</strong>：VPC Flow Logs 看 ACCEPT/REJECT、五元组/源目的/端口；Route 53/TG 健康检查；安全组/NACL。</li>
+<li><strong>应用日志</strong>：CloudWatch Logs Insights 按 trace id/请求 id 关联；日志 metric filter；错误聚合。</li>
+<li><strong>数据库</strong>：Performance Insights、RDS/Aurora 指标、慢查询/锁；DevOps Guru 主动异常检测 + 建议（Q357）。</li>
+<li><strong>排错顺序</strong>：确认影响范围（单 AZ/单服务/全区域）→ 最近变更（配置/部署/权限）→ 健康检查/依赖状态 → 指标/日志/trace 定位 → 修复并验证/回滚。</li>
+<li><strong>易错</strong>：只看监控指标不看变更；把相关性当根因；忽略配额/依赖限流。</li>
+</ul>
+<h2 id="39-ecs-eks-podtask">39. ECS 与 EKS 故障排查：为什么 Pod/Task 起不来？</h2>
+<p><strong>ECS 排错</strong>：
+- Service Events + 任务 <strong>stoppedReason</strong>；停止原因：<code>EssentialContainerExited</code>、<strong>Exit Code 137</strong>（OOM/内存超限被杀）、<code>CannotPullContainerError</code>（镜像不存在/权限/网络/ECR endpoint）、<code>ResourceInitializationError</code>（ENI/SSM/网络接口失败）、任务启动超时。
+- ALB health check 失败：检查 security group（ALB→task 端口）、target group path/port/健康检查 grace period；任务反复启停先给 grace period（Q332）。
+- 服务事件：无法放置任务（CPU/内存不足）、IAM 角色权限、CloudWatch Logs 驱动配置、Fargate 平台版本/capacity。</p>
+<p><strong>EKS 排错</strong>：
+- <strong>Pod Pending</strong>：调度失败（CPU/内存 requests 不足、nodeSelector/affinity/taints、PVC 未绑定）；Describe Pod events。
+- <strong>CrashLoopBackOff</strong>：应用启动失败/配置错误/依赖不可达；看容器日志/events；Exit 137 OOMKilled。
+- <strong>ImagePullBackOff</strong>：镜像地址/权限/ECR access；私有仓库需要 imagePullSecrets/IRSA/Pod Identity。
+- <strong>节点加入失败</strong>：VPC 子网与 <code>172.17.0.0/16</code> 重叠（Q396）；节点 IAM role/安全组/VPC DNS；控制面日志（API/audit/authenticator/controllerManager/scheduler）默认未开启，需要时手动启用。
+- <strong>访问权限</strong>：控制面通过 EKS access entries / aws-auth ConfigMap 映射 IAM role/K8s user；跨账户部署角色要配置 access entry（Q125）；Pod 级 AWS 权限用 Pod Identity/IRSA，不是节点角色。
+- <strong>可观测性</strong>：Container Insights、ADOT/CloudWatch agent sidecar、EKS control plane logs、Prometheus。</p>
+<h2 id="40">40. 变更失败回滚：为什么回滚不只是“部署上一版”？</h2>
+<p><strong>矛盾</strong>：代码可回滚，但数据库 schema、已写入的数据、外部副作用、消费者消息不一定能回滚；不设计回滚的发布等于没有退路。</p>
+<ul>
+<li><strong>部署层回滚</strong>：CodeDeploy 自动回滚（失败/告警触发）到 Last Known Good Revision；ECS deployment circuit breaker/health check 回滚；CloudFormation stack rollback/continue update rollback；Beanstalk 回滚；蓝绿保留旧环境直接切回。</li>
+<li><strong>发布与发布解耦</strong>：Feature Flag/AppConfig 开关先关功能止血，不一定回滚部署；路由权重切回。</li>
+<li><strong>数据库向后兼容</strong>：迁移采用 expand-contract（先加新列/双写，再迁移，最后删旧列），保证旧代码和新代码同时能工作；避免不可逆数据迁移；大版本升级要有回退路径。</li>
+<li><strong>状态/队列</strong>：幂等消费、DLQ 保留失败消息、Saga/补偿事务、事件版本兼容。</li>
+<li><strong>验证</strong>：回滚后检查健康检查/关键业务指标；记录回滚原因；云上不要手工改 prod 绕过流水线，防止漂移。</li>
+<li><strong>易错</strong>：只有“重新部署旧版本”不是完整回滚方案；回滚不应依赖手动登录每个实例。</li>
+</ul>
+<h2 id="41">41. 灾难恢复演练与事后复盘：备份存在 ≠ 能恢复</h2>
+<p><strong>矛盾</strong>：恢复目标（RTO/RPO）和成本成正比；平时不演练，真故障时发现备份不可用/权限缺失/步骤错误；复盘若变成追责，大家会隐瞒真相。</p>
+<ul>
+<li><strong>四种 DR 策略</strong>（RTO/成本递增）：Backup &amp; Restore（最便宜最慢）→ Pilot Light（只保留核心数据/配置/预置镜像）→ Warm Standby（缩小版生产持续运行）→ Multi-Site Active/Active（多活，最高可用最高成本）。</li>
+<li><strong>RTO</strong> = 恢复所需最长可接受时间；<strong>RPO</strong> = 最多可容忍的数据丢失量；选择策略时先定 RTO/RPO，再算成本。</li>
+<li><strong>演练</strong>：定义范围、成功标准、停止条件/回滚；用 AWS FIS 注入故障（延迟/实例终止/AZ 故障）；Game Day；<strong>AWS Resilience Hub</strong> 评估应用弹性并给建议；演练后用 CloudWatch/指标/日志验证恢复时间和数据恢复点。</li>
+<li><strong>事后复盘（Blameless Postmortem）</strong>：无指责地还原时间线、影响、根因（技术/流程/组织）、做得好的地方、可执行改进项（有 Owner/截止日期）并跟踪闭环。</li>
+<li><strong>易错</strong>：有备份不等于可恢复（要恢复演练）；RTO/RPO 是业务指标，不是技术指标；DR 演练不应影响真实用户，要有停止条件。</li>
+</ul>
+<hr />
+<h1 id="domain-6">六、Domain 6：安全与合规</h1>
+<p><strong>脉络</strong>：安全题围绕五个问题：<strong>身份是谁（IAM/Identity Center/联邦）→ 能做什么（策略/SCP/边界）→ 资源怎么保护（KMS/SG/WAF/Macie）→ 怎么持续发现与响应（Inspector/GuardDuty/Config/Security Hub）→ 怎么审计与取证（CloudTrail/日志/Object Lock）</strong>。供应链安全是“代码进入生产前”的信任链。</p>
+<h2 id="42-iam-identity-center-iam">42. IAM Identity Center 与身份联合：为什么不让每个人在每个账户建 IAM 用户？</h2>
+<p><strong>矛盾</strong>：100 个 AWS 账户、几百员工，逐账户建 IAM 用户/密钥不可管理，离职删账号也容易漏，跨账户权限组合复杂。</p>
+<ul>
+<li><strong>外部 IdP + 联邦</strong>：公司 IdP（Okta/Azure AD 等）通过 <strong>SAML 2.0</strong> 做身份认证；<strong>SCIM</strong> 自动把用户/组同步到 Identity Center（入职/离职自动预置/取消预置），减少手工。</li>
+<li><strong>Permission Set</strong>：在 Identity Center 定义一组权限（对应 AWS 托管/自定义策略），分配到用户/组和账户/OU；Identity Center 在各账户创建对应 IAM Role；用户登录 Access Portal 或 CLI/控制台 SSO 获取临时凭证。</li>
+<li><strong>属性访问控制</strong>：可把用户属性/session tags 传给 IAM 做 ABAC；<strong>MFA</strong> 在 Identity Center 统一强制。</li>
+<li><strong>组织管理</strong>：Identity Center 在管理账户启用或委派管理员到独立账户（Q270）；permission set 用 <code>AWSSSOMemberAccountAdministrator</code> 管理成员账户；<code>DirectoryAdministrator</code> 偏目录/用户管理，不满足最小权限。</li>
+<li><strong>对比</strong>：Cognito 面向外部客户应用；IAM Identity Center 面向内部 workforce；单个 AWS 账户内服务角色仍由 IAM role 承担。</li>
+<li><strong>易错</strong>：Identity Center 不是“每个账户各自建用户”；权限集分配不改变 IAM 策略求值模型，只是角色生成器；委派管理员要在管理账户注册。</li>
+</ul>
+<h2 id="43-iam-access-analyzer">43. IAM Access Analyzer：怎么知道权限“过大/不必要”？</h2>
+<p><strong>矛盾</strong>：策略写太宽有风险，写太窄又影响功能；人工审查成百上千资源策略不现实。</p>
+<ul>
+<li><strong>External Access Analyzer</strong>：分析资源策略/角色信任策略，找出可被<strong>信任区域（Zone of Trust）之外</strong>访问的资源（S3 桶、KMS、SQS/SNS、IAM role、RDS snapshot、ECR 等）；发现的是“外部可访问”，不是运行时攻击。</li>
+<li><strong>Unused Access Analyzer</strong>：分析 IAM role/user/权限/访问密钥的实际使用，找出长时间未使用的权限/凭证，帮助最小权限和清理。</li>
+<li><strong>Policy Validation</strong>：检查 IAM 策略语法、JSON 结构、安全最佳实践（过度权限、通配符等）。</li>
+<li><strong>Policy Generation</strong>：基于 CloudTrail 活动历史自动生成最小权限策略草案。</li>
+<li><strong>Custom Policy Checks / Access Previews</strong>：自定义策略断言检查（拒绝特定权限组合）；Access Preview 在修改资源策略前预览外部访问影响。</li>
+<li><strong>Archive Rules</strong>：将已知可接受的 finding 归档，减少噪声。</li>
+<li><strong>注意</strong>：Access Analyzer 只分析/建议，不自动修改权限；它也不是“用户活跃排行”（Q320）；Q186 用它的已使用服务清单来做 SCP allow-list。</li>
+<li><strong>易错</strong>：External Access 关注“谁能从外部访问”，Unused Access 关注“内部权限/凭证是否闲置”，二者不同。</li>
+</ul>
+<h2 id="44-kms-acm-tls">44. KMS 与 ACM：加密密钥和 TLS 证书不是同一件事</h2>
+<p><strong>KMS</strong>：
+- <strong>CMK（Customer Managed Key）</strong> 是你控制的密钥；<strong>AWS managed key</strong> 由服务生成管理，key policy 不能改、不能跨账户共享。
+- <strong>Key Policy</strong> 是 KMS 的根授权（资源策略）：决定谁能用密钥；默认 key policy 可允许账户 root 通过 IAM 策略委派；跨账户必须 key policy 显式授权目标账户/角色，配合调用方 IAM <code>kms:Decrypt</code>/<code>GenerateDataKey</code>。
+- <strong>Envelope Encryption</strong>：用 KMS 生成/加密 <strong>Data Key</strong>，再用 Data Key 加密大数据；避免每次加密大数据都调用 KMS。
+- <strong>Grants</strong>：临时给某个 principal 使用密钥的细粒度授权（可撤销）；<strong>Multi-Region Key</strong> 可在多区域复制同一密钥材料，解密跨区域数据；自动轮换（CMK 密钥材料）由 KMS 管理。
+- <strong>S3 SSE-S3 vs SSE-KMS</strong>：SSE-S3 用 S3 管理密钥，无 KMS key policy；SSE-KMS 用 CMK 控制权限、审计与跨账户授权。</p>
+<p><strong>ACM（AWS Certificate Manager）</strong>：
+- 提供/管理 <strong>TLS 证书</strong>（公有证书用于 ALB/CloudFront/API Gateway 等；私有 CA 给内部服务）；支持 DNS/Email 验证、自动续期；导入证书需自己负责续期。
+- <strong>ACM 管证书</strong>（HTTPS 身份），<strong>KMS 管加密密钥</strong>；不要混淆。</p>
+<p><strong>易错</strong>：跨账户无法用 AWS managed key / SSE-S3 key policy 授权；KMS key policy 改错导致“IAM 有权限但 KMS 拒绝”；证书过期是 TLS 问题不是 KMS。</p>
+<h2 id="45-amazon-macie-s3">45. Amazon Macie：怎么知道 S3 里有没有敏感数据？</h2>
+<p><strong>矛盾</strong>：S3 数据湖对象海量，靠人工抽查发现 PII/密钥/信用卡不现实；但扫描全部数据成本很高，需要范围控制。</p>
+<ul>
+<li><strong>Automated Sensitive Data Discovery</strong>：对选定 S3 桶做敏感数据发现；使用<strong>托管数据标识符（Managed Data Identifiers）</strong>识别 PII/财务/凭证等类别，也支持<strong>自定义数据标识符</strong>（正则/关键词/自定义），以及<strong>Allow List（允许列表）</strong>排除误报；</li>
+<li><strong>Findings</strong>：分两类：<strong>Sensitive Data Findings</strong>（对象里发现敏感数据）和 <strong>Policy Findings</strong>（桶安全配置风险，如公开访问、未加密、跨账户共享）；可发 EventBridge/Security Hub。</li>
+<li><strong>多账户管理</strong>：Security/管理账户通过 Organizations 成为 Macie delegated administrator，统一管理成员账户；可按组织统计。</li>
+<li><strong>成本优化</strong>：按扫描数据量计费，所以 Q169 排除 CloudTrail 日志桶、按标签/前缀/对象大小/修改时间筛选发现任务范围。</li>
+<li><strong>对比</strong>：Inspector 扫漏洞、GuardDuty 检测威胁、Config 检查配置规则、Macie 发现 S3 内容敏感数据；Macie 不删文件，响应由 EventBridge/Lambda 做。</li>
+</ul>
+<h2 id="46-wafshield-network-firewall">46. WAF、Shield 与 Network Firewall：三种网络防护层怎么分工？</h2>
+<p><strong>矛盾</strong>：攻击发生在不同层：L3/L4 DDoS、L7 Web 攻击（SQLi/XSS）、VPC 内东西向流量；单一服务无法覆盖。</p>
+<ul>
+<li><strong>AWS WAF（L7）</strong>：Web ACL 关联 ALB/API Gateway/CloudFront/AppSync；规则：托管规则组（OWASP 等）、<strong>Rate-Based Rules</strong>（按 IP/header 计数限速）、IP Set、自定义规则；日志送 CloudWatch Logs/S3/Firehose（WAF log group 名必须 <code>aws-waf-logs-</code> 前缀）；可配合 Firewall Manager 组织级统一管理。</li>
+<li><strong>AWS Shield</strong>：<strong>Standard</strong> 自动防护 L3/L4 DDoS（免费内置）；<strong>Shield Advanced</strong> 付费，提供增强 DDoS 防护、DDoS Response Team、费用保护、健康检查感知、组织级自动响应；不是 WAF（不做应用层规则）。</li>
+<li><strong>AWS Network Firewall（VPC 层）</strong>：在 VPC 边界做有状态/无状态规则组、Suricata 兼容 IPS/IDS、TLS 检查/域名过滤；用于检查进出 VPC、跨 VPC/on-prem 流量；与 WAF（Web 应用入口）和 SG/NACL（实例/子网）不同层。</li>
+<li><strong>Firewall Manager</strong>：跨账户统一管理 WAF/Shield/SG/NACL/DNS Firewall 策略，自动关联新资源（Q8）。</li>
+<li><strong>易错</strong>：WAF 不能防 DDoS 容量攻击；Shield 不做 SQL 注入拦截；Network Firewall 不替代安全组。</li>
+</ul>
+<h2 id="47">47. 流水线供应链安全：怎么防密钥泄露、制品被篡改、依赖被投毒？</h2>
+<p><strong>矛盾</strong>：CI/CD 是特权路径——能改代码/推镜像就可能改生产；长期 access key、未验证的第三方依赖/制品都是攻击入口。</p>
+<ul>
+<li><strong>身份与短期凭证（OIDC Federation）</strong>：GitHub Actions/GitLab 等通过 OIDC 向 AWS STS 调 <code>AssumeRoleWithWebIdentity</code>，不再放长期 AWS access key；IAM Role trust policy 用 OIDC provider + <strong><code>:sub</code> 条件</strong>限定具体仓库/分支（如 <code>repo:org/repo:ref:refs/heads/main</code>），并限制 <code>aud</code>。</li>
+<li><strong>制品完整性</strong>：S3 artifact bucket 开版本控制 + KMS 加密 + 桶策略只允许流水线角色写；制品签名（AWS Signer / cosign）且部署前验证签名；不可变版本/标签防覆盖。</li>
+<li><strong>依赖安全</strong>：CodeArtifact 做依赖代理、<strong>package origin controls</strong>（限制外部源/内部源/发布）、版本不可变策略；防止 <strong>dependency confusion/依赖投毒</strong>；CodeBuild/ECR 镜像扫描减少漏洞。</li>
+<li><strong>最小权限</strong>：CodeBuild/CodePipeline role 只给必要动作；分离构建/部署角色；跨账户部署用目标角色 trust + 条件。</li>
+<li><strong>区别</strong>：OIDC 解决“身份认证和短期凭证”，签名解决“制品完整性”，两者防的威胁不同，不能互相替代。</li>
+<li><strong>易错</strong>：GitHub OIDC 不是 GitHub Actions 用 Web Identity <code>AssumeRoleWithWebIdentity</code> 的 IAM user key 轮换；trust policy 必须用 OIDC provider 作为 Principal，不能只写组织账号。</li>
+</ul>
+<h2 id="48">48. 审计与取证：出事后怎么证明“谁做过什么”，以及证据怎么保全？</h2>
+<p><strong>矛盾</strong>：运行时日志可能被篡改/删除，证据链不完整无法追责/满足合规；取证要尽量不污染原环境。</p>
+<ul>
+<li><strong>CloudTrail</strong>：管理事件/数据事件；<strong>CloudTrail Lake/Event Data Store</strong> 支持对日志做 SQL 查询、长期留存（比 Athena 自管更整合）；<strong>Log File Validation</strong> 校验日志未被篡改；组织跟踪集中投递。</li>
+<li><strong>不可变留存</strong>：S3 <strong>Object Lock</strong>（WORM）防止删除/覆盖；版本控制 + MFA Delete；日志归档账户桶策略禁止业务账户删改；KMS 加密保护。</li>
+<li><strong>分析</strong>：Athena 查 S3 日志（分区投影）；CloudWatch Logs Insights；VPC Flow Logs 看网络连接；OpenSearch 搜索。</li>
+<li><strong>取证快照</strong>：被入侵的 EC2/EBS 先把 EBS 卷做<strong>快照</strong>并复制到隔离的取证账户，挂载到干净实例只读分析；保留内存/日志/元数据，记录证据链/哈希/时间线；不要直接在原实例删证据。</li>
+<li><strong>其他</strong>：GuardDuty/Detective 调查；Security Hub 聚合；Config 配置时间线补充资源变更；AWS Health 事件；S3 server access logs 对象访问明细。</li>
+<li><strong>易错</strong>：CloudTrail 不是资源配置历史（Config）；删除原实例前先取证；Object Lock 合规模式连管理员也不能删；CloudTrail Lake 的 SQL 查询与 Athena 查询 S3 不同但要能选对场景。</li>
+</ul>
+<hr />
+<h2 id="_1">结语：怎么用这份补全材料</h2>
+<ol>
+<li>先看 <code>14_知识库96考点覆盖全检.md</code> 找到自己最陌生的知识点；</li>
+<li>在本文按领域读到对应小节，先理解“矛盾/机制”，再看考试判断；</li>
+<li>回到 <code>06_错题选项逐项解析</code> 或 <code>11_新增错题补充</code> 做对应题，用“为什么这个选项不满足机制/约束”解释；</li>
+<li>仍不清楚的缩写回到 <code>13_DOP概念答疑速查.md</code> 查术语；</li>
+<li>考前只保留 <code>05_复习脑图</code>、<code>08_六天冲刺计划</code> 和每篇的“易错/对比”句。</li>
+</ol>
+<p><em>配套：<code>14_知识库96考点覆盖全检.md</code>、<code>13_DOP概念答疑速查.md</code>、<code>06_错题选项逐项解析.md</code>、<code>07_AWS设计背景与文档索引.md</code>。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body></html>

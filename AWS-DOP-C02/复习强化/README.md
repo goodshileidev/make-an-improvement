@@ -22,6 +22,8 @@
 | `10_AWS服务关联关系与常见配置图谱.md` / `.html` | 8 条主链路流程图（组织治理、AssumeRole、安全检测、SSM 节点、CI/CD+Image Builder、S3 容灾、监控事件、网络 PrivateLink）+ 常见配置与 12 个关系陷阱 | 建立服务关联全局图 |
 | `12_IAM策略_权限边界_资源策略_信任策略速查.md` / `.html` | Identity policy / Resource policy / Trust policy / Permissions boundary / SCP / Session policy 速查、求值流程、场景判断与错题陷阱 | IAM 权限类题 |
 | `13_DOP概念答疑速查.md` / `.html` | Cognito、服务账户、CloudWatch/CloudTrail/EventBridge、ADOT/IRSA、SQS/Kinesis/Lambda、AWS Backup/FSx、CI/CD 执行模式与 CodeArtifact/ECR、Patch Manager、EKS 默认配置等速查 | 概念查漏补缺 |
+| `14_知识库96考点覆盖全检.md` / `.html` | 对 `知识库拆分/` 的 96 个知识点逐条核对：48 已说明 / 38 部分说明 / 10 未说明；附 10 个未说明知识点的速学卡与全部缺口表 | 查漏补缺 |
+| `15_知识库缺口补全精讲.md` / `.html` | 把全检发现的 10 个未说明 + 38 个部分说明知识点按领域串成“问题→机制→判断→易错”的 48 篇精讲 | 查漏补缺、真正理解 |
 | `DOP-C02 练习复盘与题型强化.xlsx` | 独立复盘工作簿（总览、高频排名、114 道错题清单 + 逐项解析列 + 错因分类列、14 个新考点、19 道专项题、易混对比、使用指南、设计背景与文档索引） | 筛选/打印/逐题复习 |
 | `assets/mermaid.min.js` | 本地 Mermaid 库，供 `04_脑图与决策树.html` 离线渲染 | 无需操作 |
 

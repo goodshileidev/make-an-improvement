@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识库 96 考点覆盖全检与缺口补学 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>知识库 96 考点覆盖全检与缺口补学</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a><a href="14_知识库96考点覆盖全检.html" class="active">14 覆盖全检</a><a href="15_知识库缺口补全精讲.html">15 缺口精讲</a></div></nav>
+<main><article class="card md-body"><h1 id="96">知识库 96 个知识点 × 复习强化覆盖全检</h1>
+<blockquote>
+<p>全量检查 <code>知识库拆分/01–06</code> 的 <strong>96 个知识点</strong>（每个领域 16 个），逐条核对 <code>复习强化/</code> 中全部 Markdown 文档（01–13）是否对其核心机制有说明；不是抽检。</p>
+<p>判定标准：
+- ✅ <strong>已说明</strong>：有专门段落/流程讲解核心机制，能支撑做题判断；
+- 🟡 <strong>部分说明</strong>：只在错题解析、速查表、脑图或某个子点中出现，核心知识点未系统展开；
+- ❌ <strong>未说明</strong>：几乎没有解释（仅出现名称或只在题目选项里出现）。</p>
+<p><strong>补充说明</strong>：10 个未说明和 38 个部分说明的知识点，已按“问题→机制→判断→易错”的脉络完整补充到 <code>15_知识库缺口补全精讲.md</code> / <code>.html</code>。</p>
+<p><strong>补充说明</strong>：10 个未说明和 38 个部分说明的知识点，已按“问题→机制→判断→易错”的脉络完整补充到 <code>15_知识库缺口补全精讲.md</code> / <code>.html</code>。</p>
+</blockquote>
+<h2 id="_1">一、总览</h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ 已说明</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">50.0%</td>
+</tr>
+<tr>
+<td>🟡 部分说明</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">39.6%</td>
+</tr>
+<tr>
+<td>❌ 未说明</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：96 个知识点里，48 个已说明、38 个仅部分说明、10 个未说明。</strong> 10 个完全未说明的知识点是必须补的缺口；38 个部分说明的可以先补最关键的子知识点。</p>
+<h2 id="96_1">二、96 个知识点逐条全检表</h2>
+<h3 id="01_sdlc16">01_SDLC自动化（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>CodePipeline 流水线编排</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13：编排与执行分工、执行模式、阶段动作/runOrder、跨账户</td>
+<td>Manual Approval/Chatbot/Input Transformer 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>CodeBuild 构建与测试自动化</td>
+<td>✅ 已说明</td>
+<td>02/03/07/10/13：buildspec、构建/测试、ECR 登录、KMS 加密、service role</td>
+<td>reports、VPC 配置、privilegedMode 细节未展开</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>CodeDeploy 部署与生命周期钩子</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：AppSpec hooks、标签组 OR/AND、部署配置、回滚</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>CodeDeploy 与 Auto Scaling 组集成</td>
+<td>🟡 部分说明</td>
+<td>01/02/07 + 06 Q152 仅讲“发布中扩容拿上次成功修订”</td>
+<td>缺 launch/termination lifecycle hook、ASG 扩缩挂起、蓝绿复制组、Instance Refresh 细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>流水线自动化测试分层</td>
+<td>🟡 部分说明</td>
+<td>11/06 Q364 + 01 讲负载测试/CodeBuild 门禁</td>
+<td>缺单元/集成/验收/UI/SAST/DAST、退出码、reports、覆盖率门禁</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>蓝绿金丝雀滚动与全量部署</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13：蓝绿/滚动/金丝雀/全量、切 ALB target group、回滚</td>
+<td>Linear/流量权重细节可补</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>可变与不可变部署模式</td>
+<td>❌ 未说明</td>
+<td>只在 03 的“无题目知识点清单”出现名称</td>
+<td>缺就地 vs 不可变、Golden AMI、Instance Refresh、MinHealthyPercentage/Checkpoint、状态外置、EFS/ElastiCache</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Elastic Beanstalk 部署策略</td>
+<td>❌ 未说明</td>
+<td>只在 Q364/06 作为错误选项提到 Elastic Beanstalk</td>
+<td>缺 All at once/Rolling/Rolling additional batch/Immutable/Traffic Splitting/Swap URL/.ebextensions</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>ECS 部署控制器与断路器</td>
+<td>🟡 部分说明</td>
+<td>06 Q452 + 03/07 讲 CodeDeploy ECS 蓝绿 canary</td>
+<td>缺 minimumHealthyPercent/maximumPercent、deployment circuit breaker、native blue/green、告警回滚细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>SAM 与 Lambda 别名渐进部署</td>
+<td>🟡 部分说明</td>
+<td>06 Q256 + 03 讲 CodeUri/sam deploy</td>
+<td>缺 Lambda version/alias/weighted routing/AutoPublishAlias/DeploymentPreference/Before-Allow-Traffic hooks/回滚</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>CodeArtifact 制品仓库</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：domain/repo/upstream、repo policy、package origin controls、token</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Amazon ECR 容器镜像仓库</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：pull-through cache、basic/enhanced scanning、repo policy、endpoint</td>
+<td>生命周期策略/不可变标签细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Git 分支策略与 Trunk-based 开发</td>
+<td>✅ 已说明</td>
+<td>03 详细 + 01/02：main/testing/feature/PR、PARALLEL/QUEUED</td>
+<td>Feature flag/GitFlow/语义化版本细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>源码仓库与 CodeConnections 集成</td>
+<td>🟡 部分说明</td>
+<td>03/11/06 Q16/Q69/Q106 讲 EventBridge 触发与分支保护</td>
+<td>缺 CodeConnections Connection/Host/Full Clone/触发器过滤/审批规则模板/PR 构建细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>跨账户流水线与审批门禁</td>
+<td>✅ 已说明</td>
+<td>09/10/12/02/06 Q121/Q464：跨账户角色、制品桶、KMS、审批</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>基础设施变更流水线与回滚</td>
+<td>🟡 部分说明</td>
+<td>02/06 Q58 讲 change set+Manual Approval</td>
+<td>缺 CAPABILITY_IAM/CAPABILITY_NAMED_IAM、ContinueUpdateRollback、UPDATE_ROLLBACK_FAILED、模板/制品版本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02_iac16">02_配置管理与IaC（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>CloudFormation 模板与栈</td>
+<td>✅ 已说明</td>
+<td>02/07/10：模板/栈、Change Set、Deletion/Stack Policy、依赖与回滚</td>
+<td>Mappings/Conditions/Outputs/内在函数细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>变更集与嵌套栈</td>
+<td>🟡 部分说明</td>
+<td>02/06 Q58 讲 Change Set</td>
+<td>缺嵌套栈、Export/ImportValue 跨栈引用、替换标记与变更集预览</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>CloudFormation StackSets</td>
+<td>✅ 已说明</td>
+<td>02/07/10：service-managed/self-managed、自动部署、并发/容错</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>CloudFormation 自定义资源、宏与模块</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：Custom Resource、预签名 URL、Macro、Module</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>cfn-init 与 cfn-signal 实例引导</td>
+<td>✅ 已说明</td>
+<td>03/02/07/10/11：Init metadata、cfn-init/hup/signal、WaitOnResourceSignals</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>UpdatePolicy 与 Auto Scaling 组更新</td>
+<td>✅ 已说明</td>
+<td>03/02/07/10/11：UpdatePolicy、RollingUpdate、WaitOnResourceSignals、超时</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>配置漂移检测与治理</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10：CFN drift vs AWS Config、只读不自动修、Config remediation</td>
+<td>只读属性/漂移修复边界可补</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>AWS CDK 与 CDK Pipelines</td>
+<td>❌ 未说明</td>
+<td>只在 Q390 题干提到 CDK，未解释原理</td>
+<td>缺 Construct/L1-L3、synth、bootstrap/CDKToolkit、self-mutation、Stage/Wave、跨账户 asset</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Systems Manager Automation 与 State Manager</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：Automation runbook、State Manager 关联、维护窗口、execution role</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>AppConfig 配置与功能开关</td>
+<td>❌ 未说明</td>
+<td>只在 03 无题目考点清单出现名称</td>
+<td>缺 Application/Environment/Configuration Profile、Feature Flag、Validator、部署策略/烘焙/告警回滚、AppConfig Agent</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Parameter Store 与 Secrets Manager</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13/03：层级参数、SecureString、自动轮换、保留路径</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Golden AMI 与 EC2 Image Builder</td>
+<td>✅ 已说明</td>
+<td>10/13/07/11：image recipe→AMI、container recipe→ECR、组件/分发/定时 pipeline</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>IaC 测试与合规校验</td>
+<td>❌ 未说明</td>
+<td>复习强化中无对应解释</td>
+<td>缺 cfn-lint/Checkov/cfn-nag/cfn-guard/cdk-nag/taskcat/validate-template 的分工</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>CloudFormation Hooks 与主动控制</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：Hooks 类型、Guard/Lambda、FailureMode、仅 CFN 路径</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Service Catalog 自助交付</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13：产品/版本/组合、受控模板、Portfolio/Constraint 略少</td>
+<td>constraints/tag options/共享细节可补</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Organizations 与 Control Tower 账户工厂</td>
+<td>✅ 已说明</td>
+<td>02/07/10/09：OU/landing zone/controls/Account Factory/CfCT/AFT</td>
+<td>无重大缺口</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03_16">03_弹性云方案（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>多可用区与多区域架构</td>
+<td>🟡 部分说明</td>
+<td>01/07/10/03 提及 Multi-AZ、Route 53、Aurora Global 等</td>
+<td>缺系统化的 AZ/Region 隔离、复制、DNS/流量切换决策表</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Route 53 路由策略与区域切换</td>
+<td>🟡 部分说明</td>
+<td>01/07/10/03 提及 failover/latency/zonal shift/ARC</td>
+<td>缺 Weighted/Geolocation/Geoproximity/Multivalue/Calculated Health Check/ARC routing control 细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>负载均衡跨区与后端故障恢复</td>
+<td>🟡 部分说明</td>
+<td>06 Q274/Q359/Q157 + 01/02 提及 ELB health check/zonal shift</td>
+<td>缺 Cross-Zone LB 开关、deregistration delay、slow start、502/503/504 排查</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>EC2 Auto Scaling</td>
+<td>🟡 部分说明</td>
+<td>03/01/06 Q73/Q165 讲 warm pool/lifecycle hook</td>
+<td>缺 Target Tracking/Step/Scheduled/Predictive、cooldown、Instance Refresh 细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Application Auto Scaling 与 Lambda 并发</td>
+<td>🟡 部分说明</td>
+<td>06 Q211/Q282 提及 step/target tracking 与 RDS Proxy</td>
+<td>缺 Scalable Target/RegisterScalableTarget/PutScalingPolicy、reserved/provisioned concurrency、账户配额</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>ECS 与 EKS 容器弹性</td>
+<td>🟡 部分说明</td>
+<td>13/06/07/01：HPA/VPA、Cluster Autoscaler、Fargate JVM 指标</td>
+<td>缺 ECS Service Auto Scaling/Capacity Provider、Karpenter、节点整合</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>无服务器弹性与异步调用</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13/03：RDS Proxy、ReportBatchItemFailures、Lambda 内存/S3 前缀</td>
+<td>死信队列/异步重试细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>SQS 与 SNS 队列背压</td>
+<td>🟡 部分说明</td>
+<td>13/02/07/10 讲 SQS Standard/FIFO/visibility</td>
+<td>缺 SNS fan-out/message filtering/DLQ/长轮询/背压设计</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>缓存与 CDN 加速</td>
+<td>🟡 部分说明</td>
+<td>11/06 Q421/Q400 + 01 提及 CloudFront/Origin Shield/TTL</td>
+<td>缺 Cache-Aside、缓存键/签名访问、thundering herd、ElastiCache 模式</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>CloudFront 源组故障转移</td>
+<td>🟡 部分说明</td>
+<td>11/06 Q421 选项解析提 origin failover</td>
+<td>缺 Origin Group/主备源/failover criteria/connection attempts/timeouts/OAC</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Aurora 与 DynamoDB 数据层弹性</td>
+<td>🟡 部分说明</td>
+<td>06 Q255/Q400 + 07 提及 Aurora Global/DynamoDB Global Tables</td>
+<td>缺 Aurora Replica/RDS Multi-AZ/Read Replica/PITR/Backup Vault 细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>数据库故障转移与切换演练</td>
+<td>🟡 部分说明</td>
+<td>06 Q255 解析 Aurora Global + Route 53 failover</td>
+<td>缺 RDS Multi-AZ Reboot with Failover、Promotion Tier、failover-db-cluster、read replica promote、端点切换</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>S3 跨区域复制与多区域接入点</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/11/06：CRR/RTC/MRAP/Batch/删除标记/KMS/切换 API</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>AWS Backup 跨区域跨账户备份</td>
+<td>✅ 已说明</td>
+<td>13/06/07/10/03：备份计划/Vault/复制/Vault Lock/恢复点</td>
+<td>组织备份策略细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Elastic Disaster Recovery 灾备复制</td>
+<td>❌ 未说明</td>
+<td>只在 03 无题目考点清单出现名称</td>
+<td>缺 Replication Agent、Staging Area Subnet、持续块级复制、时间点恢复、Drill、Failback</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>故障隔离与混沌工程</td>
+<td>🟡 部分说明</td>
+<td>03/11/06 Q375 讲 FIS experiment 集成</td>
+<td>缺 Bulkhead/Cell architecture、限流、熔断、超时重试、停止条件/演练</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04_16">04_监控与日志（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>CloudWatch 指标与维度</td>
+<td>🟡 部分说明</td>
+<td>13/06 Q195/Q300 提及 metrics/dimension</td>
+<td>缺 Namespace/Dimension/Statistic/Percentile/High-Resolution/Metric Math/数据保留系统讲解</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>CloudWatch 告警与复合告警</td>
+<td>🟡 部分说明</td>
+<td>06 Q141/Q288 解析 alarm 参数；03 提及</td>
+<td>缺 Composite Alarm、TreatMissingData、DatapointsToAlarm/EvaluationPeriods 系统讲解</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>CloudWatch 代理与自定义指标</td>
+<td>🟡 部分说明</td>
+<td>13/01/06 Q300/Q157 讲内存→agent、NetworkIn 频率</td>
+<td>缺统一 Agent 配置/文件/StatsD/collectd/procstat/Parameter Store 配置/PutMetricData</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>CloudWatch 异常检测</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13 讲 anomaly detection + WAF/Lookout</td>
+<td>band/排除时段细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>CloudWatch 指标流</td>
+<td>✅ 已说明</td>
+<td>03/11/06/01/02 详细 Metric Stream→Firehose</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>CloudWatch Logs 与 Logs Insights</td>
+<td>✅ 已说明</td>
+<td>13/06/01/02 讲 Log Group/Stream/Metric/Subscription Filter</td>
+<td>Logs Insights 查询语法/命令细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>实时日志处理管道</td>
+<td>✅ 已说明</td>
+<td>13/01/06 Q478/Q62 + 02/10：Subscription Filter/Firehose/S3</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>日志加密与敏感数据保护</td>
+<td>✅ 已说明</td>
+<td>03/11/13/07/10 Q355：data protection policy/自定义 identifier/Unmask</td>
+<td>Logs KMS key 关联服务权限细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>CloudTrail 与组织跟踪</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13/06：组织跟踪、data events、90 天、Athena</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>X-Ray 与 OpenTelemetry</td>
+<td>✅ 已说明</td>
+<td>13/06 Q43/07/10：X-Ray daemon、ADOT、OTel</td>
+<td>采样规则/服务地图细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>容器可观测性与托管 Prometheus</td>
+<td>✅ 已说明</td>
+<td>13/06 Q298/Q282/07/10：ADOT、IRSA、AMP、CloudWatch agent sidecar</td>
+<td>Managed Grafana 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>集中日志与跨账户归档</td>
+<td>🟡 部分说明</td>
+<td>02/09/10/03 提 Log Archive/集中日志；06 Q478 讲日志管道</td>
+<td>缺跨账户订阅 Destination/目标授权/S3 Object Lock/KMS/Athena/OpenSearch 组织架构</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>跨账户可观测性与仪表盘</td>
+<td>🟡 部分说明</td>
+<td>03 Q243 详细 S3+Athena+QuickSight；02/07 提跨账户</td>
+<td>缺 OAM sink/link/Monitoring Account/Source Account/跨区域 dashboard 共享</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>SLI SLO 与业务指标监控</td>
+<td>❌ 未说明</td>
+<td>复习强化无 SLI/SLO 解释（仅零散指标词）</td>
+<td>缺 SLI/SLO/错误预算/燃烧率/EMF/自定义业务指标/仪表盘</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>日志保留导出与成本优化</td>
+<td>🟡 部分说明</td>
+<td>06 Q479 + 03/01/13 提及日志导出/保留/Athena</td>
+<td>缺 Retention 策略、Export Task、Infrequent Access、Parquet、Firehose 转换、S3 lifecycle/Athena 分区细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>健康检查与合成监控</td>
+<td>🟡 部分说明</td>
+<td>03/13/06 Q416 讲 Synthetics Canary；01 提 ALB health check</td>
+<td>缺 Route 53 Health Check/Calculated Health Check/Target Group Health Check/Failover 组合</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05_16">05_事件响应（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>EventBridge 事件驱动响应</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/11/13：规则、目标、DLQ、跨账户事件总线</td>
+<td>Archive/Replay/Scheduler/Input Transformer 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>AWS Health 事件集成</td>
+<td>✅ 已说明</td>
+<td>13/02/07/10/06 Q123：AWS Health vs Trusted Advisor/EventBridge</td>
+<td>组织视图/Health API 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Kinesis 事件流处理</td>
+<td>✅ 已说明</td>
+<td>13/01/10/06 Q217/Q168：EFO、ParallelizationFactor、ReportBatchItemFailures</td>
+<td>Partition Key/Shard/重放细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Lambda 与 Step Functions 修复编排</td>
+<td>✅ 已说明</td>
+<td>03/11/07/10：状态机、retry/catch、Parallel、Standard/Express、任务幂等</td>
+<td>人工审批回调/Map 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Config 规则自动修复</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13：规则/修复配置/Automation/自动重试/合规包</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Run Command 与 Session Manager</td>
+<td>🟡 部分说明</td>
+<td>02/07/10/13 提 Run Command/Session Manager/hybrid activation</td>
+<td>缺 Session Manager 端口转发/会话日志/默认 Host Management/Targets/MaxConcurrency/MaxErrors/输出 S3</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>告警到工单与聊天自动化</td>
+<td>🟡 部分说明</td>
+<td>13 提 Chatbot；06 Q79 讲 EventBridge pattern</td>
+<td>缺 SNS subscription/message filtering、AWS Chatbot、Incident Manager response plan/升级/工单集成</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>事故分级与运行手册</td>
+<td>❌ 未说明</td>
+<td>只在 03 无题目考点清单出现名称</td>
+<td>缺 OpsCenter/OpsItem、Incident Manager、Severity、Response Plan、Timeline、Post-Incident Analysis</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>自愈与故障转移</td>
+<td>🟡 部分说明</td>
+<td>06 Q414/Q157/Q359 + 01/10 提 EC2 recover/ASG health check</td>
+<td>缺 ASG replace unhealthy/health check type/grace period、数据库故障转移、DNS 切换、自愈闭环</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>根因分析与故障定位</td>
+<td>🟡 部分说明</td>
+<td>06 Q357 + 13 提 DevOps Guru/Performance Insights</td>
+<td>缺 CloudTrail Event History/VPC Flow Logs/X-Ray service map/Config timeline 排错顺序</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>ECS 与 EKS 故障排查</td>
+<td>🟡 部分说明</td>
+<td>13/07/06 Q396/Q332：CIDR/Pod Identity/ALB grace period</td>
+<td>缺 stoppedReason/CannotPullContainerError/ResourceInitializationError/Exit 137/CrashLoopBackOff/Pod Pending/控制面日志</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Auto Scaling 活动与生命周期排查</td>
+<td>✅ 已说明</td>
+<td>03/11/06 Q73/Q165：warm pool、lifecycle hook、AMI 丢失、scaling activity</td>
+<td>standby/缩容保护/心跳超时细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Trusted Advisor 与服务配额监控</td>
+<td>✅ 已说明</td>
+<td>03/11/13/02/07：Trusted Advisor、RefreshTrustedAdvisorCheck、EventBridge、Service Quotas</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>安全事件响应</td>
+<td>✅ 已说明</td>
+<td>02/07/10/11/06 Q432/Q480：GuardDuty/Security Hub/Macie/自动遏制</td>
+<td>Detective/证据保全细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>变更失败回滚</td>
+<td>🟡 部分说明</td>
+<td>06 Q58/Q452/Q152/Q155 + 07 提部署/栈回滚</td>
+<td>缺自动回滚/告警触发回滚/上一稳定版本/特性开关/数据库兼容性系统说明</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>灾难恢复演练与事后复盘</td>
+<td>❌ 未说明</td>
+<td>只在 03 无题目考点清单出现名称</td>
+<td>缺 Backup&amp;Restore/Pilot Light/Warm Standby/Multi-Site、RTO/RPO、Resilience Hub、Game Day、Blameless Postmortem</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06_16">06_安全与合规（16 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>知识点</th>
+<th>状态</th>
+<th>复习强化中的依据</th>
+<th>缺口 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>IAM 最小权限与角色设计</td>
+<td>✅ 已说明</td>
+<td>12/01/02/07/09：策略层次、SCP、权限边界、ABAC、PassRole</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>跨账户访问与信任策略</td>
+<td>✅ 已说明</td>
+<td>09/12/02/01/07：trust policy、AssumeRole、资源策略、ExternalId</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>IAM Identity Center 与身份联合</td>
+<td>🟡 部分说明</td>
+<td>13/09/02/07/06 Q270：permission sets、delegated admin</td>
+<td>缺外部 IdP/SAML/SCIM/属性访问控制/MFA/Identity Source 配置细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>IAM Access Analyzer 访问分析</td>
+<td>🟡 部分说明</td>
+<td>01/06 Q186/07/02 提 Access Analyzer 找已用服务</td>
+<td>缺 External Access/Zone of Trust/Unused Access/Policy Validation/Policy Generation/自定义策略检查</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Secrets Manager 凭证轮换</td>
+<td>✅ 已说明</td>
+<td>03/11/13/10/07 Q433：轮换 Lambda/托管轮换/Parameter Store 保留路径</td>
+<td>四步轮换细节/createSecret 等可补</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>KMS 与 ACM 加密管理</td>
+<td>🟡 部分说明</td>
+<td>13/07/10 Q121/Q239：KMS key policy/CMK/跨账户解密</td>
+<td>缺 ACM 证书签发/续期、KMS Grants、多区域密钥、信封加密细步骤</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>S3 数据保护与公开访问控制</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13：BPA/ACL/默认加密/TLS/KMS/版本控制/Object Lambda</td>
+<td>MFA Delete 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Macie 敏感数据发现</td>
+<td>🟡 部分说明</td>
+<td>06 Q169 + 02/07/13：用途/成本优化</td>
+<td>缺 Discovery Job、托管/自定义 identifier、Allow List、Policy Findings、多账户管理</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>策略即代码与持续合规</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13：Config 规则/合规包/组织规则/修复/Security Hub/SCP</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Security Hub 多账户集中与自动化</td>
+<td>✅ 已说明</td>
+<td>02/07/10/06 Q133/Q170：聚合 findings、标准评分、委派管理员</td>
+<td>Automation Rules/Central Configuration/ASFF 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>安全组与网络 ACL 设计</td>
+<td>✅ 已说明</td>
+<td>03/13/10/07：有状态/无状态、Allow/Deny、PrivateLink/S3 endpoint</td>
+<td>无重大缺口</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>WAF、Shield 与 Network Firewall</td>
+<td>🟡 部分说明</td>
+<td>02/07/10/13/06 Q8：Firewall Manager/WAF</td>
+<td>缺 Shield Standard/Advanced、Network Firewall 规则组/检查 VPC 流量细节</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>流水线供应链安全</td>
+<td>❌ 未说明</td>
+<td>13 只在某处出现词，无系统说明</td>
+<td>缺 GitHub OIDC→STS、AssumeRoleWithWebIdentity、sub 条件、制品签名 AWS Signer/cosign、不可变仓库/依赖代理</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>漏洞扫描与 Inspector</td>
+<td>✅ 已说明</td>
+<td>02/07/10/13/06 Q312/Q238：ECR enhanced/basic scanning、Inspector</td>
+<td>Suppression rules/Inspector score 细节略少</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>审计与取证</td>
+<td>🟡 部分说明</td>
+<td>03/13/06 Q60/Q320：CloudTrail org trail + Athena、S3 access logs</td>
+<td>缺 CloudTrail Lake/Event Data Store/SQL、S3 Object Lock、日志验证、EBS 快照取证、证据链</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>补丁基线与 Patch Manager</td>
+<td>✅ 已说明</td>
+<td>01/02/07/10/13/06 Q333/Q47/Q118：Patch Baseline/Maintenance Window/BaselineOverride</td>
+<td>无重大缺口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">三、完全未说明的 10 个知识点（必须补学）</h2>
+<p>下面逐个按 KB 的 L4/L5 内容整理成速学卡；它们就是当前复习强化里没有解释的缺口。</p>
+<h3 id="01_sdlc">可变与不可变部署模式（01_SDLC自动化）</h3>
+<ul>
+<li><strong>KB L4</strong>：就地更新、替换式更新、不可变实例、实例刷新、黄金镜像、状态外置、共享存储</li>
+<li><strong>速学解释</strong>：<strong>核心区别</strong>：就地更新是修改/替换现有实例（CodeDeploy in-place、SSM Run Command）；不可变是烘焙新 AMI（或新容器镜像）后替换整批实例（ASG Instance Refresh、CloudFormation 替换式更新、Beanstalk Immutable）。<strong>前提</strong>：状态要外置（会话放 ElastiCache/DynamoDB，文件放 S3/EFS，数据库独立），因为实例随时会被替换。<strong>易错</strong>：EBS 卷绑定单 AZ，多实例跨 AZ 共享文件选 EFS；滚动更新不一定不可变，关键看是否就地修改。</li>
+<li><strong>原缺口</strong>：缺就地 vs 不可变、Golden AMI、Instance Refresh、MinHealthyPercentage/Checkpoint、状态外置、EFS/ElastiCache</li>
+</ul>
+<h3 id="elastic-beanstalk-01_sdlc">Elastic Beanstalk 部署策略（01_SDLC自动化）</h3>
+<ul>
+<li><strong>KB L4</strong>：一次性、滚动、滚动加额外批次、不可变、流量拆分、蓝绿交换 URL、.ebextensions、平台钩子</li>
+<li><strong>速学解释</strong>：<strong>六种策略</strong>：All at once（最快但停机）、Rolling（分批、容量下降）、Rolling with additional batch（先补一批保持容量）、Immutable（新实例健康后并入、失败只终止新实例）、Traffic Splitting（按百分比放量+评估期）、Blue/Green（克隆环境交换 URL）。<strong>易错</strong>：Immutable 同一环境替换实例；Blue/Green 两套独立环境换域名，数据库要解耦，否则删旧环境删库。</li>
+<li><strong>原缺口</strong>：缺 All at once/Rolling/Rolling additional batch/Immutable/Traffic Splitting/Swap URL/.ebextensions</li>
+</ul>
+<h3 id="aws-cdk-cdk-pipelines02_iac">AWS CDK 与 CDK Pipelines（02_配置管理与IaC）</h3>
+<ul>
+<li><strong>KB L4</strong>：构造层级、合成、引导、工具包栈、自变更、阶段与波次、跨账户资产</li>
+<li><strong>速学解释</strong>：<strong>CDK</strong>：用 TypeScript/Python 等定义基础设施，<code>cdk synth</code> 最终生成 CloudFormation 模板（不是绕过 CFN）。<strong>层次</strong>：L1 原生资源、L2 便捷封装、L3 模式化组合。<strong>首次使用</strong>：<code>cdk bootstrap</code> 在账户/区域创建 CDKToolkit 栈（S3 暂存桶、ECR 仓库、部署角色）。<strong>CDK Pipelines</strong>：流水线定义变化时 <strong>Self-Mutation</strong> 自变更；跨账户要在目标账户 bootstrap 并信任工具账户，资产通过 S3/ECR 发布；用 Stage/Wave 组织部署顺序。</li>
+<li><strong>原缺口</strong>：缺 Construct/L1-L3、synth、bootstrap/CDKToolkit、self-mutation、Stage/Wave、跨账户 asset</li>
+</ul>
+<h3 id="appconfig-02_iac">AppConfig 配置与功能开关（02_配置管理与IaC）</h3>
+<ul>
+<li><strong>KB L4</strong>：应用、环境、配置文件、功能开关、验证器、部署策略、烘焙时间、告警回滚、AppConfig 代理</li>
+<li><strong>速学解释</strong>：<strong>结构</strong>：Application → Environment → Configuration Profile；配置来源可为托管配置存储、S3、Parameter Store、Secrets Manager。<strong>两类配置</strong>：自由格式 / Feature Flag。<strong>验证器</strong>：JSON Schema 或 Lambda，不通过不发布。<strong>部署策略</strong>：一次性/线性/金丝雀，按百分比/间隔/烘焙时间（Bake Time）放量；环境可绑定 CloudWatch alarm，部署/烘焙期告警自动回滚。应用通过 AppConfig Agent 或 Lambda Extension 拉取并本地缓存。<strong>区别</strong>：Config 负责受控发布+回滚，Parameter Store 负责存储，State Manager 负责节点期望状态。</li>
+<li><strong>原缺口</strong>：缺 Application/Environment/Configuration Profile、Feature Flag、Validator、部署策略/烘焙/告警回滚、AppConfig Agent</li>
+</ul>
+<h3 id="iac-02_iac">IaC 测试与合规校验（02_配置管理与IaC）</h3>
+<ul>
+<li><strong>KB L4</strong>：静态检查、安全扫描、策略断言、合成阶段拦截、多区域集成测试</li>
+<li><strong>速学解释</strong>：<strong>工具分工</strong>：<code>cfn-lint</code> 查模板语法/资源属性/最佳实践；<code>Checkov</code>、<code>cfn-nag</code> 查安全合规（公开桶、开放 SG、未加密卷等）；<code>cfn-guard</code> 用策略即代码写自定义规则，可在流水线校验；<code>cdk-nag</code> 在 CDK 合成阶段报错；<code>taskcat</code> 做多区域多场景集成测试。<strong>流程</strong>：CDK 先 synth 再对生成模板跑检查；<code>validate-template</code> API 仅做模板校验。<strong>易错</strong>：语法（cfn-lint）≠安全（Checkov/cfn-nag）≠自定义策略断言（cfn-guard）。</li>
+<li><strong>原缺口</strong>：缺 cfn-lint/Checkov/cfn-nag/cfn-guard/cdk-nag/taskcat/validate-template 的分工</li>
+</ul>
+<h3 id="elastic-disaster-recovery-03_">Elastic Disaster Recovery 灾备复制（03_弹性云方案）</h3>
+<ul>
+<li><strong>KB L4</strong>：复制代理、暂存区子网、持续块级复制、时间点恢复、演练启动、恢复实例、故障回切</li>
+<li><strong>速学解释</strong>：<strong>AWS DRS</strong>：给源服务器（on-prem/其他云/EC2）安装 <strong>AWS Replication Agent</strong>，把数据<strong>持续块级复制</strong>到 AWS 暂存区子网（Staging Area Subnet）的 Replication Server 与低成本 EBS 卷。<strong>恢复</strong>：用 launch template 按启动模板拉起 Recovery Instance，可选最新状态或某个时间点（Point-in-Time，勒索软件/数据损坏场景）；<strong>Drill</strong> 演练可在不中断复制时启动演练实例；故障解除后 <strong>Failback</strong> 回切。定位：秒级 RPO / 分钟级 RTO，持续复制成本高于 AWS Backup；应用层一致性需自行验证。</li>
+<li><strong>原缺口</strong>：缺 Replication Agent、Staging Area Subnet、持续块级复制、时间点恢复、Drill、Failback</li>
+</ul>
+<h3 id="sli-slo-04_">SLI SLO 与业务指标监控（04_监控与日志）</h3>
+<ul>
+<li><strong>KB L4</strong>：服务质量指标、目标值、错误预算、燃烧率、嵌入指标格式、仪表盘</li>
+<li><strong>速学解释</strong>：<strong>SLI</strong> = 服务质量指标（可测量值），如可用性=成功请求/总请求、延迟=低于阈值的请求占比；<strong>SLO</strong> = 目标值+时间窗口+统计口径；<strong>SLA</strong> = 对客户的合同承诺。<strong>Error Budget</strong> = (1 - SLO 目标) × 总请求；<strong>Burn Rate</strong> = 错误预算消耗速率，多窗口多燃烧率告警可提前预警。业务指标（每分钟订单数、支付成功率）可用 <strong>Embedded Metric Format（EMF）</strong>从日志提取为自定义指标，再配仪表盘/告警。<strong>区别</strong>：SLI 测量值，SLO 内部目标，SLA 外部承诺。</li>
+<li><strong>原缺口</strong>：缺 SLI/SLO/错误预算/燃烧率/EMF/自定义业务指标/仪表盘</li>
+</ul>
+<h3 id="05_">事故分级与运行手册（05_事件响应）</h3>
+<ul>
+<li><strong>KB L4</strong>：运维事项、事故生命周期、严重度、响应计划、时间线、复盘</li>
+<li><strong>速学解释</strong>：<strong>OpsCenter/OpsItem</strong>：管理运维事项（状态、严重度、来源、关联资源），可按 <strong>Runbook（SSM 文档）</strong>自动收集诊断信息；<strong>Incident Manager</strong>：事故响应战情室，记录时间线、影响范围、参与人、沟通记录，支持严重度分级、Response Plan、事后分析。<strong>事故分级（SEV1…）</strong> 按影响面/业务损失决定通知范围与响应时限；运行手册可是自动化 SSM 文档，也可是人工文档。<strong>区别</strong>：OpsCenter 偏事项/工单，Incident Manager 偏事故响应流程。</li>
+<li><strong>原缺口</strong>：缺 OpsCenter/OpsItem、Incident Manager、Severity、Response Plan、Timeline、Post-Incident Analysis</li>
+</ul>
+<h3 id="05__1">灾难恢复演练与事后复盘（05_事件响应）</h3>
+<ul>
+<li><strong>KB L4</strong>：备份恢复、指示灯、暖备、多活、恢复目标、故障注入、无指责复盘</li>
+<li><strong>速学解释</strong>：<strong>四种 DR 策略</strong>（RTO 与成本递增）：Backup and Restore（最便宜最慢）→ Pilot Light（只保留核心数据/配置）→ Warm Standby（缩小版生产在跑）→ Multi-Site Active/Active（多活）。<strong>演练</strong>：先定义范围、成功标准、停止条件；用 AWS FIS/Game Day 做故障注入；AWS Resilience Hub 评估弹性并给建议。<strong>复盘</strong>：无指责（Blameless Postmortem），输出时间线、根因、影响、带负责人的行动项并跟踪闭环。<strong>易错</strong>：RTO = 恢复所需时长；RPO = 可容忍的数据丢失量。</li>
+<li><strong>原缺口</strong>：缺 Backup&amp;Restore/Pilot Light/Warm Standby/Multi-Site、RTO/RPO、Resilience Hub、Game Day、Blameless Postmortem</li>
+</ul>
+<h3 id="06_">流水线供应链安全（06_安全与合规）</h3>
+<ul>
+<li><strong>KB L4</strong>：OIDC 联合、短期凭证、信任条件、制品签名、不可变仓库、依赖代理</li>
+<li><strong>速学解释</strong>：<strong>为什么</strong>：避免长期密钥泄露和依赖投毒。<strong>OIDC 联合</strong>：GitHub Actions/其他 CI 通过 OIDC 向 STS 调 <code>AssumeRoleWithWebIdentity</code> 获得短期凭证；IAM role trust policy 用 OIDC issuer + <code>:sub</code> 条件限定具体仓库/分支（如 <code>repo:org/repo:ref:refs/heads/main</code>），不用长期 access key。<strong>制品完整性</strong>：制品桶开版本控制 + KMS 加密，桶策略只允许流水线角色写；部署前验证签名（AWS Signer / cosign）。<strong>依赖安全</strong>：CodeArtifact 做依赖代理、package origin controls、不可变版本/版本校验，防依赖混淆/投毒。<strong>区别</strong>：OIDC 解决身份与短期凭证，签名解决制品完整性，是不同威胁。</li>
+<li><strong>原缺口</strong>：缺 GitHub OIDC→STS、AssumeRoleWithWebIdentity、sub 条件、制品签名 AWS Signer/cosign、不可变仓库/依赖代理</li>
+</ul>
+<h2 id="38">四、部分说明的 38 个知识点（按优先补强排序）</h2>
+<p>这些不是完全没提，而是只在错题解析/速查表里出现，或只讲了其中一小部分；建议在 <code>08_六天冲刺计划</code> 的错题复盘中边做边补。
+| 领域 | 知识点 | 现有依据 | 主要缺口 |
+|---|---|---|---|
+| 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | 01/02/07 + 06 Q152 仅讲“发布中扩容拿上次成功修订” | 缺 launch/termination lifecycle hook、ASG 扩缩挂起、蓝绿复制组、Instance Refresh 细节 |
+| 01_SDLC自动化 | 流水线自动化测试分层 | 11/06 Q364 + 01 讲负载测试/CodeBuild 门禁 | 缺单元/集成/验收/UI/SAST/DAST、退出码、reports、覆盖率门禁 |
+| 01_SDLC自动化 | ECS 部署控制器与断路器 | 06 Q452 + 03/07 讲 CodeDeploy ECS 蓝绿 canary | 缺 minimumHealthyPercent/maximumPercent、deployment circuit breaker、native blue/green、告警回滚细节 |
+| 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | 06 Q256 + 03 讲 CodeUri/sam deploy | 缺 Lambda version/alias/weighted routing/AutoPublishAlias/DeploymentPreference/Before-Allow-Traffic hooks/回滚 |
+| 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | 03/11/06 Q16/Q69/Q106 讲 EventBridge 触发与分支保护 | 缺 CodeConnections Connection/Host/Full Clone/触发器过滤/审批规则模板/PR 构建细节 |
+| 01_SDLC自动化 | 基础设施变更流水线与回滚 | 02/06 Q58 讲 change set+Manual Approval | 缺 CAPABILITY_IAM/CAPABILITY_NAMED_IAM、ContinueUpdateRollback、UPDATE_ROLLBACK_FAILED、模板/制品版本 |
+| 02_配置管理与IaC | 变更集与嵌套栈 | 02/06 Q58 讲 Change Set | 缺嵌套栈、Export/ImportValue 跨栈引用、替换标记与变更集预览 |
+| 03_弹性云方案 | 多可用区与多区域架构 | 01/07/10/03 提及 Multi-AZ、Route 53、Aurora Global 等 | 缺系统化的 AZ/Region 隔离、复制、DNS/流量切换决策表 |
+| 03_弹性云方案 | Route 53 路由策略与区域切换 | 01/07/10/03 提及 failover/latency/zonal shift/ARC | 缺 Weighted/Geolocation/Geoproximity/Multivalue/Calculated Health Check/ARC routing control 细节 |
+| 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | 06 Q274/Q359/Q157 + 01/02 提及 ELB health check/zonal shift | 缺 Cross-Zone LB 开关、deregistration delay、slow start、502/503/504 排查 |
+| 03_弹性云方案 | EC2 Auto Scaling | 03/01/06 Q73/Q165 讲 warm pool/lifecycle hook | 缺 Target Tracking/Step/Scheduled/Predictive、cooldown、Instance Refresh 细节 |
+| 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | 06 Q211/Q282 提及 step/target tracking 与 RDS Proxy | 缺 Scalable Target/RegisterScalableTarget/PutScalingPolicy、reserved/provisioned concurrency、账户配额 |
+| 03_弹性云方案 | ECS 与 EKS 容器弹性 | 13/06/07/01：HPA/VPA、Cluster Autoscaler、Fargate JVM 指标 | 缺 ECS Service Auto Scaling/Capacity Provider、Karpenter、节点整合 |
+| 03_弹性云方案 | SQS 与 SNS 队列背压 | 13/02/07/10 讲 SQS Standard/FIFO/visibility | 缺 SNS fan-out/message filtering/DLQ/长轮询/背压设计 |
+| 03_弹性云方案 | 缓存与 CDN 加速 | 11/06 Q421/Q400 + 01 提及 CloudFront/Origin Shield/TTL | 缺 Cache-Aside、缓存键/签名访问、thundering herd、ElastiCache 模式 |
+| 03_弹性云方案 | CloudFront 源组故障转移 | 11/06 Q421 选项解析提 origin failover | 缺 Origin Group/主备源/failover criteria/connection attempts/timeouts/OAC |
+| 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | 06 Q255/Q400 + 07 提及 Aurora Global/DynamoDB Global Tables | 缺 Aurora Replica/RDS Multi-AZ/Read Replica/PITR/Backup Vault 细节 |
+| 03_弹性云方案 | 数据库故障转移与切换演练 | 06 Q255 解析 Aurora Global + Route 53 failover | 缺 RDS Multi-AZ Reboot with Failover、Promotion Tier、failover-db-cluster、read replica promote、端点切换 |
+| 03_弹性云方案 | 故障隔离与混沌工程 | 03/11/06 Q375 讲 FIS experiment 集成 | 缺 Bulkhead/Cell architecture、限流、熔断、超时重试、停止条件/演练 |
+| 04_监控与日志 | CloudWatch 指标与维度 | 13/06 Q195/Q300 提及 metrics/dimension | 缺 Namespace/Dimension/Statistic/Percentile/High-Resolution/Metric Math/数据保留系统讲解 |
+| 04_监控与日志 | CloudWatch 告警与复合告警 | 06 Q141/Q288 解析 alarm 参数；03 提及 | 缺 Composite Alarm、TreatMissingData、DatapointsToAlarm/EvaluationPeriods 系统讲解 |
+| 04_监控与日志 | CloudWatch 代理与自定义指标 | 13/01/06 Q300/Q157 讲内存→agent、NetworkIn 频率 | 缺统一 Agent 配置/文件/StatsD/collectd/procstat/Parameter Store 配置/PutMetricData |
+| 04_监控与日志 | 集中日志与跨账户归档 | 02/09/10/03 提 Log Archive/集中日志；06 Q478 讲日志管道 | 缺跨账户订阅 Destination/目标授权/S3 Object Lock/KMS/Athena/OpenSearch 组织架构 |
+| 04_监控与日志 | 跨账户可观测性与仪表盘 | 03 Q243 详细 S3+Athena+QuickSight；02/07 提跨账户 | 缺 OAM sink/link/Monitoring Account/Source Account/跨区域 dashboard 共享 |
+| 04_监控与日志 | 日志保留导出与成本优化 | 06 Q479 + 03/01/13 提及日志导出/保留/Athena | 缺 Retention 策略、Export Task、Infrequent Access、Parquet、Firehose 转换、S3 lifecycle/Athena 分区细节 |
+| 04_监控与日志 | 健康检查与合成监控 | 03/13/06 Q416 讲 Synthetics Canary；01 提 ALB health check | 缺 Route 53 Health Check/Calculated Health Check/Target Group Health Check/Failover 组合 |
+| 05_事件响应 | Run Command 与 Session Manager | 02/07/10/13 提 Run Command/Session Manager/hybrid activation | 缺 Session Manager 端口转发/会话日志/默认 Host Management/Targets/MaxConcurrency/MaxErrors/输出 S3 |
+| 05_事件响应 | 告警到工单与聊天自动化 | 13 提 Chatbot；06 Q79 讲 EventBridge pattern | 缺 SNS subscription/message filtering、AWS Chatbot、Incident Manager response plan/升级/工单集成 |
+| 05_事件响应 | 自愈与故障转移 | 06 Q414/Q157/Q359 + 01/10 提 EC2 recover/ASG health check | 缺 ASG replace unhealthy/health check type/grace period、数据库故障转移、DNS 切换、自愈闭环 |
+| 05_事件响应 | 根因分析与故障定位 | 06 Q357 + 13 提 DevOps Guru/Performance Insights | 缺 CloudTrail Event History/VPC Flow Logs/X-Ray service map/Config timeline 排错顺序 |
+| 05_事件响应 | ECS 与 EKS 故障排查 | 13/07/06 Q396/Q332：CIDR/Pod Identity/ALB grace period | 缺 stoppedReason/CannotPullContainerError/ResourceInitializationError/Exit 137/CrashLoopBackOff/Pod Pending/控制面日志 |
+| 05_事件响应 | 变更失败回滚 | 06 Q58/Q452/Q152/Q155 + 07 提部署/栈回滚 | 缺自动回滚/告警触发回滚/上一稳定版本/特性开关/数据库兼容性系统说明 |
+| 06_安全与合规 | IAM Identity Center 与身份联合 | 13/09/02/07/06 Q270：permission sets、delegated admin | 缺外部 IdP/SAML/SCIM/属性访问控制/MFA/Identity Source 配置细节 |
+| 06_安全与合规 | IAM Access Analyzer 访问分析 | 01/06 Q186/07/02 提 Access Analyzer 找已用服务 | 缺 External Access/Zone of Trust/Unused Access/Policy Validation/Policy Generation/自定义策略检查 |
+| 06_安全与合规 | KMS 与 ACM 加密管理 | 13/07/10 Q121/Q239：KMS key policy/CMK/跨账户解密 | 缺 ACM 证书签发/续期、KMS Grants、多区域密钥、信封加密细步骤 |
+| 06_安全与合规 | Macie 敏感数据发现 | 06 Q169 + 02/07/13：用途/成本优化 | 缺 Discovery Job、托管/自定义 identifier、Allow List、Policy Findings、多账户管理 |
+| 06_安全与合规 | WAF、Shield 与 Network Firewall | 02/07/10/13/06 Q8：Firewall Manager/WAF | 缺 Shield Standard/Advanced、Network Firewall 规则组/检查 VPC 流量细节 |
+| 06_安全与合规 | 审计与取证 | 03/13/06 Q60/Q320：CloudTrail org trail + Athena、S3 access logs | 缺 CloudTrail Lake/Event Data Store/SQL、S3 Object Lock、日志验证、EBS 快照取证、证据链 |</p>
+<h2 id="48">五、已说明的 48 个知识点</h2>
+<p>其余 48 个知识点在 <code>01/02/03/07/09/10/12/13</code> 中有专门解释或完整机制说明，详见上面的全检表。</p>
+<h2 id="_2">六、建议：下一步怎么补</h2>
+<ol>
+<li>先把本文“三、完全未说明的 10 个知识点”读完，并各做 1 道相关题（如果题库有对应题）或口述一遍；</li>
+<li>对 🟡 38 个知识点，优先补高频/高得分权重的：<code>CodeDeploy 与 ASG 集成</code>、<code>流水线自动化测试分层</code>、<code>变更集与嵌套栈</code>、<code>Linux/容器</code> 之外的 <code>CloudWatch 告警/指标/代理</code>、<code>集中日志/跨账户可观测性</code>、<code>ECS/EKS 故障排查</code>、<code>KMS/ACM</code>、<code>Macie</code>、<code>WAF/Shield/Network Firewall</code>、<code>IAM Identity Center/Access Analyzer</code>、<code>审计与取证</code>；</li>
+<li>其中“原缺口”列就是对应知识库条目的 L4/L5 子点，复习时回 <code>知识库拆分/</code> 对应文件核对即可。</li>
+</ol>
+<hr />
+<p><em>全检范围：<code>知识库拆分/01_SDLC自动化.xlsx</code> 至 <code>06_安全与合规.xlsx</code> 的 96 个知识点；对照 <code>复习强化/</code> 下 01–13 共 13 个 Markdown 文档。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body></html>
