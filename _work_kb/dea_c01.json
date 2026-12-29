@@ -1,0 +1,1611 @@
+{
+ "cert": "DEA-C01",
+ "title": "AWS DEA-C01 知识体系与备考知识库",
+ "subtitle": "五层结构：考试领域 → 知识模块 → AWS 服务/技术 → 子功能/组件 → 原理与考试场景",
+ "weight_note": "领域权重依据 AWS Certified Data Engineer – Associate (DEA-C01) 现行考试指南（34/26/22/18）。",
+ "concept_header": "AWS 服务/技术",
+ "exam_header": "DEA-C01 考试判断点",
+ "domains": [
+  {
+   "name": "Domain 1：数据摄取与转换",
+   "weight": "34%",
+   "goal": "设计并实现可靠的批量、流式摄取与数据转换管道",
+   "content": "Kinesis、Firehose、MSK、DynamoDB Streams、DMS、S3 事件、Lambda、AppFlow、Glue、EMR、数据格式、编排、可靠性、并发与 IaC"
+  },
+  {
+   "name": "Domain 2：数据存储管理",
+   "weight": "26%",
+   "goal": "按访问模式选择存储并管理目录、生命周期与 Schema",
+   "content": "S3、Redshift、DynamoDB、Iceberg、向量索引、Glue Data Catalog、分区同步、业务目录、生命周期、版本控制、TTL、COPY/UNLOAD、数模与优化"
+  },
+  {
+   "name": "Domain 3：数据操作与支持",
+   "weight": "22%",
+   "goal": "运维监控数据管道、分析数据并保证质量与成本",
+   "content": "Glue/EMR/MWAA 运维、Athena、Redshift WLM、QuickSight、DataBrew、CloudWatch、EventBridge、CloudTrail、数据质量、一致性、倾斜调优、成本与恢复"
+  },
+  {
+   "name": "Domain 4：数据安全与治理",
+   "weight": "18%",
+   "goal": "在身份、网络、加密、隐私与审计上满足最小权限与合规要求",
+   "content": "IAM、VPC 端点、Secrets Manager、Redshift 授权、Lake Formation、ABAC、KMS、加密、脱敏、Macie、CloudTrail、日志、数据主权、数据共享、Config 与治理"
+  }
+ ],
+ "nav_notes": [
+  "五层结构自上而下阅读：考试领域确定权重，知识模块完成归类，AWS 服务/技术是复习单元，L4 是组件，L5 是原理与场景。",
+  "每行先读功能说明建立概念，再读 DEA-C01 考试判断点掌握题干线索与干扰项，最后用易混淆概念辨析。",
+  "用表头筛选按模块、优先级、学习状态检索；学习状态与个人笔记可自行更新。",
+  "DEA-C01 考试形式：65 题（50 题计分），130 分钟，1000 分制，720 分通过；题型为单选与多选。",
+  "AWS 服务与功能持续演进，考试范围以官方考试指南和文档为准；本知识库不替代官方文档。"
+ ],
+ "knowledge_sheets": [
+  {
+   "sheet": "01_数据摄取与转换",
+   "domain": "Domain 1：数据摄取与转换",
+   "rows": [
+    {
+     "module": "流式摄取",
+     "concept": "Kinesis Data Streams 架构与容量",
+     "en": "Amazon Kinesis Data Streams",
+     "l4": "Shard、分区键、序列号、保留期、Enhanced Fan-Out、生产者与消费者",
+     "desc": "Kinesis Data Streams 是托管的实时数据流服务，数据以记录形式写入分片，消费端按分片读取并可用序列号追踪位点。分片决定写入与读取吞吐上限，保留期决定可重放窗口，适合需要多个消费者或自定义消费逻辑的场景。",
+     "l5": "每个分片提供固定的写入与读取容量，扩容通过增加分片或使用 On-Demand 模式完成；生产者按分区键把记录路由到分片，同一键落到同一分片。消费者分为共享吞吐的标准消费者与每消费者独立带宽的 Enhanced Fan-Out。记录默认保留 24 小时，可延长到最长 365 天，因此可重放而不是一次性队列。",
+     "terms": "Shard、Partition Key、Sequence Number、Retention Period、Enhanced Fan-Out、On-Demand、KCL、Producer Library",
+     "scenario": "网站点击流实时进入 Kinesis，下游同时有实时告警、准实时聚合与落地 S3 三个消费者。",
+     "exam_tip": "题干强调多消费者各自独立读取、需要重放或自定义消费逻辑时选 Kinesis Data Streams；出现分片热点、吞吐不足先看分区键分布与分片数。",
+     "confusion": "Kinesis Data Streams 是可重放的数据流，Data Firehose 是面向目标的托管交付；前者不自动送达 S3 或 Redshift。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "流式摄取",
+     "concept": "Data Firehose 交付与缓冲",
+     "en": "Amazon Data Firehose",
+     "l4": "Delivery Stream、Direct PUT、Kinesis 源、缓冲大小与间隔、Lambda 转换、目标",
+     "desc": "Amazon Data Firehose 是把流数据可靠交付到 S3、Redshift、OpenSearch、Splunk 等目标的托管服务。它按缓冲大小或时间批量写出，可在交付前调用 Lambda 做内联转换，并自动重试失败批次，适合无需自己管理消费者的落地管道。",
+     "l5": "交付流可从 Kinesis Data Streams、MSK 或 Direct PUT 接收数据；缓冲提示同时按字节数与秒数触发，未达阈值也会在超时后写出。目标为 Redshift 时先落到 S3 暂存再由 COPY 载入，OpenSearch 需要指定索引与缓冲策略。Firehose 支持动态分区按字段写入不同 S3 前缀，失败记录可转入错误桶或继续重试。",
+     "terms": "Delivery Stream、Buffering Hints、Dynamic Partitioning、Lambda Transformation、Direct PUT、Error Bucket、Redshift COPY",
+     "scenario": "应用日志需要近实时写入 S3 并自动按日期分区，少量格式错误要进入单独错误前缀供排查。",
+     "exam_tip": "题干出现无需自管消费者、直接写入 S3 或 Redshift、缓冲秒数或大小、内联转换选 Firehose；需要自定义消费或长期重放才选 Kinesis Data Streams。",
+     "confusion": "Firehose 是交付服务，不支持任意消费者按位点重放；需要多方独立读取应选 Kinesis Data Streams。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "流式摄取",
+     "concept": "Amazon MSK 托管 Kafka",
+     "en": "Amazon MSK",
+     "l4": "Broker、Topic、Partition、副本因子、Consumer Group、MSK Connect、MSK Serverless",
+     "desc": "Amazon MSK 是兼容 Apache Kafka API 的托管消息流平台，提供 Topic、分区、副本和高可用 Broker。适合已有 Kafka 生态、需要 Kafka 连接器或复杂消费组语义的流式管道，可与 Lambda、Firehose、Glue 等集成。",
+     "l5": "Kafka 分区决定并行度与顺序保证，同一分区内有序，副本因子与 min.insync.replicas 影响写入持久性。Producer 可配置 acks 与幂等写入，Consumer Group 通过偏移量记录消费进度，支持回放历史消息。MSK Connect 托管 Kafka Connect 连接器，MSK Serverless 免管理容量但能力与配额有约束。",
+     "terms": "Broker、Topic、Partition、Replication Factor、Consumer Group、Offset、MSK Connect、MSK Serverless、Kafka Connect",
+     "scenario": "公司已有 Kafka 应用和 Connect 连接器，需要迁移到 AWS 上托管并接入 S3 或 OpenSearch。",
+     "exam_tip": "题干明确 Kafka API、Topic、分区副本或现有 Kafka 连接器选 MSK；只需要简单分片流与 AWS 原生消费者时 Kinesis Data Streams 更省运维。",
+     "confusion": "Kinesis Data Streams 是 AWS 私有协议与分片模型；MSK 提供 Kafka 协议、Topic 与 Consumer Group 语义。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "变更捕获",
+     "concept": "DynamoDB Streams 与变更捕获",
+     "en": "Amazon DynamoDB Streams",
+     "l4": "Stream View Type、24 小时保留、Lambda 触发器、Shard Iterator、Change Data Capture",
+     "desc": "DynamoDB Streams 记录表上的插入、更新与删除变更，可按变更前后镜像读取并按顺序处理。常见用法是触发 Lambda 做聚合、同步到 S3 或下游存储，实现基于 DynamoDB 的变更数据捕获。",
+     "l5": "每条变更记录携带表名、键、事件名称与新旧镜像，镜像内容由 Stream View Type 决定。分区与表分区对应，记录保留 24 小时，可按 shard iterator 重读；使用 Lambda 触发器时由服务轮询分片并保证按分片顺序处理，失败可重试，需处理重复与幂等。",
+     "terms": "Stream View Type、New Image、Old Image、Event Name、Shard Iterator、Lambda Trigger、24 Hours Retention",
+     "scenario": "订单表需要把每次新增或状态变更同步到分析数据湖，同时触发通知与缓存失效。",
+     "exam_tip": "题干出现 DynamoDB 表变更触发 Lambda、需要前后镜像或 CDC 到 S3 选 DynamoDB Streams；需要保留更久与多消费者时考虑 Kinesis Data Streams。",
+     "confusion": "DynamoDB Streams 只保留 24 小时且按表分区，适合轻量 CDC；长期重放和多复杂消费者需转发到 Kinesis 或 Firehose。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "批量迁移",
+     "concept": "AWS DMS 全量与 CDC 迁移",
+     "en": "AWS Database Migration Service",
+     "l4": "Replication Instance、Endpoint、Migration Task、Full Load、Change Data Capture、SCT",
+     "desc": "AWS DMS 用于把关系型数据库或其他数据源迁移到 AWS，可先做全量加载，再通过 CDC 持续同步增量变更以缩短切换窗口。它支持同构与异构迁移，配合 AWS SCT 处理 Schema 转换。",
+     "l5": "迁移任务定义源、目标、表映射与设置；全量阶段读取基线数据，CDC 阶段读取源库日志或变更日志并复制到目标。需检查复制实例容量、网络连通、源库日志保留时间与目标端约束，非关系型目标或特定引擎对 LOB、DDL 支持有限。",
+     "terms": "Replication Instance、Source Endpoint、Target Endpoint、Task、Full Load、CDC、AWS SCT、Change Processing",
+     "scenario": "本地 Oracle 数据库要迁移到 Amazon Aurora，业务在切换前必须持续同步变更。",
+     "exam_tip": "题干需要从本地或异构数据库在线迁移，且要求全量加增量同步时选 DMS；只做 Schema 转换评估选 SCT，配合使用是常见组合。",
+     "confusion": "DMS 负责数据迁移与复制，SCT 负责 Schema 转换与评估；DMS 不自动完成所有存储过程等价改写。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "批量摄取",
+     "concept": "S3 批量摄取与事件通知",
+     "en": "Amazon S3 Event Notifications",
+     "l4": "S3 Event Notification、EventBridge、前缀过滤、SQS、SNS、Lambda 目标",
+     "desc": "S3 事件通知在对象创建、删除或复制完成时发出事件，可驱动 Lambda、SQS、SNS 或 EventBridge 启动下游处理。它常与按前缀分隔的着陆区配合，实现文件到达即处理的事件驱动摄取。",
+     "l5": "通知可按前缀和后缀过滤，避免每个小文件都触发无效计算；事件可发送到 SQS 缓冲后由消费者批量处理，或经 EventBridge 做路由与规则匹配。通知至少一次，下游必须幂等；需要追踪失败时配置死信队列。",
+     "terms": "Event Notification、Prefix、Suffix、SQS、SNS、EventBridge、At-least-once Delivery、Dead-letter Queue",
+     "scenario": "合作方每天上传 CSV 到 S3 落地目录，文件就绪后自动触发校验与 ETL 转换。",
+     "exam_tip": "题干出现上传 S3 后触发处理、按目录前缀筛选选 S3 事件通知与 EventBridge；需要解耦与缓冲选 SQS，广播通知选 SNS。",
+     "confusion": "S3 通知本身不保证恰好一次，不能把触发视为处理成功；需要持久队列与重试应组合 SQS 与死信队列。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "事件驱动",
+     "concept": "Lambda 事件驱动处理",
+     "en": "AWS Lambda",
+     "l4": "触发器、执行上限、内存与 CPU、临时存储、并发、DLQ、VPC 访问",
+     "desc": "AWS Lambda 无需管理服务器即可运行事件驱动的数据转换与轻量编排代码，可由 S3、Kinesis、SQS、EventBridge 等触发。适合短任务、按事件伸缩与胶水逻辑，不适合长时间运行的批处理。",
+     "l5": "内存分配同时决定 CPU 配额，运行时间、临时磁盘与请求负载都有上限；同一事件源映射按分片或批量拉取，可配置批大小、窗口与并发上限。异步调用失败可进入死信队列或目标目标，访问 VPC 资源需配置子网与路由，冷启动可通过预置并发缓解。",
+     "terms": "Trigger、Timeout、Memory、Ephemeral Storage、Reserved Concurrency、Provisioned Concurrency、Event Source Mapping、DLQ",
+     "scenario": "S3 上传的小文件需要校验格式、写入 DynamoDB 元数据并发送通知，流量波动明显。",
+     "exam_tip": "题干强调短时事件处理、自动伸缩、无需管理服务器选 Lambda；需要长时间或大内存 Spark 任务应选 Glue 或 EMR。",
+     "confusion": "Lambda 有最长执行时间与负载大小限制，不是通用大数据计算引擎；高并发的流消费还会受分片数量约束。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "SaaS 集成",
+     "concept": "Amazon AppFlow 与 SaaS 数据集成",
+     "en": "Amazon AppFlow",
+     "l4": "连接器、Flow、源到目标、触发器、字段映射、PrivateLink、筛选条件",
+     "desc": "Amazon AppFlow 是托管集成服务，用于在 SaaS 应用与 AWS 存储或服务之间双向传输数据。它提供现成连接器、字段映射与调度，适合 Salesforce、SAP、ServiceNow 等业务系统数据定期落入 S3 或 Redshift。",
+     "l5": "Flow 定义源、目标、字段映射、过滤器、验证规则与触发方式，可按计划、事件或按需运行。支持增量传输与字段转换，可通过 PrivateLink 避免公共网络暴露；Flow 运行历史与指标用于排查失败，复杂业务转换仍需交给 Glue 或下游计算。",
+     "terms": "Connector、Flow、Field Mapping、Trigger、Incremental Transfer、PrivateLink、SaaS Integration、Validation",
+     "scenario": "市场团队要把 SaaS CRM 的客户与商机数据每天增量同步到 S3 数据湖。",
+     "exam_tip": "题干出现 SaaS 应用与 AWS 服务之间无代码集成、现成连接器选 AppFlow；需要 SQL 转换或复杂 Spark 逻辑则用 Glue ETL。",
+     "confusion": "AppFlow 解决连接器式搬数据，不是完整 ETL 引擎；复杂转换和大量下游编排应继续用 Glue、EMR 或 Step Functions。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "API 摄取",
+     "concept": "数据 API 消费与限流重试",
+     "en": "API Ingestion and Throttling",
+     "l4": "REST、分页游标、速率限制、指数退避、幂等键、API Gateway、节流配额",
+     "desc": "数据管道经常通过 HTTP API 拉取第三方或内部系统数据，需要处理分页、限流、超时与重试。合理使用指数退避、幂等键与断点续传可避免重复写入并保护上游系统。",
+     "l5": "分页通过 cursor、offset 或 nextToken 推进，任务应保存检查点以支持从中断位置继续；遇到限流错误时按指数退避与抖动重试，并识别 Retry-After。批量请求与并行度要匹配上游配额，写入端以业务键或版本号去重保证幂等。",
+     "terms": "Pagination、Cursor、Token Bucket、Exponential Backoff、Retry-After、Idempotency Key、Rate Limit、Checkpoint",
+     "scenario": "从外部营销 API 每日拉取统计数据，接口限制每分钟请求数且分页返回大量结果。",
+     "exam_tip": "题干出现接口限流、429、指数退避、分页游标或断点续传时应优先考虑限流重试与幂等设计，而不是盲目增加并发。",
+     "confusion": "固定间隔立即重试会放大限流；重试不等于幂等，副作用写入必须靠幂等键或版本控制防止重复。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "转换服务",
+     "concept": "数据转换服务选型",
+     "en": "Data Transformation Service Selection",
+     "l4": "AWS Glue、Amazon EMR、Lambda、Redshift、容器与计算特征",
+     "desc": "数据转换可在无服务器 ETL、Spark 集群、事件函数或数仓内部 SQL 中完成。选型取决于数据量、运行时长、集群控制需求、成本与现有引擎，考试常要求根据场景选出最合适的转换服务。",
+     "l5": "Glue 适合无服务器 Spark 与元数据集成，EMR 适合需要集群参数、特定大数据框架或长时间运行的复杂作业，Lambda 适合轻量短事件转换，Redshift 适合数仓内 SQL 转换与加载。考虑数据量、依赖库、调度方式、交互调试与成本模型，避免把大任务塞进函数或为小任务启动集群。",
+     "terms": "Serverless ETL、Spark、Cluster Sizing、Job Runtime、Cascading、Redshift SQL、Compute Optimization",
+     "scenario": "每天处理数十 GB 日志需要 Spark 转换并接入 Glue Catalog，团队希望尽量少管理集群。",
+     "exam_tip": "题干强调无服务器 ETL 与 Glue Catalog 集成选 Glue；需要特定 Hadoop 生态或精细调优选 EMR；事件级轻转换选 Lambda。",
+     "confusion": "Glue 与 EMR 都跑 Spark，但前者偏无服务器托管 ETL，后者偏可配置大数据集群；不要仅因数据在 S3 就选错计算服务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "ETL 作业",
+     "concept": "AWS Glue ETL 与作业书签",
+     "en": "AWS Glue ETL",
+     "l4": "DynamicFrame、Spark、Job Bookmark、Worker Type、Glue Context、pushdown predicate",
+     "desc": "AWS Glue ETL 是托管的无服务器 Spark 作业服务，可从 Glue Data Catalog 读取数据、执行转换并写入 S3、Redshift 等目标。作业书签记录已处理数据，帮助增量重跑不重复处理。",
+     "l5": "Glue 作业以 DynamicFrame 或 DataFrame 处理数据，支持 schema 推断、映射与 resolveChoice；Job Bookmark 保存源读取进度，重跑时跳过已处理文件。通过 selection pushdown、分区裁剪与合理 worker 数量优化性能，作业参数与版本控制支持环境隔离。",
+     "terms": "DynamicFrame、GlueContext、Job Bookmark、Worker Type、Pushdown Predicate、Job Parameters、Continuous Logging",
+     "scenario": "S3 分区日志每天新增文件，Glue 作业需要只处理新增分区并写入清洗后的 Parquet。",
+     "exam_tip": "题干出现 Glue 作业增量处理、避免重复读旧文件选 Job Bookmark；提到 DynamicFrame 与 schema 冲突选 Glue ETL 的映射与 resolveChoice。",
+     "confusion": "Job Bookmark 依赖源路径与作业配置稳定；源文件被重写或作业参数变更可能导致书签失效或重读。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "大数据处理",
+     "concept": "Amazon EMR 与 EMR Serverless",
+     "en": "Amazon EMR",
+     "l4": "集群、主节点与核心节点、Task 节点、Instance Fleet、EMR Serverless、Spark、Hive、Presto",
+     "desc": "Amazon EMR 管理 Hadoop、Spark、Hive、Presto 等大数据框架集群，适合大规模批处理与需要精细控制执行环境的场景。EMR Serverless 提供免集群管理的 Spark 与 Hive 应用运行方式。",
+     "l5": "EMR 集群由主节点管理元数据与调度，核心节点存储与计算，任务节点临时计算可在 Spot 上弹性伸缩。可通过引导脚本安装依赖、配置安全组与日志归档到 S3。EMR Serverless 自动扩缩资源，适合间歇性作业，但对自定义集群级配置有限制。",
+     "terms": "Primary Node、Core Node、Task Node、Instance Fleet、Spark Submit、YARN、Spot、EMR Serverless",
+     "scenario": "月末需要跑大规模 Spark 批处理，任务集中在几天内且有大量临时计算需求。",
+     "exam_tip": "题干要求集群控制、Spot 任务节点、特定 Hadoop 组件或长期运行选 EMR；只是周期性 Spark 作业且希望免管理选 Glue 或 EMR Serverless。",
+     "confusion": "EMR Serverless 不是 EMR on EC2 的完全替代，集群级自定义与部分组件支持不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据格式",
+     "concept": "数据格式与列式存储转换",
+     "en": "Data Formats and Columnar Storage",
+     "l4": "CSV、JSON、Parquet、ORC、Avro、压缩、谓词下推、小文件",
+     "desc": "数据湖常把行式原始格式转换为 Parquet、ORC 等列式格式以降低扫描量并提升分析性能。选择格式时要平衡可读性、写入成本、压缩率与查询引擎支持。",
+     "l5": "列式格式按列存储并编码压缩，查询只读取所需列，适合 Athena、Redshift Spectrum 与 Spark 分析。Avro 适合带 Schema 的行记录与流式传输，CSV/JSON 易读但体积大、类型弱。压缩可选 Snappy、ZSTD 等，分区与小文件治理同样影响查询成本。",
+     "terms": "Parquet、ORC、Avro、Snappy、ZSTD、Columnar、Predicate Pushdown、Compaction、Schema Evolution",
+     "scenario": "原始 JSON 日志在 Athena 查询扫描量巨大，需要转为压缩列式格式并按日期分区。",
+     "exam_tip": "题干出现降低 Athena 扫描成本、列式存储、压缩选 Parquet 或 ORC；需要行级 Schema 演进与流消息常用 Avro。",
+     "confusion": "Parquet 与 ORC 是列式分析格式，Avro 是行式记录格式；压缩率高不等于查询一定快，还要看分区裁剪与文件大小。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "管道编排",
+     "concept": "数据管道编排服务",
+     "en": "Pipeline Orchestration",
+     "l4": "Step Functions、Amazon MWAA、AWS Glue Workflows、事件触发、依赖、重试",
+     "desc": "编排服务负责按依赖顺序调度抽取、转换、质量检查与加载步骤，并处理重试、分支与人工干预。常见选择有 Step Functions、Amazon MWAA 与 Glue Workflows，应按团队技能与工作流复杂度选择。",
+     "l5": "Step Functions 以状态机定义分支、并行、等待与错误处理，适合事件驱动与无服务器编排；MWAA 托管 Apache Airflow，适合已有 DAG 与 Python 运维生态；Glue Workflows 管理爬虫和 Glue 作业依赖，集成数据目录触发。编排状态与日志是排障核心。",
+     "terms": "State Machine、DAG、Task Dependency、Retry、Catch、MWAA、Glue Trigger、Workflow",
+     "scenario": "团队已有大量 Airflow DAG，需要迁到托管环境并继续按依赖运行数据管道。",
+     "exam_tip": "题干明确 Airflow DAG 选 MWAA；需要状态机分支与 Lambda 事件驱动选 Step Functions；仅编排 Glue 爬虫与作业选 Glue Workflows。",
+     "confusion": "Step Functions 不是 Airflow，不能用 Python DAG 语义描述任务；MWAA 也不是无服务器按调用计费的状态机。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "调度触发",
+     "concept": "事件触发与定时调度",
+     "en": "Event Triggers and Scheduling",
+     "l4": "EventBridge、EventBridge Scheduler、Event Notifications、Cron、批处理窗口、触发去重",
+     "desc": "数据管道既可由事件触发，也可按时间表运行。事件触发适合文件到达或状态变化，定时调度适合周期批处理；设计时要考虑重复事件、延迟、时区与并发控制。",
+     "l5": "EventBridge 基于规则和事件模式路由事件，Scheduler 提供一次性与周期计划并可调用多种目标。调度表达式要明确时区与 DST，任务需处理重叠运行、漏跑补偿与幂等。事件驱动的扇出可配合 SQS 缓冲，避免瞬时洪峰直接压垮下游。",
+     "terms": "EventBridge Rule、Event Pattern、Cron Expression、Schedule、Target、Idempotency、Backfill、Concurrency Limit",
+     "scenario": "每小时整点执行聚合任务，同时新文件上传也要触发即时校验。",
+     "exam_tip": "题干出现定时 Cron、周期任务选 EventBridge Scheduler 或编排器计划；出现对象事件或状态变化路由选 EventBridge 规则并注意重复。",
+     "confusion": "轮询定时任务和事件驱动是两种触发方式；事件可能重复或乱序，不能假设恰好一次。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可靠性",
+     "concept": "管道可靠性、幂等与重放",
+     "en": "Pipeline Reliability and Replay",
+     "l4": "重试、死信队列、检查点、幂等写入、重放、事务与 Exactly-once 限制",
+     "desc": "分布式数据管道会出现部分失败和重复投递，可靠设计需要让每个步骤可重试、可追踪且可重放。幂等写入和检查点是避免重复数据与数据缺口的关键。",
+     "l5": "SQS 与 Lambda 异步调用提供重试和死信队列；流处理用检查点记录消费位点，重放时从已知位点重新读取。表写入通过业务主键 upsert、版本号或分区覆盖实现幂等。端到端恰好一次通常需要事务协调或目标端去重，不能只依赖消息服务。",
+     "terms": "Retry、Dead-letter Queue、Checkpoint、Idempotent Upsert、Replay、At-least-once、Exactly-once、Compensation",
+     "scenario": "Firehose 写出失败或 Lambda 处理超时后任务重跑，要求目标表不出现重复记录。",
+     "exam_tip": "题干出现失败重试、重复数据、重放历史事件时，优先考虑幂等写入与检查点；不要假设默认交付语义是恰好一次。",
+     "confusion": "At-least-once 允许重复，Exactly-once 需要端到端设计与目标支持；死信队列不是自动修复，需要人工或自动处理。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "函数性能",
+     "concept": "Lambda 并发、性能与成本",
+     "en": "Lambda Concurrency and Performance",
+     "l4": "Reserved Concurrency、Provisioned Concurrency、内存与 CPU、Graviton、临时存储",
+     "desc": "Lambda 的成本与性能由内存、执行时间、调用次数与并发配置共同决定。合理设置并发可以防止下游被打垮，也可以为关键函数预留容量或降低冷启动。",
+     "l5": "增加内存通常同时增加 CPU 与网络，需通过基准测试找性价比拐点。预留并发限制函数最大并发并隔离账户配额，预置并发提前初始化执行环境减少冷启动。异步事件可配置批处理与并发上限，临时存储用于较大本地文件但会增加成本。",
+     "terms": "Reserved Concurrency、Provisioned Concurrency、Memory Size、Graviton、Ephemeral Storage、Cold Start、Batch Size",
+     "scenario": "高峰时大量 S3 事件触发 Lambda 压垮 RDS，需要限制并发并保证关键查询仍可用。",
+     "exam_tip": "题干出现限制某函数并发或保护下游选 Reserved Concurrency；出现稳定低延迟与消除冷启动选 Provisioned Concurrency。",
+     "confusion": "Reserved Concurrency 是上限并占账户配额，Provisioned Concurrency 是预热实例并额外计费，二者目的不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "工程实践",
+     "concept": "编程实践、IaC 与 CI/CD",
+     "en": "Programming, IaC and CI/CD",
+     "l4": "Python、SQL、Scala、Git、AWS SAM、CloudFormation、CDK、测试、日志与版本控制",
+     "desc": "数据工程需要可重复部署与可测试的代码。使用 Git 管理版本、IaC 管理基础设施、CI/CD 自动测试与部署，能减少环境漂移并让管道变更可审计与回滚。",
+     "l5": "AWS SAM 适合打包 Lambda 与事件源，CloudFormation 与 CDK 适合声明式管理数据管道资源与权限。CI 阶段运行单元测试、静态检查与模板校验，CD 阶段分环境部署并保留回滚能力。日志、指标与告警应随代码一起定义，避免手工配置无法追踪。",
+     "terms": "Git、SAM、CloudFormation、CDK、CI/CD、Unit Test、Blue/Green、Rollback、Infrastructure as Code",
+     "scenario": "团队要为新数据管道建立开发、测试、生产三套环境并自动部署同一套模板。",
+     "exam_tip": "题干出现 SAM 打包无服务器资源选 SAM；出现多环境模板、变更集与回滚选 CloudFormation；出现用编程语言定义基础设施选 CDK。",
+     "confusion": "SAM 是 CloudFormation 的语法扩展，适合无服务器；CDK 是生成 CloudFormation 的编程框架，三者不是互斥的运行时服务。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "02_数据存储管理",
+   "domain": "Domain 2：数据存储管理",
+   "rows": [
+    {
+     "module": "存储选型",
+     "concept": "数据存储选型与访问模式",
+     "en": "Data Store Selection",
+     "l4": "S3、Redshift、DynamoDB、RDS、EMR、Kinesis、MSK 的成本与访问模式",
+     "desc": "数据存储选型要从访问模式出发：对象批量分析、数仓 SQL 聚合、键值低延迟、关系事务或流式缓冲各有最合适的服务。考试常给出访问频率、并发、延迟、结构与成本约束要求选择。",
+     "l5": "S3 适合海量对象与数据湖但无事务性行更新；Redshift 适合结构化分析 SQL 与大规模聚合；DynamoDB 适合已知键值访问与无限扩展；RDS 适合关系事务与复杂连接；Kinesis 与 MSK 适合流式缓冲。评估时要同时考虑一致性、查询模式、数据生命周期、运维成本与集成生态。",
+     "terms": "Access Pattern、Key-Value、OLAP、OLTP、Data Lake、Cost per Query、Operational Overhead、Serverless",
+     "scenario": "应用需要毫秒级按订单号读取与写入，同时分析团队需要按天聚合销售数据。",
+     "exam_tip": "题干强调按主键低延迟访问选 DynamoDB；强 SQL 聚合与数仓分布排序选 Redshift；对象批量分析与多种格式选 S3。",
+     "confusion": "S3 不是数据库，不能按行做低延迟更新；DynamoDB 不擅长任意字段的复杂聚合；选型先看访问模式而不是只看数据量。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据湖",
+     "concept": "Amazon S3 数据湖基础",
+     "en": "Amazon S3 Data Lake",
+     "l4": "Bucket、Prefix、对象不可变、强一致性、存储类、版本控制、生命周期",
+     "desc": "Amazon S3 是数据湖最常用的对象存储底座，提供几乎无限扩展、持久性与多种存储类。数据以不可变对象存储，通过前缀模拟目录，并配合分区、格式与目录服务供分析引擎查询。",
+     "l5": "S3 写入新对象后提供强一致性读写；对象整体替换而非局部更新，适合追加与分区覆盖。前缀设计影响分区裁剪与请求分布，需避免过度小文件与热点前缀。存储类从 Standard 到 Intelligent-Tiering、Glacier 等按访问频率降本，生命周期规则自动迁移或删除对象。",
+     "terms": "Bucket、Prefix、Object Key、Strong Consistency、Storage Class、Intelligent-Tiering、Partitioning、Small Files",
+     "scenario": "公司要把多来源日志与业务导出统一落到 S3，按来源和日期分区供 Athena 查询。",
+     "exam_tip": "题干出现海量对象、多格式数据湖、按访问频率降本选 S3 与生命周期；问按目录裁剪查询看分区前缀设计而非文件夹本身有特殊性能。",
+     "confusion": "S3 的目录是前缀语义，不是文件系统目录；对象不可局部修改，更新需重写对象或使用表格式事务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数仓架构",
+     "concept": "Amazon Redshift 数仓架构",
+     "en": "Amazon Redshift",
+     "l4": "Leader Node、Compute Node、RA3、分布键、排序键、AQUA、列式存储",
+     "desc": "Amazon Redshift 是托管列式数据仓库，使用大规模并行处理执行 SQL 分析。集群由领导节点协调查询、计算节点存储与执行，通过分布键和排序键减少数据移动与扫描。",
+     "l5": "分布键决定行落到哪个切片，JOIN 时同分布可避免重分布；排序键决定块内顺序，配合 Zone Map 跳过数据。RA3 支持计算与存储分离并可弹性扩展，AQUA 加速缓存与聚合。设计要结合查询模式选择键，避免所有列均匀分布却 JOIN 大量重分布。",
+     "terms": "Leader Node、Compute Node、Slice、Distribution Key、Sort Key、RA3、AQUA、Columnar、Redshift Cluster",
+     "scenario": "每日销售明细按日期大量追加，查询以按日期过滤并与客户维表连接为主。",
+     "exam_tip": "题干出现数仓 SQL、列式聚合、分布键造成数据倾斜或 JOIN 重分布选 Redshift；设计题先看大表 JOIN 键再选分布方式。",
+     "confusion": "Redshift 与 Athena 都能 SQL 查询，但 Redshift 是预置或 Serverless 数仓集群，Athena 是按扫描量计费的查询服务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "外部查询",
+     "concept": "Redshift Spectrum 与联邦查询",
+     "en": "Amazon Redshift Spectrum and Federated Query",
+     "l4": "External Table、Glue Data Catalog、S3 外部数据、Federated Query、Materialized View",
+     "desc": "Redshift Spectrum 让 Redshift 直接查询 S3 上的外部数据，无需先加载到本地表；联邦查询可把 Redshift 与 RDS、Aurora 等运营库连接，实现跨源 SQL 分析。",
+     "l5": "外部表定义在 Glue Data Catalog 中，Spectrum 计算在独立资源上按扫描量计费，适合冷数据或不常查询的海量 S3 数据。联邦查询把外部数据库的查询能力下推，适合少量实时运营数据关联，但性能受源库与连接影响。物化视图可缓存重复聚合结果。",
+     "terms": "External Table、Spectrum、Glue Data Catalog、Federated Query、Materialized View、Predicate Pushdown、Data Lake",
+     "scenario": "数仓保留近期热数据，历史海量明细留在 S3 且偶尔需要与热表关联查询。",
+     "exam_tip": "题干出现不加载 S3 直接 SQL 查询选 Spectrum；出现 Redshift 与 RDS 联合查询选 Federated Query；重复聚合加速看物化视图。",
+     "confusion": "Spectrum 是外部查询而非把数据复制进 Redshift；联邦查询也不等于 ETL 同步，跨源性能与事务语义有限。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "无服务器数仓",
+     "concept": "Amazon Redshift Serverless",
+     "en": "Amazon Redshift Serverless",
+     "l4": "Namespace、Workgroup、Base Capacity、RPU、自动暂停、按使用计费",
+     "desc": "Redshift Serverless 自动管理计算容量，按工作负载使用量计费，适合负载波动或不想管理集群的数据仓库场景。它仍使用 Redshift SQL、分布排序与数据共享能力。",
+     "l5": "Namespace 管理数据库对象与用户，Workgroup 管理计算与网络配置；Base Capacity 以 RPU 表示并自动扩展应对峰值，空闲时可自动暂停。需要限制成本可通过查询配额、超时与合理数据模型控制。对持续稳定重负载，预置集群可能更可预测。",
+     "terms": "Namespace、Workgroup、Base Capacity、RPU、Auto Pause、Query Quotas、Serverless",
+     "scenario": "分析团队白天查询高峰明显，夜间几乎无任务，希望无需管理集群且按用量付费。",
+     "exam_tip": "题干强调负载波动、免管理容量、按使用计费选 Redshift Serverless；出现固定集群、特定节点类型或持续重负载时考虑预置 Redshift。",
+     "confusion": "Serverless 不是完全免费或无限制，基础容量与自动扩展都会产生费用；也不意味着可以忽略 SQL 与表设计优化。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "NoSQL",
+     "concept": "DynamoDB 表与索引设计",
+     "en": "Amazon DynamoDB",
+     "l4": "分区键、排序键、GSI、LSI、按需与预置容量、热分区、单表设计",
+     "desc": "Amazon DynamoDB 是托管的键值与文档数据库，提供毫秒级延迟和无服务器扩展。表设计以访问模式为中心，分区键与排序键决定数据分布，二级索引支持额外查询维度。",
+     "l5": "分区键决定数据分布与扩展，排序键让同一分区内按范围查询；GSI 可更换分区与排序键但最终一致，LSI 与基表同分区且创建时确定。预置容量需规划 RCU/WCU，按需模式自动伸缩，热点分区会造成限流。单表设计把相关实体放在同一分区便于事务与批量读取。",
+     "terms": "Partition Key、Sort Key、GSI、LSI、RCU、WCU、On-Demand、Hot Partition、Item Collection、Single-Table Design",
+     "scenario": "订单系统需要按用户查询历史订单并按状态筛选，流量有明显高峰且希望自动扩展。",
+     "exam_tip": "题干出现毫秒级键值访问、按需容量、GSI 或单表设计选 DynamoDB；命题常考热分区与基表、GSI 的一致性差异。",
+     "confusion": "DynamoDB 不是关系库，不支持任意 JOIN；GSI 是最终一致且单独计费，LSI 与基表共享分区容量。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "开放表格式",
+     "concept": "Apache Iceberg 与开放表格式",
+     "en": "Apache Iceberg",
+     "l4": "表格式、ACID 事务、快照、分区演进、隐藏分区、S3 Tables、Lake Formation",
+     "desc": "Apache Iceberg 是开放表格式，为数据湖提供事务、Schema 演进与时间旅行等数据仓库能力。它让多个查询引擎在 S3 上读写同一张表时保持一致与可管理。",
+     "l5": "Iceberg 以元数据文件记录表结构与快照，写入产生新快照支持时间旅行与回滚；隐藏分区避免用户手写分区列，分区演进可更改分区策略而不重写历史。S3 Tables 提供托管表存储，Lake Formation 可对表与列级权限做治理。",
+     "terms": "Iceberg、Metadata File、Snapshot、Time Travel、Hidden Partitioning、Schema Evolution、S3 Tables、ACID",
+     "scenario": "数据湖同时被 Athena、Spark 与 EMR 读写，需要并发写入不损坏表并支持回滚。",
+     "exam_tip": "题干出现数据湖 ACID、时间旅行、Schema/分区演进或多引擎共享表选 Iceberg；开放表格式不等于存储介质，仍需配合 S3 权限治理。",
+     "confusion": "Iceberg 是表格式不是计算引擎；Parquet 是文件格式，Iceberg 在其上管理表元数据与事务。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "向量存储",
+     "concept": "向量索引与向量存储",
+     "en": "Vector Indexes and Vector Stores",
+     "l4": "HNSW、IVF、嵌入向量、近似最近邻、Aurora pgvector、OpenSearch、MemoryDB",
+     "desc": "生成式 AI 与检索场景需要存储和查询嵌入向量，常用近似最近邻索引在召回率与延迟之间取舍。AWS 上可用 Aurora PostgreSQL pgvector、OpenSearch、MemoryDB 或向量数据库能力。",
+     "l5": "HNSW 是基于多层图的近邻索引，查询延迟低但内存与构建成本较高；IVF 先对向量聚类再在候选簇中搜索，内存效率较好但参数调优影响召回。向量维度、距离度量与索引参数需按数据量与召回要求选择，并注意嵌入模型变更需要重建索引。",
+     "terms": "HNSW、IVF、ANN、Embedding、Vector Dimension、Cosine Distance、pgvector、OpenSearch k-NN、MemoryDB",
+     "scenario": "企业知识库把文档切块后生成嵌入向量，需要在毫秒级返回最相似片段供问答。",
+     "exam_tip": "题干出现近似最近邻、HNSW 图索引或 IVF 聚类选向量索引概念；出现 AWS 托管向量检索时按引擎与延迟要求选择 Aurora pgvector、OpenSearch 或 MemoryDB。",
+     "confusion": "HNSW 与 IVF 都是近似算法，不保证精确最近邻；向量索引不是普通 B-Tree，数据更新后可能需要重建或调参。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据目录",
+     "concept": "AWS Glue Data Catalog 与爬虫",
+     "en": "AWS Glue Data Catalog and Crawlers",
+     "l4": "Catalog、Database、Table、Crawler、Connection、Classifier、Schema 推断",
+     "desc": "AWS Glue Data Catalog 是持久的技术元数据目录，保存数据库、表、Schema、分区与位置信息，被 Athena、Redshift Spectrum、EMR 和 Glue ETL 共享。Crawler 扫描数据源并推断 Schema 与分区。",
+     "l5": "Crawler 使用连接器访问 S3、JDBC 等源，结合分类器识别格式并把表与分区写入 Catalog，可定时运行同步新分区。Catalog 与底层计算解耦，查询引擎通过目录解析位置与列。修改数据位置、分区方式或 Schema 后需要更新目录，避免查询缺分区或类型错。",
+     "terms": "Data Catalog、Crawler、Classifier、Connection、Database、Table、Partition、Schema Inference",
+     "scenario": "多个团队共用 S3 数据湖，需要让 Athena 和 Redshift 查询看到同一份表结构与新增分区。",
+     "exam_tip": "题干出现发现 Schema、自动更新元数据、多个引擎共享表定义选 Glue Data Catalog 与 Crawler；目录更新不及时常导致查询分区为空。",
+     "confusion": "Data Catalog 只存元数据不存业务数据；Crawler 能推断 Schema 但不能替代数据质量治理与所有分区维护。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "分区管理",
+     "concept": "数据目录分区与同步",
+     "en": "Catalog Partitions and Synchronization",
+     "l4": "分区键、Partition Projection、Crawler 增量、MSCK REPAIR、ALTER TABLE ADD PARTITION",
+     "desc": "分区把数据按时间或其他维度切分，目录需要知道分区位置才能做裁剪查询。分区同步可通过 Crawler、分区投影或显式注册完成，策略取决于分区数量与结构规律。",
+     "l5": "分区投影在 Athena 按规则计算分区位置，无需把每个分区都写入目录，适合高基数或持续新增分区；Crawler 增量扫描可发现新分区但频繁全扫成本高；也可用 Glue 或 Hive 命令显式添加分区。分区键放错位置或前缀不匹配会导致查询扫描全量或返回空。",
+     "terms": "Partition Key、Partition Projection、MSCK REPAIR TABLE、Crawler Schedule、Add Partition、Partition Pruning",
+     "scenario": "日志按日期和小时不断产生新分区，Athena 查询需要自动发现新分区且不想每次重跑爬虫。",
+     "exam_tip": "题干出现按规则大量分区、无需逐个注册选 Partition Projection；出现新分区查询不到或需要修复元数据想到分区同步。",
+     "confusion": "查询引擎的目录分区与实际 S3 前缀必须一致；分区投影减少目录同步但需要正确配置格式与范围。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "业务目录",
+     "concept": "SageMaker Catalog 业务数据目录",
+     "en": "Amazon SageMaker Catalog",
+     "l4": "业务术语、元数据、域与项目、资产目录、治理、数据共享",
+     "desc": "SageMaker Catalog 是 SageMaker Unified Studio 中的治理与发现能力，面向业务用户提供可搜索的数据资产、业务术语、分类与访问治理，区别于 Glue Data Catalog 的技术表元数据。",
+     "l5": "业务目录把表、数据集、模型等资产组织到受控域与项目中，结合权限与审批控制发现和使用；技术目录向引擎提供物理 Schema 与位置。两者可协同：技术表被发布为业务可理解的资产并附业务术语、负责人和敏感分级。",
+     "terms": "Business Catalog、Technical Catalog、Asset、Glossary、Domain、Project、Governance、Discovery",
+     "scenario": "公司希望分析师搜索已批准的数据资产并理解业务含义，而不是只看到 S3 前缀和 Hive 表名。",
+     "exam_tip": "题干强调业务术语、资产发现、治理与项目级访问选业务数据目录/SageMaker Catalog；问表结构、分区与物理位置选 Glue Data Catalog。",
+     "confusion": "技术目录服务查询引擎，业务目录服务机构用户与治理；不要把两者当作同一个表结构存储。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "生命周期",
+     "concept": "S3 生命周期与存储分层",
+     "en": "S3 Lifecycle Policies",
+     "l4": "Lifecycle Rule、Transition、Expiration、非当前版本、前缀过滤、Intelligent-Tiering",
+     "desc": "S3 生命周期规则按对象年龄或前缀自动迁移存储类与删除对象，帮助数据湖在访问频率下降时降低存储成本并满足保留期限。",
+     "l5": "规则可对当前版本定义向 Standard-IA、Glacier 等转换及到期删除，对非当前版本单独过期以控制版本堆积；按前缀或标签过滤只作用于目标数据。迁移有最小存储时长与取回费用，需避免频繁在存储类之间转换导致额外成本。",
+     "terms": "Lifecycle Rule、Transition、Expiration、Noncurrent Version、Storage Class、Minimum Storage Duration、Prefix Filter",
+     "scenario": "审计日志需要在 S3 保留七年，前 90 天经常查询，之后仅合规时偶尔检索。",
+     "exam_tip": "题干出现按时间自动转冷、到期删除或清理旧版本选 S3 Lifecycle；问到最低成本且访问不可预测可用 Intelligent-Tiering。",
+     "confusion": "生命周期规则基于对象年龄异步执行，不保证在到期瞬间删除；转换存储类本身也可能产生费用。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "对象保护",
+     "concept": "S3 版本控制与对象锁",
+     "en": "S3 Versioning and Object Lock",
+     "l4": "Versioning、MFA Delete、Object Lock、GOVERNANCE、COMPLIANCE、保留期",
+     "desc": "版本控制保留对象历史版本以支持恢复与误删保护，对象锁提供 WORM 能力，按保留期阻止删除或覆盖，满足合规与备份不可篡改要求。",
+     "l5": "启用版本控制后删除产生删除标记，旧版本仍可恢复；对象锁需版本控制并定义默认保留模式，GOVERNANCE 允许有权限用户绕过，COMPLIANCE 在保留期内任何人不能删除。跨区域复制可保护数据但会引入额外成本与合规考量。",
+     "terms": "Versioning、Delete Marker、Object Lock、WORM、GOVERNANCE Mode、COMPLIANCE Mode、Retention Period、Replication",
+     "scenario": "金融审计证据要求写入后三年内不可删除或修改，且误操作不能造成数据丢失。",
+     "exam_tip": "题干出现保留历史版本、恢复误删选版本控制；出现 WORM、不可篡改、保留期内不能删除选 Object Lock，并区分两种模式。",
+     "confusion": "版本控制不是不可篡改，拥有权限者仍可删除版本；Object Lock 的 COMPLIANCE 模式才不能被普通权限绕过。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据过期",
+     "concept": "DynamoDB TTL 与数据过期",
+     "en": "DynamoDB TTL",
+     "l4": "TTL Attribute、Unix Timestamp、自动删除延迟、不消耗写入容量",
+     "desc": "DynamoDB TTL 允许为项目设置过期时间属性，到期后由后台异步删除。它适合会话、临时状态与日志类数据自动清理，降低存储成本而无需自建清理任务。",
+     "l5": "TTL 属性保存 Unix 纪元秒数，启用后不会立即删除，通常在到期后 48 小时内异步清理，因此读取仍可能看到已过期项。删除不消耗写入容量但会产生流事件，应用需自行过滤过期项并注意 TTL 属性变更与时间格式。",
+     "terms": "TTL Attribute、Expiration Time、Unix Timestamp、Asynchronous Deletion、Read Filtering、DynamoDB Streams",
+     "scenario": "用户会话记录只需保留 30 天，过期后不希望运行批量删除作业。",
+     "exam_tip": "题干出现按时间自动清理键值记录、设置过期时间选 DynamoDB TTL；注意题中问是否立即不可见，答案是否定的异步延迟。",
+     "confusion": "TTL 删除是最终一致的异步过程，不能作为严格到期保证；需要精确立即失效应在读取层校验时间。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据装卸",
+     "concept": "Redshift COPY 与 UNLOAD",
+     "en": "Amazon Redshift COPY and UNLOAD",
+     "l4": "COPY 命令、UNLOAD、S3 暂存、IAM Role、列式格式、清单文件、并行加载",
+     "desc": "Redshift 通过 COPY 从 S3、DynamoDB、EMR 等批量加载数据，通过 UNLOAD 把查询结果并行导出到 S3。它们是大数据量进出数仓的标准批量通道。",
+     "l5": "COPY 指定源路径、格式、压缩与列映射，可使用 Manifest 清单与分区并行加载，需要 IAM 角色授权 S3 访问；支持 CSV、JSON、Parquet 与列式格式。UNLOAD 使用 IAM 角色把结果按并行切片写多个文件，可指定格式、压缩与分区，适合把数据交给数据湖或下游。",
+     "terms": "COPY、UNLOAD、Manifest、IAM Role、Parquet、Compression、Parallel Slice、Staging S3",
+     "scenario": "每天从 S3 加载数十 GB 明细到 Redshift，查询完成后把结果导出供 Athena 使用。",
+     "exam_tip": "题干出现 S3 大批量载入 Redshift 或从 Redshift 导出批量数据，优先想到 COPY/UNLOAD 与 IAM 角色权限。",
+     "confusion": "COPY 与普通 INSERT 不同，专为批量并行加载；UNLOAD 是 Redshift 导出，不是把数据直接写到任意目标。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "模型演进",
+     "concept": "数据模型与 Schema 演进",
+     "en": "Data Modeling and Schema Evolution",
+     "l4": "星型模型、雪花模型、规范化、缓慢变化维、向后兼容、Schema Registry、分区演进",
+     "desc": "数据仓库与数据湖的表设计要兼顾查询模式、历史追溯与变更演进。演进应尽量向后兼容：新增列、可空字段与默认值比重命名或破坏类型安全得多。",
+     "l5": "星型模型用事实表与维度表降低查询复杂度，雪花模型进一步规范化维度；缓慢变化维通过新行或版本列保留历史。Iceberg 等开放表格式支持 Schema 演进与分区演进，流式数据可配 Schema Registry 控制兼容策略。",
+     "terms": "Star Schema、Snowflake Schema、Fact Table、Dimension Table、SCD、Schema Evolution、Backward Compatibility、Schema Registry",
+     "scenario": "业务新增支付方式字段，历史数据与旧查询需要继续工作，新增字段不能破坏下游报表。",
+     "exam_tip": "题干出现新增字段不破坏下游、历史可追溯，考虑向后兼容 Schema 演进与缓慢变化维；涉及湖表分区策略变更考虑 Iceberg 等表格式。",
+     "confusion": "Schema 演进不等于可以随意重命名或改类型；不兼容变更需要迁移与双写或版本化。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "Schema 转换",
+     "concept": "Schema 转换与评估",
+     "en": "AWS Schema Conversion Tool and DMS Schema Conversion",
+     "l4": "AWS SCT、DMS Schema Conversion、异构迁移、转换评估、存储过程与视图",
+     "desc": "从 Oracle、SQL Server 等异构数据库迁移到 AWS 时，表、索引、视图、存储过程与数据类型需要转换。AWS SCT 和 DMS Schema Conversion 可分析源 Schema、给出转换评估并生成目标 DDL，无法自动转换的部分需人工改写。",
+     "l5": "工具先做评估报告，标识需要手工处理的复杂对象与工作量，再转换 Schema 到目标引擎；数据复制由 DMS 任务负责，二者职责不同。目标引擎的数据类型、函数与权限模型差异需要测试，应用连接与驱动也要同步调整。",
+     "terms": "AWS SCT、DMS Schema Conversion、Assessment Report、Conversion Action、Stored Procedure、DDL、Heterogeneous Migration",
+     "scenario": "企业计划把 SQL Server 数据仓库迁到 Redshift，需要评估存储过程和视图哪些能自动转换。",
+     "exam_tip": "题干出现异构数据库结构转换、评估报告选 SCT；出现数据搬迁与持续复制选 DMS，两者常一起使用但不是同一功能。",
+     "confusion": "SCT 处理 Schema 与代码转换，DMS 处理数据复制；工具不能保证所有存储过程自动等价。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "物理优化",
+     "concept": "分区、索引与压缩优化",
+     "en": "Partitioning, Indexing and Compression",
+     "l4": "分区裁剪、排序键、分布键、压缩编码、小文件合并、列统计",
+     "desc": "大数据查询成本主要由扫描数据量与网络重分布决定。通过分区裁剪、合适的排序与分布、压缩和小文件治理，可以显著降低扫描量并提升并行效率。",
+     "l5": "查询引擎按分区键过滤只扫描命中分区；Redshift 排序键与分布键减少块扫描与节点间移动；列式格式配合 Snappy、ZSTD 等压缩降低存储与读取带宽。过多小文件增加元数据与打开开销，需定期合并。统计信息与分区数量要平衡，避免过度分区。",
+     "terms": "Partition Pruning、Sort Key、Distribution Key、Compression、Compaction、Small Files、Column Stats、Cardinality",
+     "scenario": "Athena 查询一个月日志时扫描了大量不需要的列与分区，账单明显偏高。",
+     "exam_tip": "题干出现减少扫描量、按日期过滤、降低查询成本优先想到分区裁剪与列式格式；Redshift 场景再看分布键与排序键。",
+     "confusion": "分区不是越多越好，过高基数分区造成小文件与元数据压力；压缩也不能替代分区裁剪。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "03_数据操作与支持",
+   "domain": "Domain 3：数据操作与支持",
+   "rows": [
+    {
+     "module": "作业运维",
+     "concept": "AWS Glue 作业运维与排查",
+     "en": "AWS Glue Job Monitoring and Troubleshooting",
+     "l4": "CloudWatch 指标、连续日志、Worker 类型、动态扩容、数据倾斜、书签问题",
+     "desc": "Glue 作业运行在托管 Spark 环境，排障要看运行时长、读写量、作业日志与 worker 利用率。常见问题包括数据倾斜、输入小文件过多、内存不足与书签导致增量未处理。",
+     "l5": "启用连续日志可把日志流到 CloudWatch，指标监控堆内存、CPU、读写字节与失败率。调整 worker 类型与数量、开启自动扩缩、优化 join 与分区裁剪可解决性能问题。书签按源路径与作业状态记录进度，修改源位置或作业参数后需要确认增量语义。",
+     "terms": "Continuous Logging、Job Metrics、Worker Type、Auto Scaling、Skew、Job Bookmark、DPU、Exponential Backoff",
+     "scenario": "Glue 作业每天运行超时且部分任务长时间卡在少数分区，需要定位是资源不足还是数据倾斜。",
+     "exam_tip": "题干出现 Glue 作业日志、Worker 配置、书签增量或超时排查，先看日志与指标再定位倾斜和资源，不要直接换成更大实例。",
+     "confusion": "Glue 自动扩缩不是万能，数据倾斜仍可能导致少数任务拖尾；书签也不代表所有源变化都被捕获。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "集群运维",
+     "concept": "Amazon EMR 运维与 Spark 调优",
+     "en": "Amazon EMR Operations and Spark Tuning",
+     "l4": "YARN、Spark UI、主节点日志、CloudWatch、实例组、动态分配、持久化日志",
+     "desc": "EMR 排障需要结合集群状态、YARN 队列、Spark 应用与节点日志。通过 Spark UI 观察阶段耗时、shuffle 数据量与倾斜任务，再调整分区、内存和节点规模。",
+     "l5": "集群日志可配置归档到 S3，Spark 事件日志可用于 Spark History Server；YARN 管理资源队列与容器，动态分配按任务伸缩执行器。常见问题包括 shuffle 过多、executor 内存不足、数据倾斜与 Spot 回收导致重算，需结合重试与检查点设计。",
+     "terms": "Spark UI、YARN ResourceManager、Executor Memory、Shuffle Spill、Dynamic Allocation、Spot Interruption、Log Archive",
+     "scenario": "Spark 作业成功但耗时异常长，需要找到是哪个 stage 的 shuffle 与倾斜任务拖慢。",
+     "exam_tip": "题干出现 EMR 集群、YARN 队列或 Spark stage 性能问题，先看 Spark UI 与 shuffle，再考虑内存与分区优化。",
+     "confusion": "增加节点不一定解决倾斜，单个大分区任务可能仍落在少数 executor；Spot 回收还会增加重跑成本。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "无服务器编排",
+     "concept": "MWAA 与 Step Functions 运维排错",
+     "en": "Amazon MWAA and Step Functions Operations",
+     "l4": "Airflow DAG、Worker 容量、触发器规则、状态机执行历史、重试与回调",
+     "desc": "MWAA 托管 Apache Airflow，运维重点是 DAG 解析错误、Worker 容量与依赖版本；Step Functions 运维重点是状态机执行历史、失败分支与超时重试。两者都要把日志与告警接入监控。",
+     "l5": "Airflow 任务重试、超时、池与队列配置会影响并行度，DAG 解析失败通常来自依赖缺失或语法错误。Step Functions 可在状态级配置 Retry 与 Catch，执行历史展示每步输入输出与错误，适合定位 Lambda 超时或权限失败；长任务配合回调与会话心跳。",
+     "terms": "DAG、Worker、Scheduler、Task Retry、Pool、Execution History、State Transition、Catch、Service Integration",
+     "scenario": "生产数据管道依赖多个 Lambda 与 EMR 作业，某个步骤偶发失败导致整条链路失败，需要自动重试并告警。",
+     "exam_tip": "题干出现 Airflow DAG 与 Worker 容量选 MWAA 运维；出现状态机步骤失败、条件分支与按状态重试选 Step Functions。",
+     "confusion": "MWAA 的 DAG 是任务依赖描述，Step Functions 是状态机；两者都能编排，但运维问题与排障入口完全不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "交互查询",
+     "concept": "Amazon Athena 查询与成本优化",
+     "en": "Amazon Athena",
+     "l4": "Serverless SQL、Glue Catalog、分区裁剪、CTAS、Workgroup、每次查询扫描量",
+     "desc": "Amazon Athena 是无服务器 SQL 查询服务，直接查询 S3 数据并通过 Glue Data Catalog 解析表结构。按每次查询扫描的数据量计费，因此减少扫描量是优化核心。",
+     "l5": "只选择需要的列、按分区过滤、使用 Parquet/ORC 列式压缩能显著降低扫描；CTAS 可把查询结果写入新表并转换格式。Workgroup 可设置查询结果位置、每个查询的数据扫描上限与成本控制标签。查询联接大表注意过滤下推与数据布局。",
+     "terms": "Serverless SQL、Scan Bytes、Partition Pruning、CTAS、Workgroup、Glue Catalog、Columnar、Query Result Location",
+     "scenario": "分析师需要查询 S3 中的历史日志，频率不高但单次查询扫描量很大导致费用上升。",
+     "exam_tip": "题干出现无需管理集群、标准 SQL 查 S3 选 Athena；出现降低单次查询费用优先考虑分区、列裁剪与列式转换。",
+     "confusion": "Athena 不存储数据，数据在 S3；它的费用按扫描量而非运行时间，优化方向与 Redshift 集群不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数仓调优",
+     "concept": "Redshift 查询调优与负载管理",
+     "en": "Redshift Query Tuning and Workload Management",
+     "l4": "WLM、Concurrency Scaling、物化视图、Vacuum、Analyze、查询监控规则",
+     "desc": "Redshift 性能取决于表设计、统计信息、查询写法与并发资源分配。WLM 把查询分队列并提供并发扩展，物化视图缓存重复聚合，查询监控规则限制异常查询。",
+     "l5": "Vacuum 回收空间与排序，Analyze 更新统计信息帮助优化器选择计划；分布键与排序键设计减少重分布与扫描。短查询优先队列可保障交互体验，慢查询与大查询分开资源；物化视图需按刷新策略维护数据新鲜度。",
+     "terms": "WLM、Query Queue、Concurrency Scaling、Vacuum、Analyze、Materialized View、Query Monitoring Rules、Redistribution",
+     "scenario": "白天报表查询与夜间大查询互相抢占资源，需要保证交互查询延迟并控制并发成本。",
+     "exam_tip": "题干出现 Redshift 并发队列、短查询优先或限制异常查询选 WLM 与查询监控规则；重复报表查询考虑物化视图。",
+     "confusion": "增加集群规格不一定解决并发排队，WLM 与查询重写往往更直接；物化视图不是实时同步，需刷新。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可视化",
+     "concept": "Amazon QuickSight 可视化与 SPICE",
+     "en": "Amazon QuickSight",
+     "l4": "DataSet、Analysis、Dashboard、SPICE、Refresh Schedule、Row-Level Security",
+     "desc": "Amazon QuickSight 是托管商业智能服务，连接数据源创建数据集、分析与仪表板。SPICE 是内存加速引擎，可提高可视化查询性能并减少对源系统压力。",
+     "l5": "数据集可导入 SPICE 或直接查询；导入模式需要刷新计划，直接查询实时但受源性能影响。行级安全通过规则或标签限制用户看到的数据。仪表板可嵌入应用，需配置权限与身份传递。",
+     "terms": "Dataset、Analysis、Dashboard、SPICE、Refresh Schedule、Direct Query、Row-Level Security、Embedded Analytics",
+     "scenario": "管理层需要每天查看销售与运营仪表板，数据来自 Redshift，要求打开快且不影响源库。",
+     "exam_tip": "题干出现 BI 仪表板、SPICE 加速选 QuickSight；出现刷新数据延迟先检查 SPICE 刷新计划与数据集导入方式。",
+     "confusion": "SPICE 是缓存不是数据源，数据更新需要刷新；直接查询延迟低但会持续压在源库上。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据准备",
+     "concept": "AWS Glue DataBrew 数据准备",
+     "en": "AWS Glue DataBrew",
+     "l4": "Recipe、Profile、Data Quality Rules、Transformations、数据集、采样",
+     "desc": "AWS Glue DataBrew 提供可视化数据清洗与准备，用户通过配方把步骤记录为可重复转换。它可剖析数据质量、生成规则并定期运行配方写出清洗结果。",
+     "l5": "数据剖析统计列类型、空值、唯一值与分布，帮助发现异常；配方保存过滤、重命名、类型转换等步骤，可调度作业写入目标。数据质量规则可校验完整性、唯一性与范围并输出结果。它适合分析人员准备数据，不替代复杂 Spark 编程。",
+     "terms": "Recipe、Data Profile、Data Quality Rule、Transformation、Dataset、Job、S3 Output",
+     "scenario": "分析师发现客户表里日期格式与空值杂乱，需要可视化清洗并在每天导入前校验质量。",
+     "exam_tip": "题干出现可视化清洗、配方重用或数据剖析选 DataBrew；需要复杂自定义 Spark 转换则回到 Glue ETL。",
+     "confusion": "DataBrew 面向数据准备与可视化配方，Glue ETL 面向分布式编程；二者可组合但职责不同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "交互分析",
+     "concept": "SageMaker Data Wrangler 与 Notebook 分析",
+     "en": "SageMaker Data Wrangler and Notebooks",
+     "l4": "Data Wrangler、Data Quality、异常检测、Athena Notebook、Jupyter",
+     "desc": "SageMaker Data Wrangler 用于在 SageMaker 环境导入、转换与可视化分析数据，可导出处理流程；Athena Notebook 与 Jupyter 适合交互探索与临时分析，配合 SQL 与 Python。",
+     "l5": "Data Wrangler 提供可视化数据流、缺失值与异常分析、特征转换，并可导出到处理作业。Notebook 适合探索性分析、快速验证查询与可视化，但不是长期调度与运维管道；生产任务仍需编排与监控。",
+     "terms": "Data Wrangler、Notebook、Exploratory Analysis、Data Flow、Feature Transformation、Athena Notebook",
+     "scenario": "数据工程师需要临时探索一份新数据集的分布和异常值，再决定清洗规则。",
+     "exam_tip": "题干出现交互式探索、可视化数据分析或 Notebook 探索选 Data Wrangler/Notebook；需要周期性生产运行要迁移到 Glue、EMR 或编排服务。",
+     "confusion": "Notebook 是探索工具，不是生产调度器；Data Wrangler 的数据流也不等于已自动部署的管道。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "监控告警",
+     "concept": "CloudWatch 指标、日志与告警",
+     "en": "Amazon CloudWatch",
+     "l4": "Metrics、Logs、Alarm、Logs Insights、Dashboard、Subscription Filter、Retention",
+     "desc": "CloudWatch 收集 AWS 服务与应用的指标、日志和事件，用于监控数据管道健康与触发告警。可设置指标告警、日志订阅过滤器与仪表板，并配合 SNS 或 EventBridge 通知与自动响应。",
+     "l5": "指标保留周期随粒度变化，告警按周期统计阈值并支持复合告警与缺失数据处理；自定义指标按发布计费。日志组设置保留期避免无限增长，Logs Insights 可查询日志但受查询时间与范围限制，订阅过滤器可把日志流送到 Lambda 或 Firehose。",
+     "terms": "Metric、Alarm、Log Group、Logs Insights、Subscription Filter、Retention、Composite Alarm、SNS",
+     "scenario": "Glue 作业失败或 Firehose 交付延迟升高时，需要自动告警并通知值班人员。",
+     "exam_tip": "题干出现监控指标阈值、告警通知选 CloudWatch Alarm 与 SNS；出现集中分析应用日志选 CloudWatch Logs 与 Logs Insights。",
+     "confusion": "CloudWatch 指标不是日志全文检索；Logs Insights 也不是长期数据仓库，日志保留与成本要早期规划。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "事件通知",
+     "concept": "EventBridge 事件与通知链路",
+     "en": "Amazon EventBridge and Notifications",
+     "l4": "EventBridge Rule、Event Pattern、SNS Topic、SQS Queue、DLQ、扇出",
+     "desc": "EventBridge 根据事件模式把状态变化路由到多个目标，SNS 提供发布订阅广播，SQS 提供持久队列与解耦。数据管道常用它们组合实现告警、重试和扇出。",
+     "l5": "事件模式按来源、类型、字段过滤，目标可包含 Lambda、SQS、SNS、Step Functions 等；SNS 推送到多个订阅者可结合过滤策略。SQS 支持可见性超时、重试与死信队列，适合消费者限速处理。扇出模式下 SNS 到多个 SQS 让每个消费者独立处理。",
+     "terms": "EventBridge Rule、Event Pattern、SNS Topic、Subscription Filter、SQS Queue、Visibility Timeout、Dead-letter Queue、Fan-out",
+     "scenario": "S3 对象到达后需要同时触发实时统计、元数据登记和失败重试，每条链路互不影响。",
+     "exam_tip": "题干出现事件路由与过滤选 EventBridge，广播给多个消费者选 SNS，解耦缓冲与重试选 SQS；不要混淆三种服务的角色。",
+     "confusion": "EventBridge 是事件总线，SNS 是发布订阅通知，SQS 是点对点队列；事件总线不持久化长期业务消息。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "审计日志",
+     "concept": "CloudTrail 与 CloudTrail Lake 审计",
+     "en": "AWS CloudTrail and CloudTrail Lake",
+     "l4": "管理事件、数据事件、组织跟踪、日志文件完整性、Event Data Store、SQL 查询",
+     "desc": "CloudTrail 记录 AWS API 调用与管理操作，组织跟踪可覆盖所有成员账户与区域，日志可带完整性验证。CloudTrail Lake 把事件集中存储并支持 SQL 查询分析。",
+     "l5": "管理事件默认记录配置与控制面操作，数据事件如 S3 GetObject 需单独开启且量大；组织跟踪由管理账户创建，成员账户不能停止。结合 CloudWatch Logs、S3 归档和 CloudTrail Lake 可实现查询、告警与长期保留，注意数据事件成本与保留策略。",
+     "terms": "CloudTrail、Management Event、Data Event、Organization Trail、Log File Integrity Validation、CloudTrail Lake、Event Data Store",
+     "scenario": "安全团队需要审计所有账户的 IAM 权限变更与 S3 对象访问，并能按时间与用户查询。",
+     "exam_tip": "题干出现 API 调用审计、谁在何时改了什么选 CloudTrail；出现集中日志 SQL 查询选 CloudTrail Lake，并区分管理事件与数据事件。",
+     "confusion": "CloudTrail 记录 API 审计事件，不是应用业务日志；数据事件默认不开启且按量计费，覆盖范围要明确。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "日志分析",
+     "concept": "日志分析工具组合",
+     "en": "Log Analysis Tools",
+     "l4": "Athena、CloudWatch Logs Insights、OpenSearch Service、EMR、S3 归档",
+     "desc": "数据管道日志可存放在 CloudWatch Logs、S3 等位置，分析工具按查询需求选择：Logs Insights 适合 CloudWatch 内交互查询，Athena 适合 S3 大数据 SQL，OpenSearch 适合全文检索与可视化。",
+     "l5": "Athena 通过 Glue Catalog 查询 S3 日志，成本按扫描量；OpenSearch 适合日志搜索与仪表板但需要管理集群或 Serverless 容量；EMR 适合超大规模批处理日志分析。长期归档要设置保留期与生命周期，避免热存储无限增长。",
+     "terms": "CloudWatch Logs Insights、Athena、OpenSearch Service、S3 Archive、EMR、Full-text Search、Retention",
+     "scenario": "需要在一周的日志中按错误码与追踪 ID 快速搜索，同时保留长期审计日志在 S3。",
+     "exam_tip": "题干出现交互式日志检索与全文搜索选 OpenSearch 或 Logs Insights；出现对 S3 日志大规模 SQL 分析选 Athena。",
+     "confusion": "Logs Insights 只查 CloudWatch Logs 范围内数据；OpenSearch 不是数据湖存储，成本与容量需要单独规划。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据质量",
+     "concept": "数据质量规则与校验",
+     "en": "Data Quality Rules and Validation",
+     "l4": "完整性、唯一性、范围、模式、引用完整性、数据质量规则、隔离坏数据",
+     "desc": "数据质量在摄取与转换环节校验数据是否满足业务约束，常见检查包括非空、类型、范围、唯一性、引用完整性与格式模式。发现问题可告警、隔离或阻止写入口袋。",
+     "l5": "质量校验可分布在 Lambda 预校验、Glue 作业内断言、DataBrew 质量规则与数据目录规则中；坏数据写入隔离区并附原因，避免污染主表。规则要有阈值和监控，不能只记日志；数据质量指标应纳入管道告警。",
+     "terms": "Completeness、Uniqueness、Referential Integrity、Schema Validation、Quarantine、Data Quality Rule、Null Check",
+     "scenario": "客户导入文件必须校验金额为正数、日期格式正确且订单号唯一，否则隔离并通知上传方。",
+     "exam_tip": "题干出现空字段检查、重复数据、范围校验或坏数据隔离，优先选数据质量规则与校验步骤，而不是事后人工修复。",
+     "confusion": "数据质量规则是校验与隔离，不等于自动修复；在转换前拦截坏数据成本通常低于下游发现。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据一致性",
+     "concept": "数据一致性、采样与对账",
+     "en": "Data Consistency, Sampling and Reconciliation",
+     "l4": "行数核对、校验和、抽样检查、幂等对账、重复与缺失排查",
+     "desc": "数据在多个系统间流动时，需要确认源与目标记录数、金额汇总与关键字段一致。采样适合快速发现异常分布，对账适合精确校验关键指标与边界数据。",
+     "l5": "对账可按批次统计行数、主键集合与聚合值，差异定位到缺失、重复或转换错误；抽样在数据量大时降低成本但可能漏掉罕见问题。流水线应对关键批次保留对账结果与异常记录，并支持重跑修正。",
+     "terms": "Row Count、Checksum、Sampling、Reconciliation、Primary Key Set、Duplicate Detection、Batch Audit",
+     "scenario": "每日订单从业务库同步到 S3 数据湖后，需要确认没有漏单或重复再供报表使用。",
+     "exam_tip": "题干出现源目标行数不一致、重复记录或数据对账选一致性校验；强调快速抽检与统计方法选采样。",
+     "confusion": "抽样不能证明全量正确；一次对账通过也不能替代持续的质量监控。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "性能调优",
+     "concept": "数据倾斜与 Join 调优",
+     "en": "Data Skew and Join Tuning",
+     "l4": "倾斜键、盐化、重新分区、广播连接、Sort-Merge Join、小文件",
+     "desc": "数据倾斜是少数键的数据量远大于其他键，导致分布式任务中个别分区任务拖尾。Join 策略与分区方式会放大或缓解倾斜，需要针对数据分布优化。",
+     "l5": "大表与小表关联可用广播连接避免 shuffle；大表与大表按关联键分区并确保共分区。倾斜键可通过加盐拆分、单独处理热点值或两阶段聚合缓解。过度使用 broadcast 可能造成内存压力，分区数过少则并行不足。",
+     "terms": "Data Skew、Salted Key、Broadcast Join、Sort-Merge Join、Repartition、Shuffle、Co-partition、Hot Key",
+     "scenario": "订单表按少数大客户集中了大量记录，Spark 作业在中途长期卡在少数 reduce 任务。",
+     "exam_tip": "题干出现少数任务特别慢、分区数据量不均选数据倾斜处理；小表关联大表出现 shuffle 可考虑广播连接。",
+     "confusion": "增加 executor 数量不一定解决倾斜；广播连接只适合小表，不能盲目省略 shuffle。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "分析 SQL",
+     "concept": "聚合、窗口函数与透视",
+     "en": "Aggregation, Window Functions and Pivoting",
+     "l4": "GROUP BY、HAVING、窗口函数、滚动平均、分组、PIVOT、去重",
+     "desc": "分析查询常用聚合与窗口计算得到分组汇总、滚动平均与排名。窗口函数不减少行数，可在保留明细的同时计算分区内累计与排名，透视把行转列形成报表。",
+     "l5": "GROUP BY 按维度分组并配合聚合函数，HAVING 对聚合结果过滤；窗口函数使用 PARTITION BY 与 ORDER BY 定义计算范围，适合移动平均与同比。透视将某列的取值展开为多列，需注意列数固定与 SQL 引擎差异。",
+     "terms": "GROUP BY、HAVING、Window Function、PARTITION BY、ORDER BY、Running Average、Rank、PIVOT",
+     "scenario": "运营报表需要计算每个区域每日销售额与近七日滚动平均，并对比前一日变化。",
+     "exam_tip": "题干出现保留明细同时计算排名、累计或滚动平均选窗口函数；出现按类别汇总选 GROUP BY 与聚合。",
+     "confusion": "WHERE 过滤在分组前执行，HAVING 过滤在聚合后；窗口函数不是分组聚合，不会把多行合并成一行。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "成本优化",
+     "concept": "成本优化与 Serverless 权衡",
+     "en": "Cost Optimization and Serverless Trade-offs",
+     "l4": "按需与预置、Spot、Savings Plans、Serverless、扫描量计费、存储分层",
+     "desc": "数据管道成本来自计算、存储、扫描量与数据传输。Serverless 减少运维与空闲成本但单价按使用量，预置资源在稳定负载下通过预留或 Spot 更省，需要结合实际负载测试。",
+     "l5": "Glue、Athena、Redshift Serverless 与 Lambda 按使用量计费，适合波动与间歇任务；持续重负载和可预测任务可用预留实例、Savings Plans、Spot 任务节点降低计算成本。S3 存储分层与生命周期、压缩列式格式、分区裁剪减少存储与扫描费用。",
+     "terms": "Serverless、Provisioned、Spot Instance、Savings Plans、Scan Cost、Storage Tier、Right Sizing、Cost Allocation Tags",
+     "scenario": "批处理作业每天只有几小时高峰，团队在自建固定集群与无服务器方案之间权衡总成本。",
+     "exam_tip": "题干强调间歇性负载与免运维选 Serverless；强调可预测长期负载与成本优化考虑预置预留或 Spot，并总看扫描与存储成本。",
+     "confusion": "Serverless 不等于总成本最低，高频持续负载可能更贵；Spot 便宜但会中断，需容错设计。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "恢复回填",
+     "concept": "管道恢复、回填与服务配额",
+     "en": "Recovery, Backfill and Service Quotas",
+     "l4": "重跑、回填、检查点、失败重试、配额、并发限制、死信队列",
+     "desc": "管道需要应对失败与历史数据修复，恢复策略包括从检查点重跑、批量回填与人工触发。与此同时，各服务配额限制吞吐与并发，设计时要识别瓶颈并申请提额或降速。",
+     "l5": "重跑应先确认幂等，按分区覆盖或业务键 upsert 避免重复；回填需要限速以免压垮源库与下游。Kinesis 分片、Lambda 并发、DynamoDB 写入容量、Athena 查询并发等配额可能成为瓶颈，结合 CloudWatch 指标与错误类型判断是限流还是资源不足。",
+     "terms": "Backfill、Replay、Checkpoint、Idempotent Rerun、Service Quota、Throttling、Rate Limiting、Dead-letter Queue",
+     "scenario": "上线后发现历史三天数据缺失，需要补数据但不能影响在线流量与下游报表。",
+     "exam_tip": "题干出现补历史数据、按批次重跑或控制重跑速度选回填与限速；出现限流或配额错误先检查服务配额与并发设置。",
+     "confusion": "重跑不是简单复制命令，没有幂等会制造重复；配额不足也可能伪装成代码或网络故障。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "04_数据安全与治理",
+   "domain": "Domain 4：数据安全与治理",
+   "rows": [
+    {
+     "module": "身份认证",
+     "concept": "IAM 角色与最小权限",
+     "en": "IAM Roles and Least Privilege",
+     "l4": "Role、Trust Policy、Permission Policy、STS、最小权限、资源级权限",
+     "desc": "数据管道中的服务需要以最小权限访问源与目标，AWS 推荐使用 IAM 角色临时凭证而不是长期访问密钥。角色信任策略决定谁能扮演，权限策略决定扮演后能做什么。",
+     "l5": "Lambda、Glue、EMR、Redshift 等服务通过服务角色访问其他资源，跨账户访问需要目标账户角色信任源账户或源角色并授予资源权限。权限策略尽量限定 Action、Resource、Condition，避免通配符；定期审计未使用权限与访问分析器发现过宽权限。",
+     "terms": "IAM Role、Trust Policy、Permission Policy、STS、AssumeRole、Least Privilege、Resource ARN、Condition",
+     "scenario": "Glue 作业需要读取源 S3 桶并写入目标桶，运维人员要求不使用长期密钥且权限仅限这两个桶。",
+     "exam_tip": "题干出现服务访问其他 AWS 资源、临时凭证或跨账户授权选 IAM 角色；出现权限过大、最小权限或条件限制时优先细化策略与 Condition。",
+     "confusion": "IAM 用户是长期身份，角色是临时凭证；信任策略不是权限策略，前者允许谁扮演，后者决定能做什么。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络访问",
+     "concept": "VPC 安全组与网络端点",
+     "en": "VPC Security Groups and Endpoints",
+     "l4": "Security Group、Network ACL、VPC Endpoint、Gateway Endpoint、Interface Endpoint、PrivateLink",
+     "desc": "VPC 安全组是有状态虚拟防火墙，控制实例进出流量；VPC 端点让私有子网访问 S3、DynamoDB 等 AWS 服务而不经过公网。数据管道常需要在私有网络中访问数据源与服务。",
+     "l5": "安全组默认拒绝入站、允许出站，规则可引用安全组；网络 ACL 无状态且按子网过滤。S3 与 DynamoDB 支持网关端点并可通过端点策略限制访问，其他服务常用接口端点配合 PrivateLink，需考虑可用区、DNS 解析与安全组放行。",
+     "terms": "Security Group、Network ACL、Gateway Endpoint、Interface Endpoint、Endpoint Policy、PrivateLink、Private Subnet",
+     "scenario": "运行在私有子网的 Glue 作业需要访问 S3 与 RDS，同时禁止走公共互联网。",
+     "exam_tip": "题干出现私有子网访问 S3 或 DynamoDB 不经过公网选网关端点；访问其他 AWS 服务或第三方服务选接口端点与 PrivateLink；问防火墙规则选安全组。",
+     "confusion": "安全组有状态、NACL 无状态；网关端点与接口端点适用服务不同，不要默认所有服务都能用网关端点。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "凭证管理",
+     "concept": "Secrets Manager 与 Parameter Store",
+     "en": "AWS Secrets Manager and Systems Manager Parameter Store",
+     "l4": "Secret、Rotation、KMS 加密、Parameter、SecureString、自动轮换",
+     "desc": "Secrets Manager 用于安全存储数据库凭证、API 密钥并支持自动轮换；Parameter Store 可保存配置与安全字符串，成本更低但轮换与跨账户能力不同。二者都需与 IAM 和 KMS 配合。",
+     "l5": "Secret 可配置 Lambda 自动轮换并更新数据库密码，应用通过角色读取而非硬编码；Parameter Store 适合一般配置与少量密钥，支持标准与高级参数。密钥加密可选 KMS 密钥，访问受 IAM 策略控制，注意缓存与轮换期间连接中断处理。",
+     "terms": "Secrets Manager、Automatic Rotation、KMS、Parameter Store、SecureString、IAM Policy、Credential Rotation",
+     "scenario": "数据管道脚本连接 Redshift 数据库，需要定期自动更换密码且代码不保存明文凭据。",
+     "exam_tip": "题干出现自动轮换数据库凭证选 Secrets Manager；出现简单配置或密码参数且强调低成本选 Parameter Store；二者都要权限与加密。",
+     "confusion": "Secrets Manager 的自动轮换需要配置与 Lambda 逻辑，不是开启即自动生成成功；Parameter Store 不支持同等原生轮换能力。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据库授权",
+     "concept": "Redshift 数据库认证与授权",
+     "en": "Redshift Database Authentication and Authorization",
+     "l4": "数据库用户、组、角色、IAM 认证、临时凭证、Schema 权限",
+     "desc": "Redshift 访问控制既包括集群身份，也包括数据库内部用户与角色权限。可通过数据库用户密码、IAM 认证或联合身份登录，再按角色与 schema、表、列权限最小授权。",
+     "l5": "数据库角色可继承权限，使用 GRANT/REVOKE 控制对象访问，组用于批量管理；IAM 数据库认证利用临时凭证避免密码。Redshift 还支持行级安全与列级权限，查询外部数据时 Lake Formation 权限也可参与控制。",
+     "terms": "Database User、Role、Group、GRANT、REVOKE、IAM Authentication、Row-Level Security、Schema Permission",
+     "scenario": "分析师团队只能查询销售 schema 的汇总视图，不能访问底层客户明细表。",
+     "exam_tip": "题干出现 Redshift 内部用户、角色与表权限选数据库授权；出现联合 IAM 临时凭证登录考虑 IAM 认证，注意与 Lake Formation 外部表权限区分。",
+     "confusion": "IAM 权限控制能否连接与调用 API，数据库内部授权决定能查哪些对象；两者不能互相替代。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "湖权限",
+     "concept": "AWS Lake Formation 权限模型",
+     "en": "AWS Lake Formation Permissions",
+     "l4": "Data Lake Administrator、Catalog 权限、表与列级权限、行过滤、Tag-based Access Control",
+     "desc": "Lake Formation 在 Glue Data Catalog 与 S3 之上提供集中数据湖权限管理，通过授予 Catalog、数据库、表、列和行级权限，让 Athena、Redshift Spectrum、EMR 等共享一致访问控制。",
+     "l5": "Lake Formation 使用自己的权限模型，通常对湖表访问以 Lake Formation 权限为准，底层 S3 权限可以收窄或通过服务角色管理。支持基于标签的访问控制、数据过滤器实现行级与列级过滤，以及跨账户数据共享，需注册 S3 位置并配置服务角色。",
+     "terms": "Lake Formation、Data Lake Administrator、Catalog Permission、Column-level、Data Filter、LF-TBAC、Registered Location",
+     "scenario": "多个分析团队共用 S3 数据湖，需要按部门限制列与行，同时 Athena 和 Redshift Spectrum 都生效。",
+     "exam_tip": "题干出现数据湖集中授权、行列级过滤、跨账户共享或标签授权选 Lake Formation；只问表物理位置与 Schema 则选 Glue Data Catalog。",
+     "confusion": "Glue Data Catalog 是元数据目录，Lake Formation 是权限与治理层；仅给 IAM 权限不一定越过 Lake Formation 的表权限。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "细粒度授权",
+     "concept": "细粒度访问控制与 ABAC",
+     "en": "Fine-grained Access and ABAC",
+     "l4": "基于角色 RBAC、基于属性 ABAC、标签、条件键、行级过滤、最小权限",
+     "desc": "访问控制可按角色、标签或属性动态决定。ABAC 使用资源标签和主体属性结合条件键授权，减少策略数量并支持随组织变化自动匹配权限。",
+     "l5": "IAM ABAC 常见以 aws:ResourceTag 与 aws:PrincipalTag 匹配，如请求者部门等于资源部门才允许；Lake Formation 标签授权类似。RBAC 通过角色聚合权限，ABAC 适合大规模多租户与细粒度条件，但需要统一标签规范并防止标签可被随意修改。",
+     "terms": "RBAC、ABAC、Resource Tag、Principal Tag、Condition Key、Tag-based Access Control、Attribute-based Policy",
+     "scenario": "数百个项目团队各自只能访问自己项目的 S3 与 Glue 表，逐个项目写策略难以维护。",
+     "exam_tip": "题干出现按部门或项目标签动态授权、减少策略数量选 ABAC；出现固定岗位权限集选 RBAC，并注意标签治理。",
+     "confusion": "ABAC 依赖标签正确性，标签错误会导致越权或拒绝；RBAC 不是不能细粒度，但策略数量随角色增长。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "加密密钥",
+     "concept": "AWS KMS 密钥管理与密钥策略",
+     "en": "AWS KMS Key Management",
+     "l4": "CMK、Key Policy、IAM Policy、Grant、Envelope Encryption、Key Rotation、ViaService",
+     "desc": "AWS KMS 托管加密密钥并记录调用，数据服务通过信封加密用数据密钥加密数据。访问密钥受密钥策略、IAM 策略与授权共同控制，跨账户使用需明确授权。",
+     "l5": "KMS 密钥策略是主要访问控制，需确保管理员与使用服务的角色被允许；Grant 适合临时细粒度授权，条件键 kms:ViaService 限制仅经特定服务调用。密钥轮换更新密钥材料但不改变密钥标识，客户管理密钥可启用自动轮换；禁用或删除密钥前需谨慎评估数据可读性。",
+     "terms": "CMK、Key Policy、IAM Policy、Grant、Envelope Encryption、Automatic Rotation、kms:ViaService、Key Deletion",
+     "scenario": "S3 与 Redshift 数据需要客户管理密钥加密，并限制只有指定数据管道角色能解密。",
+     "exam_tip": "题干出现客户管理密钥、密钥策略或跨账户解密选 KMS；出现允许某服务代表用户解密用 kms:ViaService 条件限制，注意密钥策略与 IAM 双重授权。",
+     "confusion": "KMS 密钥策略与 IAM 策略需要同时允许，缺一可能拒绝；禁用或计划删除密钥会让依赖数据无法解密且不可立即恢复。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "加密范围",
+     "concept": "静态与传输加密",
+     "en": "Encryption at Rest and in Transit",
+     "l4": "SSE-S3、SSE-KMS、SSE-C、TLS、客户端加密、HTTPS、PrivateLink",
+     "desc": "数据在存储时和传输时都应加密。S3 支持服务端多种加密模式与客户端加密，数据库、流服务与数仓也提供静态加密；传输层使用 TLS 或私有网络端点避免明文暴露。",
+     "l5": "SSE-S3 由 S3 托管密钥，SSE-KMS 使用 KMS 密钥并可审计与细粒度控制，SSE-C 由客户端提供密钥；客户端加密在发送前加密，云服务看不到明文。传输加密使用 HTTPS/TLS，私有连接可结合 VPC 端点、PrivateLink 或专线，证书与端点策略同样需要管理。",
+     "terms": "SSE-S3、SSE-KMS、SSE-C、Client-side Encryption、TLS、HTTPS、In-transit Encryption、PrivateLink",
+     "scenario": "合规要求数据上传 S3 前在客户端加密且密钥不交给云服务，同时传输必须使用 TLS。",
+     "exam_tip": "题干出现密钥不离开客户端或服务端看不到明文选客户端加密或 SSE-C；出现可审计与 KMS 集成选 SSE-KMS；传输加密选 TLS。",
+     "confusion": "SSE-S3 与 SSE-KMS 都在服务端加密，SSE-C 需要客户端每次提供密钥但数据仍在服务端解密；客户端加密才完全不暴露明文。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "跨账户加密",
+     "concept": "跨账户加密与边界",
+     "en": "Cross-account Encryption",
+     "l4": "Cross-account KMS Key Policy、S3 Bucket Policy、服务角色、加密密钥共享",
+     "desc": "跨账户数据访问与复制常同时涉及源账户角色、目标账户桶策略与 KMS 密钥策略。即使身份策略允许，目标桶策略或密钥策略拒绝也会导致访问失败。",
+     "l5": "跨账户拍照时源角色需要被目标桶策略允许写入，目标桶 KMS 密钥策略需要允许加密者使用；读取则需密钥策略允许解密与 s3:GetObject。使用组织级控制、KMS 授权与条件键限制来源 VPC 或角色，避免把密钥开放给所有账户。",
+     "terms": "Cross-account Access、KMS Key Policy、Bucket Policy、IAM Role、Organization、Condition Key、Encryption Boundary",
+     "scenario": "中央日志账户需要接收来自多个成员账户的加密 S3 日志，并能读取与归档。",
+     "exam_tip": "题干出现跨账户写入/复制后访问被拒，通常同时检查桶策略与 KMS 密钥策略；加密密钥不能只看 IAM 角色权限。",
+     "confusion": "身份策略允许不等于资源策略或密钥策略允许；跨账户加密失败最常见原因是 KMS 密钥策略缺少目标主体授权。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据脱敏",
+     "concept": "数据脱敏、聚合与匿名化",
+     "en": "Data Masking, Aggregation and Anonymization",
+     "l4": "脱敏、令牌化、假名化、聚合、差分隐私、列过滤",
+     "desc": "数据共享或测试环境需要对敏感字段脱敏，常见方法包括掩码、哈希、令牌化、假名化与聚合。脱敏策略应按合规要求选择不可逆或可逆方案，并防止通过组合字段重识别。",
+     "l5": "掩码可保留格式便于测试，哈希需加盐防止字典攻击，令牌化通过映射表保留可逆性但需保护映射服务；聚合与泛化降低个体识别风险。数据管道可在 Glue、DataBrew 或 Lambda 中实现，查询层还可利用 Lake Formation 列级权限与数据过滤器减少暴露。",
+     "terms": "Masking、Tokenization、Pseudonymization、Hashing、Salting、Aggregation、Anonymization、Data Filter",
+     "scenario": "开发与测试环境需要生产数据的结构但不能看到客户姓名、身份证与手机号。",
+     "exam_tip": "题干出现隐藏敏感字段但保留格式选脱敏或掩码；需要可逆映射选令牌化并保护映射存储；强调无法还原考虑哈希加盐或聚合。",
+     "confusion": "脱敏不是加密，掩码通常不可逆；哈希未加盐可被字典攻击，列级权限也不能替代对导出数据的脱敏。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "敏感发现",
+     "concept": "Amazon Macie 敏感数据发现",
+     "en": "Amazon Macie",
+     "l4": "敏感数据发现、分类作业、S3 扫描、PII、Finding、与 Lake Formation 集成",
+     "desc": "Amazon Macie 使用机器学习与模式识别发现 S3 中的敏感数据，如个人信息与凭证，输出发现供分类与治理。它可帮助识别哪些桶含有 PII 并配合权限控制限制访问。",
+     "l5": "Macie 按桶执行敏感数据发现作业，分析对象样本与元数据并生成发现；可配置自定义标识符与允许列表降低误报。发现结果可用于修复公开桶或敏感访问，结合 CloudWatch Events 自动响应。扫描与存储会产生费用，应控制范围与样本策略。",
+     "terms": "Macie、Sensitive Data Discovery、Classification Job、Finding、Custom Identifier、PII、Allow List",
+     "scenario": "数据湖中有大量 S3 桶，需要自动识别哪些桶包含客户身份证或邮箱等敏感信息。",
+     "exam_tip": "题干出现自动发现 S3 敏感数据、PII 分类选 Macie；出现限制谁能看敏感表的行列选 Lake Formation 权限与过滤，二者常配合。",
+     "confusion": "Macie 只发现与报告敏感数据，不自动阻止访问或修改数据；它也不是通用漏洞扫描或数据质量工具。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "审计跟踪",
+     "concept": "CloudTrail 组织跟踪与日志完整性",
+     "en": "CloudTrail Organization Trail and Log Integrity",
+     "l4": "Organization Trail、Management Event、Data Event、Log File Validation、S3 Bucket、KMS",
+     "desc": "组织跟踪由管理账户或委托管理员创建，覆盖组织内所有成员账户与区域，减少逐账户配置并防止成员自行关闭日志。日志完整性验证可检测日志文件是否被篡改。",
+     "l5": "跟踪投递到集中 S3 桶，跨账户写入需桶策略与 KMS 密钥策略允许；可同时发送到 CloudWatch Logs 做告警。数据事件（如 S3 对象读取）默认不记录且量很大，应按需要选择桶或前缀。保留与归档通过 S3 生命周期管理。",
+     "terms": "Organization Trail、Delegated Administrator、Log File Validation、S3 Delivery、Data Events、KMS Encryption、CloudWatch Logs",
+     "scenario": "集团要求所有成员账户的控制面 API 调用集中到审计账户，且成员管理员不能删除或停用跟踪。",
+     "exam_tip": "题干出现组织范围审计、成员不能停用跟踪选组织跟踪；出现验证日志未被篡改选日志文件完整性验证。",
+     "confusion": "CloudTrail 默认只记录管理事件，不记录所有 S3 对象读取；启用数据事件会增加成本，且跟踪与 CloudWatch Logs 是不同存储路径。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "应用日志",
+     "concept": "CloudWatch Logs 日志加密与保留",
+     "en": "CloudWatch Logs Encryption and Retention",
+     "l4": "Log Group、Retention Policy、KMS Encryption、Subscription Filter、Logs Insights",
+     "desc": "CloudWatch Logs 集中存储应用与 AWS 服务日志，需设置日志组保留期、加密密钥与访问权限，避免日志无限增长或敏感数据被不当访问。",
+     "l5": "日志组可按天设置保留期，过期自动删除；可关联 KMS 密钥加密日志数据。订阅过滤器把日志流实时送到 Lambda、Firehose 或 OpenSearch 做进一步处理。IAM 权限控制读取与写入，日志复制到 S3 适合长期归档与分析。",
+     "terms": "Log Group、Retention、KMS Key、Subscription Filter、Logs Insights、Export to S3、IAM Permission",
+     "scenario": "数据管道应用日志需要保留 30 天并在 CloudWatch 中查询，超过后归档到 S3 低成本存储。",
+     "exam_tip": "题干出现日志保留期与自动删除选 CloudWatch Logs retention；出现日志加密选 KMS 关联；需要长期分析则导出到 S3 或订阅到目标。",
+     "confusion": "CloudWatch Logs 不是无限期存储，默认不删除；日志组加密与 S3 归档是不同步骤，不能互相替代。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据主权",
+     "concept": "数据主权与区域限制",
+     "en": "Data Sovereignty and Region Controls",
+     "l4": "区域限制、数据驻留、SCP、组织策略、复制约束、备份策略",
+     "desc": "数据主权要求数据留在指定国家或区域，不被复制到受限地区。需要通过组织级策略、服务区域设置、资源策略与备份复制规则共同限制数据移动。",
+     "l5": "AWS Organizations 可使用 SCP 限制可用区域与服务，Control Tower 区域控制与 AWS Config 规则检测违规资源；备份策略与 S3 复制、DynamoDB 全局表也要检查目标区域。注意云服务日志、备份与支持访问可能跨区，设计需覆盖全链路。",
+     "terms": "Data Sovereignty、Data Residency、Region Control、SCP、AWS Config Rule、Cross-region Replication、Backup Policy",
+     "scenario": "法规要求客户数据只能存储在指定本国区域，不能通过备份或复制流到其他区域。",
+     "exam_tip": "题干出现数据不得离开某区域、限制可部署区域选 SCP 与区域控制；问检测已有资源是否违规选 Config 规则与合规审计。",
+     "confusion": "区域限制不等于只控制主存储；复制、备份、日志聚合与全局服务都可能产生跨区数据流。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据共享",
+     "concept": "数据共享模式",
+     "en": "Data Sharing Patterns",
+     "l4": "Redshift Data Sharing、Lake Formation 跨账户共享、Resource Share、只读访问、消费者的计算隔离",
+     "desc": "数据共享允许多个账户或团队访问同一数据而不复制。Redshift 数据共享让消费者使用自己的计算读取生产者数据，Lake Formation 可跨账户共享数据湖表并授予细粒度权限。",
+     "l5": "Redshift 数据共享在生产者创建 datashare 并添加对象与授权，消费者创建数据库引用后在本地计算读取，不复制底层数据；Lake Formation 跨账户共享通过资源链接与权限授予实现。两者都要管理权限、计费与来源变更影响，避免把共享做成无控制复制。",
+     "terms": "Redshift Data Sharing、Datashare、Consumer、Producer、Lake Formation Cross-account、Resource Link、Read-only",
+     "scenario": "多个业务部门需要查询同一份销售数据但各自有自己的 Redshift 计算负载，不希望复制多份数据。",
+     "exam_tip": "题干出现不复制数据、跨账户共享查询选 Redshift Data Sharing 或 Lake Formation 跨账户共享；问数据湖表权限选 Lake Formation。",
+     "confusion": "数据共享不是复制，消费者读共享数据但计算在消费者侧；跨账户共享仍需要目标权限与资源链接，不能默认开放。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "配置审计",
+     "concept": "AWS Config 配置审计",
+     "en": "AWS Config",
+     "l4": "Configuration Item、Configuration History、Config Rule、Conformance Pack、Aggregator",
+     "desc": "AWS Config 记录 AWS 资源配置随时间的变化并评估合规规则，可追踪谁改了什么配置、资源是否满足要求，适合数据安全与治理的持续审计。",
+     "l5": "Config 记录资源快照与关系，托管规则或自定义 Lambda 规则评估合规性，并产生不合规资源视图；Conformance Pack 打包一组规则，Aggregator 汇总多账户多区域。它不阻断操作，自动修复需配合 EventBridge、Lambda 或 Systems Manager。",
+     "terms": "Configuration Item、Config Rule、Conformance Pack、Aggregator、Compliance、Remediation、Resource History",
+     "scenario": "审计发现某个 S3 桶突然被设为公共读，需要确认变更历史并持续检测类似配置。",
+     "exam_tip": "题干出现资源变更历史、持续合规检查或跨账户合规汇总选 AWS Config；出现阻止配置变更则选 SCP 或策略，而不是 Config。",
+     "confusion": "Config 是检测与记录，不是预防性拦截；它记录配置与合规状态，不记录 API 调用主体，审计主体要配合 CloudTrail。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "统一治理",
+     "concept": "SageMaker Unified Studio 治理",
+     "en": "SageMaker Unified Studio Governance",
+     "l4": "Domain、Domain Unit、Project、Catalog、IAM Identity Center、项目角色",
+     "desc": "SageMaker Unified Studio 通过域、域单元与项目组织数据团队与资源，结合 IAM Identity Center 登录和角色权限实现统一数据与 AI 开发环境治理。",
+     "l5": "域是组织边界，域单元可映射部门或业务线；项目为团队提供隔离的协作空间并关联数据资产与计算配置。项目成员通过角色获得权限，数据目录与 Lake Formation 权限控制资产访问，审计与配额确保跨团队治理。",
+     "terms": "Domain、Domain Unit、Project、IAM Identity Center、Project Role、Catalog、Data Asset、Governance",
+     "scenario": "公司要为数据工程、分析和 AI 团队提供统一工作台，并按部门隔离项目资源与数据访问。",
+     "exam_tip": "题干出现 SageMaker 域、域单元、项目角色或统一工作台治理选 Unified Studio 相关概念；问底层表权限仍看 Lake Formation 与 IAM。",
+     "confusion": "统一工作室提供项目与目录治理入口，不等于绕过底层 IAM、Lake Formation 与 KMS 权限；各层权限仍需正确配置。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "治理框架",
+     "concept": "数据治理框架、目录与血缘",
+     "en": "Data Governance, Catalog and Lineage",
+     "l4": "治理框架、数据目录、数据质量、访问控制、审计、血缘追踪、业务术语",
+     "desc": "数据治理框架定义谁负责数据、如何分类、如何保护与审计数据，以及数据在管道中的来源与去向。技术目录、业务目录、血缘与审计共同支撑发现、追溯和合规。",
+     "l5": "治理落地包括明确数据所有者与分类分级、建立业务术语与资产目录、用权限和加密保护访问、用质量规则和审计日志持续验证。血缘记录数据从源到目标的转换关系，帮助影响分析与故障追溯；SageMaker Catalog、Glue Catalog 与 OpenLineage 类工具各有侧重。",
+     "terms": "Data Governance、Data Stewardship、Data Classification、Business Glossary、Lineage、Catalog、Audit、Data Quality",
+     "scenario": "监管要求能解释某个报表指标来自哪些源表、经过哪些转换以及哪些人访问过数据。",
+     "exam_tip": "题干出现数据责任、分类、业务术语与治理流程选治理框架；问表结构选技术目录，问来源与转换链路选血缘，问访问控制选 Lake Formation/IAM。",
+     "confusion": "技术目录、业务目录和血缘不是同一层能力；治理也不只是权限设置，还包含质量、责任与审计流程。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "comparisons": {
+  "sheet": "05_概念对比",
+  "rows": [
+   {
+    "topic": "Kinesis Data Streams vs Data Firehose",
+    "diff": "Data Streams 是可重放的数据流，消费者自己按分片读取并可保留最长 365 天；Firehose 是托管交付服务，按缓冲直接写出到 S3、Redshift 等目标并可内联转换。",
+    "judge": "问多消费者独立读取或历史重放选 Data Streams；问无需管理消费者直接落地目标或缓冲转换选 Firehose。"
+   },
+   {
+    "topic": "Kinesis Data Streams vs Amazon MSK",
+    "diff": "Kinesis 使用 AWS 原生分片与序列号模型；MSK 提供 Apache Kafka 兼容的 Topic、Partition、Consumer Group 与 Connect 生态。",
+    "judge": "题干出现 Kafka API、Topic、现有 Kafka 连接器选 MSK；只需要 AWS 原生分片流选 Kinesis。"
+   },
+   {
+    "topic": "DynamoDB Streams vs Kinesis Data Streams",
+    "diff": "DynamoDB Streams 只记录单表变更且保留 24 小时；Kinesis 支持多生产者、长期保留与多种消费者，适合集中流平台。",
+    "judge": "表变更触发 Lambda 或同步下游选 DynamoDB Streams；需要长期重放与多消费者或统一流总线选 Kinesis。"
+   },
+   {
+    "topic": "AWS Glue vs Amazon EMR",
+    "diff": "Glue 是无服务器 Spark ETL，深度集成数据目录与书签；EMR 提供可配置 Hadoop/Spark 集群与更多组件，适合复杂调优和大规模长期作业。",
+    "judge": "无服务器 ETL 与目录集成选 Glue；需要集群参数、Spot 任务节点或特定大数据组件选 EMR。"
+   },
+   {
+    "topic": "Lambda vs Glue/EMR 批处理",
+    "diff": "Lambda 适合事件级短任务并自动伸缩但有运行时间和资源上限；Glue 与 EMR 适合大数据量、长时运行的分布式转换。",
+    "judge": "S3 小文件触发轻量校验选 Lambda；TB 级 Spark 转换选 Glue 或 EMR，不要用函数硬扛大任务。"
+   },
+   {
+    "topic": "Step Functions vs MWAA vs Glue Workflows",
+    "diff": "Step Functions 是状态机编排，MWAA 托管 Airflow DAG，Glue Workflows 主要编排 Glue 爬虫与作业依赖。",
+    "judge": "已有 Airflow DAG 选 MWAA；事件驱动状态机与多服务编排选 Step Functions；只编排 Glue 组件选 Glue Workflows。"
+   },
+   {
+    "topic": "S3 Event Notifications vs EventBridge",
+    "diff": "S3 事件通知可直接发往 Lambda、SQS、SNS；EventBridge 提供事件模式过滤、多目标路由与跨服务事件总线。",
+    "judge": "简单对象到达触发选 S3 通知；需要复杂过滤、多目标路由或跨服务事件选 EventBridge。"
+   },
+   {
+    "topic": "SNS vs SQS",
+    "diff": "SNS 是发布订阅广播，一个消息推给多个订阅者；SQS 是队列，消息被单个消费者组竞争消费并支持缓冲重试。",
+    "judge": "一对多通知或告警选 SNS；解耦缓冲、限速和失败重试选 SQS，扇出常用 SNS 到多个 SQS。"
+   },
+   {
+    "topic": "AWS DMS vs AWS SCT",
+    "diff": "DMS 负责数据迁移与 CDC 复制；SCT 负责异构数据库 Schema、视图和存储过程评估与转换。",
+    "judge": "在线迁移数据与持续增量同步选 DMS；问表结构转换与评估报告选 SCT，两者常配合使用。"
+   },
+   {
+    "topic": "Parquet vs ORC vs Avro",
+    "diff": "Parquet 与 ORC 是列式分析格式，查询按列读取；Avro 是行式记录格式，带 Schema 适合流式与整条记录读写。",
+    "judge": "Athena、Spark 降低扫描量选 Parquet 或 ORC；Kafka 等流消息与行级 Schema 演进选 Avro。"
+   },
+   {
+    "topic": "S3 vs Redshift vs DynamoDB vs RDS",
+    "diff": "S3 存海量对象适合数据湖；Redshift 是列式数仓做 SQL 聚合；DynamoDB 是键值 NoSQL 毫秒访问；RDS 是关系事务数据库。",
+    "judge": "按访问模式判断：对象分析选 S3，OLAP 聚合选 Redshift，按主键低延迟选 DynamoDB，事务与复杂连接选 RDS。"
+   },
+   {
+    "topic": "Redshift Spectrum vs Federated Query",
+    "diff": "Spectrum 通过 Glue Catalog 查询 S3 外部表；联邦查询连接 RDS、Aurora 等运营数据库执行跨源查询。",
+    "judge": "冷数据留在 S3 直接用 SQL 查选 Spectrum；把 Redshift 与关系业务库联合查询选 Federated Query。"
+   },
+   {
+    "topic": "Redshift Provisioned vs Serverless",
+    "diff": "预置集群按节点持续运行并可预测成本；Serverless 自动管理容量按使用量计费，适合波动或间歇负载。",
+    "judge": "波动、免管理和按使用付费选 Serverless；长期稳定重负载或特定节点需求选预置集群。"
+   },
+   {
+    "topic": "DynamoDB GSI vs LSI",
+    "diff": "GSI 可使用不同分区键和排序键并单独扩展，查询最终一致；LSI 与基表同分区键且创建表时确定，共享基表容量。",
+    "judge": "需要另一查询维度与独立吞吐选 GSI；只在同一分区内按另一排序键排序且需要强一致范围查询时考虑 LSI。"
+   },
+   {
+    "topic": "Apache Iceberg vs Parquet 文件",
+    "diff": "Parquet 是列式文件格式；Iceberg 是表格式，在文件上提供事务、快照、时间旅行、Schema 与分区演进。",
+    "judge": "问文件压缩与列式读取选 Parquet；问数据湖 ACID、并发写、回滚和多引擎一致表选 Iceberg。"
+   },
+   {
+    "topic": "Glue Data Catalog vs Lake Formation",
+    "diff": "Data Catalog 保存数据库、表、Schema 与位置的技术元数据；Lake Formation 在其上提供集中权限、行列过滤与跨账户共享。",
+    "judge": "问元数据发现与爬虫选 Glue Data Catalog；问湖表行列级权限、标签授权或跨账户共享选 Lake Formation。"
+   },
+   {
+    "topic": "技术数据目录 vs 业务数据目录",
+    "diff": "技术目录为查询引擎提供物理表和分区元数据；业务目录面向用户提供资产发现、业务术语、负责人和治理分类。",
+    "judge": "问 Schema、分区和存储位置选 Glue Data Catalog；问业务术语、资产搜索与治理项目选 SageMaker Catalog。"
+   },
+   {
+    "topic": "Secrets Manager vs Parameter Store",
+    "diff": "Secrets Manager 支持数据库凭证自动轮换与更完整的密钥生命周期；Parameter Store 更轻量便宜，适合配置与安全参数。",
+    "judge": "自动轮换凭证选 Secrets Manager；一般配置或低成本参数存储选 Systems Manager Parameter Store。"
+   },
+   {
+    "topic": "Security Group vs Network ACL",
+    "diff": "安全组有状态、作用于实例或 ENI，只评估新建连接；网络 ACL 无状态、作用于子网，需要分别配置进出规则。",
+    "judge": "问实例级防火墙与自动放行返回流量选安全组；问子网级无状态规则与显式临时端口选 NACL。"
+   },
+   {
+    "topic": "SSE-S3 vs SSE-KMS vs SSE-C",
+    "diff": "SSE-S3 使用 S3 托管密钥；SSE-KMS 使用 KMS 密钥并支持审计与细粒度策略；SSE-C 需要客户端每次提供密钥但数据仍在服务端解密。",
+    "judge": "要 KMS 审计与密钥控制选 SSE-KMS；密钥不能交给 AWS 且服务端不能看明文选客户端加密或 SSE-C。"
+   },
+   {
+    "topic": "CloudTrail vs CloudWatch Logs vs AWS Config",
+    "diff": "CloudTrail 记录 AWS API 调用审计；CloudWatch Logs 存应用与服务日志；Config 记录资源配置变更并评估合规规则。",
+    "judge": "问谁调用了 API 选 CloudTrail；问应用日志与告警选 CloudWatch Logs；问资源配置历史和合规规则选 Config。"
+   },
+   {
+    "topic": "Macie vs Lake Formation 数据过滤器",
+    "diff": "Macie 扫描 S3 发现 PII 等敏感数据并生成发现；Lake Formation 数据过滤器在查询时限制行列访问。",
+    "judge": "问自动发现敏感数据分布选 Macie；问限制用户只能看特定行或列选 Lake Formation 数据过滤器。"
+   }
+  ]
+ },
+ "basics": {
+  "sheet": "06_基础概念",
+  "rows": [
+   {
+    "module": "数据集成",
+    "concept": "ETL 与 ELT",
+    "definition": "ETL 在加载前转换，ELT 先加载到目标仓库再利用目标计算转换；云数仓常采用 ELT 以利用弹性计算。",
+    "formula": "ETL：抽取 → 转换 → 加载；ELT：抽取 → 加载 → 转换",
+    "exam": "题干强调转换在目标数仓内完成选 ELT；需要在落地前清洗敏感数据或格式选 ETL。"
+   },
+   {
+    "module": "数据架构",
+    "concept": "数据湖与 Lakehouse",
+    "definition": "数据湖在对象存储中保存原始多格式数据；Lakehouse 在数据湖上加入表格式事务、Schema 与治理能力。",
+    "formula": "数据湖 = S3 + 多格式；Lakehouse = 数据湖 + Iceberg/Delta 等表格式 + 目录治理",
+    "exam": "问低成本存原始数据选数据湖；问 ACID、时间旅行和数仓能力选 Lakehouse 表格式。"
+   },
+   {
+    "module": "物理设计",
+    "concept": "分区与裁剪",
+    "definition": "按日期、区域等列把数据切到不同前缀或表分区，查询只扫描命中分区从而减少 IO 与费用。",
+    "formula": "扫描量 ≈ 命中分区数据量 × 命中列比例",
+    "exam": "Athena 费用高或查询慢优先看分区过滤与列裁剪；分区键要与查询过滤条件一致。"
+   },
+   {
+    "module": "文件格式",
+    "concept": "列式存储",
+    "definition": "按列存储并压缩数据，分析查询只需读取涉及的列，适合聚合与大数据分析。",
+    "formula": "查询只读所需列，减少扫描字节与解压量",
+    "exam": "降低扫描量与提速选 Parquet/ORC；行式事务与整条消息记录选 Avro/JSON。"
+   },
+   {
+    "module": "分布式处理",
+    "concept": "Shuffle",
+    "definition": "数据在算子之间按 key 重新分区并跨节点传输，常由 group by、join 与 repartition 触发，是性能瓶颈主要来源。",
+    "formula": "Shuffle 数据量由分区键分布与算子决定",
+    "exam": "Spark 作业慢且某一阶段卡住先看 shuffle 数据量与倾斜；能避免 shuffle 的小表可广播。"
+   },
+   {
+    "module": "性能调优",
+    "concept": "数据倾斜",
+    "definition": "少数 key 数据量远大于其他 key，导致少数任务处理量过大拖慢整个作业。",
+    "formula": "热点 key 占比高导致分区大小不均",
+    "exam": "少数 task 长时间运行选倾斜处理；方法包括加盐拆分、单独处理热点与两阶段聚合。"
+   },
+   {
+    "module": "可靠性",
+    "concept": "幂等性",
+    "definition": "同一操作执行多次结果与执行一次相同，是重试与重放不产生重复数据的基础。",
+    "formula": "f(f(x)) = f(x)",
+    "exam": "题干出现重试、重复数据或重跑选幂等写入与业务键去重；至少一次交付本身不保证幂等。"
+   },
+   {
+    "module": "可靠性",
+    "concept": "交付语义",
+    "definition": "至少一次允许重复，至多一次可能丢失，恰好一次需要端到端协调或目标去重，不能只靠消息服务声明。",
+    "formula": "At-least-once、At-most-once、Exactly-once",
+    "exam": "问可能重复选至少一次；问不丢不重需检查检查点、事务或幂等目标端。"
+   },
+   {
+    "module": "数据集成",
+    "concept": "CDC 变更数据捕获",
+    "definition": "从数据库日志或流中捕获新增与变更记录，用于增量同步而不是全量重抽。",
+    "formula": "源日志 → 变更流 → 目标 upsert",
+    "exam": "DMS CDC、DynamoDB Streams、Debezium/Kafka 场景都考 CDC；注意保留期与顺序。"
+   },
+   {
+    "module": "流处理",
+    "concept": "扇入与扇出",
+    "definition": "扇入把多源流汇聚到统一处理，扇出把一条流分发给多个独立消费者。",
+    "formula": "扇入：多对一；扇出：一对多",
+    "exam": "多来源汇聚选扇入设计；一条数据被多个系统独立消费选扇出与独立消费组。"
+   },
+   {
+    "module": "Schema",
+    "concept": "Schema 演进",
+    "definition": "在数据结构变化时以兼容方式增加字段、放宽类型并保留旧数据可读。",
+    "formula": "向后兼容优先：新增可空列、默认值与版本化",
+    "exam": "新增字段且旧查询不能坏选向后兼容演进；重命名或改类型需迁移与双写。"
+   },
+   {
+    "module": "数据建模",
+    "concept": "星型模型",
+    "definition": "以事实表记录业务事件与度量，维度表记录描述属性，形成中心事实加周围维度的结构。",
+    "formula": "事实表 + 维度表；雪花模型进一步规范化维度",
+    "exam": "数仓报表建模选星型模型；维度还存在层级规范化需求时考虑雪花模型。"
+   },
+   {
+    "module": "数据建模",
+    "concept": "缓慢变化维",
+    "definition": "维度属性随时间变化时保留历史版本的方法，常见类型有覆盖、新增行和版本列。",
+    "formula": "Type 1 覆盖；Type 2 新增行并标记有效期",
+    "exam": "问保留历史归属选 SCD Type 2；问只纠正错误不保留历史选 Type 1。"
+   },
+   {
+    "module": "流处理",
+    "concept": "检查点与水位线",
+    "definition": "检查点保存消费位置以便失败恢复；水位线用于事件时间处理中判断何时可以推进窗口。",
+    "formula": "消费位点 + 状态快照；事件时间与乱序容忍",
+    "exam": "失败后不丢数据选检查点；按事件时间聚合与迟到数据处理选水位线。"
+   },
+   {
+    "module": "性能指标",
+    "concept": "吞吐量与延迟",
+    "definition": "吞吐量是单位时间处理的数据量，延迟是数据从产生到可用的时间，两者受资源、批大小与并发共同影响。",
+    "formula": "吞吐量 = 数据量 / 时间；延迟 = 完成时间 − 到达时间",
+    "exam": "增大批次通常提高吞吐但增加延迟；实时场景优先延迟，批处理优先吞吐。"
+   },
+   {
+    "module": "事务",
+    "concept": "ACID",
+    "definition": "原子性、一致性、隔离性与持久性，保证并发写入和失败恢复下表状态可靠。",
+    "formula": "Atomicity、Consistency、Isolation、Durability",
+    "exam": "数据湖并发写与回滚选 Iceberg 等支持事务表格式；普通对象存储写文件不具备完整表事务。"
+   },
+   {
+    "module": "向量检索",
+    "concept": "近似最近邻与 HNSW",
+    "definition": "向量检索以距离找相似嵌入，HNSW 用多层图结构加速近似最近邻搜索。",
+    "formula": "相似度常用余弦距离或欧氏距离；HNSW 为图索引，IVF 为聚类索引",
+    "exam": "问低延迟向量检索索引选 HNSW；问聚类分桶的内存效率考虑 IVF。"
+   },
+   {
+    "module": "安全",
+    "concept": "PII 与数据脱敏",
+    "definition": "个人可识别信息需要最小化暴露，通过掩码、令牌化、聚合或假名化降低识别风险。",
+    "formula": "敏感识别 → 分类分级 → 脱敏或访问过滤",
+    "exam": "发现 S3 中 PII 选 Macie；共享前隐藏字段选掩码/令牌化，查询期限制选 Lake Formation 过滤。"
+   },
+   {
+    "module": "加密",
+    "concept": "信封加密",
+    "definition": "用数据密钥加密数据，再用 KMS 主密钥加密数据密钥，从而减少 KMS 直接调用并支持密钥轮换。",
+    "formula": "明文数据 + 数据密钥 → 密文；数据密钥由 KMS 密钥加密",
+    "exam": "大文件加密不直接调 KMS 加密内容而用信封加密；KMS 管理密钥与权限审计。"
+   },
+   {
+    "module": "安全",
+    "concept": "最小权限原则",
+    "definition": "主体只拥有完成任务所需的最小权限，并通过定期审计和条件限制减少滥用面。",
+    "formula": "所需 Action + Resource + Condition，拒绝默认",
+    "exam": "宽泛通配符权限应细化；跨账户与服务角色用信任策略与条件键最小授权。"
+   },
+   {
+    "module": "成本",
+    "concept": "Serverless 与预置权衡",
+    "definition": "Serverless 按使用量付费并免运维，适合波动负载；预置或预留资源适合稳定可预测负载并可降单价。",
+    "formula": "成本 = 计算 + 存储 + 扫描/请求 + 数据传输",
+    "exam": "间歇性任务选 Serverless；长期稳定负载比较预留、Spot 与集群容量，别默认无服务器最便宜。"
+   },
+   {
+    "module": "可观测性",
+    "concept": "指标、日志与告警",
+    "definition": "指标反映数值趋势，日志记录事件细节，告警基于阈值通知并触发响应，三者共同构成管道可观测性。",
+    "formula": "Metrics + Logs + Traces → Alarm/Notification → Response",
+    "exam": "业务逻辑排错看日志；容量与阈值告警看指标与 Alarms；API 审计看 CloudTrail。"
+   }
+  ]
+ },
+ "focus": {
+  "sheet": "07_考试重点",
+  "rows": [
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "Kinesis 分片与增强扇出",
+    "know": "分片决定吞吐上限，分区键避免热点；Enhanced Fan-Out 给每个消费者独立带宽，保留期决定可重放窗口。",
+    "priority": "高",
+    "trap": "看到多消费者就选 Firehose 是错的，Firehose 面向交付目标且不支持按位点重放。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "Firehose 缓冲与目标",
+    "know": "缓冲按大小与时间双条件触发，可调用 Lambda 内联转换，Redshift 目标先经 S3 暂存再 COPY。",
+    "priority": "高",
+    "trap": "Firehose 不保证实时毫秒级送达，也不支持任意多消费者独立消费。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "DMS 全量加 CDC",
+    "know": "迁移任务先全量后 CDC，复制实例容量与源日志保留决定稳定性；SCT 负责 Schema 转换评估。",
+    "priority": "高",
+    "trap": "把 SCT 当成数据复制工具或认为 DMS 能自动等价转换全部存储过程都会出错。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "S3 事件触发与幂等",
+    "know": "S3 通知可按前后缀过滤，至少一次投递，下游需幂等；高并发时用 SQS 缓冲与死信队列。",
+    "priority": "高",
+    "trap": "S3 通知触发成功不代表处理成功，重复事件不能被忽略。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "Glue 与 EMR 选型",
+    "know": "Glue 偏无服务器 ETL 与目录集成、作业书签；EMR 偏可配置 Hadoop/Spark 集群、组件与 Spot 任务节点。",
+    "priority": "高",
+    "trap": "两者都跑 Spark，但运维控制、成本模型与适用场景不同。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "Parquet 与压缩",
+    "know": "列式格式按列读取并压缩，适合 Athena、Spark 与 Spectrum 分析；分区裁剪与文件大小同样重要。",
+    "priority": "中",
+    "trap": "压缩率高不等于查询一定快，缺少分区导致全量扫描仍会昂贵。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "Lambda 并发与限制",
+    "know": "内存影响 CPU，预留并发是上限，预置并发减少冷启动；注意执行时间、负载与临时存储上限。",
+    "priority": "高",
+    "trap": "不能把长时间大规模 Spark 作业塞进 Lambda，也不能靠增加并发突破源端限流。"
+   },
+   {
+    "domain": "Domain 1：数据摄取与转换",
+    "topic": "编排服务选择",
+    "know": "Airflow DAG 选 MWAA，状态机与多服务分支选 Step Functions，仅 Glue 组件依赖选 Glue Workflows。",
+    "priority": "中",
+    "trap": "Step Functions 不支持直接运行 Airflow DAG；MWAA 不是无服务器按调用计费。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "存储选型与访问模式",
+    "know": "按访问模式选：S3 数据湖、Redshift 数仓聚合、DynamoDB 键值低延迟、RDS 关系事务、Kinesis/MSK 流缓冲。",
+    "priority": "高",
+    "trap": "不能只按数据量选型；S3 不适合行级低延迟更新，DynamoDB 不擅长复杂 SQL 聚合。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "Redshift 分布键与排序键",
+    "know": "分布键影响 JOIN 重分布与节点均衡，排序键配合 Zone Map 跳过数据块；RA3 存算分离。",
+    "priority": "高",
+    "trap": "选错分布键导致数据倾斜和大量重分布，不是增加节点就一定能解决。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "Redshift Spectrum 与联邦查询",
+    "know": "Spectrum 查询 S3 外部表通过 Glue Catalog；联邦查询连接 RDS/Aurora 等运营库；物化视图缓存聚合。",
+    "priority": "中",
+    "trap": "Spectrum 不把数据加载进 Redshift，联邦查询也不是 ETL 同步。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "DynamoDB 索引与热分区",
+    "know": "分区键控制分布，GSI 可换键但最终一致并单独计费，LSI 与基表同分区；按需模式自动伸缩。",
+    "priority": "高",
+    "trap": "GSI 不是强一致，LSI 不能事后新增且与基表共享容量。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "Glue Catalog 与分区同步",
+    "know": "Catalog 是共享技术元数据；Crawler 推断 Schema 与分区，Partition Projection 避免逐个注册大量分区。",
+    "priority": "高",
+    "trap": "表目录与实际 S3 前缀不一致会导致扫描全量或查询为空。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "Iceberg 与开放表格式",
+    "know": "Iceberg 用元数据快照提供 ACID、时间旅行、Schema 与分区演进，可配合 S3 与 Lake Formation。",
+    "priority": "中",
+    "trap": "Iceberg 是表格式不是计算引擎，也不是单纯文件压缩格式。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "生命周期与数据过期",
+    "know": "S3 Lifecycle 转换存储类与删除；版本控制保护误删；Object Lock 提供 WORM；DynamoDB TTL 异步删除。",
+    "priority": "高",
+    "trap": "版本控制不等于不可篡改，TTL 删除延迟可达 48 小时且非严格到期。"
+   },
+   {
+    "domain": "Domain 2：数据存储管理",
+    "topic": "Schema 演进与建模",
+    "know": "优先向后兼容变更，缓慢变化维保留历史，Iceberg/Schema Registry 管理 Schema 变化。",
+    "priority": "中",
+    "trap": "随意重命名列或改类型会破坏下游；演进能力不等于任意不兼容修改。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "Athena 成本优化",
+    "know": "按扫描字节计费，分区裁剪、只选所需列、Parquet/ORC 与 CTAS 降本，Workgroup 可设扫描上限。",
+    "priority": "高",
+    "trap": "Athena 不存数据在计算节点，查询前先检查分区和格式，别只增加并发。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "Glue 作业排障",
+    "know": "看 CloudWatch 指标、连续日志、worker 数与自动扩缩；常见根因是倾斜、小文件、内存不足与书签配置。",
+    "priority": "高",
+    "trap": "作业超时不一定是资源不足，数据倾斜会让少数任务拖尾。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "EMR Spark 调优",
+    "know": "用 Spark UI 看 stage、shuffle 与 spill，YARN 看队列资源，Spot 中断需要重试与检查点。",
+    "priority": "中",
+    "trap": "盲目加节点不能解决单分区倾斜，广播连接也只能用于小表。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "Redshift WLM 与物化视图",
+    "know": "WLM 分队列管理并发，Concurrency Scaling 处理突发；Vacuum/Analyze 维护表；物化视图需刷新。",
+    "priority": "中",
+    "trap": "WLM 不是自动让所有查询无限并行；物化视图不是实时同步。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "数据质量与对账",
+    "know": "校验空值、类型、范围、唯一性与引用完整性；坏数据隔离；按批次对账行数、主键与聚合值。",
+    "priority": "高",
+    "trap": "抽样和对账通过不代表全量无错；质量规则是校验不是自动修复所有数据。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "CloudWatch 与 EventBridge 告警",
+    "know": "指标阈值用 CloudWatch Alarm，日志订阅与 Logs Insights 查日志；EventBridge 路由事件，SNS 广播，SQS 缓冲重试。",
+    "priority": "中",
+    "trap": "CloudWatch 指标不是日志全文检索；SNS 与 SQS 的消费者语义不能互换。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "数据倾斜与 Join",
+    "know": "倾斜用加盐、热点拆分与两阶段聚合；小表广播避免 shuffle，大表共分区减少移动。",
+    "priority": "高",
+    "trap": "所有 join 都广播会爆内存；仅增加 executor 不一定能解决倾斜。"
+   },
+   {
+    "domain": "Domain 3：数据操作与支持",
+    "topic": "成本与 Serverless 权衡",
+    "know": "综合计算、存储、扫描量与传输成本；间歇负载选 Serverless，稳定负载比较预留、Savings Plans 与 Spot。",
+    "priority": "中",
+    "trap": "Serverless 不一定总最便宜，Spot 便宜但可能被回收。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "IAM 最小权限与角色",
+    "know": "服务用 IAM 角色临时凭证，信任策略决定谁可扮演，权限策略细化 Action、Resource 与 Condition。",
+    "priority": "高",
+    "trap": "信任策略不是权限策略；跨账户拒绝先查目标资源策略和信任关系。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "Lake Formation 权限",
+    "know": "集中管理湖表 Catalog、表、列与行权限，支持标签授权、数据过滤与跨账户共享。",
+    "priority": "高",
+    "trap": "Glue Data Catalog 只是元数据，不提供访问控制；IAM 允许不一定越过 Lake Formation 权限。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "KMS 与跨账户解密",
+    "know": "KMS 密钥策略与 IAM 策略共同授权，Grant 临时授权，ViaService 条件限制服务代表调用，轮换密钥材料。",
+    "priority": "高",
+    "trap": "跨账户加密访问失败常因密钥策略缺授权；禁用或计划删除密钥会让数据无法解密。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "加密方式选择",
+    "know": "SSE-S3 托管密钥，SSE-KMS 可审计控制，SSE-C 客户端供密钥但服务端解密，客户端加密云端不见明文。",
+    "priority": "中",
+    "trap": "要求明文不离开客户端只能客户端加密；SSE-C 数据仍在服务端解密。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "Macie 与数据隐私",
+    "know": "Macie 发现 S3 敏感数据并生成 finding；脱敏、令牌化与 Lake Formation 过滤用于限制暴露；数据主权限制区域复制。",
+    "priority": "高",
+    "trap": "Macie 不自动阻断访问；脱敏不等于加密，区域限制要覆盖备份与复制链路。"
+   },
+   {
+    "domain": "Domain 4：数据安全与治理",
+    "topic": "审计：CloudTrail 与 Config",
+    "know": "CloudTrail 记录 API 调用与数据事件，组织跟踪防成员停用，Lake 支持集中 SQL；Config 记录资源配置与合规。",
+    "priority": "高",
+    "trap": "CloudTrail 默认不记录 S3 数据读取；Config 是检测而不是预防拦截，也不记录调用身份。"
+   }
+  ]
+ },
+ "resources": {
+  "sheet": "08_范围与资料",
+  "rows": [
+   {
+    "category": "官方认证",
+    "name": "AWS Certified Data Engineer – Associate 官方页面",
+    "url": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+    "use": "确认考试代码 DEA-C01、报名与考试信息。"
+   },
+   {
+    "category": "官方考试指南",
+    "name": "DEA-C01 考试指南与内容领域",
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html",
+    "use": "四大领域权重、任务陈述与技能清单以本指南为准。"
+   },
+   {
+    "category": "ETL 与数据目录",
+    "name": "AWS Glue 开发者指南",
+    "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "use": "Glue Data Catalog、Crawler、ETL 作业、DataBrew 与 Data Quality。"
+   },
+   {
+    "category": "数据仓库",
+    "name": "Amazon Redshift 数据库开发者指南",
+    "url": "https://docs.aws.amazon.com/redshift/latest/dg/welcome.html",
+    "use": "分布排序键、COPY/UNLOAD、Spectrum、WLM 与物化视图。"
+   },
+   {
+    "category": "NoSQL 数据库",
+    "name": "Amazon DynamoDB 开发者指南",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "use": "分区键、GSI/LSI、容量模式、Streams 与 TTL。"
+   },
+   {
+    "category": "数据湖权限",
+    "name": "AWS Lake Formation 开发者指南",
+    "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+    "use": "数据湖权限模型、行列过滤、标签授权与跨账户共享。"
+   },
+   {
+    "category": "流式摄取",
+    "name": "Amazon Kinesis Data Streams 开发者指南",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "use": "分片、生产者消费者、增强扇出与保留期。"
+   }
+  ]
+ }
+}

@@ -8,7 +8,9 @@ EXPECT = {"CISSP": (8, 8, 14, 16, 22, 7),
           "HCIE-AI": (12, 7, 14, 18, 24, 7),
           "SAP-C03": (5, 18, 22, 22, 30, 7),
           "DOP-C02": (6, 16, 22, 22, 30, 7),
-          "SCS-C03": (6, 16, 22, 22, 30, 7)}
+          "SCS-C03": (6, 16, 22, 22, 30, 7),
+          "DEA-C01": (4, 18, 22, 22, 30, 7),
+          "AIP-C01": (5, 12, 22, 22, 30, 7)}
 exp_sheets, exp_rows, exp_cmp, exp_bas, exp_foc, exp_res = EXPECT[cert]
 errs, warns = [], []
 
@@ -95,6 +97,20 @@ URL_ALLOW = {
                 "https://docs.aws.amazon.com/kms/latest/developerguide/",
                 "https://docs.aws.amazon.com/guardduty/latest/ug/",
                 "https://aws.amazon.com/security/"},
+    "DEA-C01": {"https://aws.amazon.com/certification/certified-data-engineer-associate/",
+                "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html",
+                "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+                "https://docs.aws.amazon.com/redshift/latest/dg/welcome.html",
+                "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+                "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+                "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"},
+    "AIP-C01": {"https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+                "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html",
+                "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+                "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+                "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+                "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+                "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html"},
     "HCIE-AI": {"https://e.huawei.com/cn/talent",
                 "https://www.hiascend.com/",
                 "https://www.mindspore.cn/",

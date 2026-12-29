@@ -1,0 +1,3378 @@
+{
+ "mappings": [
+  {
+   "q": 1,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 2,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 3,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 4,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 5,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 6,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 7,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 8,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 9,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 10,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 11,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 12,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 13,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 14,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 15,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 16,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 17,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 18,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 19,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 20,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 21,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 22,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 23,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 24,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 25,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 26,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 27,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 28,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 29,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 30,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 31,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 32,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 33,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 34,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 35,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 36,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 37,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 38,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "medium"
+  },
+  {
+   "q": 39,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 40,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 41,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "medium"
+  },
+  {
+   "q": 42,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 43,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 44,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "medium"
+  },
+  {
+   "q": 45,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "medium"
+  },
+  {
+   "q": 46,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "low"
+  },
+  {
+   "q": 47,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 48,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 49,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 50,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 51,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 52,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 53,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 54,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "medium"
+  },
+  {
+   "q": 55,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 56,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 57,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 58,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 59,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 60,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 61,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 62,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 63,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 64,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 65,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 66,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 67,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 68,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 69,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 70,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 71,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "medium"
+  },
+  {
+   "q": 72,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "medium"
+  },
+  {
+   "q": 73,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 74,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 75,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 76,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 77,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 78,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 79,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 80,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 81,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 82,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 83,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 84,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 85,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "medium"
+  },
+  {
+   "q": 86,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 87,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 88,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 89,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 90,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 91,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 92,
+   "sheet": "01_模型集成与数据",
+   "row": 10,
+   "title": "混合检索、重排与查询处理",
+   "confidence": "high"
+  },
+  {
+   "q": 93,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 94,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 95,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 96,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 97,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 98,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 99,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 100,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 101,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 102,
+   "sheet": "01_模型集成与数据",
+   "row": 12,
+   "title": "Prompt Flows 与复合提示编排",
+   "confidence": "high"
+  },
+  {
+   "q": 103,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 104,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 105,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 106,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 107,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 108,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 109,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 110,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 111,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 112,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "medium"
+  },
+  {
+   "q": 113,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 114,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 115,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 116,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 117,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 118,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 119,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 120,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 121,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 122,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 123,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 124,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 125,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 126,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 127,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 128,
+   "sheet": "01_模型集成与数据",
+   "row": 10,
+   "title": "混合检索、重排与查询处理",
+   "confidence": "high"
+  },
+  {
+   "q": 129,
+   "sheet": "01_模型集成与数据",
+   "row": 10,
+   "title": "混合检索、重排与查询处理",
+   "confidence": "high"
+  },
+  {
+   "q": 130,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 131,
+   "sheet": "01_模型集成与数据",
+   "row": 6,
+   "title": "输入格式化与数据增强",
+   "confidence": "high"
+  },
+  {
+   "q": 132,
+   "sheet": "01_模型集成与数据",
+   "row": 12,
+   "title": "Prompt Flows 与复合提示编排",
+   "confidence": "high"
+  },
+  {
+   "q": 133,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 134,
+   "sheet": "01_模型集成与数据",
+   "row": 2,
+   "title": "动态模型路由与提供商切换",
+   "confidence": "high"
+  },
+  {
+   "q": 135,
+   "sheet": "01_模型集成与数据",
+   "row": 12,
+   "title": "Prompt Flows 与复合提示编排",
+   "confidence": "high"
+  },
+  {
+   "q": 136,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 137,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "high"
+  },
+  {
+   "q": 138,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 139,
+   "sheet": "01_模型集成与数据",
+   "row": 1,
+   "title": "Amazon Bedrock 模型选型与基准评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 140,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 141,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 142,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 143,
+   "sheet": "01_模型集成与数据",
+   "row": 5,
+   "title": "多模态数据验证与预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 144,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 145,
+   "sheet": "01_模型集成与数据",
+   "row": 7,
+   "title": "向量存储架构选择",
+   "confidence": "high"
+  },
+  {
+   "q": 146,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 147,
+   "sheet": "01_模型集成与数据",
+   "row": 4,
+   "title": "FM 定制与模型生命周期",
+   "confidence": "high"
+  },
+  {
+   "q": 148,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 149,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 150,
+   "sheet": "01_模型集成与数据",
+   "row": 9,
+   "title": "文档切分与嵌入模型",
+   "confidence": "high"
+  },
+  {
+   "q": 151,
+   "sheet": "01_模型集成与数据",
+   "row": 8,
+   "title": "元数据框架与向量库增量维护",
+   "confidence": "high"
+  },
+  {
+   "q": 152,
+   "sheet": "01_模型集成与数据",
+   "row": 10,
+   "title": "混合检索、重排与查询处理",
+   "confidence": "high"
+  },
+  {
+   "q": 153,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 154,
+   "sheet": "01_模型集成与数据",
+   "row": 11,
+   "title": "Prompt Engineering 与 Prompt Management",
+   "confidence": "high"
+  },
+  {
+   "q": 155,
+   "sheet": "01_模型集成与数据",
+   "row": 3,
+   "title": "跨区域推理与故障恢复",
+   "confidence": "high"
+  },
+  {
+   "q": 156,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 157,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 158,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 159,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 160,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 161,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 162,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 163,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "medium"
+  },
+  {
+   "q": 164,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 165,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 166,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 167,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 168,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 169,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 170,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 171,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 172,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 173,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 174,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 175,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 176,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 177,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 178,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 179,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 180,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 181,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 182,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 183,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 184,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 185,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 186,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 187,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 188,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 189,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 190,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 191,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 192,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 193,
+   "sheet": "02_实现与集成",
+   "row": 5,
+   "title": "ReAct 与 Step Functions 编排",
+   "confidence": "medium"
+  },
+  {
+   "q": 194,
+   "sheet": "02_实现与集成",
+   "row": 5,
+   "title": "ReAct 与 Step Functions 编排",
+   "confidence": "high"
+  },
+  {
+   "q": 195,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "medium"
+  },
+  {
+   "q": 196,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 197,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "medium"
+  },
+  {
+   "q": 198,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 199,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 200,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 201,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 202,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 203,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 204,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 205,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 206,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 207,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 208,
+   "sheet": "02_实现与集成",
+   "row": 11,
+   "title": "事件驱动集成与企业系统连接",
+   "confidence": "high"
+  },
+  {
+   "q": 209,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "medium"
+  },
+  {
+   "q": 210,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "medium"
+  },
+  {
+   "q": 211,
+   "sheet": "02_实现与集成",
+   "row": 9,
+   "title": "异步队列、限流与弹性调用",
+   "confidence": "high"
+  },
+  {
+   "q": 212,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 213,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 214,
+   "sheet": "02_实现与集成",
+   "row": 9,
+   "title": "异步队列、限流与弹性调用",
+   "confidence": "high"
+  },
+  {
+   "q": 215,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 216,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 217,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 218,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 219,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 220,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 221,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 222,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 223,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 224,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 225,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 226,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 227,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 228,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 229,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 230,
+   "sheet": "02_实现与集成",
+   "row": 5,
+   "title": "ReAct 与 Step Functions 编排",
+   "confidence": "high"
+  },
+  {
+   "q": 231,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 232,
+   "sheet": "02_实现与集成",
+   "row": 9,
+   "title": "异步队列、限流与弹性调用",
+   "confidence": "high"
+  },
+  {
+   "q": 233,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 234,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 235,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 236,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 237,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 238,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 239,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 240,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 241,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 242,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 243,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 244,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 245,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 246,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 247,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 248,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 249,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 250,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 251,
+   "sheet": "02_实现与集成",
+   "row": 9,
+   "title": "异步队列、限流与弹性调用",
+   "confidence": "high"
+  },
+  {
+   "q": 252,
+   "sheet": "02_实现与集成",
+   "row": 9,
+   "title": "异步队列、限流与弹性调用",
+   "confidence": "high"
+  },
+  {
+   "q": 253,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 254,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 255,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 256,
+   "sheet": "02_实现与集成",
+   "row": 1,
+   "title": "Amazon Bedrock Agents 与工具集成",
+   "confidence": "high"
+  },
+  {
+   "q": 257,
+   "sheet": "02_实现与集成",
+   "row": 2,
+   "title": "Strands Agents 与 AWS Agent Squad",
+   "confidence": "high"
+  },
+  {
+   "q": 258,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 259,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "high"
+  },
+  {
+   "q": 260,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 261,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 262,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 263,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 264,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 265,
+   "sheet": "02_实现与集成",
+   "row": 3,
+   "title": "MCP 工具协议与 Lambda/ECS 服务",
+   "confidence": "medium"
+  },
+  {
+   "q": 266,
+   "sheet": "02_实现与集成",
+   "row": 10,
+   "title": "模型部署与容量策略",
+   "confidence": "high"
+  },
+  {
+   "q": 267,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 268,
+   "sheet": "02_实现与集成",
+   "row": 12,
+   "title": "CI/CD、GenAI Gateway 与开发工具",
+   "confidence": "high"
+  },
+  {
+   "q": 269,
+   "sheet": "02_实现与集成",
+   "row": 4,
+   "title": "AgentCore Runtime、Gateway 与 Memory",
+   "confidence": "high"
+  },
+  {
+   "q": 270,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 271,
+   "sheet": "02_实现与集成",
+   "row": 7,
+   "title": "Converse API 与模型统一调用",
+   "confidence": "high"
+  },
+  {
+   "q": 272,
+   "sheet": "02_实现与集成",
+   "row": 12,
+   "title": "CI/CD、GenAI Gateway 与开发工具",
+   "confidence": "high"
+  },
+  {
+   "q": 273,
+   "sheet": "02_实现与集成",
+   "row": 12,
+   "title": "CI/CD、GenAI Gateway 与开发工具",
+   "confidence": "high"
+  },
+  {
+   "q": 274,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 275,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 276,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 277,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 278,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 279,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 280,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 281,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 282,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 283,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 284,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 285,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 286,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 287,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 288,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 289,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 290,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 291,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 292,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 293,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 294,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 295,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 296,
+   "sheet": "03_安全与治理",
+   "row": 6,
+   "title": "VPC 端点与私有网络访问",
+   "confidence": "high"
+  },
+  {
+   "q": 297,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 298,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "low"
+  },
+  {
+   "q": 299,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "medium"
+  },
+  {
+   "q": 300,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "medium"
+  },
+  {
+   "q": 301,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "medium"
+  },
+  {
+   "q": 302,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "medium"
+  },
+  {
+   "q": 303,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "medium"
+  },
+  {
+   "q": 304,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 305,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 306,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 307,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 308,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "medium"
+  },
+  {
+   "q": 309,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 310,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 311,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 312,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "medium"
+  },
+  {
+   "q": 313,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 314,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "medium"
+  },
+  {
+   "q": 315,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 316,
+   "sheet": "03_安全与治理",
+   "row": 10,
+   "title": "数据来源追踪与血缘",
+   "confidence": "medium"
+  },
+  {
+   "q": 317,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 318,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 319,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 320,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "medium"
+  },
+  {
+   "q": 321,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 322,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "medium"
+  },
+  {
+   "q": 323,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 324,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 325,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 326,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 327,
+   "sheet": "03_安全与治理",
+   "row": 6,
+   "title": "VPC 端点与私有网络访问",
+   "confidence": "medium"
+  },
+  {
+   "q": 328,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 329,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 330,
+   "sheet": "03_安全与治理",
+   "row": 10,
+   "title": "数据来源追踪与血缘",
+   "confidence": "high"
+  },
+  {
+   "q": 331,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 332,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 333,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 334,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "medium"
+  },
+  {
+   "q": 335,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 336,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 337,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "high"
+  },
+  {
+   "q": 338,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 339,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 340,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 341,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "high"
+  },
+  {
+   "q": 342,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 343,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 344,
+   "sheet": "03_安全与治理",
+   "row": 9,
+   "title": "数据隐私与保留策略",
+   "confidence": "high"
+  },
+  {
+   "q": 345,
+   "sheet": "03_安全与治理",
+   "row": 12,
+   "title": "公平性、可解释性与责任 AI",
+   "confidence": "high"
+  },
+  {
+   "q": 346,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 347,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 348,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "medium"
+  },
+  {
+   "q": 349,
+   "sheet": "03_安全与治理",
+   "row": 5,
+   "title": "IAM 最小权限与身份联邦",
+   "confidence": "high"
+  },
+  {
+   "q": 350,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 351,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "high"
+  },
+  {
+   "q": 352,
+   "sheet": "03_安全与治理",
+   "row": 7,
+   "title": "KMS 加密与密钥策略",
+   "confidence": "high"
+  },
+  {
+   "q": 353,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 354,
+   "sheet": "03_安全与治理",
+   "row": 8,
+   "title": "PII 识别与数据脱敏",
+   "confidence": "medium"
+  },
+  {
+   "q": 355,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "high"
+  },
+  {
+   "q": 356,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "medium"
+  },
+  {
+   "q": 357,
+   "sheet": "03_安全与治理",
+   "row": 11,
+   "title": "模型卡、审计与合规报告",
+   "confidence": "high"
+  },
+  {
+   "q": 358,
+   "sheet": "03_安全与治理",
+   "row": 2,
+   "title": "提示注入与越狱防护",
+   "confidence": "medium"
+  },
+  {
+   "q": 359,
+   "sheet": "03_安全与治理",
+   "row": 12,
+   "title": "公平性、可解释性与责任 AI",
+   "confidence": "high"
+  },
+  {
+   "q": 360,
+   "sheet": "03_安全与治理",
+   "row": 1,
+   "title": "Bedrock Guardrails 内容过滤",
+   "confidence": "medium"
+  },
+  {
+   "q": 361,
+   "sheet": "03_安全与治理",
+   "row": 3,
+   "title": "输出验证与幻觉缓解",
+   "confidence": "high"
+  },
+  {
+   "q": 362,
+   "sheet": "04_运营效率优化",
+   "row": 4,
+   "title": "预置吞吐与容量规划",
+   "confidence": "high"
+  },
+  {
+   "q": 363,
+   "sheet": "04_运营效率优化",
+   "row": 4,
+   "title": "预置吞吐与容量规划",
+   "confidence": "high"
+  },
+  {
+   "q": 364,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 365,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 366,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 367,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 368,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 369,
+   "sheet": "04_运营效率优化",
+   "row": 4,
+   "title": "预置吞吐与容量规划",
+   "confidence": "high"
+  },
+  {
+   "q": 370,
+   "sheet": "04_运营效率优化",
+   "row": 11,
+   "title": "工具调用与智能体性能监控",
+   "confidence": "high"
+  },
+  {
+   "q": 371,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 372,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 373,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 374,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 375,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 376,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 377,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 378,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 379,
+   "sheet": "04_运营效率优化",
+   "row": 11,
+   "title": "工具调用与智能体性能监控",
+   "confidence": "high"
+  },
+  {
+   "q": 380,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 381,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 382,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 383,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 384,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "medium"
+  },
+  {
+   "q": 385,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 386,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 387,
+   "sheet": "04_运营效率优化",
+   "row": 2,
+   "title": "成本感知模型分级路由",
+   "confidence": "medium"
+  },
+  {
+   "q": 388,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 389,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 390,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 391,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 392,
+   "sheet": "04_运营效率优化",
+   "row": 4,
+   "title": "预置吞吐与容量规划",
+   "confidence": "medium"
+  },
+  {
+   "q": 393,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 394,
+   "sheet": "04_运营效率优化",
+   "row": 5,
+   "title": "延迟优化策略",
+   "confidence": "high"
+  },
+  {
+   "q": 395,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 396,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 397,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 398,
+   "sheet": "04_运营效率优化",
+   "row": 12,
+   "title": "向量库运维与索引优化",
+   "confidence": "high"
+  },
+  {
+   "q": 399,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 400,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 401,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 402,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 403,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 404,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 405,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 406,
+   "sheet": "04_运营效率优化",
+   "row": 2,
+   "title": "成本感知模型分级路由",
+   "confidence": "medium"
+  },
+  {
+   "q": 407,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 408,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 409,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 410,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 411,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 412,
+   "sheet": "04_运营效率优化",
+   "row": 11,
+   "title": "工具调用与智能体性能监控",
+   "confidence": "high"
+  },
+  {
+   "q": 413,
+   "sheet": "04_运营效率优化",
+   "row": 3,
+   "title": "语义缓存与 Prompt 缓存",
+   "confidence": "high"
+  },
+  {
+   "q": 414,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 415,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 416,
+   "sheet": "04_运营效率优化",
+   "row": 10,
+   "title": "可观测性指标体系与仪表板",
+   "confidence": "high"
+  },
+  {
+   "q": 417,
+   "sheet": "04_运营效率优化",
+   "row": 4,
+   "title": "预置吞吐与容量规划",
+   "confidence": "high"
+  },
+  {
+   "q": 418,
+   "sheet": "04_运营效率优化",
+   "row": 12,
+   "title": "向量库运维与索引优化",
+   "confidence": "high"
+  },
+  {
+   "q": 419,
+   "sheet": "04_运营效率优化",
+   "row": 6,
+   "title": "检索性能与查询预处理",
+   "confidence": "high"
+  },
+  {
+   "q": 420,
+   "sheet": "04_运营效率优化",
+   "row": 1,
+   "title": "Token 使用估算与上下文优化",
+   "confidence": "high"
+  },
+  {
+   "q": 421,
+   "sheet": "04_运营效率优化",
+   "row": 9,
+   "title": "Bedrock 调用日志与指标",
+   "confidence": "high"
+  },
+  {
+   "q": 422,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 423,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 424,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 425,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 426,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 427,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 428,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 429,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 430,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 431,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 432,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 433,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 434,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "high"
+  },
+  {
+   "q": 435,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "medium"
+  },
+  {
+   "q": 436,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "medium"
+  },
+  {
+   "q": 437,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "medium"
+  },
+  {
+   "q": 438,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "medium"
+  },
+  {
+   "q": 439,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "medium"
+  },
+  {
+   "q": 440,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "medium"
+  },
+  {
+   "q": 441,
+   "sheet": "05_测试验证与排障",
+   "row": 3,
+   "title": "LLM-as-a-Judge 自动评估",
+   "confidence": "high"
+  },
+  {
+   "q": 442,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 443,
+   "sheet": "05_测试验证与排障",
+   "row": 11,
+   "title": "Prompt 问题排障与版本对比",
+   "confidence": "medium"
+  },
+  {
+   "q": 444,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 445,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 446,
+   "sheet": "05_测试验证与排障",
+   "row": 7,
+   "title": "回归测试、基准集与质量门禁",
+   "confidence": "high"
+  },
+  {
+   "q": 447,
+   "sheet": "05_测试验证与排障",
+   "row": 12,
+   "title": "检索系统故障排查",
+   "confidence": "high"
+  },
+  {
+   "q": 448,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "medium"
+  },
+  {
+   "q": 449,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 450,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 451,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 452,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 453,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 454,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "high"
+  },
+  {
+   "q": 455,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 456,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "medium"
+  },
+  {
+   "q": 457,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 458,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "medium"
+  },
+  {
+   "q": 459,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "medium"
+  },
+  {
+   "q": 460,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "low"
+  },
+  {
+   "q": 461,
+   "sheet": "05_测试验证与排障",
+   "row": 3,
+   "title": "LLM-as-a-Judge 自动评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 462,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "low"
+  },
+  {
+   "q": 463,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "low"
+  },
+  {
+   "q": 464,
+   "sheet": "05_测试验证与排障",
+   "row": 1,
+   "title": "生成质量评估指标",
+   "confidence": "low"
+  },
+  {
+   "q": 465,
+   "sheet": "05_测试验证与排障",
+   "row": 7,
+   "title": "回归测试、基准集与质量门禁",
+   "confidence": "high"
+  },
+  {
+   "q": 466,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "high"
+  },
+  {
+   "q": 467,
+   "sheet": "05_测试验证与排障",
+   "row": 3,
+   "title": "LLM-as-a-Judge 自动评估",
+   "confidence": "high"
+  },
+  {
+   "q": 468,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 469,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 470,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 471,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "medium"
+  },
+  {
+   "q": 472,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "high"
+  },
+  {
+   "q": 473,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "high"
+  },
+  {
+   "q": 474,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 475,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 476,
+   "sheet": "05_测试验证与排障",
+   "row": 4,
+   "title": "RAG 评估与检索质量",
+   "confidence": "high"
+  },
+  {
+   "q": 477,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 478,
+   "sheet": "05_测试验证与排障",
+   "row": 3,
+   "title": "LLM-as-a-Judge 自动评估",
+   "confidence": "medium"
+  },
+  {
+   "q": 479,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 480,
+   "sheet": "05_测试验证与排障",
+   "row": 2,
+   "title": "Bedrock Model Evaluations 与 A/B 测试",
+   "confidence": "high"
+  },
+  {
+   "q": 481,
+   "sheet": "05_测试验证与排障",
+   "row": 5,
+   "title": "智能体任务完成率与工具评估",
+   "confidence": "high"
+  },
+  {
+   "q": 482,
+   "sheet": "05_测试验证与排障",
+   "row": 10,
+   "title": "FM API 与限流错误排障",
+   "confidence": "high"
+  }
+ ]
+}

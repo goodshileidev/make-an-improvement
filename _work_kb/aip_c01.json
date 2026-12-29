@@ -1,0 +1,1455 @@
+{
+ "cert": "AIP-C01",
+ "title": "AWS AIP-C01 知识体系与备考知识库",
+ "subtitle": "五层结构：考试领域 → 知识模块 → AWS 服务/技术 → 子功能/组件 → 原理与考试场景",
+ "weight_note": "领域权重依据 AWS Certified Generative AI Developer – Professional (AIP-C01) 现行考试指南（31/26/20/12/11）。",
+ "concept_header": "AWS 服务/技术",
+ "exam_header": "AIP-C01 考试判断点",
+ "domains": [
+  {
+   "name": "Domain 1：基础模型集成、数据管理与合规",
+   "weight": "31%",
+   "goal": "完成 GenAI 方案设计、模型选型、数据管道、向量检索与提示治理",
+   "content": "Bedrock 模型选型、动态路由、跨区域推理、模型定制与生命周期、多模态数据、向量库、切分与嵌入、混合检索与重排、Prompt Management 与 Prompt Flows"
+  },
+  {
+   "name": "Domain 2：实现与集成",
+   "weight": "26%",
+   "goal": "用 Agent、API 与企业集成模式把 GenAI 能力落到生产",
+   "content": "Bedrock Agents、Strands Agents、Agent Squad、MCP、AgentCore、ReAct 与 Step Functions、人类在环、Converse API、流式、异步、部署容量、企业集成与 CI/CD"
+  },
+  {
+   "name": "Domain 3：AI 安全、安全防护与治理",
+   "weight": "20%",
+   "goal": "建立输入输出安全、隐私保护、审计与责任 AI 体系",
+   "content": "Bedrock Guardrails、提示注入与越狱、幻觉缓解、纵深防御、IAM、VPC 端点、KMS、PII 脱敏、数据隐私、来源追踪、模型卡与责任 AI"
+  },
+  {
+   "name": "Domain 4：GenAI 应用运营效率与优化",
+   "weight": "12%",
+   "goal": "优化 token、成本、延迟、吞吐与可观测性",
+   "content": "Token 优化、模型分级路由、语义缓存、预置吞吐、延迟优化、检索性能、批处理并发、推理参数、调用日志、指标仪表板、工具与向量库监控"
+  },
+  {
+   "name": "Domain 5：测试、验证与故障排查",
+   "weight": "11%",
+   "goal": "建立评估体系、质量门禁并定位 GenAI 特有故障",
+   "content": "质量指标、Bedrock Model Evaluations、LLM-as-a-Judge、RAG/Agent 评估、人工反馈、回归测试、部署验证、上下文溢出、API/Prompt/检索排障"
+  }
+ ],
+ "nav_notes": [
+  "五层结构自上而下阅读：考试领域确定权重，知识模块归类，AWS 服务/技术是复习单元，L4 是组件，L5 是原理与场景。",
+  "每行先读功能说明建立概念，再读 AIP-C01 考试判断点掌握题干线索与干扰项，最后用易混淆概念辨析。",
+  "用表头筛选按模块、优先级、学习状态检索；学习状态与个人笔记可自行更新。",
+  "AIP-C01 考试：75 题（65 题计分），180 分钟，1000 分制，750 分通过；题型为单选与多选。",
+  "AWS 服务与功能持续演进，考试范围以官方考试指南和文档为准；本知识库不替代官方文档。"
+ ],
+ "knowledge_sheets": [
+  {
+   "sheet": "01_模型集成与数据",
+   "domain": "Domain 1：基础模型集成、数据管理与合规",
+   "rows": [
+    {
+     "module": "模型选型",
+     "concept": "Amazon Bedrock 模型选型与基准评估",
+     "en": "Amazon Bedrock Model Selection",
+     "l4": "基础模型目录、能力矩阵、上下文窗口、模态、Benchmark、成本延迟",
+     "desc": "Amazon Bedrock 提供多家厂商的基础模型，选型要依据任务质量、上下文长度、模态支持、延迟和价格。通过离线基准与业务样本验证模型是否满足准确性和合规要求，而不是只看宣传指标。",
+     "l5": "先明确任务类型（文本生成、摘要、分类、嵌入、重排、图像）与约束（输入长度、输出格式、延迟、预算、区域可用性），再用代表性数据集做 A/B 或批量评估。关注单位 token 成本、吞吐、上下文窗口与微调支持；模型版本升级需回归测试。",
+     "terms": "Bedrock、Foundation Model、Context Window、Token、Benchmark、Model Card、Modality、Inference Profile",
+     "scenario": "公司要从多个业务场景选择合适的文本与嵌入模型，需要平衡质量、成本和区域可用性。",
+     "exam_tip": "题干问如何选模型或比较模型能力，优先看任务样本基准、上下文窗口、模态与成本延迟；不要只按价格或知名度选型。",
+     "confusion": "模型选型是工程权衡，不是越大越好；模型评估要看业务数据集，宣传榜单不能直接替代。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "弹性架构",
+     "concept": "动态模型路由与提供商切换",
+     "en": "Dynamic Model Routing",
+     "l4": "Lambda、API Gateway、AppConfig、模型路由、回退、灰度",
+     "desc": "动态模型路由在不改业务代码的情况下，根据请求类型、成本、延迟或健康状态选择不同基础模型。可通过配置中心与网关层实现模型解耦和快速切换。",
+     "l5": "把模型调用封装为统一接口，使用 AppConfig 或数据库保存路由配置，按任务类型、租户、提示复杂度选择模型；故障时按策略回退到备用模型或区域。路由变化需审计和灰度验证，避免配置错误造成全局异常。",
+     "terms": "Model Routing、AWS AppConfig、API Gateway、Fallback、Feature Flag、Provider Switching、Circuit Breaker",
+     "scenario": "企业希望在不同 LLM 提供商或模型之间切换，且业务代码不需要频繁发版。",
+     "exam_tip": "题干出现不修改代码切换模型、按请求路由或灰度切流，考虑配置中心 + 统一网关/路由层；故障回退属于韧性设计。",
+     "confusion": "直接硬编码模型 ID 难以切换；路由层不是模型本身，配置变更需要验证和回滚机制。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "韧性",
+     "concept": "跨区域推理与故障恢复",
+     "en": "Cross-Region Inference and Resilience",
+     "l4": "Bedrock Cross-Region Inference、Inference Profile、多区域部署、降级策略、Step Functions",
+     "desc": "跨区域推理允许把请求路由到多个可用区域的模型容量，提升可用性与吞吐，应对单区域容量不足或中断。系统还需配合重试、熔断与降级。",
+     "l5": "Bedrock 跨区域推理通过 inference profile 把请求分发到允许的源区域和目标区域；需确认模型在目标区域可用、数据驻留与合规要求。Step Functions 可实现熔断和备用模型回退，重试使用指数退避并限制最大次数。",
+     "terms": "Cross-Region Inference、Inference Profile、Graceful Degradation、Circuit Breaker、Retry、Data Residency",
+     "scenario": "业务需要模型在某个区域不可用时仍能连续响应，且不能突破数据驻留限制。",
+     "exam_tip": "题干出现跨区域容量、单区域故障、推理档案或降级，优先考虑跨区域推理与熔断回退；注意与数据主权要求一起判断。",
+     "confusion": "跨区域推理不等于跨区域复制数据；允许的模型区域和合规限制必须先确认。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "模型定制",
+     "concept": "FM 定制与模型生命周期",
+     "en": "FM Customization and Lifecycle",
+     "l4": "Fine-tuning、Continued Pre-training、LoRA、SageMaker Model Registry、版本回滚",
+     "desc": "对于通用模型无法满足的领域任务，可评估微调、持续预训练或参数高效适配。模型从训练、评估、注册、部署到退役需要版本与回滚管理。",
+     "l5": "定制模型需平衡数据质量、训练成本、灾难性遗忘和评测基准；LoRA 等参数高效方法降低训练与部署资源。SageMaker Model Registry 管理版本与审批，自动化部署流水线支持金丝雀发布与回滚，旧模型退役前保留回退路径。",
+     "terms": "Fine-tuning、LoRA、Continued Pre-training、Model Registry、Versioning、Rollback、SageMaker Endpoint",
+     "scenario": "企业已有大量标注数据希望定制模型，同时要求新版本上线可回滚。",
+     "exam_tip": "题干要求领域定制与模型版本治理优先考虑微调/适配与 Model Registry；只是格式或语气问题优先 Prompt 工程，不急于微调。",
+     "confusion": "微调不是万能，数据不足或任务可通过提示解决时微调成本更高；模型注册不等于自动训练好模型。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "数据管道",
+     "concept": "多模态数据验证与预处理",
+     "en": "Multimodal Data Validation",
+     "l4": "文本、图像、音频、表格输入，Glue Data Quality、SageMaker Processing、Transcribe、Lambda",
+     "desc": "GenAI 应用输入可能包含文本、图像、音频和表格，需要在进入模型前验证格式、大小、质量和隐私合规，并转换为模型可接受的表示。",
+     "l5": "用 Glue Data Quality、Data Wrangler 或自定义 Lambda 校验空值、类型、重复与范围；音频可用 Amazon Transcribe 转文本并检查置信度，图像需校验格式与尺寸。预处理管道应记录失败样本并支持重放，大文件要分块和限流。",
+     "terms": "Multimodal、Glue Data Quality、SageMaker Processing、Amazon Transcribe、Input Validation、Quarantine",
+     "scenario": "客服系统接收客户语音、截图与表单，需要统一清洗后交给模型生成摘要与建议。",
+     "exam_tip": "题干出现多模态输入、数据质量校验或格式预处理，选对应数据处理服务与校验步骤；先保证输入合规和可用再调模型。",
+     "confusion": "模型调用前验证数据质量不等于模型输出准确；Transcribe 转写有错误率，需置信度与人工兜底。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "提示词",
+     "concept": "输入格式化与数据增强",
+     "en": "Input Formatting and Enhancement",
+     "l4": "JSON 请求格式、对话结构、实体提取、文本规范化、Bedrock Converse",
+     "desc": "基础模型对输入格式敏感，需要把业务数据转换为模型要求的 JSON、角色消息或结构化上下文。数据增强可用实体提取、标准化和上下文补全提升回答一致性。",
+     "l5": "Bedrock API 请求通常包含 messages、system、inferenceConfig 等字段；对话应用要维护角色与历史。可先用 Amazon Comprehend 提取实体与情感，用 Lambda 规范日期、单位和格式，再拼装结构化提示并控制上下文长度，避免超窗。",
+     "terms": "Input Formatting、Converse API、Structured Prompt、JSON Schema、Amazon Comprehend、Normalization",
+     "scenario": "数据管道把工单、产品和客户信息送入模型前，需要统一格式并去除重复噪声。",
+     "exam_tip": "题干出现请求格式、角色消息、多轮对话或结构化输入，优先考虑格式化与提示结构；清理噪声可提升输出一致性。",
+     "confusion": "格式正确不等于提示有效；输入增强不能解决模型能力不足或数据本身错误的问题。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "向量存储",
+     "concept": "向量存储架构选择",
+     "en": "Vector Store Architecture",
+     "l4": "OpenSearch Neural plugin、Aurora pgvector、DynamoDB、Bedrock Knowledge Bases、分层组织",
+     "desc": "RAG 应用需要向量数据库存储嵌入并支持语义检索。不同服务在托管程度、过滤能力、扩展性、运维成本与 Bedrock 集成上各有取舍。",
+     "l5": "Bedrock Knowledge Bases 适合快速托管 RAG 并管理向量存储；OpenSearch 适合大规模检索、混合搜索和过滤；Aurora PostgreSQL pgvector 适合已有关系数据与事务结合；DynamoDB 适合与业务元数据共存但需自管向量索引。选择要考虑索引更新、多租户隔离和延迟。",
+     "terms": "Vector Store、Bedrock Knowledge Bases、OpenSearch Neural、Aurora pgvector、DynamoDB、Metadata Filter",
+     "scenario": "企业已有 Aurora 数据库并希望在同一事务体系内做向量检索，同时兼顾现有运维能力。",
+     "exam_tip": "题干出现托管知识库与快速接入选 Bedrock Knowledge Bases；大规模检索与混合搜索选 OpenSearch；已有关系库与 pgvector 选 Aurora。",
+     "confusion": "向量数据库不是只有向量，元数据过滤与权限同样重要；托管 Knowledge Bases 会隐藏部分底层索引细节。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "向量维护",
+     "concept": "元数据框架与向量库增量维护",
+     "en": "Vector Metadata and Maintenance",
+     "l4": "S3 元数据、作者与时间属性、标签分类、增量同步、变更检测、定时刷新",
+     "desc": "检索质量不仅取决于向量相似度，还依赖元数据过滤和知识新鲜度。需要为文档维护来源、时间、作者、权限与分类标签，并设计增量更新流程。",
+     "l5": "元数据可用于检索过滤、权限隔离和结果展示；文件修订后应重新切块与生成嵌入，删除旧向量避免返回过期内容。可用事件驱动或定时同步，配合版本号与幂等更新，监控索引延迟与失败率。",
+     "terms": "Metadata Filtering、Incremental Update、Synchronization、Stale Index、Tagging、Change Detection、Idempotency",
+     "scenario": "公司政策文档每周更新并且有人离职，知识库不能返回已废止的文档或越权内容。",
+     "exam_tip": "题干出现知识库过期、增量更新、删除文档或元数据过滤，优先考虑同步机制与权限标签，不要只重建全年索引。",
+     "confusion": "检索到相似文本不代表内容仍然有效；全量重建成本高且可能造成更新窗口，增量更新需处理删除。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "检索",
+     "concept": "文档切分与嵌入模型",
+     "en": "Chunking and Embeddings",
+     "l4": "固定切分、语义/层级切分、重叠、Embedding 维度、Titan Embeddings、批量生成",
+     "desc": "文档需要切成适合检索的块并转为嵌入向量。切分粒度、重叠和嵌入模型直接影响召回率与上下文完整性，是 RAG 质量关键。",
+     "l5": "块过大会稀释语义并占用上下文，过小则丢失完整含义；可按标题层级或语义边界切分并设置适度重叠。嵌入模型需保持索引与查询一致，比较维度、领域适配、成本与速度；批量生成嵌入可提高吞吐。",
+     "terms": "Chunking、Chunk Size、Overlap、Embedding、Titan Embeddings、Semantic Chunking、Hierarchical Chunking",
+     "scenario": "产品手册长达数百页，需要切成可检索片段并选择适合中英文的嵌入模型。",
+     "exam_tip": "题干出现切分过大/过小、重叠、嵌入维度或嵌入模型选择，优先考虑 Chunking 与 Embedding 配置而非换大生成模型。",
+     "confusion": "切分与嵌入是检索阶段，不是生成模型微调；切块不能修复原始文档缺失或权限问题。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "检索",
+     "concept": "混合检索、重排与查询处理",
+     "en": "Hybrid Search, Rerank and Query Handling",
+     "l4": "关键词搜索、向量搜索、混合检索、Reranker、查询扩展、查询分解",
+     "desc": "单一向量检索可能漏掉精确关键词，混合检索结合词法匹配与语义向量，重排模型对候选结果按相关性再排序，查询处理提升复杂问题的召回。",
+     "l5": "混合检索对不同检索器分数归一化后融合，适合包含产品编号与专有名词的查询；Bedrock reranker 对 top-N 候选重新打分减少噪声。复杂问题可拆分或扩展为多个查询，再合并去重，并控制重排成本和延迟。",
+     "terms": "Hybrid Search、Reranker、Query Expansion、Query Decomposition、BM25、Top-K、Score Fusion",
+     "scenario": "用户查询既包含具体错误码又包含自然语言问题，仅靠向量检索召回不完整。",
+     "exam_tip": "题干出现关键词与语义结合、重排模型、复杂问题拆分，优先选混合检索、Rerank 与查询处理；Top-K 不是越大越好。",
+     "confusion": "重排不能从空候选集中召回内容；查询扩展可能引入噪声，需要评估召回与精确率。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "提示管理",
+     "concept": "Prompt Engineering 与 Prompt Management",
+     "en": "Prompt Engineering and Management",
+     "l4": "系统提示、角色定义、少样本示例、输出格式、Bedrock Prompt Management、模板参数化",
+     "desc": "提示工程通过角色设定、指令、示例与输出约束控制模型行为；Prompt Management 把提示模板版本化、参数化并支持审批与追踪，避免分散硬编码。",
+     "l5": "结构化提示通常包含角色、任务、输入数据、约束和输出格式；少样本示例能稳定格式但会增加 token。Prompt Management 支持版本与变量，云审计追踪变更，模板应纳入测试与回归。复杂推理可拆分步骤但需防止提示注入。",
+     "terms": "Prompt Template、System Prompt、Few-shot、Output Format、Bedrock Prompt Management、Versioning、Parameterization",
+     "scenario": "多个应用共享摘要提示，需要不同团队修改并通过审批，同时追踪谁改过模板。",
+     "exam_tip": "题干出现统一提示模板、版本审批或参数化选 Prompt Management；出现格式不稳定先加示例和输出约束，不要直接换模型。",
+     "confusion": "提示模板不是模型参数；增加示例和说明可能增加成本与超上下文，提示修改也需要回归测试。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "提示流程",
+     "concept": "Prompt Flows 与复合提示编排",
+     "en": "Amazon Bedrock Prompt Flows",
+     "l4": "顺序链、条件分支、可复用组件、前后处理、无代码工作流",
+     "desc": "Prompt Flows 用可视化流程把多个提示、模型调用和前后处理串成可复用工作流，适合多步骤生成、条件分支和统一管理。",
+     "l5": "流程可包含输入预处理、模型节点、条件判断、检索或后处理节点，并复用提示组件。复杂业务应把确定性逻辑交给代码或 Step Functions，把生成与格式化交给模型节点；流程需版本管理与测试，避免把所有逻辑塞进单个提示。",
+     "terms": "Prompt Flows、Sequential Chain、Conditional Branching、Reusable Component、Pre-processing、Post-processing",
+     "scenario": "文档处理需要先抽取字段，再按条件生成摘要或转人工，团队希望业务人员可配置部分流程。",
+     "exam_tip": "题干出现按模型输出走不同分支、可复用提示组件或无代码编排选 Prompt Flows；复杂状态机与长任务仍优先 Step Functions。",
+     "confusion": "Prompt Flows 不是通用业务流程引擎，不能替代所有队列、审批与容错；也不要在一个提示里堆叠复杂分支。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "02_实现与集成",
+   "domain": "Domain 2：实现与集成",
+   "rows": [
+    {
+     "module": "智能体",
+     "concept": "Amazon Bedrock Agents 与工具集成",
+     "en": "Amazon Bedrock Agents",
+     "l4": "Action Group、Lambda 工具、知识库、会话记忆、编排、返回控制",
+     "desc": "Bedrock Agents 让模型根据用户目标规划并调用动作组中的 Lambda 工具或知识库，管理会话与多步执行，适合需要查询系统和执行业务动作的助手。",
+     "l5": "Agent 由基础模型、指令、动作组、知识库和会话配置组成；Action Group 定义 OpenAPI schema 与 Lambda 实现，模型生成函数调用参数，服务负责调用与返回。需限制工具权限、校验参数并防范提示注入，长流程可结合人工确认。",
+     "terms": "Bedrock Agents、Action Group、OpenAPI Schema、Lambda、Session、Knowledge Base、Tool Use",
+     "scenario": "客服助手需要查询订单系统并根据结果发起退款或改地址。",
+     "exam_tip": "题干出现由模型决定调用 Lambda/API 完成多步业务动作选 Bedrock Agents；仅问答检索选 Knowledge Bases。",
+     "confusion": "Agent 不是单纯的聊天提示，它连接外部系统并可能产生副作用；工具调用失败与越权需要显式处理。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "多智能体",
+     "concept": "Strands Agents 与 AWS Agent Squad",
+     "en": "Strands Agents and Agent Squad",
+     "l4": "多智能体协作、记忆、工具调用、任务分解、聚合、编排",
+     "desc": "Strands Agents 与 AWS Agent Squad 用于构建多智能体与编排系统，把复杂任务分给具备不同职责的智能体，并通过协调器汇总结果。",
+     "l5": "多智能体设计需要明确角色、共享状态、消息传递和终止条件；Agent Squad 可协调多个 agent 处理不同子任务。要控制循环、超时、成本与工具权限，并记录推理轨迹便于排错和评估。",
+     "terms": "Strands Agents、Agent Squad、Multi-agent、Orchestrator、Shared State、Termination Condition、Tool Use",
+     "scenario": "研究助手需要并行检索多个数据源、分析并汇总成报告，单个 agent 提示过长且难以维护。",
+     "exam_tip": "题干出现多个专用智能体协作、任务分派或协调器选多智能体方案；单任务简单工具调用用普通 Agent 即可。",
+     "confusion": "多智能体不是一定更准确，通信和循环会增加延迟与成本；需要明确协调与停止条件。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "MCP",
+     "concept": "MCP 工具协议与 Lambda/ECS 服务",
+     "en": "Model Context Protocol",
+     "l4": "MCP Server、MCP Client、工具发现、无状态 Lambda、ECS 长时服务",
+     "desc": "MCP 是连接模型与外部工具和资源的通用协议，可让客户端发现并调用工具。轻量工具可用 Lambda 实现无状态 MCP Server，复杂长时工具可运行在 ECS。",
+     "l5": "MCP Server 暴露工具定义、输入 schema 与调用端点，客户端负责发现和调用；设计要控制延迟、错误重试、权限与审计。Lambda 适合短调用和按需扩缩，ECS 适合需要长连接、较大依赖或持续运行的工具，网络与身份需最小授权。",
+     "terms": "MCP、Server、Client、Tool Discovery、Lambda、ECS、JSON-RPC、Schema",
+     "scenario": "平台希望统一接入多个内部系统工具，部分工具需长连接，部分只是轻量查询。",
+     "exam_tip": "题干出现模型工具发现与统一协议选 MCP；无状态短工具用 Lambda，长期运行或复杂依赖用 ECS。",
+     "confusion": "MCP 是工具协议不是模型本身；工具权限和参数校验仍由实现负责，不能信任模型输出参数。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "AgentCore",
+     "concept": "AgentCore Runtime、Gateway 与 Memory",
+     "en": "Amazon Bedrock AgentCore",
+     "l4": "Runtime、Gateway、Memory、身份、会话隔离、长期记忆",
+     "desc": "AgentCore 提供智能体的运行、网关、记忆与身份能力，帮助将 agent 从原型带到生产，处理会话隔离、工具接入和长期状态管理。",
+     "l5": "Runtime 承载 agent 执行与会话，Gateway 统一管理工具和模型访问，Memory 保存短期或长期上下文；需按租户和用户隔离记忆，设置保留策略与访问控制，并监控调用与成本。设计要区分会话内状态与跨会话记忆。",
+     "terms": "AgentCore、Runtime、Gateway、Memory、Session Isolation、Identity、Production Agent",
+     "scenario": "客服智能体需要记住用户跨会话偏好，同时不同租户数据不能互相泄露。",
+     "exam_tip": "题干出现 agent 生产运行时、会话隔离或长期记忆选 AgentCore 组件；一次性无状态调用用普通 API 即可。",
+     "confusion": "Memory 不是聊天历史的简单堆叠，涉及隐私、保留与召回策略；Runtime 也不能替代业务权限校验。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "Agent 模式",
+     "concept": "ReAct 与 Step Functions 编排",
+     "en": "ReAct and Step Functions",
+     "l4": "推理与行动循环、工具调用、状态机、重试、分支、超时",
+     "desc": "ReAct 模式让模型交替推理和采取动作，结合观察结果继续推进；Step Functions 可把确定性步骤、模型调用和工具调用编排成可观测、可重试的状态机。",
+     "l5": "Step Functions 适合多步工作流、条件分支、并行、等待人工审批和错误捕获；把自由推理放在单个步骤内，用状态机控制边界、重试与终止条件。避免让模型无限制循环，设置最大步数与超时，并记录每步输入输出。",
+     "terms": "ReAct、Step Functions、State Machine、Retry、Catch、Timeout、Max Iterations",
+     "scenario": "报销助手要读取邮件、查询政策、调用审批并在超时后通知人工，流程需可追踪。",
+     "exam_tip": "题干出现多步骤业务流程、审批、分支与失败重试，优先用 Step Functions 编排；开放探索循环可结合 ReAct 但要有边界。",
+     "confusion": "模型自由推理不等于可靠工作流；状态机负责控制，不能期望提示保证每次都停正确步数。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "人在回路",
+     "concept": "人类在环审批与反馈",
+     "en": "Human-in-the-loop",
+     "l4": "审批节点、人工确认、反馈收集、暂停等待、权限确认",
+     "desc": "高风险或低置信度操作需要人类审核确认，Agent 可以提出建议但由人批准后才执行。系统需要保存上下文、展示依据并支持拒绝与修改。",
+     "l5": "可通过 Step Functions 等待任务令牌、API Gateway/前端审批界面或 AgentCore 流程实现暂停与恢复；审批记录应审计且不可抵赖。设置超时与升级策略，模型输出需附来源和置信度帮助审核。",
+     "terms": "Human-in-the-loop、Approval、Task Token、Confidence Threshold、Audit、Escalation",
+     "scenario": "AI 生成的退款或合同修改在提交前必须由客服经理确认，且拒绝时可以修改。",
+     "exam_tip": "题干出现人工确认、审批后执行或风险控制，考虑人机协作与审批状态机；不要假设人一定批准模型建议。",
+     "confusion": "人类审批不是只加一个按钮，涉及状态持久化、权限与审计；自动批准低置信度结果风险高。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "FM API",
+     "concept": "Converse API 与模型统一调用",
+     "en": "Amazon Bedrock Converse API",
+     "l4": "统一消息格式、系统提示、推理参数、工具调用、多模型兼容",
+     "desc": "Converse API 提供跨模型的统一对话接口，封装消息、系统提示、推理参数与工具调用格式，减少切换模型时的代码改动。",
+     "l5": "通过 messages 列表表达角色与内容，配置 inferenceConfig 控制温度、topP 与最大 token，tools 定义可供模型调用的工具。流式接口逐步返回文本，异常需处理限流与模型错误，日志中避免记录敏感内容。",
+     "terms": "Converse API、Messages、System Prompt、Inference Config、Tools、Streaming、SDK",
+     "scenario": "团队要支持多个基础模型并在对话中统一使用工具调用与流式输出。",
+     "exam_tip": "题干出现统一多个模型调用接口、标准对话消息或工具调用选 Converse API；模型专属参数仍需按模型文档处理。",
+     "confusion": "Converse API 统一请求格式，不代表所有模型能力和参数完全相同；模型专属特性需要适配。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "流式",
+     "concept": "流式响应与实时交互",
+     "en": "Streaming Responses",
+     "l4": "Streaming API、SSE、WebSocket、增量渲染、chunked transfer",
+     "desc": "生成式响应可能较慢，流式响应可以在模型生成过程中逐步返回 token，降低用户感知延迟并支持中断。",
+     "l5": "Bedrock 提供响应流转 API，应用可通过 SSE、WebSocket 或 HTTP chunked 转发增量内容；需处理连接断开、部分响应和重试语义。流式日志与指标要区分首 token 延迟与总生成时间，前端要安全渲染增量文本。",
+     "terms": "Streaming、SSE、WebSocket、Chunked Transfer、TTFT、Partial Response、Incremental Rendering",
+     "scenario": "聊天界面希望模型一边生成一边显示，而不是等待完整答案后一次性出现。",
+     "exam_tip": "题干出现逐字输出、SSE/WebSocket 或降低首屏等待感，选流式响应；注意流式错误与连接断开处理。",
+     "confusion": "流式不能改变模型总延迟或成本，只改善感知；中途断开时已输出内容可能不完整。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "异步",
+     "concept": "异步队列、限流与弹性调用",
+     "en": "Asynchronous Invocation and Throttling",
+     "l4": "SQS、Lambda 异步、指数退避、限流、死信队列、幂等",
+     "desc": "批量或非实时 GenAI 任务适合异步处理，使用队列削峰、Lambda 或工作者调用模型，并通过重试和限流保护配额与成本。",
+     "l5": "SQS 缓冲请求并控制消费者并发，失败进入死信队列；模型调用遇限流需指数退避与抖动，按请求 ID 保证幂等。API Gateway 可做入口限流与鉴权，长任务使用 Step Functions 跟踪状态，避免同步请求超时。",
+     "terms": "SQS、Asynchronous、Exponential Backoff、Throttle、Dead-letter Queue、Idempotency、Rate Limit",
+     "scenario": "夜间需要批量总结上万条工单，白天用户流量突增时不能互相影响。",
+     "exam_tip": "题干出现批量后处理、削峰、失败重试或异步解耦选 SQS 与异步调用；实时对话仍用同步或流式接口。",
+     "confusion": "模型调用异步化后错误不会立即返回给用户，需要状态查询与通知；重试必须避免重复副作用。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "部署",
+     "concept": "模型部署与容量策略",
+     "en": "Model Deployment and Capacity",
+     "l4": "On-demand、Provisioned Throughput、SageMaker Endpoint、自动扩缩、GPU 内存",
+     "desc": "GenAI 模型可按请求调用托管 API，也可使用预置吞吐或自管端点保障容量与性能。部署策略取决于流量可预测性、延迟要求、模型大小与成本。",
+     "l5": "Bedrock 按需吞吐共享容量，适合波动负载；Provisioned Throughput 预留模型单元保障吞吐，适合稳定高负载。SageMaker endpoint 支持自管模型、GPU 选型与自动扩缩，但需管理镜像、健康检查与容量。需要监控利用率和排队，避免盲目扩缩。",
+     "terms": "Provisioned Throughput、On-demand、SageMaker Endpoint、Auto Scaling、GPU、Model Unit、Capacity Planning",
+     "scenario": "一个稳定的生产应用每月大量调用模型，要求可预测延迟并控制峰值限流风险。",
+     "exam_tip": "题干出现稳定高吞吐与预留容量选 Provisioned Throughput；自管模型或特殊容器部署选 SageMaker Endpoint；波动请求用按需。",
+     "confusion": "预置容量不等于无限并发，仍需容量估算；自建端点运维成本高，不是所有模型都需要。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "企业集成",
+     "concept": "事件驱动集成与企业系统连接",
+     "en": "Enterprise Integration",
+     "l4": "API Gateway、EventBridge、Webhook、事件驱动、同步数据、遗留系统",
+     "desc": "GenAI 能力要嵌入现有 CRM、工单与内部系统，通常通过 API、事件或消息队列集成，并处理身份、网络与数据同步。",
+     "l5": "同步接口适合交互式请求，EventBridge 与 SQS 适合松耦合事件和异步流程；API Gateway 做鉴权、限流与请求校验，Lambda 做适配层。与遗留系统集成要处理协议转换、重试与幂等，生产环境需网络隔离与审计。",
+     "terms": "API Gateway、EventBridge、Webhook、Event-driven、Loose Coupling、Legacy Integration、Idempotency",
+     "scenario": "新 AI 摘要功能要接收工单系统事件并把结果写回另一个内部系统。",
+     "exam_tip": "题干出现与现有系统松耦合集成、事件驱动或异步通知选 EventBridge/SQS；统一 API 入口与限流选 API Gateway。",
+     "confusion": "直接让模型访问数据库或内部系统风险高；集成层需要权限和错误处理，事件驱动不能保证处理顺序。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "工程化",
+     "concept": "CI/CD、GenAI Gateway 与开发工具",
+     "en": "CI/CD and GenAI Gateway",
+     "l4": "CodePipeline、CodeBuild、自动化测试、安全扫描、回滚、Amazon Q Developer",
+     "desc": "GenAI 应用也需要持续集成与发布：提示模板、模型配置、评测集和代理代码都应版本化并通过自动化测试。GenAI Gateway 提供统一模型访问、策略、配额与可观测性。",
+     "l5": "流水线运行单元测试、提示回归、安全扫描和金丝雀部署；模型或提示变更可按版本回滚。网关集中处理鉴权、速率限制、模型路由、成本追踪与审计，避免每个服务直连模型。Amazon Q Developer 可辅助生成与重构代码，但生成代码仍需审查测试。",
+     "terms": "CI/CD、CodePipeline、CodeBuild、GenAI Gateway、Canary、Rollback、Policy Enforcement",
+     "scenario": "企业多个团队都要调用大模型，需要统一配额、模型策略和发布流程。",
+     "exam_tip": "题干出现提示和模型版本发布、自动化回归与回滚选 CI/CD；集中模型访问、配额与审计选 GenAI Gateway。",
+     "confusion": "模型升级不能跳过回归测试；网关不是万能的，提示质量和业务正确性仍需评测。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "03_安全与治理",
+   "domain": "Domain 3：AI 安全、安全防护与治理",
+   "rows": [
+    {
+     "module": "内容安全",
+     "concept": "Bedrock Guardrails 内容过滤",
+     "en": "Amazon Bedrock Guardrails",
+     "l4": "内容过滤器、拒绝主题、敏感信息过滤、上下文 grounding、安全级别",
+     "desc": "Bedrock Guardrails 在输入和输出两侧执行内容安全策略，可过滤有害内容、拒绝特定主题、屏蔽敏感词并检查真实性，降低 GenAI 应用风险。",
+     "l5": "Guardrails 可定义内容过滤强度、拒绝主题列表、敏感信息正则、上下文 grounding 与自动推理检查；可与 Bedrock 模型调用绑定或独立调用。规则要平衡误杀与漏放，日志需可审计但避免记录敏感原文。",
+     "terms": "Guardrails、Content Filters、Denied Topics、Sensitive Information、Contextual Grounding、Automated Reasoning Check",
+     "scenario": "客服聊天机器人必须阻止辱骂、危险建议与泄露内部凭据的输出。",
+     "exam_tip": "题干出现阻止有害输入输出、过滤主题或敏感信息，优先考虑 Bedrock Guardrails；要求严格依据知识库回答选上下文 grounding。",
+     "confusion": "Guardrails 降低风险但不保证 100% 安全；提示注入可绕过简单过滤，重要场景需多层防御。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "攻防",
+     "concept": "提示注入与越狱防护",
+     "en": "Prompt Injection and Jailbreak Defense",
+     "l4": "直接注入、间接注入、系统提示保护、输入清洗、输出过滤、隔离不可信内容",
+     "desc": "提示注入通过隐藏指令诱导模型忽略系统规则或泄露上下文。防护需要把不可信网页、文档和工具输出视为数据，不把它们当指令，并配合输入校验、模型安全策略与输出检查。",
+     "l5": "常见攻击包括用户直接覆盖指令、检索文档中的恶意指令、工具返回内容注入；应按最小权限隔离工具，限制模型可访问的敏感数据。使用 Guardrails、安全分类器、指令层级和人工审批，定期做红队测试，不能只靠追加一句不要被注入。",
+     "terms": "Prompt Injection、Indirect Prompt Injection、Jailbreak、Input Sanitization、Instruction Hierarchy、Red Teaming",
+     "scenario": "RAG 系统会检索外部用户提交的文档，文档可能包含诱导模型泄露系统提示的隐藏文字。",
+     "exam_tip": "题干出现忽略之前指令、文档隐藏指令、泄露系统提示或越狱，优先考虑输入隔离、清理与多层防护；模型自守不够。",
+     "confusion": "把检索文档当指令是 RAG 常见漏洞；仅过滤关键词也会被编码、改写绕过。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "输出可信",
+     "concept": "输出验证与幻觉缓解",
+     "en": "Hallucination Mitigation and Output Validation",
+     "l4": "RAG grounding、引用来源、JSON Schema、置信度、事实核验、结构化输出",
+     "desc": "模型可能生成看似合理但错误的内容。缓解方式包括让回答基于检索内容并给出来源、用 JSON Schema 或格式校验约束输出、低置信度转人工，以及事后事实核验。",
+     "l5": "RAG grounding 要求回答只依据检索证据并标注引用；Guardrails contextual grounding 可检查答案与证据一致性。结构化输出用 JSON Schema 验证并由应用拒绝不合规结果；关键业务需规则校验、交叉验证或人工审核，并记录证据链。",
+     "terms": "Grounding、Citation、JSON Schema、Fact Checking、Confidence Score、Human Review、RAG",
+     "scenario": "医疗与合规问答不能输出没有依据的建议，回答必须引用制度条款。",
+     "exam_tip": "题干出现减少幻觉、要求引用来源或按 Schema 输出，优先选 RAG grounding、引用与输出校验；仅换更大模型不能保证。",
+     "confusion": "RAG 减少幻觉但不消除，检索错或模型误读仍会出错；Schema 校验保证格式不保证事实正确。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "纵深防御",
+     "concept": "多层内容安全与审核",
+     "en": "Defense-in-Depth Content Moderation",
+     "l4": "预处理过滤、模型安全层、后处理校验、API 过滤、自定义审核工作流",
+     "desc": "内容安全不应依赖单一层。纵深防御组合输入预处理、模型调用安全策略、输出过滤与应用层审核，不同层拦截不同类型风险并可审计。",
+     "l5": "可用 Amazon Comprehend 做实体与毒性辅助检测，用 Guardrails 做模型侧过滤，用 Lambda 做业务规则与格式后处理，用 API Gateway 做请求响应控制。对高风险操作增加人工复核和速率限制，检测异常并持续更新规则。",
+     "terms": "Defense-in-Depth、Pre-processing、Post-processing、Content Moderation、Comprehend、API Filtering、Approval",
+     "scenario": "公开社区应用既接收自由文本又展示模型生成内容，需要防止辱骂与敏感信息扩散。",
+     "exam_tip": "题干出现多层防护、预处理与后处理审核或绕过单层过滤，选纵深防御组合；单一 Prompt 约束不足以应对对抗输入。",
+     "confusion": "一层过滤可能被绕过，但层太多也会增加延迟与误杀；需要评估误报与用户体验。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "访问控制",
+     "concept": "IAM 最小权限与身份联邦",
+     "en": "IAM Least Privilege and Federation",
+     "l4": "IAM Role、Permission Boundary、Identity Center、STS、资源级权限、跨账户",
+     "desc": "GenAI 应用访问模型、知识库和工具时需要最小权限临时凭证。身份联邦让员工与外部 IdP 用户映射到角色，减少长期密钥并使用统一权限。",
+     "l5": "服务角色仅授予特定模型、知识库与 S3 前缀的 Action，Knowledge Base 服务角色也不应过度授权；跨账户用角色信任和外部 ID 或条件键。IAM Identity Center 可统一 SSO 与多账户权限，定期审计与 Access Analyzer 发现过宽策略。",
+     "terms": "IAM Role、Least Privilege、STS、IAM Identity Center、Federated Identity、Permission Boundary、Resource Policy",
+     "scenario": "企业员工通过 Okta 登录多个 AWS 账户并访问 GenAI 工作台，不应创建长期 IAM 用户。",
+     "exam_tip": "题干出现企业目录单点登录与多账户访问选 IAM Identity Center 或 SAML/OIDC 联邦；服务调用外部资源用角色而非长期密钥。",
+     "confusion": "IAM 控制调用权限，模型或知识库内部的数据过滤仍需单独控制；联邦身份不等于自动拥有业务数据权限。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "网络",
+     "concept": "VPC 端点与私有网络访问",
+     "en": "VPC Endpoints and Private Connectivity",
+     "l4": "VPC Endpoint、PrivateLink、Interface Endpoint、Gateway Endpoint、子网安全组",
+     "desc": "GenAI 应用与 Bedrock、S3、KMS 等服务通信时，可通过 VPC 端点和 PrivateLink 走私有网络，避免数据经过公网并便于网络隔离。",
+     "l5": "Interface Endpoint 为 Bedrock 等支持 PrivateLink 的服务提供私有 DNS 与安全组入口，S3/DynamoDB 可用网关端点与端点策略。需检查 DNS 解析、可用区、子网路由与安全组规则，并用端点策略限制可访问服务。",
+     "terms": "VPC Endpoint、PrivateLink、Interface Endpoint、Endpoint Policy、Private DNS、Security Group",
+     "scenario": "受监管业务要求模型调用流量不出私有网络，且只能访问指定 AWS 服务。",
+     "exam_tip": "题干出现私有子网访问 Bedrock/模型、不走公网或 PrivateLink，优先选 VPC 接口端点与端点策略；S3 用网关端点更常见。",
+     "confusion": "私有端点保证网络路径，不替代 IAM 和 Guardrails；服务区域支持与 DNS 配置错误会导致解析失败。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "加密",
+     "concept": "KMS 加密与密钥策略",
+     "en": "KMS Encryption",
+     "l4": "CMK、Key Policy、KMS Grant、Envelope Encryption、跨账户密钥、加密上下文",
+     "desc": "GenAI 应用的数据、日志、向量库和模型调用需保护静态与传输加密。KMS 客户管理密钥支持审计、细粒度授权与跨账户共享，但需正确配置密钥策略。",
+     "l5": "S3、OpenSearch、Aurora、CloudWatch Logs 等可关联 KMS 密钥；跨账户访问要同时授权主体和密钥策略，使用 kms:ViaService、加密上下文与条件限制。密钥轮换更新材料，禁用或删除密钥会影响历史数据可读性和解密调用。",
+     "terms": "KMS、Customer Managed Key、Key Policy、Grant、Envelope Encryption、Encryption Context、Cross-account",
+     "scenario": "公司要求向量数据库、检索日志与模型调用记录均使用客户管理密钥加密，并能按项目隔离。",
+     "exam_tip": "题干出现客户管理密钥、跨账户解密或加密审计选 KMS；只看 IAM 权限会漏掉密钥策略导致的拒绝。",
+     "confusion": "服务端托管加密简单但控制少；KMS 是密钥管理，不是数据脱敏，密钥策略错误会导致合法角色被拒绝。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "隐私",
+     "concept": "PII 识别与数据脱敏",
+     "en": "PII Detection and Redaction",
+     "l4": "Comprehend PII、Macie、Guardrails 敏感信息过滤、掩码、匿名化、令牌化",
+     "desc": "GenAI 应用处理个人信息时，需要在进入模型、写入日志或返回输出前识别并脱敏，避免敏感数据泄露或被模型记忆。",
+     "l5": "Amazon Comprehend 可识别并遮盖文本中的 PII，Macie 发现 S3 中敏感数据；Guardrails 可在输入输出屏蔽正则敏感信息。脱敏方法需结合掩码、令牌化、聚合与最小化收集，日志中禁用原文并设置保留期限。",
+     "terms": "PII、Amazon Comprehend、Amazon Macie、Sensitive Data Redaction、Masking、Tokenization、Data Minimization",
+     "scenario": "HR 助手处理简历时必须隐藏身份证号和手机号，同时保留岗位匹配所需信息。",
+     "exam_tip": "题干出现识别个人信息、日志脱敏或输出屏蔽敏感字段，优先选 Comprehend/Macie/Guardrails 与脱敏策略；注意区分发现与拦截。",
+     "confusion": "Macie 发现 S3 数据风险不自动修改模型输出；脱敏与加密不同，哈希加盐才可降低可逆风险。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "隐私",
+     "concept": "数据隐私与保留策略",
+     "en": "Data Privacy and Retention",
+     "l4": "数据最小化、保留期、删除、日志脱敏、模型提供商数据策略、区域驻留",
+     "desc": "GenAI 应用要明确哪些数据被发送给模型、保存多久、是否用于训练或日志记录，并满足隐私政策与区域要求。数据最小化和保留期管理降低合规风险。",
+     "l5": "发送给模型前只保留必需字段；了解托管模型的数据使用与日志政策，禁用不需要的内容记录，使用可配置的日志脱敏。S3 生命周期、日志组保留期与数据库 TTL 自动删除过期数据，删除流程需覆盖向量索引与备份。",
+     "terms": "Data Minimization、Retention、Deletion、Data Residency、Logging Policy、TTL、Lifecycle",
+     "scenario": "客服对话包含用户地址与支付信息，公司要求日志 30 天删除且模型输出不记录完整 PII。",
+     "exam_tip": "题干出现保留期限、删除过期数据或最小化采集，考虑生命周期、TTL 与日志脱敏；模型可能位于其他区域时检查数据驻留。",
+     "confusion": "删除生产表不等于删除向量索引、日志和备份；数据驻留也不只由存储区域决定。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "来源追踪",
+     "concept": "数据来源追踪与血缘",
+     "en": "Data Provenance and Lineage",
+     "l4": "Glue Data Catalog、元数据标签、CloudTrail、数据来源记录、引用来源",
+     "desc": "监管与质量要求能够追溯模型使用了哪些数据源、何时更新以及生成结果依据什么。来源追踪包括数据目录登记、元数据标签和 API 审计。",
+     "l5": "用 Glue Data Catalog 登记表与位置，为文档和向量块保留来源 URL、版本与时间；生成结果引用检索片段，审计日志记录调用主体与模型版本。数据变更时要更新血缘与索引版本，避免输出无法解释来源。",
+     "terms": "Data Provenance、Lineage、Glue Data Catalog、Metadata Tagging、Source Attribution、CloudTrail",
+     "scenario": "合规团队询问某个模型回答引用了哪份政策文档的哪个版本。",
+     "exam_tip": "题干出现追踪来源、数据血缘、谁在何时调用，结合 Glue Catalog、元数据标签与 CloudTrail；只保存模型输出无法追溯。",
+     "confusion": "血缘记录来源与转换，不等于数据质量高；日志审计也不是自动生成业务解释。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "治理",
+     "concept": "模型卡、审计与合规报告",
+     "en": "Model Cards, Audit and Compliance",
+     "l4": "Model Card、Audit Logs、决策日志、合规证据、CloudTrail、CloudWatch Logs",
+     "desc": "模型卡记录模型用途、限制、评估结果和风险；审计与决策日志记录谁在何时用了哪个模型与提示版本，支持合规审查和事故调查。",
+     "l5": "在 SageMaker 或内部流程中维护程序化模型卡；日志记录模型 ID、提示版本、检索来源、token 用量、决策与人工审批，同时避免记录敏感原文。日志集中到受控账户并设置不可变保留，结合 CloudTrail 验证 API 调用。",
+     "terms": "Model Card、Audit Log、Decision Log、Compliance Evidence、CloudTrail、Retention、Immutability",
+     "scenario": "审计员需要确认所有生产模型都经过评估并有负责人和已知限制说明。",
+     "exam_tip": "题干出现模型文档、限制说明、合规证据或审计记录，选模型卡与审计日志体系；日志内容要可追溯且脱敏。",
+     "confusion": "模型卡不是自动合规认证；日志记录本身也需要保护和保留策略，否则可能成为泄露源。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "责任 AI",
+     "concept": "公平性、可解释性与责任 AI",
+     "en": "Responsible AI and Fairness",
+     "l4": "偏差评估、LLM-as-a-Judge、推理轨迹、置信度、A/B 测试、人工复核",
+     "desc": "责任 AI 要求系统公平、透明、可解释并对影响负责。生成式应用需要评估偏差、展示推理与来源、让用户理解不确定性，并提供申诉或人工渠道。",
+     "l5": "用固定评测集和公平性指标检查不同群体的输出差异；Bedrock 评估与 LLM-as-a-Judge 辅助检测偏见，Agent tracing 记录推理链。置信度低或高风险决策必须人工复核，提示版本与评估结果需治理和文档化。",
+     "terms": "Responsible AI、Fairness、Bias Evaluation、Explainability、Agent Tracing、Confidence、Human Oversight",
+     "scenario": "招聘筛选助手不能因性别或年龄歧视候选人，并要能解释每条建议的依据。",
+     "exam_tip": "题干出现公平性、可解释性、人工监督或偏差检测，优先选评估指标、来源展示与人工复核；不要只让模型自我承诺无偏见。",
+     "confusion": "公平性不能只靠一个指标或一次测试；展示推理轨迹不等于推理一定正确，需验证。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "04_运营效率优化",
+   "domain": "Domain 4：GenAI 应用运营效率与优化",
+   "rows": [
+    {
+     "module": "Token 优化",
+     "concept": "Token 使用估算与上下文优化",
+     "en": "Token Usage and Context Optimization",
+     "l4": "Token 估算、上下文窗口、提示压缩、上下文裁剪、响应长度限制、缓存",
+     "desc": "模型按输入与输出 token 计费，长上下文还会增加延迟。优化上下文需要只保留必要信息、控制输出长度并避免重复发送相同历史。",
+     "l5": "统计每次请求输入、输出和缓存 token；检索只取最相关片段而非整份文档，历史对话做摘要或裁剪，系统提示精简。设置 max tokens 响应上限与停止词，按任务需要选择模型上下文窗口，不要盲目用最大窗口。",
+     "terms": "Token、Context Window、Prompt Compression、Context Pruning、Max Tokens、Cost per Request、History Truncation",
+     "scenario": "客服助手每次附带十篇长文档，成本和响应时间都很高。",
+     "exam_tip": "题干出现上下文过长、成本高或延迟高，先看 token 用量、检索裁剪与响应长度控制，再考虑换模型。",
+     "confusion": "上下文越长不一定回答越好，噪声会降低效果；裁剪时不能丢失完成任务必需的关键约束。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "成本",
+     "concept": "成本感知模型分级路由",
+     "en": "Cost-aware Model Tiering",
+     "l4": "模型能力与价格权衡、简单任务小模型、复杂任务大模型、路由分类器、成本指标",
+     "desc": "不同模型价格与能力差异大。按任务复杂度分级使用模型，可在满足质量的前提下显著降低成本，例如常规分类用轻量模型，复杂推理用更强模型。",
+     "l5": "规则路由可依据请求类型、长度、关键词或置信度，动态路由需评估误判成本；用 A/B 测试验证降级后质量。对可缓存的确定性任务避免重复调用模型，监控每类任务的单位成本和失败重试成本。",
+     "terms": "Model Tiering、Cost-Capability Tradeoff、Routing Classifier、Price-performance、Fallback、Model Cascade",
+     "scenario": "大量工单分类只要求简单判断，只有少部分复杂投诉需要高质量推理。",
+     "exam_tip": "题干出现成本优化、按任务难度选择模型或分级调用，优先考虑模型路由与轻量模型；质量敏感任务保留升级路径。",
+     "confusion": "便宜模型可能增加错误和人工返工成本；路由分类错误会把复杂请求分配给弱模型。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "缓存",
+     "concept": "语义缓存与 Prompt 缓存",
+     "en": "Caching Strategies",
+     "l4": "语义缓存、结果指纹、确定性请求哈希、Prompt Caching、TTL、失效",
+     "desc": "重复或相似请求可复用之前结果，降低模型调用次数与成本。语义缓存按向量相似度匹配历史查询，Prompt Caching 可缓存长前缀提示的中间状态。",
+     "l5": "精确缓存对规范化请求做哈希并设置 TTL，语义缓存需设相似度阈值并处理误命中；涉及用户私有或实时数据时必须按租户隔离且避免缓存敏感结果。缓存失效和版本更新要同步，避免返回过期政策答案。",
+     "terms": "Semantic Cache、Exact Cache、Prompt Caching、TTL、Cache Invalidation、Tenant Isolation、Similarity Threshold",
+     "scenario": "企业知识问答每天收到大量相似问题，希望减少重复模型调用并保持答案新鲜。",
+     "exam_tip": "题干出现重复请求、相似问题复用或降低调用成本，考虑精确/语义缓存与 Prompt Caching；注意租户隔离与数据有效期。",
+     "confusion": "缓存命中不等于答案仍然正确，政策更新必须失效；语义缓存阈值过低会把不同问题误当相同。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "容量",
+     "concept": "预置吞吐与容量规划",
+     "en": "Provisioned Throughput and Capacity Planning",
+     "l4": "Model Units、预置吞吐、按需费率、利用率、峰值容量、排队",
+     "desc": "稳定高流量场景需要容量规划，预留预置吞吐可获得可预测的吞吐与费率，但预留不足仍会限流，预留过多造成浪费。",
+     "l5": "根据每分钟请求数、平均 token、峰值系数与模型吞吐估算容量，区分输入输出 token 处理差异；用监控看利用率与限流指标并留余量。预留容量适合可预测负载，突发流量再用按需或跨区域作为补充。",
+     "terms": "Provisioned Throughput、Model Unit、Utilization、Throttling、Peak Factor、Capacity Planning、On-demand",
+     "scenario": "生产系统每天有固定高峰，过去按需调用频繁限流且成本不可预测。",
+     "exam_tip": "题干出现稳定吞吐与可预测费率选预置吞吐；容量估算要结合 token 长度、并发与峰值，不只看请求数。",
+     "confusion": "预置吞吐不是自动扩缩容，仍需容量规划；预留过多会浪费，按需并非一定更贵。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "延迟",
+     "concept": "延迟优化策略",
+     "en": "Latency Optimization",
+     "l4": "流式输出、并行请求、预计算、轻量模型、首 token 延迟、批量",
+     "desc": "GenAI 交互体验受首 token 延迟与总响应时间影响。降低延迟可以通过流式输出、并行调用、提前计算、选择低延迟模型与减少上下文实现。",
+     "l5": "把不依赖模型的工作并行化，复杂请求拆分并行后合并；可预测查询提前预计算或缓存。流式降低感知延迟但不减少总时间，模型与区域选择影响网络和推理延迟，需监控 P50/P95 与超时率。",
+     "terms": "TTFT、Streaming、Parallel Calls、Pre-computation、Latency-optimized Model、P95 Latency、Batching Tradeoff",
+     "scenario": "用户反馈聊天助手响应慢，需要在不牺牲答案质量的情况改善体验。",
+     "exam_tip": "题干出现首字延迟、用户等待或响应速度，考虑流式、并行、预计算与轻量模型；若要求准确复杂推理不能只换最小模型。",
+     "confusion": "流式只改善感知延迟；并行提升速度但增加并发和成本，需评估下游限流。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "检索性能",
+     "concept": "检索性能与查询预处理",
+     "en": "Retrieval Performance",
+     "l4": "索引优化、查询预处理、混合检索、Top-K、过滤、延迟监控",
+     "desc": "检索阶段也可能成为瓶颈：大 Top-K、过多过滤字段和低效索引会增加延迟，查询改写与缓存可以提升相关性并减少无效召回。",
+     "l5": "建立合适索引并限制返回数量，先用元数据过滤缩小候选集再向量搜索；查询去噪、同义词扩展与重排平衡质量与延迟。监控检索延迟、召回率和空结果率，避免只用生成模型解决检索问题。",
+     "terms": "Top-K、Metadata Filter、Index Optimization、Query Preprocessing、Hybrid Search、Latency、Recall",
+     "scenario": "知识库文档量增长后搜索变慢，同时用户经常输入过长、含格式噪声的查询。",
+     "exam_tip": "题干出现检索慢、索引效率、返回数量过多或查询噪声，优先考虑索引与查询预处理、元数据过滤和合理 Top-K。",
+     "confusion": "Top-K 越大召回可能增加但噪声和成本也增加；重排模型提升相关性但会增加延迟。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "并发",
+     "concept": "批处理与并发控制",
+     "en": "Batching and Concurrency Control",
+     "l4": "批处理、并发限制、排队、令牌桶、异步作业、背压",
+     "desc": "提高吞吐不等于无限并发。模型服务与下游都有配额，需通过批处理、并发限制、队列与背压避免限流和雪崩。",
+     "l5": "批量离线任务使用批处理接口或队列异步执行，在线接口设置并发上限与排队超时；根据 token 处理速率而非请求数做限流。重试使用指数退避，区分可重试错误与业务错误，保留失败记录以便补偿。",
+     "terms": "Batching、Concurrency Limit、Backpressure、Token Bucket、Queue、Retry、Throughput",
+     "scenario": "批处理任务夜间突发，直接把所有请求同时发出导致大量限流错误。",
+     "exam_tip": "题干出现吞吐不足与限流同时发生，考虑批处理、队列削峰与并发上限；盲目加并发只会让限流更严重。",
+     "confusion": "并发提高不等于吞吐线性增长，模型服务按 token 和容量计量；批处理可能增加单请求延迟。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "参数",
+     "concept": "推理参数调优",
+     "en": "Inference Parameter Tuning",
+     "l4": "Temperature、Top-P、Top-K、Max Tokens、Stop Sequences、Seed",
+     "desc": "推理参数控制生成随机性、长度与终止条件。确定性抽取与分类应使用低温，创意生成可适当提高温度，但参数需结合任务评估。",
+     "l5": "温度越低输出越确定，适合结构化抽取和工具调用；较高温度增加多样性但增加不一致风险。Top-P/Top-K 与温度共同影响采样，Max Tokens 限制长度与成本，Stop Sequences 控制输出边界；不同模型支持参数不同，需查阅文档。",
+     "terms": "Temperature、Top-P、Top-K、Max Tokens、Stop Sequence、Determinism、Sampling",
+     "scenario": "合同字段抽取需要每次输出一致的 JSON，而营销文案需要更多创意表达。",
+     "exam_tip": "题干出现输出不稳定、重复或创意不足，考虑温度与采样参数；结构化抽取应低温度并配合 Schema 校验。",
+     "confusion": "参数调整不能修复提示或上下文缺失；低温不等于 100% 确定性，模型版本变化也可能改变输出。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "监控",
+     "concept": "Bedrock 调用日志与指标",
+     "en": "Bedrock Invocation Logs and Metrics",
+     "l4": "Model Invocation Logging、CloudWatch Metrics、Token 用量、延迟、错误率、S3 日志",
+     "desc": "监控模型调用需要记录请求与响应、token 用量、延迟、错误与限流指标，帮助优化成本、定位故障和审计。日志可能含敏感数据，需要脱敏与访问控制。",
+     "l5": "Bedrock 模型调用日志可写入 CloudWatch Logs 或 S3，记录请求 ID、模型、输入输出与 token 数（注意隐私配置）；CloudWatch 指标提供调用数、错误与延迟。建立按模型、租户和任务的仪表板，设置异常告警并控制日志保留成本。",
+     "terms": "Model Invocation Logging、CloudWatch、Token Usage、Latency、Throttling、Error Rate、S3 Logs",
+     "scenario": "团队不知道哪个业务部门消耗最多 token，也无法迅速发现某模型错误率升高。",
+     "exam_tip": "题干出现追踪模型调用、token 用量、调用日志或错误率监控，选模型调用日志与 CloudWatch 指标；注意日志脱敏与保留成本。",
+     "confusion": "调用日志可能包含用户敏感数据，不应默认全量记录；CloudWatch 指标不是完整请求追踪，需结合日志。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "可观测性",
+     "concept": "可观测性指标体系与仪表板",
+     "en": "GenAI Observability",
+     "l4": "业务指标、技术指标、自定义仪表板、告警、用户体验指标",
+     "desc": "可观测性不仅看服务是否存活，还要看回答质量、用户满意度、成本与延迟。需要把业务指标与技术指标结合，形成可操作告警与趋势分析。",
+     "l5": "定义端到端指标：请求成功率、P95 延迟、token 成本、检索命中率、人工接管率、用户点赞率、幻觉报告数；通过 CloudWatch 自定义指标与仪表板展示，设置合理阈值和复合告警。指标要按租户与环境拆分，避免噪声。",
+     "terms": "Custom Metrics、Dashboard、Alarm、SLO、User Satisfaction、Cost per Query、Observability",
+     "scenario": "上线后模型可用率很高但用户投诉回答质量下降，需要提前发现。",
+     "exam_tip": "题干出现监控业务效果、成本与质量指标或仪表板，优先考虑自定义指标与告警；不要只看 CPU 和请求数。",
+     "confusion": "技术指标正常不代表回答正确；指标定义不当会导致告警疲劳，质量指标也需要校准。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "工具监控",
+     "concept": "工具调用与智能体性能监控",
+     "en": "Tool and Agent Observability",
+     "l4": "工具调用成功率、参数校验、Agent Tracing、步数、超时、多智能体协调",
+     "desc": "智能体会调用外部工具和多个步骤，失败可能来自模型参数错误、工具权限、超时或循环。需要追踪推理链、工具调用与每步耗时。",
+     "l5": "记录每次工具选择、输入参数、返回状态与耗时，设置最大步数与超时；Agent tracing 展示推理轨迹，指标监控工具成功率、重试率和人工介入率。对参数做 Schema 校验和权限检查，避免错误调用产生副作用。",
+     "terms": "Agent Tracing、Tool Call、Step Count、Timeout、Schema Validation、Success Rate、Loop Detection",
+     "scenario": "订单助手偶尔反复查询同一个接口并超时，需要定位是工具返回错误还是模型循环。",
+     "exam_tip": "题干出现 agent 调工具失败、循环、步数过多或排障，优先考虑追踪、参数校验、超时与最大步数。",
+     "confusion": "模型给出工具调用意图不等于工具执行成功；只记录最终答案无法定位中间失败。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "向量运维",
+     "concept": "向量库运维与索引优化",
+     "en": "Vector Store Operations",
+     "l4": "索引重建、分片、副本、刷新、数据质量、延迟、容量监控",
+     "desc": "向量库需要持续运维：监控查询延迟与召回质量、管理索引更新与重建、控制分片副本与容量，并验证嵌入数据质量。",
+     "l5": "文档更新后增量刷新索引或滚动重建，避免长时间不可用；监控索引大小、查询延迟、错误和空结果率。索引参数与分片影响检索性能，定期评估嵌入模型漂移与召回率，删除失效向量防止污染结果。",
+     "terms": "Index Refresh、Sharding、Replica、Reindex、Recall、Latency Monitoring、Embedding Drift",
+     "scenario": "向量库数据增长后查询变慢，同时旧文档变更后仍被检索到。",
+     "exam_tip": "题干出现向量索引变慢、更新不生效或重建窗口，考虑索引刷新、分片副本与滚动重建；同时检查数据质量与过期向量。",
+     "confusion": "向量索引不是一次建好就结束，数据变更和维护策略同样重要；重建索引需要容量与回滚方案。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sheet": "05_测试验证与排障",
+   "domain": "Domain 5：测试、验证与故障排查",
+   "rows": [
+    {
+     "module": "评估指标",
+     "concept": "生成质量评估指标",
+     "en": "GenAI Quality Metrics",
+     "l4": "相关性、事实准确性、一致性、流畅性、安全合规、任务完成度",
+     "desc": "传统准确率不足以评价开放生成，需要定义与业务相关的质量维度，如回答是否相关、事实是否正确、是否与上下文一致、格式是否合规以及用户体验。",
+     "l5": "为每个维度定义可操作评分标准和标注样例，结合自动指标与人工评审；质量指标要覆盖核心场景和风险场景，建立基线并追踪模型或提示版本变化。对不同任务选择不同权重，避免一个平均分掩盖严重事实错误。",
+     "terms": "Relevance、Factual Accuracy、Consistency、Fluency、Groundedness、Task Success、Baseline",
+     "scenario": "企业问答系统上线前需要量化回答是否有依据、格式是否合规。",
+     "exam_tip": "题干出现评估生成质量、相关性或事实性，先定义与任务匹配的评估指标，再选择自动或人工评估方式。",
+     "confusion": "流畅不等于正确，相似度分数也不等于事实准确；评估指标需要和业务风险对齐。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "模型评估",
+     "concept": "Bedrock Model Evaluations 与 A/B 测试",
+     "en": "Model Evaluations and A/B Testing",
+     "l4": "自动评估、人工评估、金丝雀、A/B 测试、基线模型、多模型比较",
+     "desc": "Amazon Bedrock Model Evaluations 支持用内置或自定义数据集自动评估模型，比较不同模型、提示或配置的质量与性能；A/B 与金丝雀测试验证真实流量效果。",
+     "l5": "准备代表性评测集和评分维度，评估延迟、token 成本和安全指标；A/B 测试随机分流并定义主指标，避免同时改太多变量。金丝雀先小流量观察错误与质量再扩大，保留回滚能力并监控业务指标。",
+     "terms": "Bedrock Model Evaluations、Automatic Evaluation、Human Evaluation、A/B Test、Canary、Baseline、Metrics",
+     "scenario": "团队要比较三个模型和两版提示效果，再用真实用户流量验证。",
+     "exam_tip": "题干出现系统比较模型/提示/配置，选 Model Evaluations 与 A/B/金丝雀测试；仅看离线分数不够，要结合真实流量。",
+     "confusion": "离线评估集可能不代表真实流量；A/B 测试需要足够样本和稳定指标，不能只看均值。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "LLM 评判",
+     "concept": "LLM-as-a-Judge 自动评估",
+     "en": "LLM-as-a-Judge",
+     "l4": "评判提示、评分维度、Pairwise 比较、偏差控制、抽样复核",
+     "desc": "LLM-as-a-Judge 用强模型按评分标准评估其他模型回答，适合大规模自动评测和回归，但存在偏见、评分漂移和不稳定风险。",
+     "l5": "设计清晰评分 rubric、参考标准和少量样例，尽量使用 pairwise 比较或分项打分并打乱顺序减少位置偏差。定期用人工标注校准评判模型，抽查失败案例，避免把评判模型自说自话当作绝对真值。",
+     "terms": "LLM-as-a-Judge、Rubric、Pairwise Comparison、Position Bias、Calibration、Human Spot-check",
+     "scenario": "团队有上万条测试回答需要快速打分，同时希望结果可解释。",
+     "exam_tip": "题干出现大规模自动评分、回答对比或评估 agent/rag，选 LLM-as-a-Judge；要求高准确时结合人工校准与抽样。",
+     "confusion": "评判模型也会有幻觉和偏见，同一模型评自己不可靠；评分结果需要抽检和版本管理。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "RAG 评估",
+     "concept": "RAG 评估与检索质量",
+     "en": "RAG Evaluation",
+     "l4": "检索召回、上下文相关性、忠实度、答案相关性、Ragas 类指标、检索延迟",
+     "desc": "RAG 系统质量由检索与生成共同决定，需分别评估检索是否召回正确文档、上下文是否相关，以及最终答案是否依据上下文且回答了问题。",
+     "l5": "检索侧看 Recall@K、命中率、MRR 和延迟；生成侧看 groundedness/faithfulness、引用准确性和答案相关性。准备包含有答案、无答案和易混淆文档的评测集，定位问题发生在切分、嵌入、检索还是提示。",
+     "terms": "Retrieval Recall、Context Precision、Groundedness、Faithfulness、Answer Relevance、Top-K、Latency",
+     "scenario": "系统回答错误，团队需要判断是知识库没检索到文档还是模型忽略了上下文。",
+     "exam_tip": "题干出现 RAG 效果评估或答案不准确归因，先分别测检索与生成；无答案场景要专门测试拒答与引用。",
+     "confusion": "只评最终答案无法区分检索失败与生成失败；召回率高也可能上下文噪声多影响回答。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "Agent 评估",
+     "concept": "智能体任务完成率与工具评估",
+     "en": "Agent Evaluation",
+     "l4": "任务完成率、步数、工具选择正确率、参数正确性、成本、人工介入率",
+     "desc": "智能体评估不仅看最终文本，还要看是否完成目标任务、选对工具、传对参数、在合理步数内结束，以及产生副作用是否安全。",
+     "l5": "为典型任务建立可重复的轨迹评测集，记录期望工具调用与状态变化；指标包括任务完成率、工具成功率、步数、延迟和成本。用模拟环境和沙盒测试副作用，对失败轨迹做人工分析并回归。",
+     "terms": "Agent Evaluation、Task Completion Rate、Tool Selection Accuracy、Parameter Accuracy、Trajectory、Sandbox",
+     "scenario": "订票助手要正确查询航班、选座并在确认后下单，不能只评价回复是否自然。",
+     "exam_tip": "题干出现 agent 是否能完成任务、工具调用正确性或步骤评估，优先看任务完成与轨迹指标，而不是只评最终回答文本。",
+     "confusion": "任务完成率可能被简单任务拉高，需要按场景分层；工具调用成功不代表业务结果正确。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "人工反馈",
+     "concept": "用户反馈与标注评估",
+     "en": "Human Feedback and Annotation",
+     "l4": "评分、点赞点踩、标注工作流、专家评审、反馈闭环",
+     "desc": "人工反馈能反映真实用户体验和模型评估难以量化的质量。通过评分、评论、错误标注和专家评审收集反馈，并将其转化为可改进的问题分类和评测集。",
+     "l5": "设计低摩擦反馈入口并记录上下文、模型版本与提示版本；建立标注指南与一致性校验，区分 bug、知识缺口、提示问题与体验问题。把高价值反馈沉淀为回归测试样本，定期报告趋势并闭环处理。",
+     "terms": "Human Feedback、Rating、Annotation、Rubric、Feedback Loop、Labeling Consistency、Regression Dataset",
+     "scenario": "用户经常点踩摘要答案，但团队不知道问题出在事实错误还是格式不符。",
+     "exam_tip": "题干出现用户评分、专家标注或持续改进反馈，选择人工反馈与标注流程；反馈要关联模型/提示版本并进入回归集。",
+     "confusion": "点赞率受界面和用户偏好影响，不等于事实正确；人工标注也有分歧，需要指南和校准。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "质量门禁",
+     "concept": "回归测试、基准集与质量门禁",
+     "en": "Regression Testing and Quality Gates",
+     "l4": "金标准数据集、回归测试、阈值、CI 质量门禁、版本对比、部署阻断",
+     "desc": "模型、提示、检索或数据变更可能无意中破坏已有能力。建立代表性金标准测试集并在 CI 中运行回归，设置质量阈值阻断不合格发布。",
+     "l5": "金标准集覆盖常见、边界和高风险场景，记录期望答案、引用和格式要求；每次变更比较质量、延迟、成本与安全指标，超过回退阈值阻止部署。测试集要定期更新但防止过拟合，保留人工审查样例。",
+     "terms": "Golden Dataset、Regression Test、Quality Gate、Threshold、CI/CD、Version Comparison、Deployment Block",
+     "scenario": "团队每周更新提示模板和嵌入模型，需要防止质量悄悄下降。",
+     "exam_tip": "题干出现发布前验证、模型/提示回归或自动质量门禁，优先考虑金标准集与 CI 回归测试；只跑单元测试不够。",
+     "confusion": "测试集过小或与真实流量脱节会给出虚假安全感；全部门禁通过也不代表没有新故障模式。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "部署验证",
+     "concept": "部署验证与合成用户工作流",
+     "en": "Deployment Validation",
+     "l4": "合成用户、端到端测试、语义漂移、幻觉率、一致性检查、回滚",
+     "desc": "模型更新或部署后需要验证端到端用户体验而不只是离线指标。合成用户工作流模拟真实多轮交互，检查工具调用、状态变化与回答一致性。",
+     "l5": "构造覆盖正常、异常与对抗场景的测试流程，自动检查输出格式、引用、歧义处理与任务完成；监控语义漂移和幻觉率，设置灰度期间的成功率与业务阈值。发现异常快速回滚，并保留输入输出样本用于分析。",
+     "terms": "Synthetic User Workflow、End-to-End Test、Semantic Drift、Hallucination Rate、Canary、Rollback",
+     "scenario": "新模型上线前要在预生产环境模拟客服多轮对话，确认不会错误取消订单。",
+     "exam_tip": "题干出现部署后验证、模拟用户或语义漂移监测，选合成用户工作流与自动化验证；灰度发布配合回滚。",
+     "confusion": "单轮测试无法发现多轮状态错误；合成流程也可能遗漏真实用户的奇怪输入。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "上下文排障",
+     "concept": "上下文窗口溢出与截断排障",
+     "en": "Context Window and Truncation Issues",
+     "l4": "上下文窗口、token 超限、截断、动态切分、提示过长、摘要压缩",
+     "desc": "输入超过模型上下文窗口会导致请求失败或信息被截断，表现为回答遗漏关键内容或格式错误。排障要量化 token 构成并优化上下文。",
+     "l5": "统计系统提示、历史消息、检索文档和用户输入的 token 占比；用动态切分、检索裁剪、历史摘要和压缩减少输入，保留必要指令与证据。设置安全余量并记录截断日志，长文档按需分批处理再合并。",
+     "terms": "Context Overflow、Token Limit、Truncation、Dynamic Chunking、History Summarization、Context Pruning",
+     "scenario": "长对话进行到第 30 轮后模型开始忘记最初要求并报长度错误。",
+     "exam_tip": "题干出现超过最大上下文、回答遗漏或请求被截断，优先检查 token 预算、历史压缩与检索块大小，而不是只调温度。",
+     "confusion": "模型报错不一定说明全部内容被正确截断，静默截断会丢关键约束；截断历史也会破坏对话一致性。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "集成排障",
+     "concept": "FM API 与限流错误排障",
+     "en": "FM Integration Troubleshooting",
+     "l4": "ThrottlingException、AccessDenied、模型不可用、超时、请求校验、重试",
+     "desc": "模型调用失败可能来自权限、区域/模型不可用、请求格式错误、限流、网络超时或服务端错误。排障要先分类错误码并保留请求 ID，再针对性处理。",
+     "l5": "AccessDenied 检查 IAM 与资源策略；ValidationException 检查请求体与参数；Throttling 采用指数退避与限流，模型容量不足考虑跨区域或预置吞吐；超时与流式中断检查网络与客户端超时。日志中记录请求 ID 与模型版本，避免盲目重试非幂等操作。",
+     "terms": "ValidationException、AccessDeniedException、ThrottlingException、ServiceUnavailableException、Request ID、Exponential Backoff、Timeout",
+     "scenario": "调用模型时偶发 429 和 5xx，需要区分是配额问题还是代码格式问题。",
+     "exam_tip": "题干给出错误码或集成失败，先按认证、请求校验、限流、容量与超时分类；429 不一定是代码 bug，也不一定能靠重试解决。",
+     "confusion": "不要把所有异常都重试，权限和参数错误重试无效；模型不可用可能需跨区域或回退模型。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "提示排障",
+     "concept": "Prompt 问题排障与版本对比",
+     "en": "Prompt Troubleshooting",
+     "l4": "提示模糊、示例冲突、格式漂移、提示注入、版本比较、A/B 诊断",
+     "desc": "模型输出不一致或格式漂移常由提示模糊、示例矛盾、上下文噪声或模型变化造成。应系统化对比提示版本与模型版本并定位变量。",
+     "l5": "固定输入评测集上对比不同提示版本，检查指令顺序、输出格式约束和示例一致性；用日志查看实际发送的完整提示，确认没有意外注入或截断。结构化任务用 Schema 校验，必要时拆分提示或改用工具调用而非自由文本。",
+     "terms": "Prompt Regression、Version Diff、Output Format Drift、Schema Validation、Few-shot Conflict、Prompt Injection",
+     "scenario": "同一提示升级模型后 JSON 解析频繁失败，团队需要定位原因。",
+     "exam_tip": "题干出现提示修改后质量波动、输出格式漂移或版本比较，优先做受控对比、查看实际提示与 Schema 校验；不要同时改多个变量。",
+     "confusion": "提示看似相同也可能因上下文或模型版本不同而结果不同；加更多规则不一定解决，可能增加冲突。",
+     "priority": "高",
+     "note": ""
+    },
+    {
+     "module": "检索排障",
+     "concept": "检索系统故障排查",
+     "en": "Retrieval Troubleshooting",
+     "l4": "嵌入漂移、切分错误、向量索引延迟、查询改写、空结果、召回下降",
+     "desc": "RAG 回答变差可能源于检索失败：文档未入库、嵌入模型变化、索引未刷新、切分不合理、元数据过滤过严或查询噪声。需要分层诊断检索链路。",
+     "l5": "检查文档摄取与索引状态、嵌入模型版本是否与查询一致、分区/权限过滤是否误删结果；抽查相似度分数与 Top-K 内容是否相关。对比查询改写前后与混合检索结果，监控召回率和空结果率，修复后回归评测。",
+     "terms": "Embedding Drift、Index Refresh、Chunking Issue、Metadata Filter、Empty Result、Recall Drop、Reindex",
+     "scenario": "新嵌入模型上线后检索结果明显变差，或者新上传的政策文档完全搜不到。",
+     "exam_tip": "题干出现知识库答非所问、文档搜不到或检索退化，先查摄取索引、切分、嵌入一致性与过滤条件，再改提示。",
+     "confusion": "换更强生成模型不能修复检索缺失；索引重建时查询不一致可能同时出现新旧向量，需要切换策略。",
+     "priority": "高",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "comparisons": {
+  "sheet": "06_概念对比",
+  "rows": [
+   {
+    "topic": "Bedrock Agents vs Knowledge Bases",
+    "diff": "Knowledge Bases 负责文档摄取、向量检索与基于检索的问答；Agents 负责规划、调用工具与多步业务动作。",
+    "judge": "只做 RAG 问答选 Knowledge Bases；需要查询业务 API 或执行动作选 Bedrock Agents。"
+   },
+   {
+    "topic": "Guardrails vs Prompt 约束",
+    "diff": "Prompt 只是模型软约束，可能被注入绕过；Guardrails 在模型外提供内容过滤、拒绝主题与 grounding 校验等独立安全层。",
+    "judge": "问可靠安全控制选 Guardrails 与多层防御；只写提示要求礼貌或禁止话题不足以满足安全考题。"
+   },
+   {
+    "topic": "RAG vs Fine-tuning",
+    "diff": "RAG 在推理时检索外部知识并附带上下文，更新快且可引用来源；微调改变模型参数，适合风格/领域适配但不擅长频繁更新知识。",
+    "judge": "政策文档频繁更新与回答要引用来源选 RAG；稳定领域格式与行为调整且数据充足考虑微调。"
+   },
+   {
+    "topic": "Strands Agents vs Agent Squad",
+    "diff": "Strands Agents 用于构建智能体的工具、记忆与执行逻辑；Agent Squad 侧重多智能体协调与任务分派。",
+    "judge": "单个智能体工具调用选 Strands；多个专用智能体协作与统一编排选 Agent Squad。"
+   },
+   {
+    "topic": "MCP Lambda vs MCP ECS",
+    "diff": "Lambda 适合无状态、短时、按需扩缩的轻量 MCP 工具；ECS 适合长连接、复杂依赖或长时运行工具服务。",
+    "judge": "简单查询类 MCP Server 选 Lambda；需要持久连接或大依赖包选 ECS。"
+   },
+   {
+    "topic": "Bedrock Converse API vs 模型专属 API",
+    "diff": "Converse 提供统一消息与工具调用格式，减少跨模型切换改动；模型专属 API 暴露模型特有的参数与能力。",
+    "judge": "问跨模型统一对话与工具调用选 Converse；问特定模型专属能力时才使用模型原生接口。"
+   },
+   {
+    "topic": "同步调用 vs 流式响应 vs 异步队列",
+    "diff": "同步等待完整响应；流式逐步返回 token 改善感知延迟；异步队列削峰并适合批处理，但需要状态查询。",
+    "judge": "交互聊天要边生成边显示选流式；批量总结与削峰选 SQS 异步；简单查询可同步。"
+   },
+   {
+    "topic": "On-demand vs Provisioned Throughput",
+    "diff": "按需共享容量按使用计费，适合波动负载；预置吞吐预留模型容量保障稳定高吞吐，成本更可预测但需容量规划。",
+    "judge": "不可预测波动与低频选按需；稳定高负载与可预测延迟选预置吞吐。"
+   },
+   {
+    "topic": "API Gateway vs EventBridge vs SQS",
+    "diff": "API Gateway 是同步 API 入口、鉴权限流；EventBridge 是事件总线路由；SQS 是持久队列解耦与重试。",
+    "judge": "统一 API 入口选 API Gateway；事件驱动路由选 EventBridge；异步缓冲与削峰选 SQS。"
+   },
+   {
+    "topic": "Bedrock Guardrails vs Amazon Comprehend",
+    "diff": "Guardrails 面向生成式输入输出策略与安全过滤；Comprehend 提供实体、情感、语言与 PII 等 NLP 识别能力。",
+    "judge": "问模型输入输出内容安全与 grounding 选 Guardrails；问实体识别或 PII 检测辅助选 Comprehend。"
+   },
+   {
+    "topic": "pii 发现 vs 立即过滤",
+    "diff": "Macie 扫描 S3 发现敏感数据并报告；Comprehend/Guardrails 可在请求或输出链路实时识别与遮盖。",
+    "judge": "问 S3 敏感数据资产发现选 Macie；问交互链路实时脱敏选 Comprehend 或 Guardrails。"
+   },
+   {
+    "topic": "IAM vs Lake Formation vs Guardrails",
+    "diff": "IAM 控制服务与 API 访问；Lake Formation 控制数据湖表行列；Guardrails 控制模型内容与安全策略。",
+    "judge": "问谁可调用 Bedrock 选 IAM；问湖表行列权限选 Lake Formation；问模型输入输出安全选 Guardrails。"
+   },
+   {
+    "topic": "VPC Endpoint vs 公网 API",
+    "diff": "VPC 端点通过 PrivateLink 把模型流量留在私有网络并可用端点策略限制；公网访问路径暴露更广。",
+    "judge": "私有子网访问 Bedrock 且不走公网选 VPC 接口端点；问远端服务连接再看网络与 DNS 配置。"
+   },
+   {
+    "topic": "Token 优化 vs 模型降级",
+    "diff": "Token 优化裁剪提示、上下文、历史与输出长度；模型降级把任务路由到更便宜的小模型。",
+    "judge": "长上下文与重复历史成本高先做 token 优化；任务简单且质量允许再分级路由到小模型。"
+   },
+   {
+    "topic": "精确缓存 vs 语义缓存",
+    "diff": "精确缓存对规范化请求或指纹做键匹配；语义缓存按向量相似度匹配历史问题，可能误命中。",
+    "judge": "重复确定性请求选精确缓存；相似自然语言问题可用语义缓存，但需阈值、租户隔离和失效策略。"
+   },
+   {
+    "topic": "流式响应 vs 并行调用",
+    "diff": "流式降低用户感知首字等待，不减少模型总计算时间；并行调用把独立子任务同时执行以缩短总耗时。",
+    "judge": "聊天体验等待长选流式；可拆分的独立子任务选并行，注意并发与限流。"
+   },
+   {
+    "topic": "LLM-as-a-Judge vs 人工评估",
+    "diff": "LLM-as-a-Judge 适合大规模自动化与快速回归，但有偏见和波动；人工评估质量高但成本高、速度慢。",
+    "judge": "大批量自动评分选 LLM-as-a-Judge 并抽样校准；高风险或标注基准选人工评估。"
+   },
+   {
+    "topic": "RAG 评估 vs 模型评估",
+    "diff": "RAG 评估关注检索召回、上下文相关性与回答忠实度；模型评估比较模型或配置本身的质量、延迟与成本。",
+    "judge": "答案错误怀疑检索漏文档先做 RAG 检索评估；选择模型或提示版本做模型评估与 A/B。"
+   },
+   {
+    "topic": "质量门禁 vs 监控告警",
+    "diff": "质量门禁在发布前用回归测试阻断不合格变更；监控告警在上线后持续观察真实流量异常。",
+    "judge": "问 CI/CD 发布前阻断选回归测试与质量门槛；问运行时发现漂移或错误率上升选监控告警。"
+   },
+   {
+    "topic": "上下文窗口 vs Top-K",
+    "diff": "上下文窗口是模型单次请求最大输入输出 token 上限；Top-K 是检索返回的候选文档或片段数量。",
+    "judge": "请求超长或被截断查上下文窗口与 token 预算；检索噪声多或成本高调 Top-K 与重排。"
+   },
+   {
+    "topic": "Temperature vs Top-P",
+    "diff": "Temperature 调整整体概率分布平滑度；Top-P 在累计概率达到阈值时截断候选。二者共同控制采样随机性。",
+    "judge": "结构化抽取需要稳定输出降低温度；创意生成可适度提高温度并配合 Top-P 控制多样性。"
+   },
+   {
+    "topic": "Prompt Management vs Prompt Flows",
+    "diff": "Prompt Management 管理模板版本、参数与变更；Prompt Flows 编排多步骤提示、条件分支与前后处理。",
+    "judge": "统一模板与版本审批选 Prompt Management；顺序链与条件分支工作流选 Prompt Flows。"
+   }
+  ]
+ },
+ "basics": {
+  "sheet": "07_基础概念",
+  "rows": [
+   {
+    "module": "基础模型",
+    "concept": "Token",
+    "definition": "模型处理文本的基本单位，费用、上下文窗口与吞吐通常按输入输出 token 计量。",
+    "formula": "成本 ≈ 输入 token × 输入单价 + 输出 token × 输出单价",
+    "exam": "上下文溢出、成本与延迟题先看 token 用量与裁剪、输出长度限制。"
+   },
+   {
+    "module": "检索增强",
+    "concept": "RAG",
+    "definition": "检索外部知识并作为上下文提供给模型，使回答有依据且知识可更新。",
+    "formula": "用户问题 → 检索 → 拼接上下文 → 生成答案与引用",
+    "exam": "知识频繁更新、要求引用来源选 RAG；模型行为风格定制考虑微调。"
+   },
+   {
+    "module": "上下文",
+    "concept": "上下文窗口",
+    "definition": "模型单次请求可接收与生成的最大 token 数，输入输出共同受限。",
+    "formula": "系统提示 + 历史 + 检索片段 + 用户输入 + 输出 ≤ 窗口上限",
+    "exam": "长对话或文档超限导致截断，优先压缩历史、切分检索与限制输出。"
+   },
+   {
+    "module": "嵌入",
+    "concept": "Embedding",
+    "definition": "把文本或图像映射为高维数值向量，使语义相近内容在向量空间距离更近。",
+    "formula": "文本 → 嵌入模型 → 向量 → 相似度检索",
+    "exam": "检索召回差检查嵌入模型、维度、切分与索引一致性。"
+   },
+   {
+    "module": "切分",
+    "concept": "Chunking",
+    "definition": "把长文档切成适合检索与上下文窗口的片段，常见固定长度、语义或层级切分。",
+    "formula": "文档 → 切分块（含重叠）→ 嵌入与索引",
+    "exam": "块过大稀释语义、过小丢上下文；标题层级与重叠是常考点。"
+   },
+   {
+    "module": "检索",
+    "concept": "混合检索与重排",
+    "definition": "结合关键词检索与向量检索并对候选重排，提高精确词与语义问题的召回质量。",
+    "formula": "关键词结果 + 向量结果 → 融合 → 重排 → Top-N",
+    "exam": "专有名词、错误码与语义问题混合时选混合检索与 Reranker。"
+   },
+   {
+    "module": "模型调用",
+    "concept": "提示注入",
+    "definition": "攻击者把恶意指令嵌入用户输入或检索文档，诱导模型偏离系统规则或泄露信息。",
+    "formula": "不可信输入 ≠ 指令；输入隔离 + 最小权限 + 输出校验",
+    "exam": "间接提示注入、文档隐藏指令、越狱与泄露提示词选输入隔离与多层防御。"
+   },
+   {
+    "module": "安全",
+    "concept": "Guardrails",
+    "definition": "在模型输入输出侧执行内容过滤、拒绝主题、敏感信息与 grounding 检查的安全控制。",
+    "formula": "输入过滤 → 模型 → 输出过滤与 grounding 校验",
+    "exam": "内容安全、敏感词、主题拒绝或依据证据回答选 Bedrock Guardrails。"
+   },
+   {
+    "module": "可信输出",
+    "concept": "Grounding（依据性）",
+    "definition": "要求模型回答基于给定证据或检索内容，减少无依据生成并支持引用。",
+    "formula": "证据片段 → 回答 + 来源引用 → 一致性校验",
+    "exam": "减少幻觉、要求引用来源选 RAG grounding 与上下文一致性检查。"
+   },
+   {
+    "module": "隐私",
+    "concept": "PII 与脱敏",
+    "definition": "个人可识别信息需要识别、最小化与脱敏，避免在模型输入输出与日志中泄露。",
+    "formula": "识别 PII → 掩码/令牌化/聚合 → 仅保留必要字段",
+    "exam": "敏感数据检测选 Macie/Comprehend，实时屏蔽选 Guardrails，注意脱敏不等于加密。"
+   },
+   {
+    "module": "智能体",
+    "concept": "Agent 与工具调用",
+    "definition": "模型根据目标规划步骤并调用外部工具或 API，根据结果继续推理直至完成。",
+    "formula": "目标 → 计划 → 工具调用 → 观察 → 继续或结束",
+    "exam": "多步任务与业务动作选 Agent；单轮问答选普通模型调用或 RAG。"
+   },
+   {
+    "module": "工具协议",
+    "concept": "MCP",
+    "definition": "连接模型客户端与外部工具、资源的标准协议，支持工具发现、Schema 与调用。",
+    "formula": "Client → 发现工具 Schema → 调用 Server 工具",
+    "exam": "统一工具接入选 MCP；短工具用 Lambda，长时复杂服务用 ECS。"
+   },
+   {
+    "module": "流程控制",
+    "concept": "ReAct",
+    "definition": "模型交替进行推理和行动，基于工具返回的观察继续决策的智能体模式。",
+    "formula": "Thought → Action → Observation → 循环",
+    "exam": "复杂推理与多步工具调用可提 ReAct，但生产需设置最大步数、超时与审批。"
+   },
+   {
+    "module": "部署",
+    "concept": "按需吞吐 vs 预置吞吐",
+    "definition": "按需共享容量按使用量计费，预置吞吐预留模型容量保障稳定高吞吐。",
+    "formula": "稳定高流量：预置容量；波动低频：按需调用",
+    "exam": "可预测高吞吐选预置，不可预测或低频选按需；两者都不是无限容量。"
+   },
+   {
+    "module": "集成",
+    "concept": "同步、流式与异步",
+    "definition": "同步等待完整结果，流式逐步返回，异步通过队列或任务后台处理。",
+    "formula": "同步：请求→完整响应；流式：请求→增量；异步：请求→队列→结果查询",
+    "exam": "交互聊天要低感知延迟选流式；批量或削峰选异步队列。"
+   },
+   {
+    "module": "可靠性",
+    "concept": "熔断与指数退避",
+    "definition": "熔断在连续失败时暂时停止调用防止雪崩；指数退避逐步拉长重试间隔应对限流。",
+    "formula": "重试间隔按指数增长并加抖动；失败达到阈值打开熔断",
+    "exam": "限流错误用指数退避，服务持续故障用熔断和降级；权限/参数错误重试无效。"
+   },
+   {
+    "module": "成本",
+    "concept": "语义缓存",
+    "definition": "用向量相似度匹配历史查询并复用结果，减少重复模型调用，但存在误命中与数据过期风险。",
+    "formula": "查询 → 嵌入 → 相似度阈值匹配 → 命中缓存或调用模型",
+    "exam": "相似问题降本选语义缓存，需设置阈值、租户隔离和无过期数据失效。"
+   },
+   {
+    "module": "性能",
+    "concept": "首 token 延迟",
+    "definition": "请求发出到收到第一个输出 token 的时间，影响生成式应用的感知响应速度。",
+    "formula": "TTFT = 首 token 到达时间 − 请求开始时间",
+    "exam": "用户等待感强选流式与低延迟模型；流式不减少总生成时间。"
+   },
+   {
+    "module": "评估",
+    "concept": "LLM-as-a-Judge",
+    "definition": "用大模型按评分标准评估其他模型输出，适合大规模自动评测，但需要校准与抽样人工复核。",
+    "formula": "回答 + Rubric → 评判模型 → 分数与理由",
+    "exam": "自动批量评估选 LLM-as-a-Judge；偏差控制与金标准人工校准不可忽略。"
+   },
+   {
+    "module": "评估",
+    "concept": "金标准数据集",
+    "definition": "覆盖核心与边界场景、带期望答案或评分标准的测试集，用于回归测试与模型比较。",
+    "formula": "代表性输入 + 期望输出/标准 → 每次变更回归评测",
+    "exam": "发布前质量门禁与回归测试依赖稳定的金标准集，需防过拟合与更新维护。"
+   },
+   {
+    "module": "可观测性",
+    "concept": "模型调用日志",
+    "definition": "记录模型请求响应、token、延迟、错误与请求 ID 的日志，用于审计、优化与排障，需注意敏感数据脱敏。",
+    "formula": "Invocation → 日志/指标 (token、延迟、错误) → 仪表板与告警",
+    "exam": "追踪 token 成本与模型错误选模型调用日志和 CloudWatch；不要默认记录敏感原文。"
+   },
+   {
+    "module": "治理",
+    "concept": "模型卡与审计",
+    "definition": "模型卡记录模型用途、限制、评估与风险；审计日志记录谁在何时用了哪个模型与版本。",
+    "formula": "模型卡 + 决策日志 + CloudTrail → 合规证据链",
+    "exam": "合规审查、模型限制说明或谁调用过模型选模型卡与审计日志。"
+   }
+  ]
+ },
+ "focus": {
+  "sheet": "08_考试重点",
+  "rows": [
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "模型选型与评估",
+    "know": "按任务、模态、上下文窗口、延迟、成本和区域可用性筛选模型，用业务评测集基准验证；模型升级要回归测试。",
+    "priority": "高",
+    "trap": "只看价格或宣传榜单选型是错的，通用模型不一定适合特定任务。"
+   },
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "动态路由与配置",
+    "know": "通过 AppConfig、网关或 Lambda 统一路由模型，支持按请求类型切换和故障回退，不改业务代码。",
+    "priority": "中",
+    "trap": "路由层不会自动提升模型质量，配置错误可能全局影响；模型 ID 硬编码难以切换。"
+   },
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "跨区域推理与容灾",
+    "know": "Inference Profile 把请求分发到多个区域容量，配合熔断、重试、降级；需确认目标区域模型可用与数据驻留。",
+    "priority": "高",
+    "trap": "跨区域推理不等于可忽略数据主权；单区域容量不足时这也是扩容手段。"
+   },
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "模型定制生命周期",
+    "know": "微调/持续预训练/LoRA 适配领域，Model Registry 管理版本审批，流水线支持金丝雀与回滚。",
+    "priority": "中",
+    "trap": "提示可解决的格式问题不应先微调；模型注册不等于训练数据质量有保证。"
+   },
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "多模态数据管道",
+    "know": "校验文本/图像/音频/表格质量，Transcribe 转写音频，SageMaker Processing 或 Lambda 清洗，记录坏数据并支持重放。",
+    "priority": "中",
+    "trap": "预处理质量不等于模型输出正确；转写有错误率需置信度与人工兜底。"
+   },
+   {
+    "domain": "Domain 1：基础模型集成、数据管理与合规",
+    "topic": "向量存储选型",
+    "know": "托管 Knowledge Bases 快速接入，OpenSearch 适合大规模混合搜索，Aurora pgvector 适合已有关系库，DynamoDB 共存元数据。",
+    "priority": "高",
+    "trap": "向量库不只是向量，元数据过滤、权限与索引维护同样重要。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "Bedrock Agents 与工具",
+    "know": "Agent 通过 Action Group 的 OpenAPI Schema 调用 Lambda 工具或知识库，管理会话与多步执行。",
+    "priority": "高",
+    "trap": "Agent 会产生外部动作副作用，必须校验参数、限制权限并处理失败与人工确认。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "多智能体与 Strands",
+    "know": "Strands 构建智能体，Agent Squad 协调多个专用智能体；明确角色、共享状态、终止条件与成本控制。",
+    "priority": "中",
+    "trap": "多智能体不一定更准确，通信循环会增加延迟和成本，需设置边界与追踪。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "MCP 工具部署",
+    "know": "MCP 提供工具发现与调用协议；无状态短工具用 Lambda，长连接复杂依赖用 ECS，参数 Schema 必须校验。",
+    "priority": "中",
+    "trap": "MCP 只是协议，权限和业务安全由实现负责，不能信任模型生成的参数。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "AgentCore 运行时与记忆",
+    "know": "Runtime 承载执行与会话，Gateway 管工具/模型访问，Memory 存短期或长期记忆，需租户隔离和保留策略。",
+    "priority": "中",
+    "trap": "长期记忆涉及隐私与召回策略，不是简单聊天历史；Runtime 不替代业务权限校验。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "ReAct 与 Step Functions",
+    "know": "状态机控制分支、重试、超时、最大步数和审批，ReAct 适合自由推理循环但与边界控制结合。",
+    "priority": "高",
+    "trap": "不能让模型无限制循环；Step Functions 适合确定性业务流程，生成模型不是可靠流程引擎。"
+   },
+   {
+    "domain": "Domain 2：实现与集成",
+    "topic": "人类在环审批",
+    "know": "高风险或低置信动作需人工确认，用任务令牌暂停状态机、记录审批与拒绝，设置超时升级。",
+    "priority": "高",
+    "trap": "审批涉及状态持久化与权限审计，不只是加一个确认按钮；不能自动批准高风险动作。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "Guardrails 与内容安全",
+    "know": "Guardrails 配置内容过滤强度、拒绝主题、敏感信息和上下文 grounding；输入输出均可应用并与应用层审核配合。",
+    "priority": "高",
+    "trap": "Guardrails 不是 100% 安全保证；简单提示约束容易被绕过，需要多层防御。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "提示注入与越狱",
+    "know": "把检索文档和工具输出当数据而非指令，输入清洗、指令层级、最小权限、输出过滤与红队测试。",
+    "priority": "高",
+    "trap": "只加一句忽略注入不能防护间接注入；工具权限过大会造成真实数据泄露。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "幻觉与输出验证",
+    "know": "RAG grounding、引用来源、JSON Schema 校验、置信度阈值与人工审核；关键事实需规则或交叉核验。",
+    "priority": "高",
+    "trap": "Schema 只校验格式不校验事实；换更大模型不能保证消除幻觉。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "IAM 与网络隔离",
+    "know": "服务角色最小权限，身份联邦用 IAM Identity Center/SAML/OIDC；VPC 接口端点与 PrivateLink 隔离模型流量，端点策略限制服务。",
+    "priority": "高",
+    "trap": "IAM 权限不等于数据权限，私有网络也不替代 Guardrails；端点 DNS 配置错误会失败。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "KMS 与隐私加密",
+    "know": "客户管理 KMS 密钥加密向量库、日志与数据，跨账户同时配置密钥策略与主体授权；轮换与审计。",
+    "priority": "高",
+    "trap": "SSE 服务端密钥控制少；密钥策略缺失会导致跨账户 AccessDenied；禁用密钥会使历史数据不可读。"
+   },
+   {
+    "domain": "Domain 3：AI 安全、安全防护与治理",
+    "topic": "PII 识别与脱敏",
+    "know": "Comprehend 识别/遮盖文本 PII，Macie 发现 S3 敏感数据，Guardrails 过滤输入输出敏感信息，日志去原文并设保留期。",
+    "priority": "高",
+    "trap": "Macie 发现不自动阻止访问；脱敏不是加密；删除生产表还要清理向量索引和日志。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "Token 成本优化",
+    "know": "统计输入输出 token，精简系统提示、裁剪历史和检索片段、限制 max tokens、缓存重复前缀。",
+    "priority": "高",
+    "trap": "上下文越长不一定越好；压缩不能丢失关键约束，缓存要注意过期与租户隔离。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "模型分级与缓存",
+    "know": "简单任务用小模型、复杂任务升级，按成本能力路由；精确/语义缓存减少重复调用。",
+    "priority": "高",
+    "trap": "便宜模型增加返工成本；语义缓存阈值过低误命中，政策更新要失效。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "预置吞吐与容量",
+    "know": "按每分钟请求、token、峰值与并发估算 Model Units；监控利用率与限流，预留余量并用按需补充。",
+    "priority": "高",
+    "trap": "预置吞吐不是自动扩缩；容量估算不能只算请求数，要算 token 处理量。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "延迟优化",
+    "know": "流式改善感知延迟，独立子任务并行，可预测结果预计算，选低延迟模型与合理上下文。",
+    "priority": "高",
+    "trap": "流式不减总生成时间；并行增加并发成本并可能触发限流。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "检索性能与参数",
+    "know": "索引优化、元数据过滤、合理 Top-K、混合检索与重排；温度/top-p 控制随机性和任务稳定性。",
+    "priority": "中",
+    "trap": "Top-K 越大噪声与成本越高；低温不等于完全确定，参数不能修复缺失上下文。"
+   },
+   {
+    "domain": "Domain 4：GenAI 应用运营效率与优化",
+    "topic": "监控与仪表板",
+    "know": "模型调用日志记录 token、延迟、错误与请求 ID；CloudWatch 指标仪表板和告警覆盖成本、质量与业务指标。",
+    "priority": "高",
+    "trap": "调用日志可能含敏感内容需脱敏；技术指标正常不代表回答质量正确。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "评估指标与基线",
+    "know": "定义相关性、事实性、一致性、流畅性、grounding 与任务完成率，建立基线并覆盖核心和风险场景。",
+    "priority": "高",
+    "trap": "流畅或相似度高不等于事实正确；平均分可能掩盖严重错误。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "Bedrock Model Evaluations",
+    "know": "用自动/人工评估比较模型、提示和配置，结合 A/B 与金丝雀验证真实流量效果。",
+    "priority": "高",
+    "trap": "离线评测集不代表真实流量；测试要控制变量和样本量，保留回滚。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "LLM-as-a-Judge",
+    "know": "设计 rubric、pairwise 比较、分项评分，定期用人工标注校准并抽检偏差和位置效应。",
+    "priority": "高",
+    "trap": "评判模型会幻觉和偏向自己/位置；不能把自动评分当绝对真值。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "RAG 与 Agent 评估",
+    "know": "RAG 分检索召回与生成忠实度；Agent 评估看任务完成率、工具选择与参数正确性、步数成本和副作用。",
+    "priority": "高",
+    "trap": "只看最终答案无法区分检索失败与生成失败；工具成功不等于业务结果正确。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "人工反馈与质量门禁",
+    "know": "收集评分与标注，建金标准测试集并在 CI 中做回归、阈值与发布阻断；反馈进入回归样本。",
+    "priority": "高",
+    "trap": "点赞率不代表事实正确；测试集过小或过拟合会给虚假安全感。"
+   },
+   {
+    "domain": "Domain 5：测试、验证与故障排查",
+    "topic": "部署验证与漂移",
+    "know": "合成用户工作流做端到端验证，监控语义漂移、幻觉率、一致性与业务指标，灰度异常快速回滚。",
+    "priority": "中",
+    "trap": "单轮测试难发现多轮状态错误；全部门禁通过不代表没有新故障模式。"
+   }
+  ]
+ },
+ "resources": {
+  "sheet": "09_范围与资料",
+  "rows": [
+   {
+    "category": "官方认证",
+    "name": "AWS Certified Generative AI Developer – Professional 官方页面",
+    "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    "use": "确认 AIP-C01 考试版本、报名与考试信息。"
+   },
+   {
+    "category": "官方考试指南",
+    "name": "AIP-C01 考试指南",
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html",
+    "use": "五大领域权重、任务陈述与技能清单以本指南为准。"
+   },
+   {
+    "category": "基础模型服务",
+    "name": "Amazon Bedrock 用户指南",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+    "use": "模型调用、Knowledge Bases、Agents、Guardrails 与 Prompt Management。"
+   },
+   {
+    "category": "安全防护",
+    "name": "Amazon Bedrock Guardrails",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "use": "内容过滤、拒绝主题、敏感信息与上下文 grounding 检查。"
+   },
+   {
+    "category": "智能体",
+    "name": "Amazon Bedrock Agents",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+    "use": "动作组、工具调用、会话与 Agent 编排。"
+   },
+   {
+    "category": "检索增强",
+    "name": "Amazon Bedrock Knowledge Bases",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+    "use": "数据源、切分、嵌入、向量存储与 RAG 检索。"
+   },
+   {
+    "category": "评估",
+    "name": "Amazon Bedrock Model Evaluations",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html",
+    "use": "自动与人工评估、模型比较与评估指标。"
+   }
+  ]
+ }
+}
