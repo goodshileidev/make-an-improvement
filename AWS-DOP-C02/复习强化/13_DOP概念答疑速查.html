@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOP-C02 概念答疑速查 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>DOP-C02 概念答疑速查</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html" class="active">13 概念答疑</a></div></nav>
+<main><article class="card md-body"><h1 id="dop-c02">DOP-C02 概念答疑速查（按主题整理）</h1>
+<blockquote>
+<p>本页汇总常见混淆概念，按“身份与账户、日志监控与事件、容器与 Serverless、存储与备份、CI/CD 与制品、Patch/网络/EKS 默认配置”分组。每个问题给出一句话结论 + 考试判断点。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、身份、账户与安全服务</h2>
+<h3 id="1-amazon-cognito">1. Amazon Cognito 是什么？</h3>
+<p>面向<strong>客户应用</strong>的身份平台，分两部分：
+- <strong>User Pools（用户池）</strong>：注册/登录、MFA、OIDC/OAuth2 token、社交/SAML 联合登录；API Gateway 可用 Cognito User Pool 做认证授权器。
+- <strong>Identity Pools（身份池）</strong>：用已登录身份换取<strong>临时 AWS 凭证</strong>（STS）访问 AWS 资源。</p>
+<blockquote>
+<p>区别：<strong>IAM Identity Center</strong> 是给企业内部员工/运维人员做跨 AWS 账户 SSO；<strong>Cognito</strong> 面向外部客户应用；Cognito 不是 AWS Organizations 账户，也不是 IAM 角色。</p>
+</blockquote>
+<h3 id="2-service-account">2. 什么是服务账户（service account）？</h3>
+<p>三种语境：
+1. <strong>共享服务/工具账户（shared services / tooling account）</strong>：组织里放 CI/CD、制品库、共享网络的成员账户，通过 <code>sts:AssumeRole</code> 部署到应用账户；
+2. <strong>IAM 服务角色 / 服务关联角色</strong>：如 CodeBuild service role、Lambda execution role、CloudFormation service role；不是 AWS 账户；
+3. <strong>Kubernetes ServiceAccount</strong>：Pod 在集群里的身份，通过 IRSA（OIDC）或 EKS Pod Identity 映射到 IAM Role；不是 AWS 账户。</p>
+<h3 id="3-delegated-administrator">3. Delegated administrator 是什么？</h3>
+<p>Organizations <strong>管理账户</strong>把某个 AWS 服务的组织级日常管理<strong>委派</strong>给一个成员账户（例如安全工具账户）：
+- 常见支持：GuardDuty、Security Hub、Firewall Manager、AWS Config、IAM Access Analyzer、IAM Identity Center、CloudFormation StackSets 等；
+- 管理账户只负责<strong>注册委派管理员</strong>，日常运营在委派账户完成，便于分离职责与最小权限；
+- 委派管理员不是“组织管理员”，只获得该服务的委派管理权限。</p>
+<h3 id="4-awsssomemberaccountadministrator-vs-awsssodirectoryadministrator">4. AWSSSOMemberAccountAdministrator vs AWSSSODirectoryAdministrator</h3>
+<p>IAM Identity Center 的两个 AWS 托管策略：
+- <strong>AWSSSODirectoryAdministrator</strong>：管理 Identity Center 的<strong>目录/用户/组</strong>（directory 级管理）。
+- <strong>AWSSSOMemberAccountAdministrator</strong>：在<strong>成员账户</strong>中管理 Identity Center 相关配置（如创建/分配 permission sets、成员账户授权），更符合“IAM 团队只管理成员账户权限集、不碰管理账户”的最小权限要求（Q270 选它，不选 DirectoryAdministrator）。</p>
+<hr />
+<h2 id="_2">二、日志、监控与事件</h2>
+<h3 id="5-cloudwatch-logs-subscription-filter-vs-metric-filter">5. CloudWatch Logs Subscription Filter vs Metric Filter</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>作用</th>
+<th>目的地/输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric Filter（度量筛选器）</strong></td>
+<td>在日志事件中匹配模式，提取数值生成 <strong>CloudWatch 自定义指标</strong></td>
+<td>指标 → Alarm/Dashboard；<strong>不转发原始日志</strong></td>
+</tr>
+<tr>
+<td><strong>Subscription Filter（订阅筛选器）</strong></td>
+<td>把匹配的<strong>日志事件流</strong>转发到下游处理</td>
+<td>Lambda / Kinesis Data Streams / Firehose / OpenSearch</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：<strong>Metric Filter 日志 → 指标；Subscription Filter 日志 → 下游消费者</strong>。</p>
+<h3 id="6-cloudtrail-cloudwatch-logs">6. CloudTrail 和 CloudWatch Logs 都“收日志”，区别是什么？</h3>
+<ul>
+<li><strong>CloudTrail</strong>：<strong>AWS API 调用审计</strong>——谁在何时、从哪里、对什么资源做了什么；管理事件默认记录，数据事件（S3 对象、Lambda 调用等）要手动开启且额外计费；可投递 S3/CloudWatch Logs，Event history 90 天。</li>
+<li><strong>CloudWatch Logs</strong>：<strong>运维日志与指标平台</strong>——收应用/系统/Lambda/VPC 等日志，支持 Logs Insights、metric filter、subscription filter、alarm；不负责完整 API 审计。<blockquote>
+<p>CloudTrail 可以把审计日志“送到”CloudWatch Logs，但两者解决的问题不同：<strong>API 审计 vs 运行日志监控</strong>。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="7-cloudwatch-metric-streams-logs-subscription-filter">7. CloudWatch Metric Streams 和 Logs Subscription Filter 什么区别？</h3>
+<ul>
+<li><strong>Metric Streams</strong>：把 <strong>CloudWatch 指标</strong>近实时流式发送到 Firehose/S3/第三方；按 namespace/metric 过滤，可自动包含新增指标。</li>
+<li><strong>Logs Subscription Filter</strong>：把 <strong>CloudWatch Logs 日志事件</strong>实时转发到 Lambda/Kinesis/Firehose/OpenSearch。<blockquote>
+<p><strong>指标 vs 日志</strong>，不是替代关系；Q341 要“收集性能/自定义指标并转换后存 S3”选 Metric Stream + Firehose + Lambda。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="8-cloudwatch-synthetics-canary">8. CloudWatch Synthetics Canary 是什么？</h3>
+<ul>
+<li>按计划运行的<strong>合成监控脚本</strong>（Node.js/Python），模拟真实用户旅程、API 调用、页面加载；</li>
+<li>输出可用性/延迟/截图/日志等，可配 CloudWatch alarm；</li>
+<li>用于主动探活、部署后验证新版本（Q416 失败可触发 ECS 回滚）；</li>
+<li>不是 ALB health check（只探单目标 HTTP/TCP），也不是 X-Ray 追踪。</li>
+</ul>
+<h3 id="9-config-aggregator">9. Config Aggregator 是干什么的？</h3>
+<ul>
+<li>AWS Config <strong>多账户、多区域配置与合规数据的集中聚合视图</strong>；</li>
+<li>在聚合账户/区域中查看各来源账户的资源配置、合规结果、规则统计；</li>
+<li>只读聚合，<strong>不采集原始日志</strong>（不是 CloudTrail/CloudWatch 日志汇聚），也<strong>不执行修复</strong>；修复仍由 Config remediation/SSM Automation 完成。</li>
+<li>组织聚合器可由委派管理员管理。</li>
+</ul>
+<h3 id="10-eventbridge-dlq">10. EventBridge DLQ 是什么？</h3>
+<ul>
+<li>给 EventBridge 规则目标配置的<strong>死信队列</strong>：目标调用失败且重试耗尽后，把事件送入 SQS 队列，便于后续排查/重放；</li>
+<li><strong>只支持 SQS standard 队列</strong>，不支持 FIFO；队列需允许 EventBridge 写入（队列策略）；</li>
+<li>排查为什么规则没命中，可额外把 <strong>CloudWatch Logs log group</strong> 设为目标查看事件（Q237 两件套：SQS standard DLQ + Logs target）。</li>
+</ul>
+<h3 id="11-aws-health-trusted-advisor">11. AWS Health 和 Trusted Advisor 区别？</h3>
+<ul>
+<li><strong>AWS Health</strong>：AWS <strong>服务健康事件/账户事件与计划维护通知</strong>（如 EC2 scheduled maintenance），可通过 EventBridge 接收（Q123）。</li>
+<li><strong>Trusted Advisor</strong>：账户<strong>最佳实践检查</strong>（成本、性能、安全、容错、服务配额、运营卓越）；服务配额快满用它（Q182）；可用 Support API 刷新检查并通过 EventBridge 事件自动化。</li>
+<li>两者都不是应用指标监控（CloudWatch）或威胁检测（GuardDuty）。</li>
+</ul>
+<h3 id="12-device-farm">12. Device Farm 干什么的？</h3>
+<p>AWS Device Farm：在<strong>真实移动设备/浏览器</strong>上测试 Android/iOS/Web 应用的托管服务（自动化/手动测试、视频/日志/性能报告）。在 EventBridge 事件路由题里通常是干扰项（Q237）。</p>
+<h3 id="13-lambda-15">13. Lambda 的 15 分钟限制是怎么回事？</h3>
+<ul>
+<li>Lambda 单次调用<strong>最大执行时间 15 分钟（900 秒）</strong>，默认超时 3 秒；</li>
+<li>超过 15 分钟的批处理/长任务不能直接放 Lambda，改用 Step Functions 编排、ECS/Fargate、EC2、AWS Glue（Q471 的 10–30 分钟 Python 批处理选 Glue Python Shell）、AWS Batch 等。</li>
+</ul>
+<hr />
+<h2 id="serverless">三、容器、可观测性与 Serverless</h2>
+<h3 id="14-cloudwatch-agent-statefulset-sidecar">14. CloudWatch Agent 的 StatefulSet / Sidecar 是做什么的？</h3>
+<ul>
+<li><strong>StatefulSet</strong>：Kubernetes 给<strong>有状态应用</strong>用的控制器（稳定的 Pod 名、顺序、持久卷）；<strong>不是</strong>节点级监控代理的正确形态。题中把 CloudWatch agent 部署为 StatefulSet 是干扰项（Q298）。</li>
+<li><strong>Sidecar</strong>：与业务容器在同一个 Pod 内运行的旁路容器：</li>
+<li><strong>CloudWatch agent sidecar</strong>：抓取应用本地端口指标（如 JVM 9404）和日志 → CloudWatch（Q282）；</li>
+<li><strong>ADOT sidecar</strong>：在同 Pod 内接收/采集 OpenTelemetry 指标、追踪、日志 → CloudWatch/X-Ray/Managed Prometheus。</li>
+<li>节点级采集（每个节点一份）通常用 <strong>DaemonSet</strong>；Fargate 场景用 sidecar/受支持的 collector 方式。</li>
+</ul>
+<h3 id="15-adot-collector-daemonsetirsa">15. ADOT Collector DaemonSet、IRSA 分别干什么？</h3>
+<ul>
+<li><strong>ADOT Collector</strong>（AWS Distro for OpenTelemetry）：采集/处理 OpenTelemetry 指标、追踪、日志并发送到 CloudWatch、X-Ray、Managed Prometheus 等；部署为 <strong>DaemonSet</strong> 时在每个节点运行一份，负责节点/Pod 级遥测。</li>
+<li><strong>IRSA（IAM Roles for Service Accounts）</strong>：把 Kubernetes <strong>ServiceAccount</strong> 映射到 <strong>IAM Role</strong>：EKS 配置 <strong>OIDC provider</strong>，IAM role 的 trust policy 用 <code>:sub</code> 条件限定命名空间/ServiceAccount；Pod 用 WebIdentity token 换临时 AWS 凭证。Q298 的 IRSA 方案需要 OIDC provider + 最小权限 <code>CloudWatchAgentServerPolicy</code>。</li>
+<li>对比 <strong>Pod Identity</strong>：不需要每集群 OIDC provider，但需要 EKS Pod Identity Agent add-on + EKS Auth API 可达。</li>
+</ul>
+<h3 id="16-cloudwatch-agent-sidecar-adot-sidecar">16. CloudWatch Agent Sidecar / ADOT Sidecar 什么场景用？</h3>
+<p>应用跑在 ECS/EKS/Fargate、需要从<strong>同一个 Pod/任务内部</strong>采集应用指标或日志，又不想在每个节点装 agent 时用 sidecar。典型：Q282 的 Fargate JVM 指标从 9404 端口采集，用 CloudWatch agent sidecar 或 ADOT sidecar + target tracking/step scaling。</p>
+<h3 id="17-hpa-vs-vpavertical-pod-autoscaler">17. HPA vs VPA（Vertical Pod Autoscaler）</h3>
+<ul>
+<li><strong>HPA（Horizontal Pod Autoscaler）</strong>：调<strong>Pod 副本数</strong>（横向扩缩），依据 CPU/内存/自定义指标。</li>
+<li><strong>VPA（Vertical Pod Autoscaler）</strong>：调 <strong>Pod 的 CPU/内存 requests/limits</strong>（纵向扩缩），必要时重建 Pod；适合 requests 设置不合理导致 HPA 误判的场景（Q162 新应用部署即扩到最大 Pod 无流量 → VPA）。</li>
+<li><strong>Cluster Autoscaler</strong>：调<strong>节点数</strong>（节点容量不够时加节点）；三者层次不同。</li>
+</ul>
+<h3 id="18-sqs-standard-vs-fifo">18. SQS 的两种队列：Standard vs FIFO</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Standard</th>
+<th>FIFO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>投递语义</td>
+<td>至少一次（可能重复）</td>
+<td>恰好一次（去重）</td>
+</tr>
+<tr>
+<td>顺序</td>
+<td>尽力而为，不保证顺序</td>
+<td>按 Message Group ID 严格有序</td>
+</tr>
+<tr>
+<td>吞吐</td>
+<td>近乎无限</td>
+<td>低于 Standard（可通过批处理提升）</td>
+</tr>
+<tr>
+<td>去重</td>
+<td>无内置去重</td>
+<td>5 分钟去重间隔（DeduplicationId / content-based）</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>高吞吐解耦、可接受重复/乱序</td>
+<td>订单/金融等必须顺序与去重的场景</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>EventBridge DLQ 只支持 <strong>Standard</strong>，不支持 FIFO（Q237 的坑）。</p>
+</blockquote>
+<h3 id="19-kinesis-enhanced-fan-outparallelizationfactorreportbatchitemfailures">19. Kinesis Enhanced Fan-Out、ParallelizationFactor、ReportBatchItemFailures</h3>
+<ul>
+<li><strong>Enhanced Fan-Out（EFO）</strong>：给每个注册消费者<strong>专用 2 MiB/s 每分片吞吐</strong>（SubscribeToShard 推送），延迟更低；共享模式是多个消费者共享每分片 2 MiB/s 轮询。</li>
+<li><strong>ParallelizationFactor</strong>：Lambda Kinesis event source mapping 参数，允许每个分片同时处理多个批次（最多 10），提高并发/降低积压延迟（Q217）。</li>
+<li><strong>ReportBatchItemFailures</strong>：Lambda 可返回失败消息 ID/序列号列表，只重试失败项，避免整批重试导致重复；用于 SQS、Kinesis、DynamoDB Streams 等 event source mapping（Q168）。</li>
+</ul>
+<h3 id="20-awsfirelens">20. awsfirelens 是什么？</h3>
+<ul>
+<li>ECS 任务的 <strong>FireLens 日志驱动</strong>：用 Fluent Bit/Fluentd 作为日志路由 sidecar/容器，把任务日志转发到 CloudWatch Logs、S3、Firehose、OpenSearch 或第三方；</li>
+<li><code>awsfirelens</code> 是任务定义里的 <code>logDriver</code>，需配 Fluent Bit 配置（来源、匹配、目标）。</li>
+<li>对比 <code>awslogs</code>：直接发 CloudWatch Logs；Q478 选 <code>awslogs</code> → CloudWatch Logs subscription filter → Firehose → S3 的组合（不是 awsfirelens）。</li>
+</ul>
+<hr />
+<h2 id="_3">四、存储、备份与数据保护</h2>
+<h3 id="21-aws-backup">21. AWS Backup 是什么？</h3>
+<ul>
+<li>托管<strong>集中备份服务</strong>：用备份计划/规则按标签/资源纳管 EBS、EC2、RDS、Aurora、DynamoDB、EFS、S3、FSx 等；</li>
+<li>恢复点存放在 <strong>Backup Vault</strong>，支持跨区域/跨账户复制、生命周期、审计；</li>
+<li><strong>Vault Lock</strong>（Governance/Compliance 模式）防删除/防改保留期；</li>
+<li>支持 Restore Testing 定期验证恢复；</li>
+<li>跨账户复制需目标账户 vault access policy 允许源账户 + KMS key policy 授权（Q271），不是 S3 复制替代品。</li>
+</ul>
+<h3 id="22-fsx-for-netapp-ontap">22. FSx for NetApp ONTAP 的技术和业务目的？</h3>
+<ul>
+<li><strong>技术</strong>：AWS 托管的 NetApp ONTAP 文件系统，支持 <strong>SMB（Windows）+ NFS（Linux）+ iSCSI</strong> 多协议；提供 Snapshot、SnapMirror 跨区域复制、FlexClone、去重/压缩、加密等企业 NAS 功能。</li>
+<li><strong>业务目的</strong>：把依赖 NetApp 功能/多协议共享存储的本地 Windows/Linux 应用<strong>低改造迁移上云</strong>；用 <strong>SnapMirror</strong> 做跨区域 DR 复制（Q266 需要 SMB+NFS 共享存储 + pilot light 灾备 → FSx for ONTAP）。</li>
+</ul>
+<h3 id="23-s3-batch-operations-single-operations">23. S3 Batch Operations 能做什么？有对应 single operations 吗？</h3>
+<ul>
+<li><strong>批量操作</strong>：基于 manifest 对海量对象执行：复制（Copy）、批量复制（Batch Replication）、恢复归档、修改 Storage Class、加标签/ACL、Object Lock 保留/法律保留、<strong>调用 Lambda</strong> 执行自定义操作等；需要 IAM role + 完成报告。</li>
+<li><strong>没有单独的“single operations”来批量执行</strong>；单个对象操作就是普通 S3 API/控制台（PutObject/CopyObject/DeleteObject/PutObjectTagging/RestoreObject 等）。Batch Operations 是为“按清单对大量对象批量、可追踪、可重试”设计（Q219/Q213/Q479）。</li>
+<li>存量对象复制、失败复制重试、批量删除重复（通过 Lambda）都用它。</li>
+</ul>
+<h3 id="24-s3">24. S3 流水线“通用制品”是什么？制品桶策略是什么？</h3>
+<ul>
+<li><strong>通用制品（artifact）</strong>：CodePipeline/CodeBuild 在阶段间传递的文件/压缩包，例如源码 zip、构建输出 jar/war、测试报告、CloudFormation 模板、Lambda 部署包、<code>imagedefinitions.json</code> 等；放在 S3 artifact bucket。区别于 <strong>CodeArtifact 的包依赖</strong>和 <strong>ECR 的容器镜像</strong>。</li>
+<li><strong>制品桶策略</strong>：S3 bucket policy，允许流水线服务角色/跨账户目标角色读/写制品；跨账户还必须配 <strong>customer managed KMS key policy</strong> 允许解密（Q121）。</li>
+</ul>
+<hr />
+<h2 id="cicd">五、CI/CD、制品仓库与容器镜像</h2>
+<h3 id="25-codepipeline-queued-parallel-superseded">25. CodePipeline 的 QUEUED / PARALLEL / SUPERSEDED 三种执行模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>行为</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>QUEUED</strong></td>
+<td>当前执行结束后再顺序执行新请求，排队不丢失</td>
+<td>主分支生产发布，必须等前一次测试/部署完成（Q410）</td>
+</tr>
+<tr>
+<td><strong>PARALLEL</strong></td>
+<td>多个执行同时运行</td>
+<td>PR 验证，希望快速反馈（Q410）</td>
+</tr>
+<tr>
+<td><strong>SUPERSEDED</strong></td>
+<td>新执行开始时，取消（supersede）正在运行的旧执行</td>
+<td>快速迭代只关心最新一次构建/PR 结果；不适合必须完成的发布</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-codeartifact-domain">26. CodeArtifact 的 Domain 是什么？</h3>
+<ul>
+<li>CodeArtifact 的<strong>顶层管理容器</strong>：多个 repositories 属于同一个 domain，共享 KMS 密钥、域名/资源策略和包空间规则；</li>
+<li>可跨账户共享 domain/repository（domain policy 或 repository policy）；</li>
+<li>Q262：在共享服务账户建 <strong>domain</strong>，各团队在自己账户建 repository，共享仓做 upstream；</li>
+<li>对下游：domain 是组织内包管理的治理边界。</li>
+</ul>
+<h3 id="27-repository-policy-package-origin-controls">27. Repository policy + Package origin controls 是什么？</h3>
+<ul>
+<li><strong>Repository policy</strong>：CodeArtifact 仓库的资源策略，控制<strong>跨账户</strong>谁可以读/发布该仓库的包。</li>
+<li><strong>Package origin controls</strong>：控制包<strong>从哪里进入仓库</strong>的三个开关（ALLOW/BLOCK）：</li>
+<li><code>PUBLISH</code>：是否允许直接发布新包；</li>
+<li><code>EXTERNAL_UPSTREAM</code>：是否允许从公共外部仓库引入；</li>
+<li><code>INTERNAL_UPSTREAM</code>：是否允许从内部上游仓库引入。</li>
+<li>目的：防依赖混淆/供应链污染；Q468 要求只从本地 on-prem 仓库获得包 → <code>EXTERNAL_UPSTREAM=BLOCK</code>、<code>INTERNAL_UPSTREAM=ALLOW</code>、<code>PUBLISH=ALLOW</code>。</li>
+</ul>
+<h3 id="28-ecr-enhanced-scanning-vs-basic-scanning">28. ECR enhanced scanning vs basic scanning</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Basic scanning</th>
+<th>Enhanced scanning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎</td>
+<td>ECR 基础扫描</td>
+<td>Amazon Inspector</td>
+</tr>
+<tr>
+<td>触发</td>
+<td>推送镜像时扫描</td>
+<td>推送时 + 持续/定期重新扫描</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>OS 软件包（基础 CVE）</td>
+<td>OS + 编程语言包/依赖，漏洞信息更丰富</td>
+</tr>
+<tr>
+<td>场景</td>
+<td>简单按推送扫描</td>
+<td>要求定期持续扫描、详细漏洞报告（Q312）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-patch-manager-baselineoverride">29. Patch Manager 的 BaselineOverride 是什么意思？</h3>
+<ul>
+<li>Patch baseline 规定“批准/拒绝哪些补丁、按 OS 分类”。</li>
+<li><code>AWS-RunPatchBaseline</code> 文档支持 <code>BaselineOverride</code> 参数：执行补丁扫描/安装时，<strong>临时用一个自定义 patch baseline 覆盖默认基线</strong>。</li>
+<li>Q333：自定义基线可以同时包含<strong>默认 OS 仓库 + 公司自定义仓库</strong>；运行时用 <code>BaselineOverride</code> 指定它，不必维护两个基线来回切换。</li>
+</ul>
+<hr />
+<h2 id="eks-aws">六、EKS 默认配置与其他常见 AWS 默认值</h2>
+<h3 id="30-eks-172170016">30. EKS 的 172.17.0.0/16 是什么？还有类似默认配置吗？</h3>
+<ul>
+<li>Q396 的 <strong><code>172.17.0.0/16</code></strong> 是 EKS 节点上 Docker/CNI 本地网络默认网段；<strong>VPC 子网不能与它重叠</strong>，否则节点加入集群失败（NodeCreationFailure）。</li>
+<li>另一个常考默认值：EKS <strong>Kubernetes Service ClusterIP 网段</strong>，如果创建集群时未指定 <code>serviceIpv4Cidr</code>，AWS 会分配 <strong><code>10.100.0.0/16</code> 或 <code>172.20.0.0/16</code></strong> 之一（创建后不可改，且不能与 VPC/连接网络重叠）。</li>
+<li>EKS 的 Pod 使用 <strong>VPC CNI</strong> 时直接从 VPC 子网分配 IP，<strong>没有固定的 Pod CIDR</strong>；安全组/子网 IP 数量会限制可调度 Pod 数。</li>
+<li>其他常考默认值：</li>
+<li>EKS 控制面日志（API/audit/authenticator/controllerManager/scheduler）默认<strong>关闭</strong>，需手动开启；</li>
+<li>EKS API endpoint 默认<strong>公网可访问</strong>，需配置私有访问/限制 CIDR；</li>
+<li>EKS Pod Identity Agent 需<strong>额外安装 add-on</strong>；IRSA 需创建 OIDC provider；</li>
+<li>CoreDNS、kube-proxy、VPC CNI 默认作为 add-on 安装；EBS CSI driver 在新版集群通常需自行安装；</li>
+<li>S3 新桶：默认阻止公共访问、SSE-S3 默认加密、Bucket owner enforced（ACL 禁用），版本控制默认关闭；</li>
+<li>EC2：basic monitoring 默认 5 分钟（detailed 1 分钟需开），默认安全组默认仅允许同组自访问，终止保护默认关闭；</li>
+<li>CloudTrail：管理事件默认记录、数据事件默认不开且额外计费，Event history 90 天，日志完整性校验默认关闭；</li>
+<li>CloudWatch Logs 默认永不过期；SQS 默认 visibility timeout 30 秒、消息保留默认 4 天（最大 14 天）；</li>
+<li>Lambda 默认超时 3 秒（最大 15 分钟）、默认内存 128 MB；异步调用默认重试 2 次；</li>
+<li>Organizations 默认给 root 附 <code>FullAWSAccess</code> SCP；新账户自动有 <code>OrganizationAccountAccessRole</code>；</li>
+<li>ECR 默认关闭推送时扫描；CodePipeline/Config/GuardDuty/Security Hub 等需要显式启用；Config recorder 默认未开启。</li>
+<li>记忆方法：<strong>“默认关闭/需手动开启”</strong>的多是：CloudTrail data events、EKS control plane logging、EKS private endpoint、EBS CSI、ECR scan on push、Config recorder、VPC Flow Logs、detailed monitoring。<strong>“默认自带”</strong>的多是：S3 BPA/SSE-S3、Organizations FullAWSAccess、新账户 OrganizationAccountAccessRole、VPC CNI/kube-proxy/CoreDNS。</li>
+</ul>
+<hr />
+<h2 id="statefulset-adot-irsa-ontap-kms-cni">七、术语补充与缩写解释（针对 StatefulSet / ADOT / IRSA / ONTAP / KMS / CNI 等）</h2>
+<h3 id="31-statefulsetdaemonsetdeploymentsidecar">31. StatefulSet、DaemonSet、Deployment、Sidecar 到底什么区别？</h3>
+<p>Kubernetes 里“谁负责管 Pod”的不同控制器/模式：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>作用</th>
+<th>类比</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>管理无状态 Pod 的副本数、滚动更新</td>
+<td>一排可互换的客服</td>
+<td>Web 前端、无状态 API</td>
+</tr>
+<tr>
+<td><strong>StatefulSet</strong></td>
+<td>给<strong>有状态应用</strong>管理 Pod：稳定的 Pod 名称（如 <code>db-0</code>、<code>db-1</code>）、固定顺序启停、每个 Pod 独立持久卷（PVC）</td>
+<td>有编号、有固定储物柜的座位</td>
+<td>数据库、Kafka、ZooKeeper、Elasticsearch</td>
+</tr>
+<tr>
+<td><strong>DaemonSet</strong></td>
+<td>保证<strong>每个节点（worker node）上运行一份 Pod</strong></td>
+<td>每台服务器装一个监控探头</td>
+<td>节点级监控 agent、日志收集器、CNI、kube-proxy</td>
+</tr>
+<tr>
+<td><strong>Sidecar（边车）</strong></td>
+<td>和业务容器放在<strong>同一个 Pod</strong> 里一起运行的辅助容器；共享网络（localhost）和卷</td>
+<td>每个业务员配一个随身助手</td>
+<td>应用指标采集、日志转发、Envoy/ADOT/CloudWatch agent sidecar</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>“节点”是什么</strong>：EKS 集群里的 <strong>worker node</strong>，即运行 Pod 的 EC2 实例（或受支持的节点环境）。DaemonSet 的“每个节点一个”指每台 EC2 worker node 上跑一个 agent Pod，用来采集该节点上的所有 Pod/主机指标；不是每个业务 Pod 一个。</li>
+<li><strong>为什么监控 agent 不用 StatefulSet</strong>：监控 agent 不需要 <code>agent-0/agent-1</code> 的稳定身份和独立持久卷，而是希望<strong>每个节点都覆盖</strong>；用 StatefulSet 不能保证每节点覆盖，也不适合。Q298 的 A 选项错误。</li>
+<li><strong>Sidecar 什么时候用</strong>：想让采集器和业务 Pod <strong>同生共死、按业务副本数扩缩</strong>，并从应用本地端口抓指标时用 sidecar（Q282 的 CloudWatch agent sidecar / ADOT sidecar）。</li>
+</ul>
+<h3 id="32-adot">32. ADOT 是什么的缩写？</h3>
+<ul>
+<li><strong>ADOT = AWS Distro for OpenTelemetry</strong>，AWS 支持的 OpenTelemetry 发行版。</li>
+<li><strong>OpenTelemetry（OTel）</strong> 是开源可观测性标准/框架，统一采集 <strong>Metrics（指标）、Traces（追踪）、Logs（日志）</strong>。</li>
+<li><strong>ADOT Collector</strong> 是 OpenTelemetry Collector 的 AWS 发行版：接收/抓取遥测数据，处理（过滤/批处理）后发到 CloudWatch、X-Ray、Amazon Managed Prometheus、S3 等。</li>
+<li><strong>ADOT sidecar</strong>：Collector 作为 business Pod 的 sidecar 运行，只服务这个 Pod；<strong>ADOT Collector DaemonSet</strong>：Collector 部署为 DaemonSet，<strong>每个节点一份</strong>，服务该节点上所有 Pod/主机指标。</li>
+</ul>
+<h3 id="33-irsahpavpa">33. IRSA、HPA、VPA 分别是什么缩写？</h3>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>英文全称</th>
+<th>中文</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IRSA</strong></td>
+<td><strong>IAM Roles for Service Accounts</strong></td>
+<td>服务账户的 IAM 角色</td>
+<td>把 Kubernetes <strong>ServiceAccount</strong> 绑定到 IAM Role：EKS 用 OIDC provider + trust policy（<code>:sub</code> 限定命名空间/ServiceAccount），Pod 用 WebIdentity token 换取临时 AWS 凭证</td>
+</tr>
+<tr>
+<td><strong>HPA</strong></td>
+<td><strong>Horizontal Pod Autoscaler</strong></td>
+<td>水平 Pod 自动扩缩容</td>
+<td>根据 CPU/内存/自定义指标调整 <strong>Pod 副本数</strong></td>
+</tr>
+<tr>
+<td><strong>VPA</strong></td>
+<td><strong>Vertical Pod Autoscaler</strong></td>
+<td>垂直 Pod 自动扩缩容</td>
+<td>根据历史/实时用量调整 Pod 的 <strong>CPU/memory requests/limits</strong>（可能重启 Pod）</td>
+</tr>
+</tbody>
+</table>
+<p>补充：
+- 与 IRSA 对比的是 <strong>EKS Pod Identity</strong>：用 Pod Identity Agent + EKS Auth API 发凭证，不需要每集群 OIDC provider。
+- 与 HPA/VPA 对比的是 <strong>Cluster Autoscaler</strong>：调整 <strong>节点数量</strong>（节点容量不够时扩容节点）。</p>
+<h3 id="34-awsfirelens-fluent-bit-fluentd-awsfirelens-log-driver">34. awsfirelens 的 Fluent Bit / Fluentd 是什么？awsfirelens 是 log driver 吗？</h3>
+<ul>
+<li><strong>Fluentd</strong>（Ruby 编写）和 <strong>Fluent Bit</strong>（C 编写、轻量）都是开源<strong>日志收集/转发器</strong>：从输入采集日志，做解析/过滤/格式化后发到多个目的地（CloudWatch Logs、S3、Firehose、OpenSearch、第三方）。</li>
+<li><strong>awsfirelens 是 ECS/Fargate 任务定义里的一个 log driver 名称</strong>（<code>logDriver: "awsfirelens"</code>）：</li>
+<li>它让 ECS 把容器日志交给同任务里的 <strong>FireLens 日志路由器容器</strong>（Fluent Bit 或 Fluentd）；</li>
+<li>该路由器再根据配置（<code>firelensConfiguration</code> + Fluent Bit 配置）把日志发到 CloudWatch Logs/S3/Firehose/OpenSearch 等；</li>
+<li><strong>awsfirelens 不是 Fluent Bit 本身</strong>，它是 ECS 与 FireLens 路由容器之间的日志驱动接口。</li>
+<li>对比 <code>awslogs</code> driver：直接把日志发到 CloudWatch Logs。</li>
+</ul>
+<h3 id="35-netapp-ontap-netbios-ontap-netapp">35. NetApp ONTAP 是 NetBIOS 协议吗？ONTAP 是什么缩写？NetApp 是什么？</h3>
+<ul>
+<li><strong>NetApp</strong>：一家企业级存储厂商（NetApp, Inc.）的公司名。</li>
+<li><strong>ONTAP</strong>：NetApp 的<strong>存储操作系统/数据管理软件</strong>（早期叫 Data ONTAP）。历史缩写是 <strong>Open Network Technology for Appliance Products</strong>（现代 NetApp 通常直接把它当产品名使用，不再强调缩写）。</li>
+<li>它支持多种协议：<strong>SMB/CIFS（Windows 文件共享）</strong>、<strong>NFS（Linux 文件共享）</strong>、iSCSI、FC/NVMe 等；还提供 Snapshot、SnapMirror 复制、FlexClone、去重压缩等。</li>
+<li><strong>不是 NetBIOS</strong>：NetBIOS 是早期 Windows 局域网名称/会话协议，常与 SMB 一起出现；ONTAP 是存储操作系统，和 NetBIOS 不是一回事。</li>
+<li><strong>AWS 上的产品</strong>：<strong>Amazon FSx for NetApp ONTAP</strong>，把 ONTAP 能力托管到 AWS，适合需要 SMB+NFS 多协议共享存储、SnapMirror 跨区 DR 的企业应用（Q266）。</li>
+</ul>
+<h3 id="36-customer-managed-kms-key-policy-aws-managed-key-s3-managed-key">36. 为什么跨账户要用 customer managed KMS key policy？不能用 AWS managed key 或 S3 managed key 吗？</h3>
+<p>分三种加密方式：</p>
+<table>
+<thead>
+<tr>
+<th>加密方式</th>
+<th>密钥谁管理</th>
+<th>跨账户控制的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSE-S3</strong>（S3 managed key）</td>
+<td>S3 内部托管（AES-256），没有 KMS key policy</td>
+<td>无法通过 KMS key policy 做跨账户授权；跨账户访问只能靠 S3 bucket policy，且无法自定义 KMS 权限/审计/轮换</td>
+</tr>
+<tr>
+<td><strong>SSE-KMS + AWS managed key</strong>（如 <code>aws/s3</code>）</td>
+<td>AWS 管理密钥策略；<strong>不能修改 key policy</strong>，不能跨账户共享</td>
+<td>跨账户角色拿不到 <code>kms:Decrypt</code> 授权；无法满足跨账户制品加密/解密</td>
+</tr>
+<tr>
+<td><strong>SSE-KMS + customer managed key（CMK）</strong></td>
+<td>客户管理 key policy、权限、轮换</td>
+<td>可以在 key policy 中允许<strong>目标账户角色</strong>执行 <code>kms:Decrypt</code>，配合 bucket policy 实现跨账户读取（Q121）</td>
+</tr>
+</tbody>
+</table>
+<p>所以：
+- <strong>S3 managed key / SSE-S3</strong> 没有可编辑的 KMS key policy，不能按“跨账户角色”精细授权；
+- <strong>AWS managed KMS key</strong>（<code>aws/s3</code>、<code>aws/ebs</code> 等）的 key policy 由 AWS 管理、不能改，也不能跨账户共享；
+- 需要<strong>跨账户加密/解密</strong>（如 CodePipeline 制品、跨账户 S3/KMS、EBS/RDS）时必须创建 <strong>customer managed KMS key</strong>，在 key policy 里显式授权目标账户/角色 <code>kms:Decrypt</code>/<code>kms:GenerateDataKey</code>，同时调用方 IAM 策略也要允许这些 KMS 动作；S3 侧还要 bucket policy 允许 S3 读取。</p>
+<h3 id="37-os-cveos">37. OS 包基础 CVE、OS 仓库是什么？</h3>
+<ul>
+<li><strong>CVE = Common Vulnerabilities and Exposures</strong>：公开的漏洞编号（如 <code>CVE-2024-xxxxx</code>），记录已公开的安全漏洞。</li>
+<li><strong>OS 包（OS package）</strong>：操作系统发行版提供的软件包，如 Amazon Linux 的 RPM 包、Ubuntu 的 deb 包（openssl、glibc、kernel 等）。</li>
+<li><strong>基础 CVE 扫描（basic scanning）</strong>：按已安装 OS 包的版本匹配已知 CVE 漏洞库，检查操作系统层的已知漏洞；ECR Basic scanning 主要针对 OS 包，推送时扫描一次。</li>
+<li><strong>OS 仓库（OS repository）</strong>：操作系统软件包源/仓库（如 Amazon Linux 的 yum repo、Ubuntu apt repo、RHEL Satellite repo）。</li>
+<li>Patch Manager 的 <strong>Patch Baseline</strong> 从配置的 OS 仓库中选择/批准补丁；</li>
+<li>企业也可以有自己的<strong>自定义补丁仓库</strong>（内部应用补丁），并与默认 OS 仓库一起放进一个自定义 baseline（Q333）；</li>
+<li><code>BaselineOverride</code> 是运行时指定使用哪份自定义基线。</li>
+</ul>
+<h3 id="38-vpc-cni-cni">38. VPC CNI 的 CNI 是什么？</h3>
+<ul>
+<li><strong>CNI = Container Network Interface</strong>：Kubernetes/CNCF 定义的容器网络插件接口标准。</li>
+<li><strong>Amazon VPC CNI plugin</strong>：EKS 默认网络插件，为每个 Pod 从 VPC 子网分配一个<strong>真实 VPC IP</strong>（通过 ENI 辅助 IP），使 Pod 像 VPC 内资源一样直接使用 VPC 路由、安全组、VPC 流日志。</li>
+<li>因此：</li>
+<li>Pod IP 来自 VPC 子网，子网 IP 数量/实例 ENI 与 IP 限额会影响<strong>节点可运行 Pod 数</strong>；</li>
+<li>节点需要能访问 EC2 API 来给 ENI 分配 IP（节点 IAM role 权限）；</li>
+<li>这也是为什么“VPC 子网与节点本地 <code>172.17.0.0/16</code> 重叠”会导致 EKS 节点加入异常（Q396）。</li>
+</ul>
+<h3 id="39-pod-identity-agent-add-onebs-csi-add-onconfig-recorder">39. Pod Identity Agent add-on、EBS CSI add-on、Config Recorder 是什么？</h3>
+<ul>
+<li><strong>EKS Pod Identity Agent add-on</strong>：运行在 EKS 节点上的 DaemonSet/附加组件，提供本地凭证端点；Pod 的 SDK 向它请求凭证，Agent 通过 <strong>EKS Auth API</strong> 使用 Pod Identity association 换取 IAM Role 临时凭证。使用 Pod Identity 必须安装它，且节点能访问 EKS Auth API。</li>
+<li><strong>EBS CSI add-on（Amazon EBS CSI driver）</strong>：EKS 的 CSI 存储驱动附加组件（Container Storage Interface，容器存储接口），负责动态创建/挂载/卸载 EBS 卷，让 PVC/PV 能使用 EBS；没有它，EBS 卷不能作为 Kubernetes 持久卷正常使用。</li>
+<li><strong>AWS Config Recorder（配置记录器）</strong>：AWS Config 的核心组件，负责监控账户中支持资源类型的配置变化、收集配置项和关系、形成配置历史；<strong>默认未开启</strong>，需要按账户/区域启用并指定 IAM role。</li>
+</ul>
+<h3 id="40-sqs-visibility-timeout">40. SQS 的 visibility timeout 是什么意思？</h3>
+<ul>
+<li>消费者从 SQS 收到消息后，消息进入 <strong>in-flight</strong> 状态，在 <strong>visibility timeout（可见性超时）</strong> 期间<strong>其他消费者看不到这条消息</strong>，防止重复处理；</li>
+<li>默认 30 秒，最大 12 小时；</li>
+<li>如果消费者在超时前没删除消息（处理失败/崩溃/太慢），超时后消息重新变为可见，可能被重新投递；</li>
+<li>处理完成后要 <code>DeleteMessage</code>；处理时间长的任务需要延长 visibility timeout 或使用 <code>ChangeMessageVisibility</code> 心跳续期；</li>
+<li>注意：<strong>不是</strong>消息保留期（message retention period，默认 4 天，最大 14 天）。</li>
+</ul>
+<h3 id="41-ec2-basic-monitoring-5-detailed-monitoring-1">41. EC2 basic monitoring 5 分钟 / detailed monitoring 1 分钟是数据频度吗？</h3>
+<ul>
+<li><strong>是的</strong>，指 CloudWatch 接收 EC2 <strong>内置指标</strong>的采样/发布间隔（数据粒度）：</li>
+<li><strong>Basic monitoring</strong>：免费，默认 <strong>5 分钟</strong>一个数据点；</li>
+<li><strong>Detailed monitoring</strong>：付费开启，<strong>1 分钟</strong>一个数据点，告警响应更快。</li>
+<li>注意：</li>
+<li>这不包括内存、磁盘使用率等 OS 级指标，那些需要安装 <strong>CloudWatch agent</strong> 采集自定义指标；</li>
+<li>自定义指标可以用 <code>PutMetricData</code> 按秒级/分钟级发送；</li>
+<li>与 EC2 状态检查（status check）和 CloudWatch alarm 的 <code>Period</code> 是两个概念：采集频度是原始数据点间隔，alarm 的 Period 是统计窗口。</li>
+</ul>
+<hr />
+<p><em>来源参考：<a href="https://docs.netapp.com/us-en/ontap/pdfs/sidebar/Learn_about_ONTAP.pdf" target="_blank" rel="noopener">NetApp ONTAP 概念</a>、<a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_KubernetesNetworkConfigResponse.html" target="_blank" rel="noopener">EKS Kubernetes Network Config</a>、<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" target="_blank" rel="noopener">IAM 策略求值</a>。</em></p>
+<hr />
+<h2 id="oidc-subhpa-firelens">八、三个细节补充：OIDC <code>:sub</code>、HPA 为什么会扩到最大、FireLens 路由容器</h2>
+<h3 id="42-irsa-trust-policy-sub">42. IRSA trust policy 里的 <code>:sub</code> 是什么缩写？</h3>
+<ul>
+<li><code>:sub</code> 是 OIDC / JWT token 里的 <strong>subject（主体标识）</strong> 声明（claim），不是 subscribe 或 subtract。</li>
+<li>一个 OIDC token 常见声明：</li>
+<li><code>iss</code> = issuer（签发者，EKS 集群 OIDC provider URL）</li>
+<li><code>aud</code> = audience（受众，IRSA 里是 <code>sts.amazonaws.com</code>）</li>
+<li><strong><code>sub</code> = subject</strong>：这个 token 代表的身份标识。IRSA 投影的 Kubernetes ServiceAccount token 中，<code>sub</code> 的值形如：
+    <code>system:serviceaccount:&lt;namespace&gt;:&lt;service-account-name&gt;</code></li>
+<li>Trust policy 中条件：
+  <code>json
+  "Condition": {
+    "StringEquals": {
+      "oidc.eks.&lt;region&gt;.amazonaws.com/id/&lt;cluster-id&gt;:sub":
+        "system:serviceaccount:default:my-sa",
+      "oidc.eks.&lt;region&gt;.amazonaws.com/id/&lt;cluster-id&gt;:aud":
+        "sts.amazonaws.com"
+    }
+  }</code>
+  作用：只有这个命名空间/这个 ServiceAccount 签发的 token 才能 AssumeRole 到该 IAM Role，避免集群里其他 ServiceAccount 冒用该角色。</li>
+</ul>
+<h3 id="43-requests-hpa">43. 为什么 <code>requests</code> 设置过低会导致 HPA 一部署就扩到最大？</h3>
+<p>HPA 计算副本数的核心公式（以 CPU 利用率为例）：</p>
+<pre><code class="language-text">期望副本数 = ceil(当前副本数 × 当前指标值 / 期望指标值)
+CPU 利用率 = 实际 CPU 使用量 / Pod 的 CPU requests
+</code></pre>
+<p>HPA 默认目标通常是“平均 CPU 利用率 80%”，注意<strong>分母是 Pod 的 CPU requests，不是 limits，也不是节点总 CPU</strong>。</p>
+<ul>
+<li>假设 Pod 的 <code>requests.cpu = 10m</code>（0.01 核），但应用启动时实际用 CPU 50m：</li>
+<li>利用率 = 50m / 10m = <strong>500%</strong>；</li>
+<li>目标 80%；</li>
+<li>期望副本数 = ceil(当前副本数 × 500% / 80%) ≈ 当前 × 6.25；</li>
+<li>连续计算后很快撞到 <code>maxReplicas</code>，<strong>看起来一部署就扩到最大</strong>。</li>
+<li>即使没有用户流量，应用启动/JVM预热/初始化也可能消耗一些 CPU；requests 太低会把这种正常消耗放大成几百个百分点利用率。</li>
+<li><strong>VPA</strong> 的作用是根据历史/实时用量调整 requests/limits，使 requests 更贴近真实需求；正确设置 requests 后，HPA 的利用率才有意义，不会因分母过小误扩。</li>
+</ul>
+<h3 id="44-firelens">44. FireLens 路由容器是什么？</h3>
+<ul>
+<li>在 ECS/Fargate 任务定义里，除了业务容器，再添加一个 <strong>FireLens 容器</strong>（通常用 AWS for Fluent Bit 镜像，或 Fluentd 镜像），并给它配置 <code>firelensConfiguration</code>。</li>
+<li>业务容器的日志驱动设为 <code>awsfirelens</code>，ECS 会把业务容器的 stdout/stderr 交给这个同任务内的 FireLens 容器。</li>
+<li>FireLens 容器负责：解析日志、过滤、批量缓冲，再路由到 CloudWatch Logs、S3、Firehose、OpenSearch、第三方日志平台；因此称为 <strong>日志路由器（log router）</strong>。</li>
+<li>它和业务容器运行在同一个 ECS 任务里（共享网络/卷），需要由 task IAM role 具备目标日志服务的写入权限；与 <code>awslogs</code> 直接写 CloudWatch Logs 相比，它支持更灵活的多目的地/自定义解析。</li>
+</ul>
+<hr />
+<p><em>来源：<a href="https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html" target="_blank" rel="noopener">EKS IRSA / OIDC 文档</a>、<a href="https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/" target="_blank" rel="noopener">Kubernetes HPA 算法</a>、<a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html" target="_blank" rel="noopener">AWS FireLens</a>。</em></p>
+<hr />
+<h2 id="token-kubernetes-requests-limits">九、补充：投影 Token 与 Kubernetes requests / limits</h2>
+<h3 id="45-token">45. “投影 token”是什么？为什么叫“投影”？英文是什么？</h3>
+<ul>
+<li>英文常写 <strong>projected token</strong>，完整叫 <strong>projected service account token</strong>（也写作 bound service account token / projected volume token）。</li>
+<li>Kubernetes 的 <strong>Projected Volume（投射卷）</strong> 可以把多个来源（ConfigMap、Secret、Downward API、ServiceAccountToken）<strong>动态投射（挂载）</strong>到 Pod 的文件系统里。</li>
+<li>IRSA 使用的就是 <strong>ServiceAccountTokenProjection</strong>：</li>
+<li>kubelet 通过 Kubernetes TokenRequest API 为 Pod 申请一个 <strong>短期、指定受众（audience）</strong> 的 JWT token；</li>
+<li>这个 token 被写入 Pod 内的文件（例如 <code>/var/run/secrets/eks.amazonaws.com/serviceaccount/token</code>，或默认 ServiceAccount token 路径），而不是长期存放在 Secret 里；</li>
+<li>token 有过期时间，kubelet 会自动续期/刷新。</li>
+<li><strong>为什么叫“投影”</strong>：它不是 Pod 自己生成的静态文件，而是 Kubernetes 控制面/kubelet 把“外部身份令牌”以<strong>动态挂载视图</strong>的形式投射进 Pod，像把外部数据投影到 Pod 的卷里。类似投影卷也能把 ConfigMap/Secret 的当前内容投射成文件。</li>
+<li>IRSA 流程：Pod 启动 → 读取投影 token 文件 → 调 <code>sts:AssumeRoleWithWebIdentity</code>（带 token 和 role ARN）→ STS 校验 OIDC issuer、<code>aud</code>、<code>sub</code> → 返回临时 AWS 凭证。这里 token 的 <code>sub</code> 就是 <code>system:serviceaccount:&lt;namespace&gt;:&lt;sa&gt;</code>。</li>
+</ul>
+<h3 id="46-requests-limits">46. requests / limits 分别代表什么业务或技术指标？</h3>
+<p>它们不是业务 KPI（如 QPS、延迟），而是 Kubernetes 的<strong>容器资源声明参数</strong>（CPU、内存等）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>技术作用</th>
+<th>设置依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>requests</strong></td>
+<td>容器<strong>申请/保证</strong>的资源量（调度预留）</td>
+<td>调度器按节点可分配资源决定 Pod 放哪台节点；CPU request 是 CPU 份额/HPA 利用率的分母；内存 request 影响调度和 QoS</td>
+<td>按应用<strong>稳态/正常</strong>资源需求设（如平均 CPU、工作集内存）；不是峰值</td>
+</tr>
+<tr>
+<td><strong>limits</strong></td>
+<td>容器<strong>最多可以使用</strong>的上限</td>
+<td>硬上限：CPU 超限被节流（throttle）；内存超限会被 OOMKilled</td>
+<td>按可接受峰值 + 余量设，或 requests=limits 获得 Guaranteed QoS</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CPU</strong>：<code>requests.cpu: 200m</code> = 0.2 vCPU，<code>limits.cpu: 1</code> = 最多 1 vCPU；HPA 的 CPU 利用率 = 实际使用 / requests，所以 requests 过低会让 HPA 利用率被放大（见第 43 节），requests 过高则浪费调度容量。</li>
+<li><strong>内存</strong>：<code>requests.memory: 256Mi</code> 是调度预留，<code>limits.memory: 512Mi</code> 是 OOM 硬上限；内存不是可压缩资源，超 limits 会直接杀容器。</li>
+<li><strong>怎么定</strong>：看监控中的 CPU 使用率、内存 working set（CloudWatch Container Insights、Prometheus、Metrics Server）或让 <strong>VPA</strong> 给出推荐值；再结合压测/峰值设置 limits。requests/limits 属于容量规划参数，间接影响成本、稳定性和延迟，但不是业务指标本身。</li>
+</ul></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body></html>

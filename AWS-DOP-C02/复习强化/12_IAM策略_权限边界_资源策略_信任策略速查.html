@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM 策略、权限边界、资源策略、信任策略速查 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>IAM 策略、权限边界、资源策略、信任策略速查</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html" class="active">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
+<main><article class="card md-body"><h1 id="iam">IAM 策略、权限边界、资源策略、信任策略速查：到底谁限制谁？</h1>
+<blockquote>
+<p>这页专门解决“权限边界（permissions boundary）、IAM policy、resource policy、trust policy、SCP、session policy 到底有什么区别”的混乱。先看类比，再看表，最后看求值公式和错题。</p>
+</blockquote>
+<h2 id="0">0. 一张生活化类比</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>类比</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IAM identity policy（身份策略）</strong></td>
+<td>员工岗位授权书</td>
+<td>“这个员工/角色<strong>可以做什么动作</strong>？”</td>
+</tr>
+<tr>
+<td><strong>Resource policy（资源策略）</strong></td>
+<td>某个房间/保险柜的门禁名单</td>
+<td>“<strong>谁可以访问这个资源</strong>？”（可跨账户/匿名）</td>
+</tr>
+<tr>
+<td><strong>Trust policy（角色信任策略）</strong></td>
+<td>角色“允许谁借用我”的授权书</td>
+<td>“<strong>谁可以 AssumeRole 代入这个角色</strong>？”（不决定代入后能做什么）</td>
+</tr>
+<tr>
+<td><strong>Permissions boundary（权限边界）</strong></td>
+<td>给员工/角色加的“最大权限天花板”</td>
+<td>“即使岗位授权书写了很多，<strong>最多只能做到这些</strong>”</td>
+</tr>
+<tr>
+<td><strong>SCP</strong></td>
+<td>整个公司/部门的“总闸/法务上限”</td>
+<td>“这个 OU/账户里的所有人<strong>最高不能超过这个范围</strong>”</td>
+</tr>
+<tr>
+<td><strong>Session policy（会话策略）</strong></td>
+<td>临时任务的“临时限额”</td>
+<td>“这次 AssumeRole 临时会话<strong>最多只能用这些</strong>”</td>
+</tr>
+<tr>
+<td><strong>iam:PassRole</strong></td>
+<td>允许把一张工牌交给 AWS 服务</td>
+<td>“允许你把某角色<strong>传给</strong> EC2/Lambda/CloudFormation 使用”</td>
+</tr>
+<tr>
+<td><strong>sts:AssumeRole</strong></td>
+<td>允许借用另一个身份</td>
+<td>“允许你<strong>代入</strong>另一个角色拿临时凭证”</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1">1. 六种策略/限制对象总表</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>挂在哪</th>
+<th>作用是授予还是限制</th>
+<th>典型用途</th>
+<th>不代表什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identity-based policy</strong></td>
+<td>IAM 用户 / 组 / 角色</td>
+<td>授予该主体权限</td>
+<td>给角色授予 S3 读、EC2 启动权限</td>
+<td>不能定义“谁能 assume 这个角色”</td>
+</tr>
+<tr>
+<td><strong>Resource-based policy</strong></td>
+<td>资源本身（S3 桶、KMS key、Lambda、SQS/SNS、ECR repo、API Gateway 等）</td>
+<td>授予对资源的访问（可含 Deny）</td>
+<td>桶策略允许跨账户读；Lambda resource policy 允许 S3/Config 调用；KMS key policy 允许角色解密</td>
+<td>不等于角色身份策略；很多服务跨账户要资源策略 + 身份策略/信任策略配合</td>
+</tr>
+<tr>
+<td><strong>Role trust policy</strong></td>
+<td>IAM 角色（属于 resource-based policy 的特殊形式）</td>
+<td>只定义<strong>谁能 AssumeRole</strong></td>
+<td>应用账户角色信任服务账户 CodePipeline role；信任 <code>codebuild.amazonaws.com</code>、<code>lambda.amazonaws.com</code></td>
+<td><strong>不定义</strong> assume 后能做什么；assume 后要看角色的 identity policy</td>
+</tr>
+<tr>
+<td><strong>Permissions boundary</strong></td>
+<td>IAM 用户/角色（不能挂组）</td>
+<td><strong>只限制</strong>，不授予</td>
+<td>给角色设最大权限上限，防止权限扩散</td>
+<td>不能阻止别人修改这个角色；不是 SCP，不覆盖整个账户</td>
+</tr>
+<tr>
+<td><strong>SCP</strong></td>
+<td>Organizations root / OU / member account</td>
+<td><strong>只限制</strong>，不授予；每层 Allow 求交集</td>
+<td>限制 Region、强制加密条件、保护基线资源、allow-list 服务</td>
+<td>不授予权限；管理账户不受限；不能挂 IAM 用户/组/角色</td>
+</tr>
+<tr>
+<td><strong>Session policy</strong></td>
+<td>AssumeRole / GetFederationToken 临时会话</td>
+<td><strong>只限制</strong>临时会话上限</td>
+<td>给一次性会话更小权限</td>
+<td>不能超出角色 identity policy 来授权</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-deny">2. 求值逻辑：显式 Deny 永远最大</h2>
+<h3 id="21-iam">2.1 同账户 IAM 主体</h3>
+<p>对于同账户用户/角色请求：</p>
+<pre><code class="language-text">最终允许 = 通过以下各层的交集（都必须允许，且没有任何一层显式 Deny）
+  1. SCP（如果账户属于 Organizations 成员账户）
+  2. 调用方的 identity-based policy
+  3. permissions boundary（如果附在用户/角色上）
+  4. session policy（如果是 AssumeRole 会话且传了 session policy）
+  5. 资源策略/身份策略授予：action 被 identity policy 或 resource policy 允许
+</code></pre>
+<p>简化口诀：</p>
+<blockquote>
+<p><strong>显式 Deny 一票否决；权限边界/SCP/session policy 只扣减、不增加；身份策略和资源策略提供 Allow 来源。</strong></p>
+</blockquote>
+<h3 id="22">2.2 跨账户访问</h3>
+<p>典型跨账户请求（例如服务账户要访问应用账户资源）：</p>
+<ol>
+<li><strong>调用方账户</strong>：调用者 identity policy 必须允许 <code>sts:AssumeRole</code>（或直接访问资源）；</li>
+<li><strong>目标角色 trust policy</strong>：允许调用方 principal AssumeRole；</li>
+<li><strong>目标角色 identity policy</strong>：决定 AssumeRole 后能做什么；</li>
+<li><strong>目标资源策略</strong>：S3 桶 policy / KMS key policy / ECR repo policy 等若涉及资源访问，也要允许；</li>
+<li>两边账户的 <strong>SCP</strong> 和调用方边界不得阻止。</li>
+</ol>
+<blockquote>
+<p>所以跨账户失败时按这个顺序查：<strong>trust policy → 调用方 sts:AssumeRole → 目标角色权限 → 资源策略/KMS key policy → SCP/权限边界</strong>。</p>
+</blockquote>
+<h3 id="23-vs">2.3 权限边界 vs 资源策略的一个细节</h3>
+<ul>
+<li>权限边界限制的是<strong>身份策略（identity-based policies）</strong>能授予的最大权限；身份策略与权限边界取交集。</li>
+<li>同账户的 <strong>resource-based policy</strong> 若直接授权给 IAM 用户 ARN，可以绕过身份策略/权限边界中的隐式拒绝（但显式 Deny 仍优先；对角色 ARN/角色会话还有细节差异，见 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html" target="_blank" rel="noopener">AWS 文档</a>）。</li>
+<li>考试中最常考的不是这个细节，而是：<strong>权限边界只限制被附加的实体，不能阻止其他主体修改该角色（Q26 的坑）</strong>。</li>
+</ul>
+<hr />
+<h2 id="3">3. 用具体场景判断该用哪个</h2>
+<table>
+<thead>
+<tr>
+<th>题干场景</th>
+<th>用什么</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“给这个 Lambda 读取 S3 的权限”</td>
+<td>Lambda execution role 的 <strong>identity policy</strong></td>
+<td>服务角色身份策略授予读 S3</td>
+</tr>
+<tr>
+<td>“S3 桶只允许某账户角色读取”</td>
+<td>S3 <strong>bucket policy</strong>（resource policy）</td>
+<td>资源策略定义谁可访问桶</td>
+</tr>
+<tr>
+<td>“S3 要允许公网 IP 段访问”</td>
+<td>S3 <strong>bucket policy</strong> + 条件</td>
+<td>资源策略管资源级访问</td>
+</tr>
+<tr>
+<td>“允许 S3 服务调用 Lambda”</td>
+<td>Lambda <strong>resource policy</strong> 允许 <code>s3.amazonaws.com</code> invoke</td>
+<td>目标资源授权 S3 调用（Q302 同型）</td>
+</tr>
+<tr>
+<td>“允许 Config 自定义规则调用 Lambda”</td>
+<td>Lambda <strong>resource policy</strong> 允许 <code>config.amazonaws.com</code> invoke</td>
+<td>Q228</td>
+</tr>
+<tr>
+<td>“应用账户角色允许流水线账户角色代入来部署”</td>
+<td>应用账户角色的 <strong>trust policy</strong> 信任服务账户 pipeline role；服务账户身份策略允许 <code>sts:AssumeRole</code></td>
+<td>角色代入是双方授权</td>
+</tr>
+<tr>
+<td>“角色被谁 AssumeRole”</td>
+<td><strong>trust policy</strong></td>
+<td>只管“谁能借用角色”</td>
+</tr>
+<tr>
+<td>“限制某角色最大权限，防止被越权使用”</td>
+<td>给该角色附 <strong>permissions boundary</strong></td>
+<td>身份策略 ∩ 边界</td>
+</tr>
+<tr>
+<td>“服务角色只能做模板资源操作，开发者只负责部署”</td>
+<td><strong>CloudFormation service role</strong> + 开发者 <code>iam:PassRole</code></td>
+<td>服务角色承担资源权限；PassRole 允许传角色</td>
+</tr>
+<tr>
+<td>“整个组织禁止在非美区域创建资源”</td>
+<td><strong>SCP</strong>（root/OU/account）</td>
+<td>组织级最大权限限制，不可被账户管理员绕过</td>
+</tr>
+<tr>
+<td>“保护审计角色不被其他管理员修改”</td>
+<td><strong>SCP Deny</strong> 修改动作 + 可信管理员条件</td>
+<td>权限边界挂到被保护角色上不能阻止别人改它（Q26）</td>
+</tr>
+<tr>
+<td>“一次性临时任务只给更小权限”</td>
+<td><strong>session policy</strong></td>
+<td>仅限制本次 AssumeRole 会话</td>
+</tr>
+<tr>
+<td>“CodePipeline 跨账户部署失败”</td>
+<td>检查目标角色 trust、目标角色权限、制品桶 policy、KMS key policy</td>
+<td>四层缺一不可（Q121）</td>
+</tr>
+<tr>
+<td>“EKS Pod 访问 S3”</td>
+<td>Pod Identity 或 IRSA 映射到 IAM role 的 identity policy</td>
+<td>不是给节点角色过宽权限</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 关系流程图</h2>
+<div class="mermaid">flowchart TD
+    U[请求主体: IAM 用户/角色/角色会话]
+    U --&gt; SCP{SCP 允许?}
+    SCP --&gt;|否/显式Deny| DENY[拒绝 AccessDenied]
+    SCP --&gt;|是| ID{Identity policy + 权限边界 + Session policy&lt;br/&gt;交集允许?}
+    ID --&gt;|否| RES{Resource policy 直接允许?}
+    ID --&gt;|是| ALLOW[允许]
+    RES --&gt;|是且无显式Deny| ALLOW
+    RES --&gt;|否| DENY
+    ROLE[跨账户 AssumeRole]
+    ROLE --&gt; CALLER[调用方 identity policy 允许 sts:AssumeRole]
+    ROLE --&gt; TRUST[目标角色 trust policy 信任调用方]
+    CALLER --&gt; TARGET[代入后: 目标角色 identity policy + 资源策略 + 目标账户 SCP]
+    TRUST --&gt; TARGET</div>
+<hr />
+<h2 id="5">5. 高频陷阱（对照你的错题）</h2>
+<ol>
+<li><strong>把 SCP 当授权</strong>：SCP 只限制最大权限，Allow 不等于给权限；还需要 IAM/资源策略允许（Q186）。</li>
+<li><strong>SCP 挂到 IAM 用户/组/角色</strong>：不行，只能挂 root/OU/account；管理账户不受 SCP 限制（Q184/Q186）。</li>
+<li><strong>用 permissions boundary 保护角色不被别人改</strong>：权限边界限制的是该角色自己能做什么，不阻止其他管理员 <code>iam:UpdateRole/DeleteRole</code>（Q26 错选 D）。</li>
+<li><strong>trust policy 方向写反</strong>：trust 写在<strong>被代入角色</strong>（目标账户）；不是写在调用方账户（Q29、Q125）。</li>
+<li><strong>忘记调用方 <code>sts:AssumeRole</code> 权限</strong>：trust policy 对了，调用方没有 sts:AssumeRole 也不行。</li>
+<li><strong>忘记 <code>iam:PassRole</code></strong>：开发者有权调 CloudFormation，但没 PassRole 不能把 service role 传给 CloudFormation（Q61）。</li>
+<li><strong>以为资源策略不需要身份策略</strong>：跨账户 S3/KMS 等通常需要资源策略 + 身份侧允许；KMS 还需 key policy（Q121、Q239）。</li>
+<li><strong>API Gateway 用安全组限制</strong>：API Gateway REST API 限制 VPC 用 <strong>resource policy</strong>（Q331）；认证调用方用 IAM auth + SigV4 签名（Q233）。</li>
+<li><strong>权限边界当账户级上限</strong>：只有 SCP 是账户/OU 级；permissions boundary 是单个 IAM 实体上限。</li>
+<li><strong>把 IAM role 和 Kubernetes ServiceAccount 混为一谈</strong>：ServiceAccount 不是 AWS 身份，需通过 IRSA/Pod Identity 映射到 IAM role（Q298/Q319）。</li>
+</ol>
+<hr />
+<h2 id="6">6. 一句话总结</h2>
+<blockquote>
+<p><strong>Identity policy 授权“你能做什么”；resource policy 授权“谁能用这个资源”；trust policy 授权“谁能扮演这个角色”；permissions boundary/SCP/session policy 只设上限不授予；显式 Deny 永远最大。</strong></p>
+</blockquote>
+<h2 id="7-aws">7. AWS 官方文档</h2>
+<ul>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" target="_blank" rel="noopener">IAM 策略求值逻辑</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html" target="_blank" rel="noopener">Permissions boundaries（含 resource-based policy 交互细节）</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html" target="_blank" rel="noopener">跨账户 IAM 角色</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html" target="_blank" rel="noopener">IAM roles 概念</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html" target="_blank" rel="noopener">iam:PassRole</a></li>
+<li><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html" target="_blank" rel="noopener">SCP evaluation</a></li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html" target="_blank" rel="noopener">IAM Principal 元素</a></li>
+</ul>
+<hr />
+<p><em>配套：<code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>、<code>09_管理账户_服务账户_应用账户与AssumeRole.md</code>、<code>10_AWS服务关联关系与常见配置图谱.md</code>、<code>06_错题选项逐项解析.md</code>。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+<script src="assets/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:"default",securityLevel:"loose"});</script>
+</body></html>

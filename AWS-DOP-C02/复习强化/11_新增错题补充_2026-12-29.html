@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 新增错题补充 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>2026-12-29 新增错题补充</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html" class="active">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
+<main><article class="card md-body"><h1 id="2026-12-29-14">2026-12-29 新增错题补充：完成 14 个新考点种子题后的增量复盘</h1>
+<blockquote>
+<p>截至 2026-12-29 本次练习：<strong>已作答 272 / 477</strong>，答对 <strong>140</strong>，答错 <strong>132</strong>，未作答 <strong>205</strong>，标记 66；已检查 271（Q260 已答未点检查，结果正确）。</p>
+<p>相对初始复盘（239 作答 / 114 错）：后续新增 <strong>33 题：15 对 / 18 错</strong>；知识点覆盖从 77/91 提升到 <strong>91/91</strong>。本文档专门列出新增 18 道错题的逐项解析，完整 132 道错题总表见 <code>06_错题选项逐项解析.md</code>。</p>
+</blockquote>
+<h2 id="14">一、14 个新考点种子题完成情况</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">位置</th>
+<th style="text-align: right;">题号</th>
+<th>知识点</th>
+<th>结果</th>
+<th>你的答案 → 正确答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q156</td>
+<td>Git 分支策略</td>
+<td>✅ 正确</td>
+<td>A → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q112</td>
+<td>UpdatePolicy 与 ASG 更新</td>
+<td>❌ 错误</td>
+<td>D → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q80</td>
+<td>cfn-init 与 cfn-signal</td>
+<td>❌ 错误</td>
+<td>C → D</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q375</td>
+<td>故障隔离与混沌工程</td>
+<td>❌ 错误</td>
+<td>A → C</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q341</td>
+<td>CloudWatch 指标流</td>
+<td>❌ 错误</td>
+<td>D → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q416</td>
+<td>健康检查与合成监控</td>
+<td>✅ 正确</td>
+<td>D → D</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q355</td>
+<td>日志加密与敏感数据保护</td>
+<td>✅ 正确</td>
+<td>A → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q243</td>
+<td>跨账户可观测性与仪表盘</td>
+<td>✅ 正确</td>
+<td>A、C、E → A、C、E</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q73</td>
+<td>Auto Scaling 活动与生命周期排查</td>
+<td>❌ 错误</td>
+<td>C → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q265</td>
+<td>Lambda 与 Step Functions 修复编排</td>
+<td>❌ 错误</td>
+<td>C → D</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q182</td>
+<td>Trusted Advisor 与服务配额监控</td>
+<td>❌ 错误</td>
+<td>C → B</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q433</td>
+<td>Secrets Manager 凭证轮换</td>
+<td>❌ 错误</td>
+<td>A → D</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q15</td>
+<td>安全组与网络 ACL 设计</td>
+<td>✅ 正确</td>
+<td>C → C</td>
+</tr>
+<tr>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Q320</td>
+<td>审计与取证</td>
+<td>❌ 错误</td>
+<td>B → C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>种子题结果：5 对 / 9 错</strong>（正确：Q156、Q416、Q355、Q243、Q15；错误：Q112、Q80、Q375、Q341、Q73、Q265、Q182、Q433、Q320）。</p>
+<h2 id="_1">二、最新领域表现</h2>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th style="text-align: right;">已答</th>
+<th style="text-align: right;">答对</th>
+<th style="text-align: right;">答错</th>
+<th style="text-align: right;">正确率</th>
+<th style="text-align: right;">未作答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01_SDLC自动化</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">52.3%</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">58.6%</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">56.8%</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">58.3%</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">48.6%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">41.3%</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table>
+<h2 id="132">三、累计错因分类（132 道）</h2>
+<table>
+<thead>
+<tr>
+<th>错因分类</th>
+<th style="text-align: right;">题数</th>
+<th style="text-align: right;">占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 概念/服务分工混淆</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">33.3%</td>
+</tr>
+<tr>
+<td>B 机制细节/配置边界不清</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">59.8%</td>
+</tr>
+<tr>
+<td>C 审题/多选条件漏判</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.0%</td>
+</tr>
+<tr>
+<td>D 场景目标/优化词误判</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.3%</td>
+</tr>
+<tr>
+<td>E 题干缺漏/低置信题</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>新增 18 道的错因</strong>：A 概念/服务分工 6 题，B 机制细节 11 题，D 场景目标 1 题；仍是服务分工与机制细节为主。</p>
+<h2 id="18">四、新增 18 道错题逐项解析</h2>
+<h3 id="q16-a-bb">Q16｜正确答案 A｜你的答案 B｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A development team is using AWS CodeCommit to version control application code and AWS CodePipeline to orchestrate software deployments. The team has decided to use a remote main branch as the trigger for the pipeline to integrate code changes. A developer has pushed code changes to the CodeCommit repository, but noticed that the pipeline had no reaction, even after 10 minutes.
+Which of the following actions should be taken to troubleshoot this issue?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Check that an Amazon EventBridge rule has been created for the main branch to trigger the pipeline.
+- <strong>B.</strong> Check that the CodePipeline service role has permission to access the CodeCommit repository.
+- <strong>C.</strong> Check that the developer’s IAM role has permission to push to the CodeCommit repository.
+- <strong>D.</strong> Check to see if the pipeline failed to start because of CodeCommit errors in Amazon CloudWatch Logs.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ✅ 正确</strong>：检查是否存在针对 main 分支的 EventBridge 规则，可直接定位流水线未被触发的原因。
+- <strong>B ❌ 错误（你的选择）</strong>：若仅是 CodePipeline 服务角色无 CodeCommit 读取权限，流水线会被触发但执行失败并报权限错误，而不是毫无反应（你选此项）。
+- <strong>C ❌ 错误</strong>：开发者能成功推送代码说明其已有 CodeCommit 写权限，与流水线是否被触发无关。
+- <strong>D ❌ 错误</strong>：流水线根本没有启动，不会产生执行日志，查看日志无法定位未触发的问题。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>B</strong>：若仅是 CodePipeline 服务角色无 CodeCommit 读取权限，流水线会被触发但执行失败并报权限错误，而不是毫无反应（你选此项）。</p>
+<p><strong>正确思路</strong>：CodePipeline 检测 CodeCommit 变更依赖事件源：若使用 EventBridge 触发，需存在匹配 main 分支推送的 EventBridge 规则；规则缺失时流水线完全不会启动，正符合“推送后无任何反应”。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q43-ac-cea">Q43｜正确答案 A、C｜你的答案 C、E｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A DevOps team manages an API running on-premises that serves as a backend for an Amazon API Gateway endpoint. Customers have been complaining about high response latencies, which the development team has verified using the API Gateway latency metrics in Amazon CloudWatch. To identify the cause, the team needs to collect relevant data without introducing additional latency.
+Which actions should be taken to accomplish this? (Choose two.)</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Install the CloudWatch agent server side and configure the agent to upload relevant logs to CloudWatch.
+- <strong>B.</strong> Enable AWS X-Ray tracing in API Gateway, modify the application to capture request segments, and upload those segments to X-Ray during each request.
+- <strong>C.</strong> Enable AWS X-Ray tracing in API Gateway, modify the application to capture request segments, and use the X-Ray daemon to upload segments to X-Ray.
+- <strong>D.</strong> Modify the on-premises application to send log information back to API Gateway with each request.
+- <strong>E.</strong> Modify the on-premises application to calculate and upload statistical data relevant to the API service requests to CloudWatch metrics.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ✅ 正确</strong>：正确。在本地服务器侧安装 CloudWatch agent 采集并上传相关日志，采集在代理中完成，不阻塞请求，能提供排障所需数据。
+- <strong>B ❌ 错误</strong>：错误。在每次请求中由应用同步上传 X-Ray 分段会阻塞请求路径，引入额外延迟，违背题干约束。
+- <strong>C ✅ 正确（你的选择）</strong>：正确。API Gateway 启用 X-Ray，应用捕获请求分段，由 X-Ray 守护进程异步缓冲并上传，不增加请求延迟。
+- <strong>D ❌ 错误</strong>：错误。API Gateway 不接收应用回传日志，应用无法在请求中把日志“发回”网关，方案不可行且会增加延迟。
+- <strong>E ❌ 错误（你的选择）</strong>：错误（你选的）。每次请求中计算并上传统计指标同样是在请求路径中做网络调用，增加延迟；且统计指标无法像 X-Ray 追踪那样定位具体环节的延迟原因。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>E</strong>：错误（你选的）。每次请求中计算并上传统计指标同样是在请求路径中做网络调用，增加延迟；且统计指标无法像 X-Ray 追踪那样定位具体环节的延迟原因。</p>
+<p><strong>正确思路</strong>：要定位延迟且不增加延迟，需在网关启用 X-Ray、应用捕获分段并由 X-Ray 守护进程异步批量上报（C）；同时在本地服务器安装 CloudWatch agent 采集日志上传（A），代理采集不在请求路径中，不增加延迟。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q69-b-db">Q69｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A development team uses AWS CodeCommit, AWS CodePipeline, and AWS CodeBuild to develop and deploy an application. Changes to the code are submitted by pull requests. The development team reviews and merges the pull requests, and then the pipeline builds and tests the application.
+Over time, the number of pull requests has increased. The pipeline is frequently blocked because of failing tests. To prevent this blockage, the development team wants to run the unit and integration tests on each pull request before it is merged.
+Which solution will meet these requirements?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Create a CodeBuild project to run the unit and integration tests. Create a CodeCommit approval rule template. Configure the template to require the successful invocation of the CodeBuild project. Attach the approval rule to the project's CodeCommit repository.
+- <strong>B.</strong> Create an Amazon EventBridge rule to match pullRequestCreated events from CodeCommit Create a CodeBuild project to run the unit and integration tests. Configure the CodeBuild project as a target of the EventBridge rule that includes a custom event payload with the CodeCommit repository and branch information from the event.
+- <strong>C.</strong> Create an Amazon EventBridge rule to match pullRequestCreated events from CodeCommit. Modify the existing CodePipeline pipeline to not run the deploy steps if the build is started from a pull request. Configure the EventBridge rule to run the pipeline with a custom payload that contains the CodeCommit repository and branch information from the event.
+- <strong>D.</strong> Create a CodeBuild project to run the unit and integration tests. Create a CodeCommit notification rule that matches when a pull request is created or updated. Configure the notification rule to invoke the CodeBuild project.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：CodeCommit 审批规则用于要求他人批准合并，不能把 CodeBuild 执行成功作为审批条件，无法自动触发测试。
+- <strong>B ✅ 正确</strong>：EventBridge 规则匹配 CodeCommit 的 pullRequestCreated 事件并带仓库、分支信息触发 CodeBuild，满足合并前对 PR 跑测试的要求。
+- <strong>C ❌ 错误</strong>：触发的是完整流水线，即使跳过部署阶段仍会运行生产构建流程，且未限定只对 PR 分支执行测试，不如直接触发 CodeBuild。
+- <strong>D ❌ 错误（你的选择）</strong>：CodeCommit 通知规则的目标只能是 SNS 或 Chatbot，不能直接调用 CodeBuild，无法自动触发测试（你选此项）。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>D</strong>：CodeCommit 通知规则的目标只能是 SNS 或 Chatbot，不能直接调用 CodeBuild，无法自动触发测试（你选此项）。</p>
+<p><strong>正确思路</strong>：CodeCommit 的 PR 事件可由 EventBridge 捕获（pullRequestCreated），把 CodeBuild 设为规则目标并传入含仓库和分支信息的自定义负载，即可在合并前对 PR 运行单元与集成测试，避免测试失败阻塞主干流水线。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q73-a-cd">Q73｜正确答案 A｜你的答案 C｜错因：D 场景目标/优化词误判</h3>
+<p><strong>题干</strong>
+A company has an application that runs on Amazon EC2 instances that are in an Auto Scaling group.
+When the application starts up, the application needs to process data from an Amazon S3 bucket before the application can start to serve requests.
+The size of the data that is stored in the S3 bucket is growing. When the Auto Scaling group adds new instances, the application now takes several minutes to download and process the data before the application can serve requests. The company must reduce the time that elapses before new EC2 instances are ready to serve requests.
+Which solution is the MOST cost-effective way to reduce the application startup time?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Configure a warm pool for the Auto Scaling group with warmed EC2 instances in the Stopped state. Configure an autoscaling:EC2_INSTANCE_LAUNCHING lifecycle hook on the Auto Scaling group. Modify the application to complete the lifecycle hook when the application is ready to serve requests.
+- <strong>B.</strong> Increase the maximum instance count of the Auto Scaling group. Configure an autoscaling:EC2_INSTANCE_LAUNCHING lifecycle hook on the Auto Scaling group. Modify the application to complete the lifecycle hook when the application is ready to serve requests.
+- <strong>C.</strong> Configure a warm pool for the Auto Scaling group with warmed EC2 instances in the Running state. Configure an autoscaling:EC2_INSTANCE_LAUNCHING lifecycle hook on the Auto Scaling group. Modify the application to complete the lifecycle hook when the application is ready to serve requests.
+- <strong>D.</strong> Increase the maximum instance count of the Auto Scaling group. Configure an autoscaling:EC2_INSTANCE_LAUNCHING lifecycle hook on the Auto Scaling group. Modify the application to complete the lifecycle hook and to place the new instance in the Standby state when the application is ready to serve requests.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ✅ 正确</strong>：正确。Stopped 状态的预热实例仅产生存储费用，需要时快速启动；生命周期钩子在应用就绪后再完成，避免过早接收流量，成本最低。
+- <strong>B ❌ 错误</strong>：错误。增大最大实例数不缩短单实例的下载与处理耗时，只会增加实例和费用，未解决启动慢的问题。
+- <strong>C ❌ 错误（你的选择）</strong>：错误（你选的）。Running 状态的预热池实例持续产生计算费用，虽然能缩短启动时间，但不是最具成本效益的方案。
+- <strong>D ❌ 错误</strong>：错误。增大最大实例数无助于缩短启动时间；钩子完成后进入 Standby 还会把实例移出服务，且 Standby 同样持续计费，不能解决问题。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>C</strong>：错误（你选的）。Running 状态的预热池实例持续产生计算费用，虽然能缩短启动时间，但不是最具成本效益的方案。</p>
+<p><strong>正确思路</strong>：预热池中 Stopped 状态的实例不收取计算费用（仅 EBS 存储），需要时可快速运行并拉取数据；配合启动生命周期钩子，在应用处理完数据前不加入服务，既缩短就绪时间又最省钱。</p>
+<p><strong>错因分类（主因）</strong>：D 场景目标/优化词误判</p>
+<h3 id="q80-d-cb">Q80｜正确答案 D｜你的答案 C｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+An application running on a set of Amazon EC2 instances in an Auto Scaling group requires a configuration file to operate. The instances are created and maintained with AWS CloudFormation. A DevOps engineer wants the instances to have the latest configuration file when launched, and wants changes to the configuration file to be reflected on all the instances with a minimal delay when the CloudFormation template is updated. Company policy requires that application configuration files be maintained along with AWS infrastructure configuration files in source control.
+Which solution will accomplish this?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> In the CloudFormation template, add an AWS Config rule. Place the configuration file content in the rule’s InputParameters property, and set the Scope property to the EC2 Auto Scaling group. Add an AWS Systems Manager Resource Data Sync resource to the template to poll for updates to the configuration.
+- <strong>B.</strong> In the CloudFormation template, add an EC2 launch template resource. Place the configuration file content in the launch template. Configure the cfn-init script to run when the instance is launched, and configure the cfn-hup script to poll for updates to the configuration.
+- <strong>C.</strong> In the CloudFormation template, add an EC2 launch template resource. Place the configuration file content in the launch template. Add an AWS Systems Manager Resource Data Sync resource to the template to poll for updates to the configuration.
+- <strong>D.</strong> In the CloudFormation template, add CloudFormation init metadata. Place the configuration file content in the metadata. Configure the cfn-init script to run when the instance is launched, and configure the cfn-hup script to poll for updates to the configuration.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：AWS Config 规则用于合规评估，其 InputParameters 不能存放配置文件并分发到实例，Resource Data Sync 也不同步配置。
+- <strong>B ❌ 错误</strong>：launch template 只定义实例启动参数，未配置 cfn-init/cfn-hup 元数据无法更新配置，且更新模板不会自动刷新已有实例。
+- <strong>C ❌ 错误（你的选择）</strong>：SSM Resource Data Sync 只同步 SSM 资源数据（如 Inventory），不能把配置文件内容推送到实例（你选此项）。
+- <strong>D ✅ 正确</strong>：CloudFormation Init 元数据承载配置，cfn-init 启动时写入、cfn-hup 轮询更新，满足源码同管和最小延迟要求。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>C</strong>：SSM Resource Data Sync 只同步 SSM 资源数据（如 Inventory），不能把配置文件内容推送到实例（你选此项）。</p>
+<p><strong>正确思路</strong>：把配置文件内容放入 CloudFormation Init 元数据，与基础设施同存源码库；实例启动时由 cfn-init 写入文件，cfn-hup 轮询元数据，模板更新后可在最短延迟内把变更应用到所有实例。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q112-a-db">Q112｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A DevOps engineer has implemented a CI/CD pipeline to deploy an AWS CloudFormation template that provisions a web application. The web application consists of an Application Load Balancer (ALB), a target group, a launch template that uses an Amazon Linux 2 AMI, an Auto Scaling group of Amazon EC2 instances, a security group, and an Amazon RDS for MySQL database. The launch template includes user data that specifies a script to install and start the application.
+The initial deployment of the application was successful. The DevOps engineer made changes to update the version of the application with the user data. The CI/CD pipeline has deployed a new version of the template. However, the health checks on the ALB are now failing. The health checks have marked all targets as unhealthy.
+During investigation, the DevOps engineer notices that the CloudFormation stack has a status of UPDATE_COMPLETE. However, when the DevOps engineer connects to one of the EC2 instances and checks /var/log/messages, the DevOps engineer notices that the Apache web server failed to start successfully because of a configuration error.
+How can the DevOps engineer ensure that the CloudFormation deployment will fail if the user data fails to successfully finish running?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Use the cfn-signal helper script to signal success or failure to CloudFormation. Use the WaitOnResourceSignals update policy within the CloudFormation template. Set an appropriate timeout for the update policy.
+- <strong>B.</strong> Create an Amazon CloudWatch alarm for the UnhealthyHostCount metric. Include an appropriate alarm threshold for the target group. Create an Amazon Simple Notification Service (Amazon SNS) topic as the target to signal success or failure to CloudFormation.
+- <strong>C.</strong> Create a lifecycle hook on the Auto Scaling group by using the AWS::AutoScaling::LifecycleHook resource. Create an Amazon Simple Notification Service (Amazon SNS) topic as the target to signal success or failure to CloudFormation. Set an appropriate timeout on the lifecycle hook.
+- <strong>D.</strong> Use the Amazon CloudWatch agent to stream the cloud-init logs. Create a subscription filter that includes an AWS Lambda function with an appropriate invocation timeout. Configure the Lambda function to use the SignalResource API operation to signal success or failure to CloudFormation.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ✅ 正确</strong>：cfn-signal 上报结果配合 WaitOnResourceSignals 和超时设置，CloudFormation 能感知 user data 失败并令部署失败。
+- <strong>B ❌ 错误</strong>：CloudWatch 告警 UnhealthyHostCount 只能事后通知，不能把结果回传给 CloudFormation 使其部署失败，SNS 也不是 CloudFormation 信号机制。
+- <strong>C ❌ 错误</strong>：ASG 生命周期钩子用于扩缩容时暂停实例，不参与 CloudFormation 堆栈更新的完成判定，SNS 无法替代 cfn-signal。
+- <strong>D ❌ 错误（你的选择）</strong>：安装 CloudWatch 代理加订阅过滤器和 Lambda 调用 SignalResource 过于复杂，仍需更新策略配合，且日志流式处理有延迟、可靠性差（你选此项）。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>D</strong>：安装 CloudWatch 代理加订阅过滤器和 Lambda 调用 SignalResource 过于复杂，仍需更新策略配合，且日志流式处理有延迟、可靠性差（你选此项）。</p>
+<p><strong>正确思路</strong>：在模板中为 Auto Scaling 组设置 WaitOnResourceSignals 更新策略，并在 user data 末尾用 cfn-signal 上报成功或失败及超时，CloudFormation 会等待信号；脚本失败时堆栈更新失败并回滚，使部署状态反映配置错误。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q141-b-db">Q141｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A company plans to use Amazon CloudWatch to monitor its Amazon EC2 instances. The company needs to stop EC2 instances when the average of the NetworkPacketsIn metric is less than 5 for at least 3 hours in a 12-hour time window. The company must evaluate the metric every hour. The EC2 instances must continue to run if there is missing data for the NetworkPacketsIn metric during the evaluation period.
+A DevOps engineer creates a CloudWatch alarm for the NetworkPacketsIn metric. The DevOps engineer configures a threshold value of 5 and an evaluation period of 1 hour.
+Which set of additional actions should the DevOps engineer take to meet these requirements?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Configure the Datapoints to Alarm value to be 3 out of 12. Configure the alarm to treat missing data as breaching the threshold. Add an AWS Systems Manager action to stop the instance when the alarm enters the ALARM state.
+- <strong>B.</strong> Configure the Datapoints to Alarm value to be 3 out of 12. Configure the alarm to treat missing data as not breaching the threshold. Add an EC2 action to stop the instance when the alarm enters the ALARM state.
+- <strong>C.</strong> Configure the Datapoints to Alarm value to be 9 out of 12. Configure the alarm to treat missing data as breaching the threshold. Add an EC2 action to stop the instance when the alarm enters the ALARM state.
+- <strong>D.</strong> Configure the Datapoints to Alarm value to be 9 out of 12. Configure the alarm to treat missing data as not breaching the threshold. Add an AWS Systems Manager action to stop the instance when the alarm enters the ALARM state.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：3 out of 12 正确，但把缺失数据视为 breaching 会在无数据时误触发停止，且停止实例应用 EC2 操作而非 SSM 操作。
+- <strong>B ✅ 正确</strong>：3 out of 12 对应 3 小时，not breaching 保证缺失数据不停止实例，EC2 操作可直接停止实例。
+- <strong>C ❌ 错误</strong>：9 out of 12 意味着需持续 9 小时低于阈值，不符合至少 3 小时；缺失数据处理和 SSM 操作也不对。
+- <strong>D ❌ 错误（你的选择）</strong>：9 out of 12 的门槛理解错误（要求仅为 3 小时），且停止实例应使用 EC2 操作而非 Systems Manager 操作（你选此项）。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>D</strong>：9 out of 12 的门槛理解错误（要求仅为 3 小时），且停止实例应使用 EC2 操作而非 Systems Manager 操作（你选此项）。</p>
+<p><strong>正确思路</strong>：1 小时周期、12 小时窗口共 12 个数据点，至少 3 小时低于阈值即 Datapoints to Alarm 为 3 out of 12；缺失数据时实例继续运行，应设为 not breaching；停止 EC2 应使用告警的 EC2 操作。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q182-b-ca">Q182｜正确答案 B｜你的答案 C｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A company has multiple development groups working in a single shared AWS account. The senior manager of the groups wants to be alerted via a third-party API call when the creation of resources approaches the service limits for the account.
+Which solution will accomplish this with the LEAST amount of development effort?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Create an Amazon EventBridge rule that runs periodically and targets an AWS Lambda function. Within the Lambda function, evaluate the current state of the AWS environment and compare deployed resource values to resource limits on the account. Notify the senior manager if the account is approaching a service limit.
+- <strong>B.</strong> Deploy an AWS Lambda function that refreshes AWS Trusted Advisor checks, and configure an Amazon EventBridge rule to run the Lambda function periodically. Create another EventBridge rule with an event pattern matching Trusted Advisor events and a target Lambda function. In the target Lambda function, notify the senior manager.
+- <strong>C.</strong> Deploy an AWS Lambda function that refreshes AWS Health Dashboard checks, and configure an Amazon EventBridge rule to run the Lambda function periodically. Create another EventBridge rule with an event pattern matching Health Dashboard events and a target Lambda function. In the target Lambda function, notify the senior manager.
+- <strong>D.</strong> Add an AWS Config custom rule that runs periodically, checks the AWS service limit status, and streams notifications to an Amazon Simple Notification Service (Amazon SNS) topic. Deploy an AWS Lambda function that notifies the senior manager, and subscribe the Lambda function to the SNS topic.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：错误。在 Lambda 中自行查询并比较资源已用量与配额上限，需要编写大量采集和判断逻辑，开发工作量较大。
+- <strong>B ✅ 正确</strong>：正确。用 Lambda 定期刷新 Trusted Advisor 检查，EventBridge 规则匹配 Trusted Advisor 事件并触发 Lambda 通知负责人，复用现成检查，开发量最小。
+- <strong>C ❌ 错误（你的选择）</strong>：错误（你选的）。AWS Health Dashboard 反映服务事件与账户健康问题，并不监控服务配额使用是否接近上限，其事件模式不适用。
+- <strong>D ❌ 错误</strong>：错误。AWS Config 自定义规则需自行编写逻辑检测服务限制，再经 SNS 触发 Lambda，开发和运维开销最大。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>C</strong>：错误（你选的）。AWS Health Dashboard 反映服务事件与账户健康问题，并不监控服务配额使用是否接近上限，其事件模式不适用。</p>
+<p><strong>正确思路</strong>：Trusted Advisor 提供 Service Limits 等服务配额使用检查，可由 Lambda 刷新检查，并由 EventBridge 规则匹配 Trusted Advisor 事件再触发 Lambda 调用第三方 API 告警，几乎无需自研逻辑，开发量最小。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q265-d-ca">Q265｜正确答案 D｜你的答案 C｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A company is running a custom-built application that processes records. All the components run on Amazon EC2 instances that run in an Auto Scaling group. Each record's processing is a multistep sequential action that is compute-intensive. Each step is always completed in 5 minutes or less.
+A limitation of the current system is that if any steps fail, the application has to reprocess the record from the beginning. The company wants to update the architecture so that the application must reprocess only the failed steps.
+What is the MOST operationally efficient solution that meets these requirements?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Create a web application to write records to Amazon S3. Use S3 Event Notifications to publish to an Amazon Simple Notification Service (Amazon SNS) topic. Use an EC2 instance to poll Amazon SNS and start processing. Save intermediate results to Amazon S3 to pass on to the next step.
+- <strong>B.</strong> Perform the processing steps by using logic in the application. Convert the application code to run in a container. Use AWS Fargate to manage the container instances. Configure the container to invoke itself to pass the state from one step to the next.
+- <strong>C.</strong> Create a web application to pass records to an Amazon Kinesis data stream. Decouple the processing by using the Kinesis data stream and AWS Lambda functions.
+- <strong>D.</strong> Create a web application to pass records to AWS Step Functions. Decouple the processing into Step Functions tasks and AWS Lambda functions.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：错误。用 EC2 轮询 SNS 并自建处理，仍需自行管理步骤状态和失败重跑，轮询模式效率低，无法保证只重做失败步骤。
+- <strong>B ❌ 错误</strong>：错误。容器内用代码串联步骤并自我调用，没有内建的状态与重试编排，失败仍旧从头开始，运维复杂。
+- <strong>C ❌ 错误（你的选择）</strong>：错误（你选的）。Kinesis + Lambda 只解决了输入解耦和并行消费，多步顺序、每步状态保存与失败步骤单独重试仍需自己在代码中实现，未满足只重跑失败步骤。
+- <strong>D ✅ 正确</strong>：正确。用 Step Functions 把各步骤解耦为任务并调用 Lambda（每步 5 分钟内，适配 Lambda），借助状态机重试与捕获，仅重跑失败步骤。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>C</strong>：错误（你选的）。Kinesis + Lambda 只解决了输入解耦和并行消费，多步顺序、每步状态保存与失败步骤单独重试仍需自己在代码中实现，未满足只重跑失败步骤。</p>
+<p><strong>正确思路</strong>：Step Functions 原生编排多步顺序任务，每个步骤是独立状态，可配置重试与错误捕获，失败时只重跑失败步骤并从上次状态继续，无需从头重处理，运维最省心。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q300-c-ab">Q300｜正确答案 C｜你的答案 A｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A DevOps engineer deploys an application to a fleet of Amazon Linux EC2 instances. The DevOps engineer needs to monitor system metrics across the fleet. The DevOps engineer wants to monitor the relationship between network traffic and memory utilization for the application code. The DevOps engineer wants to track the data on a 60 second interval.
+Which solution will meet these requirements?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Use Amazon CloudWatch basic monitoring to collect the NetworkIn metric and the MemoryBytesUsed metric. Graph the metrics in CloudWatch.
+- <strong>B.</strong> Use Amazon CloudWatch detailed monitoring to collect the NetworkIn metric and the MemoryBytesUsed metric. Graph the metrics in CloudWatch.
+- <strong>C.</strong> Use Amazon CloudWatch detailed monitoring to collect the NetworkIn metric. Install the CloudWatch agent on the EC2 instances to collect the mem_used metric. Graph the metrics in CloudWatch.
+- <strong>D.</strong> Use Amazon CloudWatch basic monitoring to collect the built-in NetworkIn metric. Install the CloudWatch agent on the EC2 instances to collect the mem_used metric. Graph the metrics in CloudWatch.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：基础监控 5 分钟一次不满足 60 秒要求，且 MemoryBytesUsed 不是 EC2 内置指标，不装代理无法获得（你选此项）。
+- <strong>B ❌ 错误</strong>：详细监控粒度正确，但 MemoryBytesUsed 并非 EC2 原生指标，未安装 CloudWatch 代理无法采集内存。
+- <strong>C ✅ 正确</strong>：详细监控以 1 分钟间隔提供 NetworkIn，CloudWatch 代理采集 mem_used，满足 60 秒粒度及内存监控要求。
+- <strong>D ❌ 错误</strong>：基础监控的 NetworkIn 为 5 分钟粒度，不满足 60 秒间隔要求，尽管代理采集 mem_used 正确。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：基础监控 5 分钟一次不满足 60 秒要求，且 MemoryBytesUsed 不是 EC2 内置指标，不装代理无法获得（你选此项）。</p>
+<p><strong>正确思路</strong>：CloudWatch 默认基础监控为 5 分钟粒度，60 秒间隔需启用详细监控获取 NetworkIn；EC2 默认不采集内存指标，需在实例安装 CloudWatch 代理收集 mem_used，再在 CloudWatch 绘制两者关系图。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q305-c-bb">Q305｜正确答案 C｜你的答案 B｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A company has several AWS accounts. An Amazon Connect instance runs in each account. The company uses an Amazon EventBridge default event bus in each account for event handling.
+A DevOps team needs to receive all the Amazon Connect events in a single DevOps account.
+Which solution meets these requirements?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Update the resource-based policy of the default event bus in each account to allow the DevOps account to replay events. Configure an EventBridge rule in the DevOps account that matches Amazon Connect events and has a target of the default event bus in the other accounts.
+- <strong>B.</strong> Update the resource-based policy of the default event bus in each account to allow the DevOps account to receive events. Configure an EventBridge rule in the DevOps account that matches Amazon Connect events and has a target of the default event bus in the other accounts.
+- <strong>C.</strong> Update the resource-based policy of the default event bus in the DevOps account. Update the policy to allow events to be received from the accounts. Configure an EventBridge rule in each account that matches Amazon Connect events and has a target of the DevOps account's default event bus.
+- <strong>D.</strong> Update the resource-based policy of the default event bus in the DevOps account. Update the policy to allow events to be replayed by the accounts. Configure an EventBridge rule in each account that matches Amazon Connect events and has a target of the DevOps account's default event bus.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：错误。资源策略授权的是 DevOps 账户“重放”事件，与接收跨账户事件无关；且规则建在 DevOps 账户指向其他账户，方向相反。
+- <strong>B ❌ 错误（你的选择）</strong>：错误（你选的）。规则建在 DevOps 账户、目标为其他账户总线是把事件从 DevOps 发出去，而非汇聚进来；且资源策略应配置在接收方（DevOps）总线上。
+- <strong>C ✅ 正确</strong>：正确。更新 DevOps 账户默认事件总线的资源策略允许来自各账户的事件，并在每个账户建规则匹配 Amazon Connect 事件、目标为 DevOps 总线，实现集中接收。
+- <strong>D ❌ 错误</strong>：错误。资源策略写成允许各账户“重放”事件（重放是归档回放功能），并非允许跨账户发送事件；方向正确但授权语义错误。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>B</strong>：错误（你选的）。规则建在 DevOps 账户、目标为其他账户总线是把事件从 DevOps 发出去，而非汇聚进来；且资源策略应配置在接收方（DevOps）总线上。</p>
+<p><strong>正确思路</strong>：EventBridge 规则是向目标推送事件：必须在事件产生的各账户建规则指向 DevOps 账户默认事件总线，并在目标（DevOps）总线配置资源策略允许来自这些账户的事件，即 C。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q320-c-ba">Q320｜正确答案 C｜你的答案 B｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A company has multiple AWS accounts in an organization in AWS Organizations that has all features enabled. The company’s DevOps administrator needs to improve security across all the company's AWS accounts. The administrator needs to identify the top users and roles in use across all accounts.
+Which solution will meet these requirements with the MOST operational efficiency?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Create a new organization trail in AWS CloudTrail. Configure the trail to send log events to Amazon CloudWatch Logs. Create a CloudWatch Contributor Insights rule for the userIdentity.arn log field. View the results in CloudWatch Contributor Insights.
+- <strong>B.</strong> Create an unused access analysis for the organization by using AWS Identity and Access Management Access Analyzer. Review the analyzer results and determine if each finding has the intended level of permissions required for the workload.
+- <strong>C.</strong> Create a new organization trail in AWS CloudTrail. Create a table in Amazon Athena that uses partition projection. Load the Athena table with CloudTrail data. Query the Athena table to find the top users and roles.
+- <strong>D.</strong> Generate a Service access report for each account by using Organizations. From the results, pull the last accessed date and last accessed by account fields to find the top users and roles.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误</strong>：错误。把组织级海量 CloudTrail 日志全部摄入 CloudWatch Logs 再跑 Contributor Insights 会带来较高日志费用，且按贡献者计数的能力有限，效率不及 Athena。
+- <strong>B ❌ 错误（你的选择）</strong>：错误（你选的）。IAM Access Analyzer 未使用访问分析给出的是未使用权限的发现，用于最小权限评估，并不统计最常用或最活跃的用户和角色。
+- <strong>C ✅ 正确</strong>：正确。创建组织级 CloudTrail 轨迹，在 Athena 建带分区投影的表加载日志并查询，跨账户找出 top 用户与角色，无服务器即席查询，运维效率最高。
+- <strong>D ❌ 错误</strong>：错误。Organizations 的服务访问报告只到服务/账户级的最后访问日期，不提供用户或角色粒度的使用排行。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>B</strong>：错误（你选的）。IAM Access Analyzer 未使用访问分析给出的是未使用权限的发现，用于最小权限评估，并不统计最常用或最活跃的用户和角色。</p>
+<p><strong>正确思路</strong>：组织级 CloudTrail 将日志集中写入 S3，用带分区投影的 Athena 表加载并查询 userIdentity 等字段，即可跨账户统计最活跃的用户和角色，无服务器、无需自建分析，运维效率最高。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q341-a-da">Q341｜正确答案 A｜你的答案 D｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A company runs several applications in the same AWS account. The applications send logs to Amazon CloudWatch.
+A data analytics team needs to collect performance metrics and custom metrics from the applications. The analytics team needs to transform the metrics data before storing the data in an Amazon S3 bucket. The analytics team must automatically collect any new metrics that are added to the CloudWatch namespace.
+Which solution will meet these requirements with the LEAST operational overhead?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Configure a CloudWatch metric stream to include metrics from the application and the CloudWatch namespace. Configure the metric stream to deliver the metrics to an Amazon Data Firehose delivery stream. Configure the Firehose delivery stream to invoke an AWS Lambda function to transform the data. Configure the delivery stream to send the transformed data to the S3 bucket.
+- <strong>B.</strong> Configure a CloudWatch metrics stream to include all the metrics and to deliver the metrics to an Amazon Data Firehose delivery stream. Configure the Firehose delivery stream to invoke an AWS Lambda function to transform the data. Configure the delivery stream to send the transformed data to the S3 bucket.
+- <strong>C.</strong> Configure metric filters for the CloudWatch logs to create custom metrics. Configure a CloudWatch metric stream to deliver the application metrics to the S3 bucket.
+- <strong>D.</strong> Configure subscription filters on the application log groups to target an Amazon Data Firehose delivery stream. Configure the Firehose delivery stream to invoke an AWS Lambda function to transform the data. Configure the delivery stream to send the transformed data to the S3 bucket.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ✅ 正确</strong>：正确。指标流按命名空间过滤收集应用及 CloudWatch 指标，新增指标自动包含；Firehose + Lambda 完成转换并写到 S3，满足全部要求。
+- <strong>B ❌ 错误</strong>：错误。包含所有指标会把全部命名空间的无关海量数据也收集进来，未按应用命名空间过滤，成本更高且超出题干需求。
+- <strong>C ❌ 错误</strong>：错误。指标过滤器由日志生成新指标，不能收集应用已有的自定义指标；且指标流直送 S3 无法完成题干要求的转换。
+- <strong>D ❌ 错误（你的选择）</strong>：错误（你选的）。订阅筛选器处理的是日志而非指标，无法收集和转换应用的自定义指标，也不能自动捕获新增指标，不满足题干对指标数据的要求。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>D</strong>：错误（你选的）。订阅筛选器处理的是日志而非指标，无法收集和转换应用的自定义指标，也不能自动捕获新增指标，不满足题干对指标数据的要求。</p>
+<p><strong>正确思路</strong>：CloudWatch 指标流可按命名空间订阅应用与 CloudWatch 指标，自动纳入新增指标，再经 Firehose 调用 Lambda 转换并写入 S3，全托管无需自建轮询，运维开销最低。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q364-d-aa">Q364｜正确答案 D｜你的答案 A｜错因：A 概念/服务分工混淆</h3>
+<p><strong>题干</strong>
+A company is developing an ecommerce application on AWS. The company wants to make sure that the application can handle sudden increases in traffic.
+The company uses AWS CodePipeline for its CI/CD process. The company must implement a solution to integrate automated load testing into the CI/CD pipeline to validate the application's performance. The solution must perform production deployment only if the performance exceeds a threshold.
+Which solution will meet these requirements with the LEAST operational overhead?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Deploy the application by using AWS Elastic Beanstalk. Enable load balancing. Use Elastic Beanstalk to deploy tools for load tests. Run the tests during each deployment, and roll back the deployment if performance thresholds are unmet. Create an AWS Lambda function to monitor test metrics. Set up alarms for performance thresholds. Configure Amazon EventBridge to return an error if a test fails and to proceed with production deployment if a test passes.
+- <strong>B.</strong> Implement AWS Fargate tasks to run tools for load tests. Use Amazon Elastic container Service (Amazon ECS) to manage the test containers. Create AWS Lambda functions to analyze the test results. Integrate the functions with CodePipeline by using custom actions to initiate and evaluate the tests. Program the functions to return an error if a test fails and to proceed with production deployment if a test passes.
+- <strong>C.</strong> Launch Amazon EC2 instances to run tools for load tests. Store test scripts in a GitHub repository. Use AWS Step Functions to orchestrate the tests and result analysis in the CodePipeline workflow. Use Amazon EventBridge to invoke an AWS Lambda function based on the test results. Program the function to return an error if a test fails and to proceed with production deployment if a test passes.
+- <strong>D.</strong> Use AWS CodeBuild to run tools for load tests, store the test artifacts in Amazon S3, and configure a CodePipeline stage to invoke the CodeBuild project. Use Amazon CloudWatch to monitor the test metrics and to set up alarms for performance thresholds. Integrate an AWS Lambda function into the pipeline by using a custom action. Program the function to return an error if a test fails and to proceed with production deployment if a test passes.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：用 Elastic Beanstalk 部署应用并托管压测工具增加管理负担，且 EventBridge 无法直接控制流水线放行或失败，回滚发生在部署之后而非测试门禁，不符合要求（你选此项）。
+- <strong>B ❌ 错误</strong>：自建 ECS/Fargate 任务和自定义动作来运行与评估测试，需要管理任务定义、容器和分析函数，运维开销高于 CodeBuild。
+- <strong>C ❌ 错误</strong>：自管 EC2 运行压测、GitHub 存脚本再用 Step Functions 编排，组件多、维护成本最高，不符合 LEAST operational overhead。
+- <strong>D ✅ 正确</strong>：CodeBuild 托管运行测试、S3 存产物、CloudWatch 告警和 Lambda 自定义操作，端到端复用原生 CI/CD 服务，最少运维且能在指标不达标时阻止生产部署。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：用 Elastic Beanstalk 部署应用并托管压测工具增加管理负担，且 EventBridge 无法直接控制流水线放行或失败，回滚发生在部署之后而非测试门禁，不符合要求（你选此项）。</p>
+<p><strong>正确思路</strong>：CodeBuild 是完全托管构建服务，作为 CodePipeline 阶段可直接运行负载测试工具，无需自管服务器；测试产物自动存 S3，可向 CloudWatch 发布指标并设告警；再用 Lambda 自定义操作检查结果，失败时返回错误阻断流水线、通过则继续部署，运维开销最小。</p>
+<p><strong>错因分类（主因）</strong>：A 概念/服务分工混淆</p>
+<h3 id="q375-c-ab">Q375｜正确答案 C｜你的答案 A｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A company uses a pipeline in AWS CodePipeline to deploy an application. The company created an AWS Fault Injection Service (AWS FIS) experiment template to test the resiliency of the application. A DevOps engineer needs to integrate the experiment into the pipeline.
+Which solution will meet this requirement?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Configure a new stage in the pipeline that includes an AWS FIS action. Configure the action to reference the AWS FIS experiment template. Grant the pipeline access to start the experiment.
+- <strong>B.</strong> Create an Amazon EventBridge scheduler. Grant the scheduler permission to start the AWS FIS experiment. Configure a new stage in the pipeline that includes an action to invoke the EventBridge scheduler.
+- <strong>C.</strong> Create an AWS Lambda function to start the AWS FIS experiment. Grant the Lambda function permission to start the experiment. Create a new stage in the pipeline that has a Lambda action. Set the action to invoke the Lambda function.
+- <strong>D.</strong> Export the AWS FIS experiment template to an Amazon S3 bucket. Create an AWS CodeBuild unit test project that has a buildspec that starts the AWS FIS experiment. Grant the CodeBuild project access to start the experiment. Configure a new stage in the pipeline that includes an action to run the CodeBuild unit test project.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：CodePipeline 阶段不支持直接配置 AWS FIS 操作来引用实验模板，没有这种内置 action（你选此项）。
+- <strong>B ❌ 错误</strong>：EventBridge 调度器不能由 CodePipeline 阶段直接调用，需要额外封装，增加间接层。
+- <strong>C ✅ 正确</strong>：Lambda 函数调用 StartExperiment 并作为流水线 Lambda 操作执行，集成简单、运维开销最小。
+- <strong>D ❌ 错误</strong>：将模板导出到 S3 再用 CodeBuild buildspec 启动实验，引入构建项目和额外步骤，开销高于直接使用 Lambda。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：CodePipeline 阶段不支持直接配置 AWS FIS 操作来引用实验模板，没有这种内置 action（你选此项）。</p>
+<p><strong>正确思路</strong>：CodePipeline 没有原生 AWS FIS 操作，需要用 Lambda 调用 StartExperiment 启动实验并授予 fis 启动权限，再在流水线新增 Lambda 调用阶段，组件少且无需额外构建环境。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q421-b-ab">Q421｜正确答案 B｜你的答案 A｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A global company uses Amazon S3 to host its product catalog website in the us-east-1 Region. The company must improve website performance for users across different geographical regions and must reduce the load on the origin server. The company must implement a highly available cross-Region solution that uses Amazon CloudFront.
+Which solution will meet these requirements with the LEAST operational effort?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Set up multiple CloudFront distributions. Point each distribution to another S3 bucket in a different Region. Use Amazon Route 53 latency-based routing to direct users to the nearest distribution. Enable S3 replication between the S3 bucket in us-east-1 and the S3 bucket in the different Region.
+- <strong>B.</strong> Enable CloudFront with Origin Shield in us-east-1. Configure global edge locations. Set up cache behaviors with optimal TTLs for static content and dynamic content. Configure origin failover to an S3 bucket in a different Region. Enable S3 replication between the S3 bucket in us-east-1 and the S3 bucket in the different Region.
+- <strong>C.</strong> Enable CloudFront with Origin Shield in us-east-1. Configure Amazon ElastiCache clusters in multiple Regions to serve as a distributed caching layer between CloudFront and the S3 origin. Set up a replication script to synchronize the S3 bucket in us-east-1 to an S3 bucket in a different Region. Use Amazon EventBridge to schedule the script to run once a day.
+- <strong>D.</strong> Enable CloudFront with Origin Shield in the eu-west-1 Region. Configure Regional edge caches. Implement AWS Global Accelerator to route requests to the nearest Regional edge location. Enable S3 replication between the S3 bucket in us-east-1 and an S3 bucket in a different Region.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：多个 CloudFront 分发加 Route 53 延迟路由需分别管理和同步，延迟路由按 DNS 位置选路而非利用边缘节点，且缺少源故障转移，运维工作量更大（你选此项）。
+- <strong>B ✅ 正确</strong>：单分发加 Origin Shield、缓存行为 TTL、跨 Region 源故障转移和 S3 复制，最简洁地满足全球性能与高可用。
+- <strong>C ❌ 错误</strong>：在多 Region 建 ElastiCache 作为缓存层并用脚本每日同步，属于自建方案，复杂度和成本高。
+- <strong>D ❌ 错误</strong>：把 Origin Shield 放在 eu-west-1 并叠加 Global Accelerator，架构冗余且错位，Global Accelerator 不用于 CloudFront 边缘选路。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：多个 CloudFront 分发加 Route 53 延迟路由需分别管理和同步，延迟路由按 DNS 位置选路而非利用边缘节点，且缺少源故障转移，运维工作量更大（你选此项）。</p>
+<p><strong>正确思路</strong>：单一 CloudFront 分发即可通过全球边缘缓存提速并减轻源站负载；在 us-east-1 启用 Origin Shield 增加集中缓存降低回源，配置到另一 Region S3 的源故障转移并结合 S3 复制实现跨区高可用，操作最少。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q432-be-aeb">Q432｜正确答案 B、E｜你的答案 A、E｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A DevOps engineer is building a photo sharing website that gives users the ability to upload photos and to view photos that other users share. Users upload photos to an Amazon S3 bucket by using presigned URLs.
+The DevOps engineer must ensure that photos are scanned for malware before the website returns the photos to other users.
+Which combination of steps will meet these requirements? (Choose two.)</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Enable Amazon GuardDuty S3 Protection. Create an AWS Lambda function to process S3 Protection findings and block access to any referenced objects.
+- <strong>B.</strong> Create a bucket policy for the S3 bucket. Update the IAM role that the website uses to restrict access to uploaded photos by using tag-based access control (TBAC).
+- <strong>C.</strong> Create a resource-based policy for the S3 bucket. Restrict access to uploaded photos by using the aws:SecureTransport condition key.
+- <strong>D.</strong> Enable Amazon Macie. Create an AWS Lambda function to process Macie findings and delete any referenced objects that contain malware.
+- <strong>E.</strong> Enable Amazon GuardDuty Malware Protection for S3 with object tagging.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：错误（你选的）。GuardDuty S3 Protection 检测异常访问行为，不扫描对象是否含恶意软件，其 findings 无法作为照片安全的依据，也不能保证扫描后才放行。
+- <strong>B ✅ 正确</strong>：正确。配合对象标签使用基于标签的访问控制（TBAC），只允许读取扫描结果为无威胁的对象，阻止未扫描或含威胁的照片被其他用户访问。
+- <strong>C ❌ 错误</strong>：错误。aws:SecureTransport 只强制 HTTPS 传输，与恶意软件扫描结果无关，无法阻止未扫描照片被返回。
+- <strong>D ❌ 错误</strong>：错误。Macie 用于发现 PII 等敏感数据而非恶意软件，按 findings 删除对象也无法实现“先扫描再放行”。
+- <strong>E ✅ 正确（你的选择）</strong>：正确。启用 GuardDuty Malware Protection for S3 对象标签后，新上传对象自动扫描并写入扫描状态标签，供访问控制判断。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：错误（你选的）。GuardDuty S3 Protection 检测异常访问行为，不扫描对象是否含恶意软件，其 findings 无法作为照片安全的依据，也不能保证扫描后才放行。</p>
+<p><strong>正确思路</strong>：GuardDuty Malware Protection for S3 对新上传对象做恶意软件扫描并打上扫描结果标签（E）；再通过存储桶策略和网站 IAM 角色的标签级访问控制，仅允许访问标记为无威胁的对象（B），扫描通过前不放行。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<h3 id="q433-d-ab">Q433｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清</h3>
+<p><strong>题干</strong>
+A company requires all its employees to access secrets and parameters through AWS Systems Manager Parameter Store. All secrets must automatically rotate every 60 days.
+A DevOps engineer must add a new secret to give an application access to an Amazon ElastiCache (Redis OSS) cluster.
+Which solution will meet these requirements with the LEAST operational overhead?</p>
+<p><strong>选项文本</strong>
+- <strong>A.</strong> Create the secret in AWS Secrets Manager. Enable managed rotation. Set the rotation frequency to 60 days. Configure the application to reference the secret value by using the fully qualified path in Parameter Store.
+- <strong>B.</strong> Create the secret in Parameter Store. Enable automatic rotation. Set the rotation frequency to 60 days. Configure the application to reference the secret value by using the fully qualified path in Parameter Store.
+- <strong>C.</strong> Create the secret in Parameter Store. Create an AWS Lambda function to rotate the secret. Configure an Amazon EventBridge event to invoke the Lambda function every 60 days. Configure the application to provide the unique secret name to Parameter Store to retrieve the secret.
+- <strong>D.</strong> Create the secret in AWS Secrets Manager. Enable rotation by AWS Lambda function. Use the Secrets Manager provided Lambda template for ElastiCache (Redis OSS) secrets. Set the rotation schedule to 60 days. Set a rotation window duration in Secrets Manager. Configure the application to provide the full reserved path to Parameter Store when the application accesses the secret.</p>
+<p><strong>逐项解析</strong>
+- <strong>A ❌ 错误（你的选择）</strong>：错误（你选的）。Secrets Manager 托管轮换不支持 ElastiCache(Redis OSS) 用户凭证，需使用对应 Lambda 模板；且未设置轮换窗口与保留路径，无法满足轮换要求。
+- <strong>B ❌ 错误</strong>：错误。Parameter Store 不提供密钥自动轮换功能，无法做到每 60 天自动轮换。
+- <strong>C ❌ 错误</strong>：错误。在 Parameter Store 中自建 Lambda + EventBridge 定时轮换属于自定义实现，参数本身无轮换机制，运维开销高，不符合最低开销要求。
+- <strong>D ✅ 正确</strong>：正确。Secrets Manager 提供 ElastiCache(Redis OSS) 轮换 Lambda 模板，设 60 天计划和轮换窗口即可自动轮换；应用通过 Parameter Store 保留路径读取机密，满足全部要求。</p>
+<p><strong>你为什么错</strong>
+- 你选了 <strong>A</strong>：错误（你选的）。Secrets Manager 托管轮换不支持 ElastiCache(Redis OSS) 用户凭证，需使用对应 Lambda 模板；且未设置轮换窗口与保留路径，无法满足轮换要求。</p>
+<p><strong>正确思路</strong>：Parameter Store 不支持密钥自动轮换，需在 Secrets Manager 创建密钥，用官方提供的 ElastiCache(Redis OSS) 轮换 Lambda 模板按 60 天计划轮换并设轮换窗口，应用通过 Parameter Store 的 /aws/reference/secretsmanager/ 保留路径读取，运维开销最低。</p>
+<p><strong>错因分类（主因）</strong>：B 机制细节/配置边界不清</p>
+<hr />
+<p><em>配套：<code>06_错题选项逐项解析.md</code>（132 道总表）、<code>03_未作答新考点评估与学习材料.md</code>（更新进度）、<code>08_六天冲刺计划_2026-12-29至2026-01-03.md</code>（最新进度）、主工作簿错题清单。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body></html>

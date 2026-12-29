@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermaid 脑图与决策树 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>Mermaid 脑图与决策树</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html" class="active">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
+<main><article class="card md-body"><h1 id="dop-c02-mermaid">DOP-C02 错题脑图与决策树（Mermaid）</h1>
+<blockquote>
+<p>在支持 Mermaid 的编辑器（Typora / Obsidian / VS Code Markdown Preview Mermaid / GitHub）中可直接渲染。也可打开同目录的 <code>05_复习脑图.html</code> 查看无需插件的交互式脑图版本。</p>
+</blockquote>
+<hr />
+<h2 id="1">脑图 1：本次练习高频错误总览</h2>
+<div class="mermaid">mindmap
+  root((DOP 练习复盘))
+    结果
+      已答 239
+      答对 125
+      答错 114
+      正确率 52.3%
+      标记 65
+    权限治理
+      IAM 最小权限 15 错
+      SCP 继承与边界
+      跨账户信任 4 错
+      资源策略 vs 身份策略
+      权限边界不阻止别人改角色
+    CI/CD 与制品
+      CodeDeploy 5 错
+      CodePipeline 5 错
+      CodeArtifact 4 错
+      ECR 3 错
+      跨账户流水线 3 错
+      CodeBuild 2 错
+    合规检测与修复
+      Config 规则与修复 3 错
+      策略即代码 2 错
+      Patch Manager 3 错
+      Inspector 2 错
+      S3 保护 3 错
+    S3 与存储容灾
+      跨区域复制 6 错
+      MRAP 故障切换
+      存量复制 Batch Ops
+      Backup 2 错
+      数据库容灾 1 错
+    监控与事件
+      CloudWatch 异常检测 2 错
+      CloudTrail 2 错
+      实时日志 2 错
+      EventBridge 2 错
+      AWS Health 1 错
+      容器可观测 1 错
+    容器与无服务器
+      EKS 排障 2 错
+      ECS 排障 2 错
+      ECS/EKS 弹性 2 错
+      无服务器 2 错
+      RDS Proxy
+    未覆盖新考点
+      Git 分支
+      cfn-init 与 cfn-signal
+      UpdatePolicy
+      FIS 混沌
+      Metric Streams
+      Synthetics
+      Logs 数据保护
+      S3+Athena+QuickSight
+      ASG warm pool
+      Step Functions
+      Trusted Advisor
+      Secrets Manager 轮换
+      SG/NACL 与 PrivateLink
+      审计与取证</div>
+<hr />
+<h2 id="2">脑图 2：四件套——各自解决什么问题</h2>
+<div class="mermaid">mindmap
+  root((治理与运维四件套))
+    SCP 权限上限
+      管能不能做
+      组织 root OU 账户
+      只限权不授权
+      显式 Deny 优先
+      每层交集
+      管理账户不受限
+      区域限制
+      强制加密条件
+      保护基线资源
+    AWS Config 检测合规
+      管现在合不合规
+      配置记录器
+      配置历史最长 7 年
+      托管规则与自定义规则
+      组织规则与合规包
+      聚合器
+      remediation 调 SSM Automation
+      不阻止资源创建
+      EventBridge 事件
+    Systems Manager 节点运维
+      管到机器上做什么
+      Run Command 一次性
+      Session Manager 交互 shell
+      Patch Manager 补丁基线
+      State Manager 持续关联
+      Automation 多步 runbook
+      Inventory 软件清单
+      Hybrid Activations
+      Maintenance Windows
+      Parameter Store
+    CloudFormation 模板部署
+      管按模板创建变更
+      Template 与 Stack
+      Change Set 预览
+      StackSets 跨账户
+      Service Catalog
+      cfn-init cfn-hup cfn-signal
+      UpdatePolicy 等信号
+      Custom Resource
+      Macro 与 Module
+      Hooks 与 Guard
+      Drift detection</div>
+<hr />
+<h2 id="1_1">决策树 1：看到题干，先问哪一层</h2>
+<div class="mermaid">flowchart TD
+    A[读题干] --&gt; B{目标是阻止某个 API 或部署?}
+    B --&gt;|组织级 跨账户 任何入口| C[SCP&lt;br/&gt;区域限制 强制加密 保护资源]
+    B --&gt;|仅通过 CloudFormation 部署时| D[CloudFormation Guard Hook]
+    B --&gt;|账户内某个主体 或资源访问| E[IAM 身份策略 / 资源策略 / 权限边界]
+    B --&gt;|否| F{目标是检测配置是否合规 或保留历史?}
+    F --&gt;|是| G[AWS Config 规则 / 合规包 / 聚合器]
+    G --&gt; H{要自动修复吗?}
+    H --&gt;|是| I[Config remediation -&gt; SSM Automation]
+    H --&gt;|否| J[Config + EventBridge / Security Hub 看板]
+    F --&gt;|否| K{目标是在机器或节点上执行操作?}
+    K --&gt;|一次性命令| L[SSM Run Command]
+    K --&gt;|安装补丁| M[SSM Patch Manager + Maintenance Window]
+    K --&gt;|持续维持配置| N[SSM State Manager]
+    K --&gt;|多步骤流程或修复| O[SSM Automation]
+    K --&gt;|收集安装清单| P[SSM Inventory]
+    K --&gt;|否| Q{目标是创建或变更基础设施?}
+    Q --&gt;|用模板 多账户| R[CloudFormation / StackSets]
+    Q --&gt;|自助审批产品| S[Service Catalog]
+    Q --&gt;|单机镜像构建| T[EC2 Image Builder]</div>
+<hr />
+<h2 id="2scp-config-ssm-cloudformation">决策树 2：SCP / Config / SSM / CloudFormation 具体场景选择</h2>
+<div class="mermaid">flowchart LR
+    subgraph 预防
+      A1[SCP Deny 条件&lt;br/&gt;s3:PutObject 非KMS]
+      A2[CloudFormation Guard Hook&lt;br/&gt;实例类型白名单]
+      A3[IAM Deny CreateBucket&lt;br/&gt;无AES-256]
+    end
+    subgraph 检测与修复
+      B1[Config 托管规则&lt;br/&gt;开放22端口]
+      B2[Config remediation&lt;br/&gt;SSM Automation 打标签]
+      B3[Config + Security Hub&lt;br/&gt;集中合规看板]
+    end
+    subgraph 节点运维
+      C1[SSM Patch Manager&lt;br/&gt;OS+自定义仓库补丁]
+      C2[SSM State Manager&lt;br/&gt;持续下发应用配置]
+      C3[SSM Inventory&lt;br/&gt;已安装应用目录]
+    end
+    subgraph 模板部署
+      D1[CloudFormation StackSets&lt;br/&gt;组织基线]
+      D2[cfn-signal + WaitOnResourceSignals&lt;br/&gt;等UserData成功]
+      D3[Custom Resource&lt;br/&gt;删除前清空S3桶]
+    end
+    预防 --&gt; 检测与修复 --&gt; 节点运维 --&gt; 模板部署</div>
+<hr />
+<h2 id="3cicd">脑图 3：CI/CD 与制品链路</h2>
+<div class="mermaid">mindmap
+  root((CI/CD 与制品))
+    CodeCommit / GitHub
+      分支策略
+      main 生产
+      testing 测试
+      feature + PR
+      分支保护 deny GitPush PutFile
+    CodePipeline
+      阶段与动作
+      runOrder 并行
+      PARALLEL
+      SUPERSEDED
+      QUEUED
+      Manual Approval
+      Lambda action
+      S3 action
+      CloudFormation action
+      ECS deploy action
+      执行历史 EventBridge
+    CodeBuild
+      buildspec
+      单元测试
+      Docker build
+      aws ecr get-login-password
+      imagedefinitions.json
+      CODEBUILD_KMS_KEY_ID
+      service role
+    CodeDeploy
+      AppSpec
+      生命周期钩子
+      部署组标签匹配
+      组内OR 组间AND
+      OneAtATime
+      蓝绿切换 ALB target group
+      alarm rollback
+      ASG 集成
+      ECS 蓝绿 canary
+    CodeArtifact
+      Domain 共享账户
+      Repository 团队账户
+      Upstream 共享仓
+      External connection 公共源
+      Repository policy
+      授权 token
+      VPC endpoint
+      Origin controls
+    ECR
+      私有/公有仓库
+      pull-through cache
+      基础扫描/增强扫描
+      跨区域复制
+      VPC interface endpoint
+      S3 gateway endpoint
+    S3 通用制品
+      artifact store
+      跨账户 bucket policy
+      customer managed KMS key
+    Secrets Manager
+      自动轮换 Lambda 模板
+      Parameter Store 保留路径引用</div>
+<hr />
+<h2 id="4s3">脑图 4：S3 与存储容灾</h2>
+<div class="mermaid">mindmap
+  root((S3 与存储容灾))
+    跨区域复制 CRR
+      必须开启版本控制
+      复制规则 IAM role
+      默认只复制新对象
+      存量 S3 Batch Operations
+      删除标记复制可选
+      KMS 加密需授权目标密钥
+      RTC 15分钟 SLA
+    MRAP 多区域接入点
+      单一全局端点
+      active-passive
+      SubmitMultiRegionAccessPointRoutes
+      不是 Route 53 ARC
+    Storage Gateway
+      File Gateway
+      RefreshCache
+      第三方直接写S3不可见
+    S3 数据保护
+      阻止公共访问
+      对象所有权禁用ACL
+      authenticated-read 过宽
+      创建时强制加密 IAM Deny
+      Object Lambda 读取时脱敏
+    AWS Backup
+      跨账户 vault access policy
+      源账户 KMS key policy 共享
+      保管库锁
+    FSx for NetApp ONTAP
+      SMB + NFS
+      SnapMirror 跨区
+    Aurora Global Database
+      RPO 2h RTO 10m
+      手动 promote 副区
+      Route 53 failover</div>
+<hr />
+<h2 id="3">决策树 3：合规与安全服务选择</h2>
+<div class="mermaid">flowchart TD
+    Q[安全或合规需求] --&gt; A{要阻止 API 行为?}
+    A --&gt;|组织级跨账户| SCP[SCP]
+    A --&gt;|CloudFormation 部署前| HOOK[CFN Guard Hook]
+    A --&gt;|账户内主体或资源| IAM[IAM/资源策略]
+    Q --&gt; B{要持续检测资源合规?}
+    B --&gt;|单个资源配置历史| CONFIG[AWS Config]
+    B --&gt;|多来源发现聚合打分| HUB[Security Hub]
+    B --&gt;|漏洞扫描| INSP[Inspector]
+    Q --&gt; C{威胁或异常行为?}
+    C --&gt;|EC2 挖矿等威胁| GD[GuardDuty]
+    C --&gt;|异常访问审计分析| CT[CloudTrail + Athena/Logs]
+    C --&gt;|敏感数据发现| MACIE[Macie]
+    Q --&gt; D{组织级 WAF/SG/NACL 策略?}
+    D --&gt; FM[Firewall Manager]
+    Q --&gt; E{权限分析/最小权限?}
+    E --&gt; AA[IAM Access Analyzer]
+    Q --&gt; F{组织账户结构?}
+    F --&gt; ORG[Organizations + Control Tower]</div>
+<hr />
+<h2 id="4">决策树 4：容器与无服务器排障</h2>
+<div class="mermaid">flowchart TD
+    A[EKS/ECS/Lambda 问题] --&gt; B{EKS 节点加入失败?}
+    B --&gt;|NodeCreationFailure| CIDR[检查 VPC 子网与 172.17.0.0/16 重叠]
+    B --&gt;|Pod 无法访问 AWS 服务| PODID[Pod Identity: EKS Auth API + Agent add-on]
+    B --&gt;|ServiceAccount 角色| IRSA[IRSA: OIDC + service account IAM role]
+    A --&gt; C{EKS 自动扩缩异常?}
+    C --&gt;|部署即扩到max 无流量| VPA[Vertical Pod Autoscaler 调 requests/limits]
+    C --&gt;|Pod数量按CPU| HPA[Horizontal Pod Autoscaler]
+    C --&gt;|节点不足| CA[Cluster Autoscaler]
+    A --&gt; D{ECS 任务反复启停?}
+    D --&gt;|ALB 健康检查失败| GRACE[增大 health check grace period]
+    A --&gt; E{Fargate 按 JVM 指标扩缩?}
+    E --&gt; CW[CloudWatch agent sidecar + alarm/step scaling]
+    E --&gt; AMP[ADOT sidecar + Managed Prometheus + target tracking]
+    A --&gt; F{Lambda 数据库或SQS问题?}
+    F --&gt;|连接耗尽| PROXY[RDS Proxy + reader endpoint + 连接初始化在handler外]
+    F --&gt;|SQS 重复处理| RBFI[ReportBatchItemFailures]
+    F --&gt;|单次长任务&gt;15min| GLUE[AWS Glue Python Shell job]</div>
+<hr />
+<h2 id="5-14">脑图 5：未覆盖的 14 个新考点（按领域）</h2>
+<div class="mermaid">mindmap
+  root((未覆盖新考点 14))
+    01 SDLC
+      Git 分支策略与 PR
+    02 配置与IaC
+      UpdatePolicy 与 ASG 更新
+      cfn-init cfn-hup cfn-signal
+    03 弹性
+      FIS 混沌工程
+    04 监控与日志
+      CloudWatch Metric Streams
+      Synthetics 合成监控
+      Logs 数据保护与 Unmask
+      S3+Athena+QuickSight 分析
+    05 事件响应
+      ASG warm pool 与生命周期
+      Step Functions 编排
+      Trusted Advisor 配额
+    06 安全与合规
+      Secrets Manager 轮换
+      安全组/NACL 与 PrivateLink
+      审计与取证 S3日志/CloudTrail</div>
+<hr />
+<h2 id="6-aws">脑图 6：设计动机与 AWS 文档（知其所以然）</h2>
+<div class="mermaid">mindmap
+  root((为什么这样设计))
+    SCP 权限上限
+      多账户统一护栏
+      每层Allow交集
+      显式Deny优先
+      只限权不授权
+      管理账户免疫
+    AWS Config 检测合规
+      配置项与关系历史
+      异步记录 不阻塞请求
+      规则检测 不阻止创建
+      修复交给 SSM Automation
+      聚合器与合规包
+    Systems Manager 节点运维
+      Agent出站拉取
+      不需要入站端口
+      Hybrid Activation 无长期密钥
+      补丁Baseline与维护窗口分离
+      配置 vs 密钥生命周期
+    CloudFormation 模板部署
+      声明式依赖图与回滚
+      Change Set 预览
+      cfn-init/signal 补控制面盲区
+      Hooks 部署前校验
+      Drift 只读不自动修
+      StackSets 依托Organizations
+    CI/CD与制品
+      编排执行分离
+      执行模式处理并发
+      CodeDeploy生命周期钩子
+      CodeArtifact管包
+      ECR管镜像
+      S3管流水线制品
+    S3与容灾
+      异步复制需版本控制
+      新规则只管新对象
+      存量用Batch Operations
+      RTC 15分钟SLA
+      MRAP全局端点
+      Object Lambda读取时变换
+    监控与容器
+      指标流推模型
+      Canary主动合成
+      AnomalyDetection动态基线
+      Pod Identity复用角色
+      RDS Proxy池化连接
+      SQS部分批失败重试</div>
+<blockquote>
+<p>详细说明和官方文档链接见 <code>07_AWS设计背景与文档索引.md</code>。</p>
+</blockquote>
+<hr />
+<h2 id="git">附带：Git 分支与流水线关系小图</h2>
+<div class="mermaid">flowchart LR
+    F[feature 分支] --&gt;|PR| T[testing 分支]
+    T --&gt;|部署| TE[测试环境]
+    F --&gt;|PR 合并| M[main 分支]
+    M --&gt;|部署| PE[生产环境]
+    PR[PR 流水线 PARALLEL] -.-&gt;|快速反馈| F
+    MB[主分支流水线 QUEUED] -.-&gt;|顺序发布| M</div>
+<hr />
+<p><em>可视化交互版见 <code>05_复习脑图.html</code>。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+<script src="assets/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:"default",securityLevel:"loose"});</script>
+</body></html>

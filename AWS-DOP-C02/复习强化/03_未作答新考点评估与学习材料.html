@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未作答新考点评估与学习材料 · DOP-C02 复习强化</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
+.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
+.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
+.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
+main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
+.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
+.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
+.md-body h4{font-size:15px;margin:16px 0 6px}
+.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
+.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
+.md-body blockquote p{margin:4px 0}
+.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
+.md-body pre code{background:transparent;color:inherit;padding:0}
+.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
+.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
+.md-body tr:nth-child(even) td{background:#fafcff}
+.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
+.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md-body strong{color:#101828}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
+.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
+.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
+@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>未作答新考点评估与学习材料</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html" class="active">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
+<main><article class="card md-body"><h1 id="_1">本次未作答题目中的“新知识点”评估与学习材料</h1>
+<blockquote>
+<p>数据口径：存档练习记录中 <strong>已作答 239 题、未作答 238 题</strong>（共 477 题；不是 220 / 227，详见 <code>01_高频错题复盘.md</code> 开头说明）。评估方法：按 DOP-C02 知识库的 <strong>91 个有题目的考点</strong> 对已答/未答题目做集合比较；知识库另有 5 个考点没有任何题目映射，单独列出。</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>2026-12-29 进度更新</strong>：14 个仅未作答出现的新考点种子题已全部完成，当前知识点覆盖 <strong>91/91</strong>。种子题结果：<strong>5 对</strong>（Q156、Q416、Q355、Q243、Q15）/ <strong>9 错</strong>（Q112、Q80、Q375、Q341、Q73、Q265、Q182、Q433、Q320）。新增错题已并入 <code>06_错题选项逐项解析.md</code>（累计 132 道）和 <code>11_新增错题补充_2026-12-29.md</code>。同考点另有 5 道备选题未作答（Q196、Q165、Q337、Q86、Q60），可用于二刷。</p>
+</blockquote>
+<h2 id="_2">一、结论先行</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>题库总题数</td>
+<td style="text-align: right;">477</td>
+</tr>
+<tr>
+<td>已作答题目</td>
+<td style="text-align: right;">239</td>
+</tr>
+<tr>
+<td>未作答题目</td>
+<td style="text-align: right;">238</td>
+</tr>
+<tr>
+<td>题库涉及的知识点（考点）</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr>
+<td>已作答题目覆盖的考点</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>未作答题目覆盖的考点</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>两边都出现的考点</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td><strong>仅出现在未作答题目中的考点（已答题完全没考到）</strong></td>
+<td style="text-align: right;"><strong>14 个（共 19 题）</strong></td>
+</tr>
+<tr>
+<td>知识库中无任何题目的考点</td>
+<td style="text-align: right;">5 个</td>
+</tr>
+<tr>
+<td>已答覆盖但<strong>覆盖极少/正确率极低</strong>的预警考点</td>
+<td style="text-align: right;">约 15 个，见第五节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：是的，未作答的 238 题中有 14 个知识点在已做的 239 题里完全没有出现。</strong> 这些考点需要单独补学；此外还有一批“只做了 1–2 题且全错/高未答”的考点，风险更高，因为它们已经证明你错，且还有大量题没做。</p>
+<hr />
+<h2 id="14">二、仅出现在未作答题目中的 14 个考点</h2>
+<p>按知识库领域分组。<code>题号</code> 为 DOP 题库原始题号（即 xexam 中 <code>Question N</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>考点</th>
+<th style="text-align: right;">题量</th>
+<th>题号</th>
+<th>优先级</th>
+<th>核心要掌握什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01_SDLC自动化</td>
+<td><strong>Git 分支策略与 Trunk-based 开发</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q156</td>
+<td>中</td>
+<td>CodeCommit 用 main=生产、testing=测试分支、feature branch + PR；不要用 S3 桶做分支；分支模型配合多流水线</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td><strong>UpdatePolicy 与 Auto Scaling 组更新</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q112</td>
+<td>高</td>
+<td><code>UpdatePolicy/WaitOnResourceSignals</code> + <code>cfn-signal</code> 让 stack 更新等待实例配置成功；否则 UPDATE_COMPLETE 但应用失败</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td><strong>cfn-init 与 cfn-signal 实例引导</strong></td>
+<td style="text-align: right;">2</td>
+<td>Q80, Q196</td>
+<td>高</td>
+<td><code>CloudFormation::Init</code> metadata + <code>cfn-init</code>；<code>cfn-hup</code> 监控 metadata 变化；<code>cfn-signal</code> 回传结果；运行中实例不会因改 UserData 自动重跑</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td><strong>故障隔离与混沌工程</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q375</td>
+<td>中</td>
+<td>AWS Fault Injection Service (FIS) 实验模板集成到 CodePipeline：用 Lambda action 调 <code>StartExperiment</code>，没有原生 FIS pipeline action</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td><strong>CloudWatch 指标流</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q341</td>
+<td>中</td>
+<td>Metric Stream（指标）→ Firehose → Lambda transform → S3；按 namespace/metric 过滤；与 Logs subscription filter（日志）区分</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td><strong>健康检查与合成监控</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q416</td>
+<td>高</td>
+<td>CloudWatch Synthetics canary 模拟关键用户旅程/API，部署后先验证再切流量；canary 失败 alarm 触发 ECS 部署回滚</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td><strong>日志加密与敏感数据保护</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q355</td>
+<td>中</td>
+<td>CloudWatch Logs <strong>data protection policy</strong> 自定义 data identifier <code>Emp-\d{6}</code> 自动 mask；IAM Deny <code>logs:Unmask</code>；不追溯已有日志</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td><strong>跨账户可观测性与仪表盘</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q243</td>
+<td>中</td>
+<td>EventBridge 定时 → Lambda 调 API → S3；Glue crawler → Athena views；QuickSight datasets/analysis 做 dashboard；不要用 DynamoDB stream/CloudWatch 自定义 widget 绕路</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td><strong>Auto Scaling 活动与生命周期排查</strong></td>
+<td style="text-align: right;">2</td>
+<td>Q73, Q165</td>
+<td>高</td>
+<td>Warm pool（Stopped 预热）+ <code>EC2_INSTANCE_LAUNCHING</code> lifecycle hook 等应用就绪；AMI 被删 → 从运行实例建新 AMI、新 launch template、更新 ASG</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td><strong>Lambda 与 Step Functions 修复编排</strong></td>
+<td style="text-align: right;">2</td>
+<td>Q265, Q337</td>
+<td>高</td>
+<td>Step Functions 编排多步骤、只重试失败步骤；S3 ObjectCreated → EventBridge 直接启动 Step Functions；Standard/Express + Parallel/Map 选择</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td><strong>Trusted Advisor 与服务配额监控</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q182</td>
+<td>中</td>
+<td>Trusted Advisor 检查服务配额；<code>RefreshTrustedAdvisorCheck</code> 定时刷新 + EventBridge Trusted Advisor 事件 → Lambda 通知第三方 API；不是 Health Dashboard/Config</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td><strong>Secrets Manager 凭证轮换</strong></td>
+<td style="text-align: right;">1</td>
+<td>Q433</td>
+<td>高</td>
+<td>Parameter Store 无自动轮换；Secrets Manager 支持自动轮换（Lambda rotation template，如 ElastiCache Redis）；应用可用 Parameter Store 保留路径 <code>/aws/reference/secretsmanager/...</code> 读取</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td><strong>安全组与网络 ACL 设计</strong></td>
+<td style="text-align: right;">2</td>
+<td>Q15, Q86</td>
+<td>高</td>
+<td>SG 有状态、NACL 无状态；无公网下载 S3 用 S3 gateway VPC endpoint + instance profile；VPC CIDR 重叠/多账户微服务通信用 PrivateLink（NLB + endpoint service + endpoint）</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td><strong>审计与取证</strong></td>
+<td style="text-align: right;">2</td>
+<td>Q60, Q320</td>
+<td>高</td>
+<td>S3 server access logging → Athena 分析访问模式；CloudTrail organization trail → Athena（partition projection）查全组织 top users/roles</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>另有 <strong>5 个知识库考点没有任何题目</strong>，无法通过刷题验证，建议在复习时快速看知识库原条目（本次不在 477 题内）：
+- <code>01_SDLC自动化</code>：可变与不可变部署模式
+- <code>02_配置管理与IaC</code>：AppConfig 配置与功能开关
+- <code>03_弹性云方案</code>：Elastic Disaster Recovery 灾备复制
+- <code>05_事件响应</code>：事故分级与运行手册
+- <code>05_事件响应</code>：灾难恢复演练与事后复盘</p>
+</blockquote>
+<hr />
+<h2 id="14_1">三、14 个新考点速学卡</h2>
+<h3 id="1-git-trunk-based-q156">1. Git 分支策略与 Trunk-based 开发（Q156）</h3>
+<ul>
+<li>多开发者 + 避免冲突 + 测试/生产环境自动部署 → 每个项目一个 <strong>CodeCommit</strong> 仓库，<code>main</code> 生产、<code>testing</code> 测试、<code>feature/*</code> 开发，PR 合并到 testing/main。</li>
+<li>S3 没有 Git 分支/PR 功能，靠版本控制/多桶/Lambda 模拟是错项。</li>
+<li>关联已做错题 Q410：PR 流水线用 <strong>PARALLEL</strong>，主分支流水线用 <strong>QUEUED</strong>（保证上一次测试+部署完成再启动下一次）；<code>SUPERSEDED</code> 会取消旧执行，不符合“等前一次完成”。</li>
+</ul>
+<h3 id="2-cloudformation-updatepolicy-auto-scaling-q112">2. CloudFormation UpdatePolicy 与 Auto Scaling 组更新（Q112）</h3>
+<ul>
+<li>现象：UserData 里 Apache 启动失败，但 CloudFormation 栈显示 <code>UPDATE_COMPLETE</code>，ALB 全部 unhealthy。</li>
+<li>原因：CloudFormation 认为 EC2/ASG 资源创建/更新完成，不会自动等 UserData 脚本成功。</li>
+<li>解法：UserData 末尾调用 <strong><code>cfn-signal</code></strong> 报告 SUCCESS/FAILURE；ASG 资源加 <strong><code>UpdatePolicy: AutoScalingRollingUpdate</code> + <code>WaitOnResourceSignals: true</code></strong>（及 <code>PauseTime</code>/<code>MinSuccessfulInstancesPercent</code>）；也可配 <code>CreationPolicy</code> 的 <code>ResourceSignal</code>。</li>
+<li>对比：CloudWatch alarm 触发 SNS、ASG lifecycle hook、CloudWatch Logs 订阅写 SignalResource 都绕远/不直接让 stack 失败。</li>
+</ul>
+<h3 id="3-cfn-init-cfn-hup-cfn-signalq80-q196">3. cfn-init / cfn-hup / cfn-signal（Q80, Q196）</h3>
+<ul>
+<li><strong>cfn-init</strong>：读取模板 <code>AWS::CloudFormation::Init</code> metadata，按 configSets 安装包、写文件、启服务；适合把应用配置和基础设施一起放在源码控制里。</li>
+<li><strong>cfn-hup</strong>：常驻实例，周期性检查 metadata 变化并重跑指定 configSet，实现“模板更新后运行中实例尽量快速同步配置”。</li>
+<li><strong>cfn-signal</strong>：向 CloudFormation 发 success/failure 信号，配合 CreationPolicy/UpdatePolicy 让栈等待。</li>
+<li>关键陷阱：<strong>改 UserData 不会让已经运行的 EC2 重跑</strong>；新实例才会执行 UserData。要更新存量实例：</li>
+<li>方案 A：把脚本迁到 cfn-init metadata + cfn-hup（Q80/Q196）；</li>
+<li>方案 B：用 SSM State Manager association 持续下发。</li>
+<li>CloudFormation helper scripts 需要 AMI 预装或在 UserData 下载。</li>
+</ul>
+<h3 id="4-aws-fisq375">4. 故障隔离与混沌工程 / AWS FIS（Q375）</h3>
+<ul>
+<li>AWS Fault Injection Service（FIS）用 <strong>experiment template</strong> 定义故障注入实验（如 AZ 故障、延迟、网络丢包）。</li>
+<li>CodePipeline 里没有原生 <code>AWS FIS</code> action 类型，最直接是加一个 <strong>Lambda action</strong>：Lambda 调 <code>fis:StartExperiment</code>，给 Lambda 最小权限；不要套 EventBridge Scheduler（异步，无法作为流水线阶段门禁）、CodeBuild（重型）、S3 导出模板（无意义）。</li>
+<li>关联考点：故障隔离设计原则（bulkhead、cell-based architecture、shuffle sharding 在 SAP/PRO 里也有，DOP 关注 pipeline 集成和验证）。</li>
+</ul>
+<h3 id="5-cloudwatch-metric-streamsq341">5. CloudWatch 指标流（Metric Streams）（Q341）</h3>
+<ul>
+<li><strong>CloudWatch metric stream</strong> 把 CloudWatch 指标近实时送到 <strong>Amazon Data Firehose</strong>（再到 S3/OpenSearch/Splunk 等），可用 IAM role、可配置包含/排除 namespace/metric 名，自动包含后续新增的指标。</li>
+<li>转换在 Firehose 上挂 <strong>Lambda</strong> 完成，再把转换后的数据写入 S3。</li>
+<li>不要和 <strong>CloudWatch Logs subscription filter</strong> 搞混：subscription filter 处理的是<strong>日志</strong>，metric stream 处理的是<strong>指标</strong>。<code>metric filter</code> 是“从日志生成自定义指标”，不是导出指标流。</li>
+</ul>
+<h3 id="6-cloudwatch-syntheticsq416">6. 健康检查与合成监控 / CloudWatch Synthetics（Q416）</h3>
+<ul>
+<li><strong>CloudWatch Synthetics canary</strong>（Python/Node.js 脚本）模拟关键用户旅程、API 端点，定期验证可用性/延迟/断言。</li>
+<li>部署新版本后、切换流量前验证新环境，canary 失败触发 CloudWatch alarm；对 ECS/CodeDeploy 部署，可让 alarm 触发回滚。</li>
+<li>与 ALB health check 区别：ALB 只检查单个目标 HTTP 端点，不会模拟完整用户旅程；X-Ray 做追踪分析，不是主动探测；Application Insights 偏问题诊断。</li>
+<li><code>@aws/synthetics</code> 需注意 canary 需要 S3 存 artifacts、角色权限等（题干可能省略细节）。</li>
+</ul>
+<h3 id="7-q355">7. 日志加密与敏感数据保护（Q355）</h3>
+<ul>
+<li><strong>CloudWatch Logs data protection policy</strong> 可检测并 mask 敏感数据（默认托管敏感数据标识，或自定义 data identifier 正则，如 <code>Emp-\d{6}</code>），新写入日志中敏感内容被掩码；授权用户仍可用 <code>logs:Unmask</code> 解除。</li>
+<li>要禁止工程师查看未掩码内容：IAM policy <strong>Deny <code>logs:Unmask</code></strong>（针对对应 log group ARN/账户）。</li>
+<li>关键限制：策略生效后只处理<strong>新日志事件</strong>；已有日志不会被追溯修改。KMS 加密是传输/静态加密，有权限读 Logs 的用户仍能看明文，不能替代 data protection policy。</li>
+<li>对比：订阅 Lambda 改写日志/转存 S3+Macie 是额外管道，运维成本高，不是题目要的“mask + 权限控制”。</li>
+</ul>
+<h3 id="8-q243">8. 跨账户可观测性与仪表盘（Q243）</h3>
+<ul>
+<li>题目场景：应用有 API 可拉 workload metrics，要审计、分析、可视化。</li>
+<li>最小方案链：<strong>EventBridge 定时 → Lambda 调 API → 存 S3</strong> → <strong>Glue crawler</strong> 编目 S3 数据 → <strong>Athena views</strong> 查询 → <strong>QuickSight datasets + analysis</strong> 可视化 dashboard。</li>
+<li>为什么选 S3+Athena+QuickSight：S3 便宜可长期保存原始 metrics；Athena serverless SQL；QuickSight 面向业务分析仪表盘。</li>
+<li>不选 DynamoDB stream（没有说需要实时流/单条查询）、不选 CloudWatch custom widgets 调 Lambda 查 Athena（custom widget 支持调用 Lambda 但不适合作为主要 BI 分析方案，且额外权限/运维）。</li>
+<li>关联知识库“跨账户可观测性”：CloudWatch cross-account observability（OAM monitoring account/sink/link）是<strong>不复制数据</strong>查看 CloudWatch 指标/日志/追踪；QuickSight 是基于 Athena/S3 做 BI 报表。两个场景不要混。</li>
+</ul>
+<h3 id="9-auto-scaling-q73-q165">9. Auto Scaling 活动与生命周期排查（Q73, Q165）</h3>
+<ul>
+<li><strong>Q73</strong>：新实例启动前要从 S3 下载处理大量数据，启动慢、要省成本 → 配置 <strong>warm pool</strong>（预热实例处于 <strong>Stopped</strong> 状态，比 Running 便宜） + <strong><code>autoscaling:EC2_INSTANCE_LAUNCHING</code> lifecycle hook</strong>，应用处理完数据后再调用 <code>CompleteLifecycleAction</code> 让实例进入 InService。</li>
+<li>不选 Running warm pool（成本高）；不选增大 max（不能缩短启动时间）；不选 Standby（不是服务就绪信号）。</li>
+<li><strong>Q165</strong>：ASG 使用自定义 AMI 被删除，scaling activity 报 AMI ID 不存在 → 从仍在运行的实例创建新 AMI（保留完整应用配置）→ 新建 launch template 用新 AMI → 更新 ASG 到新 launch template。</li>
+<li>不要从公共 AMI 重建（没有应用）；不需要先把 desired capacity 降到 0，也不要只 +1 期望容量。</li>
+<li>排查顺序：Scaling activities 报错原因（AMI 缺失、launch template 权限、subnet/IP、ELB health check 失败、lifecycle hook 超时）。</li>
+</ul>
+<h3 id="10-lambda-step-functions-q265-q337">10. Lambda 与 Step Functions 修复编排（Q265, Q337）</h3>
+<ul>
+<li><strong>Q265</strong>：多步骤顺序记录处理，每步 ≤5 分钟，失败只想重跑失败步骤、不想从头重跑 → 用 <strong>Step Functions</strong> 状态机把每步拆成独立 state（Task 调 Lambda/ECS 等），利用 state 级 retry/catch、状态持久化；不要用单个容器内循环、Kinesis、自建 S3 中间结果。</li>
+<li><strong>Q337</strong>：S3 写对象触发多个并行处理任务、最低运维 → <strong>EventBridge rule</strong> 直接启动 Step Functions（S3 事件→EventBridge 规则 target 可到 Step Functions，无需中间 Lambda）；Express/Standard 状态机用 <strong>Parallel state</strong> 并行任务。</li>
+<li>选型要点：</li>
+<li><strong>Standard</strong>：长时/可审计/恰好执行语义，最多 1 年，适合复杂业务流程。</li>
+<li><strong>Express</strong>：高吞吐短时（≤5 分钟）、异步可至少一次，适合事件处理/流式；同步/异步按调用方式选。</li>
+<li><strong>Parallel</strong>：执行同一组并行分支并等待全部完成；<strong>Map</strong>：对数组逐项迭代；不要用于 Q265 的顺序步骤重试（那是状态机 state 重试）。</li>
+<li>等待/回调：<code>.sync</code> 集成（如 ECS RunTask.sync、Batch SubmitJob.sync）避免轮询；Task Token 回调。</li>
+</ul>
+<h3 id="11-trusted-advisor-q182">11. Trusted Advisor 与服务配额监控（Q182）</h3>
+<ul>
+<li>多团队共享账户，资源接近服务限额时要通知第三方系统，最少开发：</li>
+<li>Lambda 定时调用 <code>support:RefreshTrustedAdvisorCheck</code> 刷新 Trusted Advisor 检查；</li>
+<li>EventBridge 规则匹配 <strong>Trusted Advisor 事件</strong>（检查刷新状态/结果事件） → 目标 Lambda 通知第三方 API；</li>
+<li>另需 EventBridge schedule 定期触发刷新 Lambda。</li>
+<li><strong>不是</strong> AWS Health Dashboard（它主要发布服务健康/账户事件，不是服务配额使用检查）；也不是 AWS Config custom rule 定时查配额（自定义规则返回合规状态，不是通知第三方 API 的现成事件源）；自己 Lambda 调 Service Quotas API 遍历比较虽然可行，但题要求“least amount development effort”且选项里有 Trusted Advisor 集成。</li>
+<li>实际补充：Service Quotas API 可查配额与使用量，Amazon EventBridge 支持 Service Quotas 的配额阈值事件（cloudwatch/Service Quotas 告警）——但 DOP 题仍按 Trusted Advisor + EventBridge 的标准解法。Trusted Advisor 的完整检查需要 Business/Enterprise Support 计划；注意题干暗示已有相应支持。</li>
+</ul>
+<h3 id="12-secrets-manager-q433">12. Secrets Manager 凭证轮换（Q433）</h3>
+<ul>
+<li>两个要求要同时满足：①所有员工/应用通过 <strong>Parameter Store</strong> 读取；②密钥每 60 天<strong>自动轮换</strong>。</li>
+<li>正解：密钥对象建在 <strong>Secrets Manager</strong>（开启自动轮换，选 ElastiCache Redis 对应的 rotation Lambda 模板，60 天、rotation window）；应用通过 <strong>Parameter Store 保留路径</strong> <code>/aws/reference/secretsmanager/&lt;secret-name&gt;</code> 读取该密钥。Parameter Store 只是引用，不存副本、不会过期不一致。</li>
+<li>Parameter Store 的 <code>SecureString</code> <strong>没有内置自动轮换</strong>；自己写 Lambda 轮换需要额外写 ElastiCache 密码更新逻辑（还会涉及 Redis AUTH 修改、连接等），运维量更大。</li>
+<li>对比 Q434：外部 API 凭证每月重置也要放 Secrets Manager；CodeBuild 构建输出加密用 customer managed KMS key，给 CodeBuild service role key 权限并设置 <code>CODEBUILD_KMS_KEY_ID</code>（环境和项目/报告相关配置），不是只给 CodePipeline role 权限。</li>
+</ul>
+<h3 id="13-acl-q15-q86">13. 安全组与网络 ACL 设计（Q15, Q86）</h3>
+<ul>
+<li><strong>安全组</strong>：实例/ENI 级、<strong>有状态</strong>（允许入站响应自动出站）、只能 Allow（隐式 Deny）、可引用其他安全组；<strong>NACL</strong>：子网级、<strong>无状态</strong>（需分别配置入/出站）、支持 Allow/Deny、按规则号顺序匹配。常考“允许/拒绝特定 IP、无状态返回流量要开 ephemeral ports”等。</li>
+<li><strong>Q15</strong>：实例不能再访问互联网，但启动时要安装应用 → 把应用制品放 S3，建 <strong>S3 gateway VPC endpoint</strong>（VPC 路由表加 prefix list 指向 S3），给实例 <strong>IAM instance profile</strong> 读 S3 权限；不要用 EIP/NAT gateway（都提供公网路径，违反 no internet）；仅安全组允许出站也不够。</li>
+<li><strong>Q86</strong>：20 个团队、账户/VPC 都是相同 CIDR <code>192.168.0.0/22</code>，微服务间必须 HTTPS 私网不通公网、改动最小 → <strong>AWS PrivateLink</strong>：每个微服务 VPC 建 NLB，在每个账户为每个 NLB 创建 VPC endpoint service 和 endpoint，在其它账户订阅 endpoint，服务间用 <strong>VPC endpoint DNS name</strong>；因为 CIDR 完全重叠，VPC peering / Transit Gateway 路由会冲突；共享 VPC 需迁移实例改动大。</li>
+<li>VPC 端点类型：Gateway endpoint（S3/DynamoDB，路由表）；Interface endpoint（大部分服务/PrivateLink，ENI+安全组+DNS）；Gateway Load Balancer endpoint（安全设备）。S3 私有访问常考 gateway endpoint，不需要 NAT。</li>
+</ul>
+<h3 id="14-q60-q320">14. 审计与取证（Q60, Q320）</h3>
+<ul>
+<li><strong>Q60</strong>：S3 视频访问模式分析（谁在访问/每天访问量/拉取次数），最低成本 → 开启 <strong>S3 server access logging</strong>，日志投 S3，用 <strong>Athena</strong> 建 external table + SQL 查询；不需要 Aurora/Kinesis/Lambda 处理每个访问事件（且 S3 事件通知每个对象操作成本高）。</li>
+<li>区分：S3 server access logs（对象访问明细，目标桶记录）vs CloudTrail data events（S3 对象 API 调用事件，计费）vs CloudTrail management events（控制面 API）；server access logs 是 bucket 本地、最终一致、性价比高，适合访问模式分析。</li>
+<li><strong>Q320</strong>：组织内多账户找 top users/roles → <strong>CloudTrail organization trail</strong> → 投递到 S3（可同时 CloudWatch Logs）→ <strong>Athena table with partition projection</strong> 查询全组织 CloudTrail 数据；不要用 Organizations service access report（不是 API 调用）、不要用 IAM Access Analyzer unused access（分析权限使用，不是活动排行）；Contributor Insights 只适合 CloudWatch Logs 中特定字段的聚合（若只投 CloudWatch Logs 也能做，但跨账户全量查询 Atlas 更灵活，选项 C 更符合“top users/roles across accounts”）。</li>
+<li>取证基础：CloudTrail 日志完整性校验（digest files）、S3 Object Lock/版本控制防篡改、CloudWatch Logs 集中归档、VPC Flow Logs 网络流量、GuardDuty 发现。Audit Manager/Artifact 管合规证据；Config 管资源配置历史。</li>
+</ul>
+<hr />
+<h2 id="14_2">三·补：14 个新考点的设计动机（为什么这样设计）</h2>
+<blockquote>
+<p>完整原理与文档索引见 <code>07_AWS设计背景与文档索引.md</code>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>考点</th>
+<th>设计动机 / 为什么是现在这样</th>
+<th>AWS 文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git 分支与 Trunk-based</td>
+<td>Git 模型天然是分支+PR；S3 版本控制不是分支模型。PR 流水线并行反馈、主分支队列保证发布顺序</td>
+<td><a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-execution-modes.html" target="_blank" rel="noopener">CodePipeline 执行模式</a></td>
+</tr>
+<tr>
+<td>UpdatePolicy / cfn-init / cfn-signal</td>
+<td>CloudFormation 控制面看不到实例内 UserData 结果，需要实例内 helper + 回传信号；UserData 只在首次启动运行，运行中实例要靠 cfn-hup/State Manager 同步</td>
+<td><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatepolicy.html" target="_blank" rel="noopener">UpdatePolicy</a>、<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html" target="_blank" rel="noopener">cfn helper scripts</a></td>
+</tr>
+<tr>
+<td>FIS 混沌工程</td>
+<td>韧性验证需要可控故障注入；FIS 是实验模板 API，CodePipeline 通用集成方式是 Lambda action 调 <code>StartExperiment</code></td>
+<td><a href="https://docs.aws.amazon.com/fis/latest/userguide/what-is.html" target="_blank" rel="noopener">AWS FIS</a></td>
+</tr>
+<tr>
+<td>CloudWatch 指标流</td>
+<td>指标需要持续低延迟推送到数据湖/第三方，因此是推模型；与日志 subscription filter 管的对象不同</td>
+<td><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html" target="_blank" rel="noopener">Metric streams</a></td>
+</tr>
+<tr>
+<td>Synthetics 合成监控</td>
+<td>主动模拟完整用户旅程，弥补被动健康检查只能探单端点的不足</td>
+<td><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html" target="_blank" rel="noopener">Synthetics</a></td>
+</tr>
+<tr>
+<td>Logs 数据保护</td>
+<td>日志是不可变事件流，所以在管道层对<strong>新日志</strong>做可逆 mask，并用 IAM 控制 Unmask；KMS 只做加密不做内容脱敏</td>
+<td><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html" target="_blank" rel="noopener">Protect sensitive log data</a></td>
+</tr>
+<tr>
+<td>跨账户可观测性/QuickSight</td>
+<td>原始指标落 S3 便宜持久，Glue/Athena 做无服务器查询，QuickSight 做 BI 可视化；各组件职责分离</td>
+<td><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html" target="_blank" rel="noopener">CloudWatch Metric Streams</a></td>
+</tr>
+<tr>
+<td>ASG warm pool / lifecycle</td>
+<td>减少扩容冷启动：预热实例（Stopped 省成本）+ 生命周期钩子让实例延迟进入 InService 直到就绪；AMI 缺失则从运行实例重建镜像再更新 launch template</td>
+<td><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html" target="_blank" rel="noopener">Systems Manager/ASG 生命周期</a></td>
+</tr>
+<tr>
+<td>Step Functions 编排</td>
+<td>分布式长流程需要状态持久化、每步重试和可视化；Standard 长时恰好一次、Express 高吞吐短时；EventBridge 可直接启动状态机</td>
+<td><a href="https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html" target="_blank" rel="noopener">Step Functions</a></td>
+</tr>
+<tr>
+<td>Trusted Advisor 配额</td>
+<td>配额/成本/安全等账户级检查由 Trusted Advisor 统一评估，结果通过 EventBridge 事件集成实现自动通知</td>
+<td><a href="https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-eventbridge-integration.html" target="_blank" rel="noopener">Trusted Advisor EventBridge</a></td>
+</tr>
+<tr>
+<td>Secrets Manager 轮换</td>
+<td>不同服务的改密步骤不同，Secrets Manager 用 Lambda rotation function（或托管轮换）统一调度；Parameter Store 只做配置存储/安全引用</td>
+<td><a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html" target="_blank" rel="noopener">Secrets Manager rotation</a>、<a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_store.html" target="_blank" rel="noopener">Parameter Store reference</a></td>
+</tr>
+<tr>
+<td>SG/NACL、S3 endpoint、PrivateLink</td>
+<td>安全组有状态/实例级，NACL 无状态/子网级；无公网访问 S3 用 gateway endpoint（路由表 prefix list）避免 NAT/IGW；重叠 CIDR 无法 VPC peering，PrivateLink 通过 endpoint service 提供私网连通</td>
+<td><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">S3 VPC endpoint</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noopener">PrivateLink</a></td>
+</tr>
+<tr>
+<td>审计与取证</td>
+<td>CloudTrail 记 API 调用（谁/何时/做了什么），S3 server access logs 记对象访问明细；日志落 S3 后用 Athena 无服务器 SQL 分析，成本低</td>
+<td><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html" target="_blank" rel="noopener">CloudTrail org trail</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html" target="_blank" rel="noopener">S3 server access logs</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="19">四、19 道新考点专项题</h2>
+<blockquote>
+<p>完整题干与选项见主工作簿 <code>15_新考点专项题</code>。这里给答案和一句理由，建议先做题再对照。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>考点</th>
+<th>答案</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q156</td>
+<td>Git 分支策略</td>
+<td>A</td>
+<td>CodeCommit main 生产、testing 测试分支、feature + PR；S3 不支持 Git 分支/合并</td>
+</tr>
+<tr>
+<td>Q112</td>
+<td>UpdatePolicy / ASG 更新</td>
+<td>A</td>
+<td>cfn-signal + WaitOnResourceSignals 让 stack 更新等配置成功</td>
+</tr>
+<tr>
+<td>Q80</td>
+<td>cfn-init / cfn-hup</td>
+<td>D</td>
+<td>CloudFormation::Init metadata + cfn-init 启动 + cfn-hup 轮询更新</td>
+</tr>
+<tr>
+<td>Q196</td>
+<td>cfn-init / SSM State Manager</td>
+<td>BE</td>
+<td>改 UserData 不影响运行中实例：cfn-init/cfn-hup 或 SSM State Manager association</td>
+</tr>
+<tr>
+<td>Q375</td>
+<td>FIS 混沌工程</td>
+<td>C</td>
+<td>CodePipeline 通过 Lambda action 调 StartExperiment，最少额外机制</td>
+</tr>
+<tr>
+<td>Q341</td>
+<td>CloudWatch 指标流</td>
+<td>A</td>
+<td>metric stream → Firehose → Lambda 转换 → S3，含新指标 namespace</td>
+</tr>
+<tr>
+<td>Q416</td>
+<td>合成监控</td>
+<td>D</td>
+<td>Synthetics canary 验证关键旅程，失败 alarm 触发 ECS 回滚</td>
+</tr>
+<tr>
+<td>Q355</td>
+<td>日志敏感数据保护</td>
+<td>A</td>
+<td>Logs data protection policy 自定义 Emp-\d{6} + 拒绝 logs:Unmask</td>
+</tr>
+<tr>
+<td>Q243</td>
+<td>跨账户可观测性/BI</td>
+<td>ACE</td>
+<td>定时 Lambda → S3；Glue crawler → Athena；QuickSight dashboard</td>
+</tr>
+<tr>
+<td>Q73</td>
+<td>ASG warm pool</td>
+<td>A</td>
+<td>Stopped 预热池 + launching lifecycle hook，等应用处理完 S3 数据再放行</td>
+</tr>
+<tr>
+<td>Q165</td>
+<td>ASG 活动排查</td>
+<td>ABE</td>
+<td>从运行实例建新 AMI、新 launch template、更新 ASG</td>
+</tr>
+<tr>
+<td>Q265</td>
+<td>Step Functions 编排</td>
+<td>D</td>
+<td>多步骤拆成 Step Functions state，失败只重试失败步骤</td>
+</tr>
+<tr>
+<td>Q337</td>
+<td>Step Functions / EventBridge</td>
+<td>AD</td>
+<td>EventBridge 直接触发状态机；Standard 或异步 Express + Parallel</td>
+</tr>
+<tr>
+<td>Q182</td>
+<td>Trusted Advisor 配额</td>
+<td>B</td>
+<td>定时刷新 Trusted Advisor + EventBridge 事件模式 → Lambda 通知第三方</td>
+</tr>
+<tr>
+<td>Q433</td>
+<td>Secrets Manager 轮换</td>
+<td>D</td>
+<td>Secrets Manager 自动轮换 Lambda 模板；通过 Parameter Store 保留路径引用</td>
+</tr>
+<tr>
+<td>Q15</td>
+<td>VPC 端点/私有访问</td>
+<td>C</td>
+<td>S3 gateway endpoint + instance profile 无公网拉制品</td>
+</tr>
+<tr>
+<td>Q86</td>
+<td>PrivateLink</td>
+<td>B</td>
+<td>相同 CIDR 多账户微服务：NLB + PrivateLink endpoint + endpoint DNS</td>
+</tr>
+<tr>
+<td>Q60</td>
+<td>S3 access logs</td>
+<td>B</td>
+<td>S3 server access logging + Athena 外部表 SQL 分析访问模式</td>
+</tr>
+<tr>
+<td>Q320</td>
+<td>CloudTrail 审计</td>
+<td>C</td>
+<td>组织跟踪 + Athena partition projection 查全组织 top users/roles</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">五、低覆盖预警：已做但题量太少/正确率太低</h2>
+<blockquote>
+<p>这些考点不是“完全没出现”，但已答题很少、未答题很多；其中不少已经答错，下一轮要优先补齐。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>考点</th>
+<th style="text-align: right;">总题</th>
+<th style="text-align: right;">已答</th>
+<th style="text-align: right;">未答</th>
+<th style="text-align: right;">已答正确率</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01_SDLC自动化</td>
+<td>源码仓库与 CodeConnections 集成</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0%</td>
+<td>几乎没练且已错（Q106 CodeCommit 分支保护）</td>
+</tr>
+<tr>
+<td>01_SDLC自动化</td>
+<td>CodeDeploy 与 Auto Scaling 组集成</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q152）；ASG 发布期间扩容旧版本问题</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td>Application Auto Scaling 与 Lambda 并发</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q211）；RDS Proxy/连接池/并发</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td>ECS 与 EKS 容器弹性</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0%</td>
+<td>2 题全错（Q282、Q162）；HPA/VPA/指标采集</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td>数据库故障转移与切换演练</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q255）；Aurora Global Database vs 多区</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td>CloudWatch 代理与自定义指标</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100%</td>
+<td>样本 1，内存/磁盘指标需 agent</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td>CloudWatch 告警与复合告警</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q288）；SQS 积压指标选择</td>
+</tr>
+<tr>
+<td>04_监控与日志</td>
+<td>容器可观测性与托管 Prometheus</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">50%</td>
+<td>Q298 错；ADOT/IRSA/最小权限</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td>告警到工单与聊天自动化</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q79）；EventBridge 事件模式</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td>自愈与故障转移</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q414）；EC2 recover action</td>
+</tr>
+<tr>
+<td>01_SDLC自动化</td>
+<td>基础设施变更流水线与回滚</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q58）；CFN change set + approval</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td>CloudFormation Hooks 与主动控制</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q447）；preventive control</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td>Service Catalog 自助交付</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0%</td>
+<td>已错（Q39）；产品目录治理</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>KMS 与 ACM 加密管理</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50%</td>
+<td>Q239 错；Secrets Manager 的 KMS key policy</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>IAM Identity Center 与身份联合</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">50%</td>
+<td>Q270 错；delegated admin / 最小权限</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>WAF、Shield 与 Network Firewall</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">50%</td>
+<td>Q8 错；Firewall Manager 组织级策略</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td>安全事件响应</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">66.7%</td>
+<td>Q480 错；GuardDuty → EventBridge 自动化</td>
+</tr>
+<tr>
+<td>01_SDLC自动化</td>
+<td>CodeBuild 构建与测试自动化</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">66.7%</td>
+<td>Q434/Q10；Secrets Manager vs Parameter Store</td>
+</tr>
+<tr>
+<td>05_事件响应</td>
+<td>EventBridge 事件驱动响应</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">60%</td>
+<td>Q237/Q471；DLQ/Glue 事件</td>
+</tr>
+<tr>
+<td>02_配置管理与IaC</td>
+<td>Systems Manager Automation 与 State Manager</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75%</td>
+<td>Q470 错；Inventory vs Config 历史</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>策略即代码与持续合规</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">60%</td>
+<td>Q133/Q52；Config vs Security Hub vs SCP</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>IAM 最小权限与角色设计</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">34.8%</td>
+<td>错题最多，还有 14 题未做</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td>S3 跨区域复制与多区域接入点</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14.3%</td>
+<td>已全部做完但 6/7 错，必须重学</td>
+</tr>
+<tr>
+<td>01_SDLC自动化</td>
+<td>CodeArtifact 制品仓库</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20%</td>
+<td>4/5 错；还有 5 题未验证</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>跨账户访问与信任策略</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20%</td>
+<td>4/5 错</td>
+</tr>
+<tr>
+<td>01_SDLC自动化</td>
+<td>跨账户流水线与审批门禁</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">25%</td>
+<td>3/4 错</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>补丁基线与 Patch Manager</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25%</td>
+<td>3/4 错</td>
+</tr>
+<tr>
+<td>03_弹性云方案</td>
+<td>负载均衡跨区与后端故障恢复</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25%</td>
+<td>3/4 错</td>
+</tr>
+<tr>
+<td>06_安全与合规</td>
+<td>S3 数据保护与公开访问控制</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25%</td>
+<td>3/4 错</td>
+</tr>
+</tbody>
+</table>
+<p><strong>学习顺序建议</strong>：
+1. <strong>先重做已出错且覆盖小的</strong>：IAM 剩余 14 题、CodeArtifact 剩余 5、CodeDeploy 剩余 8、CodePipeline 剩余 5、EventBridge 剩余 9、Config/SSM 剩余 10 题。
+2. <strong>再学 14 个零覆盖考点</strong>：先看第三节速学卡 → 做 19 道专项题 → 回到知识库对应条目补齐 L5。
+3. <strong>最后把这些题加入“标记”重新练</strong>：用 xexam 练习模式按错题次数排序 + 全题库 477 题限时模考，验证稳定性。</p>
+<hr />
+<p><em>配套：主工作簿 <code>14_未覆盖新考点</code>、<code>15_新考点专项题</code>、<code>18_AWS设计背景与文档索引</code>；<code>07_AWS设计背景与文档索引.md</code>；本文件所有题号与统计与 <code>13_错题清单</code> 同源。</em></p></article></main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body></html>

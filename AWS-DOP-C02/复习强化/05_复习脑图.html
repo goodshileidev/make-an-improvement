@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOP-C02 练习复盘与复习脑图</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#667085; --line:#d9e0ec;
+    --red:#c0392b; --red-bg:#fdecea; --orange:#b45309; --orange-bg:#fff4e5;
+    --green:#1d7a46; --green-bg:#eaf7ef; --blue:#1d4ed8; --blue-bg:#eef3ff;
+    --purple:#6d28d9; --purple-bg:#f4efff; --teal:#0f766e; --teal-bg:#e8f7f5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
+  header{background:linear-gradient(135deg,#12233f,#1d4ed8 60%,#0f766e);color:#fff;padding:28px 24px 22px}
+  .wrap{max-width:1280px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+  .sub{opacity:.86;font-size:14px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:9px 14px;min-width:116px}
+  .stat b{display:block;font-size:21px;line-height:1.2}
+  .stat span{font-size:12px;opacity:.85}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+  nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px}
+  nav a{color:#344054;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px}
+  nav a:hover{background:#eef3ff;color:#1d4ed8}
+  main{padding:22px 16px 60px}
+  section{margin-bottom:34px}
+  h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .dot{width:10px;height:10px;border-radius:50%;background:#1d4ed8;display:inline-block}
+  .hint{color:var(--muted);font-size:13px;margin:-6px 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+  .mindmap{display:grid;grid-template-columns:170px 1fr;gap:0;align-items:center}
+  .mm-root{background:#172033;color:#fff;border-radius:16px;padding:20px 14px;text-align:center;font-weight:700;font-size:17px;line-height:1.35;box-shadow:0 6px 18px rgba(23,32,51,.22);position:relative;z-index:1}
+  .mm-root small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:6px}
+  .mm-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-left:18px;position:relative}
+  .mm-branches::before{content:"";position:absolute;left:-18px;top:50%;width:18px;height:2px;background:#c6d0e2}
+  .branch{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px 14px;position:relative;box-shadow:0 2px 8px rgba(16,24,40,.04)}
+  .branch::before{content:"";position:absolute;left:-23px;top:22px;width:18px;height:2px;background:#c6d0e2}
+  .branch h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .branch h3 em{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:#eef3ff;color:#1d4ed8;white-space:nowrap}
+  .branch ul{margin:0;padding-left:18px;font-size:13px;color:#344054}
+  .branch li{margin:3px 0}
+  .q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#667085;background:#f2f4f7;border-radius:5px;padding:1px 5px;margin-left:3px;white-space:nowrap}
+  .red{border-left-color:var(--red)} .red h3 em{background:var(--red-bg);color:var(--red)}
+  .orange{border-left-color:var(--orange)} .orange h3 em{background:var(--orange-bg);color:var(--orange)}
+  .green{border-left-color:var(--green)} .green h3 em{background:var(--green-bg);color:var(--green)}
+  .blue{border-left-color:var(--blue)}
+  .purple{border-left-color:var(--purple)} .purple h3 em{background:var(--purple-bg);color:var(--purple)}
+  .teal{border-left-color:var(--teal)} .teal h3 em{background:var(--teal-bg);color:var(--teal)}
+  .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .svc{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:#fff}
+  .svc h3{margin:0 0 4px;font-size:16px}
+  .svc .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:8px}
+  .svc p{margin:4px 0;font-size:13px}
+  .svc .no,.svc .yes{font-size:12px}
+  .svc .yes{color:#1d7a46} .svc .no{color:#b42318}
+  .svc.ssm{border-top:4px solid #0f766e}.svc.ssm .tag{background:#e8f7f5;color:#0f766e}
+  .svc.config{border-top:4px solid #b45309}.svc.config .tag{background:#fff4e5;color:#b45309}
+  .svc.scp{border-top:4px solid #c0392b}.svc.scp .tag{background:#fdecea;color:#c0392b}
+  .svc.cfn{border-top:4px solid #1d4ed8}.svc.cfn .tag{background:#eef3ff;color:#1d4ed8}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f1f5fb;font-size:12px;color:#344054}
+  .tablewrap{overflow:auto}
+  details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:0;margin:8px 0}
+  details summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"展开 +";font-size:12px;color:#667085;font-weight:400}
+  details[open] summary::after{content:"收起 −"}
+  details .body{padding:0 14px 12px;font-size:13px;color:#344054}
+  .flow{display:flex;flex-direction:column;gap:8px}
+  .step{border:1px solid var(--line);border-left:5px solid #1d4ed8;background:#fff;border-radius:10px;padding:10px 14px;font-size:13px}
+  .step b{color:#1d4ed8}
+  .step.warn{border-left-color:var(--red);background:#fffafa}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .legend span{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+  .legend .r{background:var(--red-bg);color:var(--red)} .legend .o{background:var(--orange-bg);color:var(--orange)}
+  .legend .y{background:#fff8d6;color:#7a5b00} .legend .b{background:var(--blue-bg);color:var(--blue)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+  .printbtn{float:right;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer}
+  @media (max-width:760px){
+    .mindmap{grid-template-columns:1fr}
+    .mm-branches{margin:14px 0 0}
+    .mm-branches::before,.branch::before{display:none}
+  }
+  @media print{
+    nav,.printbtn{display:none}
+    body{background:#fff}
+    header{background:#172033 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.branch,.svc,details{box-shadow:none}
+    details{break-inside:avoid}
+    details:not([open]) .body{display:block}
+    section{break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+<div style="max-width:1280px;margin:0 auto;padding:8px 16px 0"><a href="index.html" style="color:#1d4ed8;font-size:13px;text-decoration:none">← 返回复习强化主页（全部 HTML）</a></div>
+<header>
+  <div class="wrap">
+    <button class="printbtn" onclick="window.print()">打印 / 导出 PDF</button>
+    <h1>DOP-C02 练习复盘与复习脑图</h1>
+    <div class="sub">数据来源：本次未完成练习存档 · 当前截至 2026-12-29 · 477 题 · 已答 272 / 未答 205</div>
+    <div class="stats">
+      <div class="stat"><b>272 / 477</b><span>已作答（未答 205）</span></div>
+      <div class="stat"><b>51.5%</b><span>正确率（140 对 / 132 错）</span></div>
+      <div class="stat"><b>41.3%</b><span>安全与合规正确率（最低）</span></div>
+      <div class="stat"><b>66</b><span>标记题</span></div>
+      <div class="stat"><b>91 / 91</b><span>知识点覆盖（14 种子题 5 对 9 错）</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#four">① 四件套总览</a>
+    <a href="#errors">② 高频错误脑图</a>
+    <a href="#decide">③ 30 秒决策树</a>
+    <a href="#new">④ 14 个新考点</a>
+    <a href="#memory">⑤ 考前速记</a>
+    <a href="#why">⑥ 为什么这样设计</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="four">
+    <h2><span class="dot"></span>四件套：Systems Manager / AWS Config / SCP / CloudFormation</h2>
+    <p class="hint">先分清「不准做 / 做出来 / 合不合规 / 去机器上做」四个问题。</p>
+    <div class="four">
+      <div class="svc ssm">
+        <span class="tag">节点运维</span>
+        <h3>Systems Manager (SSM)</h3>
+        <p><b>解决：</b>在 EC2 / on-prem / IoT 节点上执行命令、开 shell、打补丁、维持配置、收集清单。</p>
+        <p class="yes">✓ Patch Manager / Run Command / State Manager / Automation / Inventory / Hybrid Activations / Maintenance Windows</p>
+        <p class="no">✗ 不做资源配置合规评估；✗ 不阻止 API；✗ 不是 IaC</p>
+        <p><span class="q">Q4</span><span class="q">Q47</span><span class="q">Q118</span><span class="q">Q333</span><span class="q">Q470</span></p>
+      </div>
+      <div class="svc config">
+        <span class="tag">检测与合规</span>
+        <h3>AWS Config</h3>
+        <p><b>解决：</b>记录资源配置与历史，评估规则/合规包，保留最长 7 年，发现不合规后可触发修复。</p>
+        <p class="yes">✓ Managed / Custom rule、Organization rule、Conformance pack、Aggregator、Remediation → SSM Automation</p>
+        <p class="no">✗ 不阻止资源创建；✗ 自身不改资源；✗ 不记录 API 调用者（CloudTrail）</p>
+        <p><span class="q">Q4</span><span class="q">Q52</span><span class="q">Q133</span><span class="q">Q228</span><span class="q">Q308</span><span class="q">Q470</span></p>
+      </div>
+      <div class="svc scp">
+        <span class="tag">权限护栏</span>
+        <h3>SCP（Organizations）</h3>
+        <p><b>解决：</b>在组织层限制成员账户 IAM 主体最高能做什么：区域、加密条件、只读、保护资源、允许服务清单。</p>
+        <p class="yes">✓ 只限权不授权；显式 Deny 优先；从 root 到目标层每层都要 Allow；挂 root/OU/account</p>
+        <p class="no">✗ 不能挂 IAM user/group/role；✗ 管理账户不受限；✗ 不是权限授予或合规报告</p>
+        <p><span class="q">Q26</span><span class="q">Q174</span><span class="q">Q184</span><span class="q">Q186</span><span class="q">Q221</span><span class="q">Q356</span><span class="q">Q391</span></p>
+      </div>
+      <div class="svc cfn">
+        <span class="tag">模板部署</span>
+        <h3>AWS CloudFormation</h3>
+        <p><b>解决：</b>用声明式模板创建/更新/删除资源；预览变更；跨账户跨区域 StackSets；审批后的 Service Catalog 产品。</p>
+        <p class="yes">✓ Change Set、cfn-init/cfn-hup/cfn-signal、UpdatePolicy、Custom Resource、Hooks/Guard、drift detection</p>
+        <p class="no">✗ 不管控制台/CLI 手工创建；✗ 不自动持续修复漂移；✗ 不替代权限控制</p>
+        <p><span class="q">Q58</span><span class="q">Q61</span><span class="q">Q80</span><span class="q">Q112</span><span class="q">Q159</span><span class="q">Q235</span><span class="q">Q382</span><span class="q">Q447</span></p>
+      </div>
+    </div>
+    <div class="legend">
+      <span>口诀：SCP 管「准不准做」</span>
+      <span>CloudFormation 管「按模板做出来」</span>
+      <span>Config 管「做出来合不合规」</span>
+      <span>SSM 管「到机器上把事做了」</span>
+    </div>
+  </section>
+
+  <section id="errors">
+    <h2><span class="dot"></span>高频错误脑图</h2>
+    <p class="hint">下方数字为初始 114 道错题基线；2026-12-29 后累计 132 错，新增 18 道详见面板 06 / 11。</p>
+    <div class="card">
+      <div class="mindmap">
+        <div class="mm-root">本次练习<br>132 错<small>140 对 · 51.5% · 初始114+新增18</small></div>
+        <div class="mm-branches">
+          <div class="branch red">
+            <h3>权限治理 <em>最高优先</em></h3>
+            <ul>
+              <li>IAM 最小权限与角色设计 <b>15 错</b><span class="q">Q174 184 186 221 356 391 26 61</span></li>
+              <li>跨账户访问与信任策略 <b>4 错</b><span class="q">Q122 29 247 125</span></li>
+              <li>SCP 继承/白名单/不能挂 IAM 主体</li>
+              <li>权限边界不阻止别人改角色</li>
+            </ul>
+          </div>
+          <div class="branch red">
+            <h3>CI/CD 与制品 <em>28 错</em></h3>
+            <ul>
+              <li>CodeDeploy 生命周期/标签/回滚 <b>5 错</b><span class="q">Q83 77 204 155 46</span></li>
+              <li>CodePipeline 并行/执行模式 <b>5 错</b><span class="q">Q276 94 397 410 90</span></li>
+              <li>CodeArtifact 域/仓库/上游 <b>4 错</b><span class="q">Q262 390 374 468</span></li>
+              <li>ECR 登录/缓存/扫描 <b>3 错</b><span class="q">Q131 322 376</span></li>
+              <li>跨账户流水线角色/KMS <b>3 错</b><span class="q">Q121 464 463</span></li>
+            </ul>
+          </div>
+          <div class="branch orange">
+            <h3>S3 与存储容灾</h3>
+            <ul>
+              <li>S3 跨区域复制/多区域接入点 <b>6 错</b><span class="q">Q272 35 219 404 400 213</span></li>
+              <li>RTC 15min + MRAP + SubmitMultiRegionAccessPointRoutes</li>
+              <li>存量对象 S3 Batch Operations</li>
+              <li>AWS Backup 跨账户 <b>2 错</b><span class="q">Q271 266</span></li>
+            </ul>
+          </div>
+          <div class="branch orange">
+            <h3>合规检测与修复</h3>
+            <ul>
+              <li>Config 规则与自动修复 <b>3 错</b><span class="q">Q308 4 228</span></li>
+              <li>Patch Manager 补丁基线 <b>3 错</b><span class="q">Q333 47 118</span></li>
+              <li>S3 数据保护 <b>3 错</b><span class="q">Q205 74 76</span></li>
+              <li>策略即代码/Inspector <b>各 2 错</b></li>
+            </ul>
+          </div>
+          <div class="branch purple">
+            <h3>监控与事件</h3>
+            <ul>
+              <li>CloudWatch 异常检测 <b>2 错</b><span class="q">Q349 146</span></li>
+              <li>CloudTrail 组织跟踪 <b>2 错</b><span class="q">Q289 230</span></li>
+              <li>实时日志管道 <b>2 错</b><span class="q">Q478 62</span></li>
+              <li>EventBridge DLQ/日志/Glue <b>2 错</b><span class="q">Q237 471</span></li>
+              <li>AWS Health / GuardDuty <span class="q">Q123 480</span></li>
+            </ul>
+          </div>
+          <div class="branch teal">
+            <h3>容器与无服务器</h3>
+            <ul>
+              <li>ECS/EKS 故障排查 <b>2 错</b><span class="q">Q396 332</span></li>
+              <li>ECS/EKS 弹性 <b>2 错</b><span class="q">Q282 162</span></li>
+              <li>Serverless 弹性与异步 <b>2 错</b><span class="q">Q465 168</span></li>
+              <li>EKS Pod Identity / HPA vs VPA</li>
+              <li>RDS Proxy / ReportBatchItemFailures</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decide">
+    <h2><span class="dot"></span>题干关键词 → 服务决策树</h2>
+    <div class="flow">
+      <div class="step"><b>① 要阻止 / 禁止？</b> → 组织级跨账户任何入口选 <b>SCP</b>；仅 CloudFormation 部署前选 <b>Guard Hook</b>；账户内主体/资源选 <b>IAM / 资源策略 / 权限边界</b>。</div>
+      <div class="step"><b>② 要检测合不合规 / 保留配置历史？</b> → <b>AWS Config</b>；要自动修复 → Config remediation → <b>SSM Automation</b>；多来源汇总看板 → <b>Security Hub</b>。</div>
+      <div class="step"><b>③ 要到机器/节点做事？</b> → 一次性 <b>Run Command</b>；补丁 <b>Patch Manager + Maintenance Window</b>；持续配置 <b>State Manager</b>；多步流程 <b>Automation</b>；装了什么 <b>Inventory</b>。</div>
+      <div class="step"><b>④ 用模板创建 / 变更资源？</b> → <b>CloudFormation</b>；多账户多区域 <b>StackSets</b>；审批产品 <b>Service Catalog</b>；等 UserData 成功 <b>cfn-signal + WaitOnResourceSignals</b>。</div>
+      <div class="step warn"><b>常见坑：</b>Config 不能阻止创建 · SCP 不授权且不挂 IAM 主体 · 权限边界不阻止别人改角色 · CloudFormation 管不到控制台手工创建 · SSM 不做合规审计。</div>
+    </div>
+  </section>
+
+  <section id="new">
+    <h2><span class="dot"></span>原未覆盖的 14 个新考点（19 题，已全部覆盖）</h2>
+    <p class="hint">这 14 个新考点已于 2026-12-29 全部完成种子题（5 对 / 9 错），当前覆盖 91/91；点击卡片展开速学要点，错题解析见 06 / 11。</p>
+    <div class="card">
+      <details open>
+        <summary>01_SDLC自动化：Git 分支策略与 Trunk-based 开发 · Q156</summary>
+        <div class="body">CodeCommit 仓库：main=生产、testing=测试、feature 分支 + PR。S3 不支持 Git 分支/合并；PR 流水线 PARALLEL，主分支流水线 QUEUED（关联 Q410）。</div>
+      </details>
+      <details>
+        <summary>02_配置管理与IaC：UpdatePolicy 与 Auto Scaling 组更新 · Q112</summary>
+        <div class="body">UserData 失败但栈 UPDATE_COMPLETE：用 cfn-signal 回传 SUCCESS/FAILURE + UpdatePolicy「AutoScalingRollingUpdate + WaitOnResourceSignals」让栈等待；CloudWatch alarm/SNS/lifecycle hook 不能直接让 stack 失败回滚。</div>
+      </details>
+      <details>
+        <summary>02_配置管理与IaC：cfn-init 与 cfn-signal 实例引导 · Q80, Q196</summary>
+        <div class="body">CloudFormation::Init metadata → cfn-init 启动执行；cfn-hup 轮询 metadata 更新；cfn-signal 通知结果。改 UserData 不会在运行中实例重跑：用 cfn-init/cfn-hup 或 SSM State Manager Association 更新存量实例。</div>
+      </details>
+      <details>
+        <summary>03_弹性云方案：故障隔离与混沌工程 · Q375</summary>
+        <div class="body">AWS FIS experiment template 集成进 CodePipeline：用 Lambda action 调 StartExperiment；没有原生 FIS pipeline action，不要用 EventBridge Scheduler（异步）/CodeBuild 重型方案。</div>
+      </details>
+      <details>
+        <summary>04_监控与日志：CloudWatch 指标流 · Q341</summary>
+        <div class="body">CloudWatch metric stream → Firehose → Lambda transform → S3；按 namespace/metric 过滤并自动包含新指标。权限 role 给 metric stream 用；区分 Logs subscription filter（日志）与 metric filter（日志→指标）。</div>
+      </details>
+      <details>
+        <summary>04_监控与日志：健康检查与合成监控 · Q416</summary>
+        <div class="body">CloudWatch Synthetics canary 模拟关键用户旅程/API；部署后先验证新版本，canary 失败 CloudWatch alarm 触发 ECS 部署回滚。ALB health check 只查单个目标端点，X-Ray 是追踪分析。</div>
+      </details>
+      <details>
+        <summary>04_监控与日志：日志加密与敏感数据保护 · Q355</summary>
+        <div class="body">CloudWatch Logs data protection policy + 自定义 data identifier 正则 Emp-\d{6} 自动 mask 新日志；IAM Deny logs:Unmask 禁止未授权查看。不追溯已有日志；KMS 加密不等于脱敏；不要用 Lambda 重写/转存 Macie。</div>
+      </details>
+      <details>
+        <summary>04_监控与日志：跨账户可观测性与仪表盘 · Q243</summary>
+        <div class="body">EventBridge schedule → Lambda 拉 API → S3；Glue crawler 编目 → Athena views；QuickSight datasets + analysis dashboard。不要选 DynamoDB stream 或 CloudWatch custom widget 调 Lambda 查 Athena。</div>
+      </details>
+      <details>
+        <summary>05_事件响应：Auto Scaling 活动与生命周期排查 · Q73, Q165</summary>
+        <div class="body">Q73：warm pool（Stopped 预热）+ EC2_INSTANCE_LAUNCHING lifecycle hook，应用完成 S3 数据处理再 CompleteLifecycleAction。Q165：AMI 被删 → 从运行实例建新 AMI → 新 launch template → 更新 ASG。</div>
+      </details>
+      <details>
+        <summary>05_事件响应：Lambda 与 Step Functions 修复编排 · Q265, Q337</summary>
+        <div class="body">多步骤处理每步 ≤5min、只重试失败步骤 → Step Functions state 级 retry/catch，不要单体容器从头重跑。S3 ObjectCreated → EventBridge rule 直接启动 Step Functions（无需 Lambda）；Parallel state；Standard vs Express 按场景选。</div>
+      </details>
+      <details>
+        <summary>05_事件响应：Trusted Advisor 与服务配额监控 · Q182</summary>
+        <div class="body">定时 Lambda 调 RefreshTrustedAdvisorCheck；EventBridge 匹配 Trusted Advisor 事件 → Lambda 通知第三方 API。AWS Health Dashboard 不是配额检查；Config custom rule 不直接做第三方通知。</div>
+      </details>
+      <details>
+        <summary>06_安全与合规：Secrets Manager 凭证轮换 · Q433</summary>
+        <div class="body">Parameter Store 无自动轮换。密钥放 Secrets Manager 开启自动轮换（ElastiCache Redis Lambda rotation template，60 天）；应用通过 Parameter Store 保留路径 /aws/reference/secretsmanager/… 读取。</div>
+      </details>
+      <details>
+        <summary>06_安全与合规：安全组与网络 ACL 设计 · Q15, Q86</summary>
+        <div class="body">Q15 无公网安装应用：制品放 S3 + S3 gateway VPC endpoint + instance profile（NAT/EIP 都提供公网路径）。Q86 同 CIDR 多账户微服务：每 VPC NLB + PrivateLink endpoint service + endpoint 订阅 + endpoint DNS；peering/TGW 会 CIDR 冲突。</div>
+      </details>
+      <details>
+        <summary>06_安全与合规：审计与取证 · Q60, Q320</summary>
+        <div class="body">Q60：S3 server access logging → S3 → Athena 外部表 SQL 分析访问模式（不用 Aurora/Lambda 逐事件）。Q320：CloudTrail organization trail → S3 → Athena partition projection 查全组织 top users/roles。</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="memory">
+    <h2><span class="dot"></span>考前 30 条速记（精选 15）</h2>
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>口诀</th><th>对应错题</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>SCP 只限权不授权；每层都要 Allow；Deny 永远赢；管理账户不受限</td><td>Q174 Q184 Q186</td></tr>
+            <tr><td>2</td><td>SCP 挂 root/OU/account，不挂 IAM 主体</td><td>Q184</td></tr>
+            <tr><td>3</td><td>权限边界只限被附加实体，不阻止别人改它</td><td>Q26</td></tr>
+            <tr><td>4</td><td>资源策略管跨账户/匿名/资源条件；信任策略写在被代入角色账户</td><td>Q29 Q125 Q221 Q331</td></tr>
+            <tr><td>5</td><td>CloudFormation service role 部署资源，调用者需 iam:PassRole</td><td>Q61</td></tr>
+            <tr><td>6</td><td>Config 事后检测 + 合规历史；自动修复靠 SSM Automation</td><td>Q4 Q308 Q133</td></tr>
+            <tr><td>7</td><td>Config 自定义规则 Lambda 没被调 → Lambda resource policy</td><td>Q228</td></tr>
+            <tr><td>8</td><td>CloudFormation Hooks 事前拦截，只覆盖 CFN/Cloud Control 路径</td><td>Q447</td></tr>
+            <tr><td>9</td><td>Patch Manager 一个自定义基线可含 OS + 自定义仓库，BaselineOverride</td><td>Q333</td></tr>
+            <tr><td>10</td><td>混合节点 Hybrid Activation + IAM service role；EC2 instance profile</td><td>Q47 Q118</td></tr>
+            <tr><td>11</td><td>cfn-init/cfn-hup 更新运行中实例；cfn-signal + WaitOnResourceSignals 等成功</td><td>Q80 Q112 Q196</td></tr>
+            <tr><td>12</td><td>S3 存量用 Batch Ops；15min 用 RTC；全局故障切换 MRAP + SubmitMultiRegionAccessPointRoutes</td><td>Q272 Q219 Q404</td></tr>
+            <tr><td>13</td><td>S3 Object Lambda 读取时变换/脱敏；Storage Gateway 看不到直写 S3 → RefreshCache</td><td>Q205 Q35</td></tr>
+            <tr><td>14</td><td>EKS Pod Identity 要 Auth API 可达 + Agent add-on；EKS 子网避开 172.17.0.0/16</td><td>Q319 Q396</td></tr>
+            <tr><td>15</td><td>Lambda 读 SQS 用 ReportBatchItemFailures；读数据库用 RDS Proxy</td><td>Q168 Q211 Q465</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="why">
+    <h2><span class="dot"></span>为什么这样设计（AWS 文档背景速览）</h2>
+    <p class="hint">详细版见 <a href="07_AWS设计背景与文档索引.html">07_AWS设计背景与文档索引.html</a>；所有链接指向 AWS 官方文档。</p>
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>服务/机制</th><th>为什么这样设计（设计动机）</th><th>题目中的后果</th></tr></thead>
+          <tbody>
+            <tr><td><b>SCP</b></td><td>多账户需要组织级统一护栏；每层 Allow 求交集、显式 Deny 优先、只限权不授权、管理账户不受限</td><td>allow-list 要移除 FullAWSAccess；子 OU 拒 EC2 时再加 SCP 不扩大交集；不能挂 IAM 主体</td></tr>
+            <tr><td><b>AWS Config</b></td><td>配置历史/合规需要异步记录与跨资源上下文，不放在 API 同步路径；检测与修复（SSM Automation）分离</td><td>只检测不阻止创建；修复靠 remediation；自定义规则 Lambda 需 resource policy 允许 Config invoke</td></tr>
+            <tr><td><b>Systems Manager</b></td><td>节点可能在私网/on-prem/edge，Agent 主动出站拉取；身份用 instance profile / Hybrid Activation，不用长期 access key</td><td>补丁基线（打什么）与维护窗口（何时打）分离；Inventory 清单与 Config 历史分工</td></tr>
+            <tr><td><b>CloudFormation</b></td><td>声明式依赖图/栈回滚；控制面看不到实例内 UserData，需要 cfn-init/hup + cfn-signal + WaitOnResourceSignals；Hooks 在部署前校验；drift 只读对比</td><td>没有信号时栈 UPDATE_COMPLETE 但应用失败；UserData 不重跑运行中实例；Hooks 只拦 CFN 路径</td></tr>
+            <tr><td><b>S3 复制/RTC/MRAP</b></td><td>跨区复制异步且需版本控制；新规则默认只复制新对象避免意外复制海量存量；RTC 提供 15 分钟 SLA；MRAP 用 Global Accelerator 全局端点</td><td>存量用 Batch Operations；15 分钟选 RTC；故障切换 MRAP + SubmitMultiRegionAccessPointRoutes</td></tr>
+            <tr><td><b>CodePipeline / CodeDeploy / CodeArtifact / ECR</b></td><td>编排与执行分离；执行模式定义并发冲突策略；CodeDeploy 生命周期钩子做应用级校验与渐进流量；包与镜像生命周期不同</td><td>PR 用 PARALLEL、主分支 QUEUED；标签组内 OR 组间 AND；pull-through cache + 扫描</td></tr>
+            <tr><td><b>安全治理六件套</b></td><td>Trusted Advisor 体检/配额，Inspector 漏洞扫描，Macie S3 敏感数据，GuardDuty 威胁检测，Guardrail 组织级护栏（SCP/Config/Hooks），CloudTrail API 审计</td><td>配额通知→TA；镜像漏洞→Inspector；S3 PII→Macie；挖矿→GuardDuty；区域/加密/基线→SCP；谁调用 API→CloudTrail</td></tr>
+            <tr><td><b>EKS Pod Identity / Lambda / RDS Proxy</b></td><td>避免每集群 OIDC 配置；Lambda 并发会耗尽 DB 连接；SQS 整批失败重试会产生重复</td><td>Pod Identity 需 Agent + EKS Auth API；RDS Proxy 池化；ReportBatchItemFailures</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#667085;margin:10px 0 0">背景文档：<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html" target="_blank" rel="noopener">SCP evaluation</a> · <a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noopener">AWS Config</a> · <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html" target="_blank" rel="noopener">Systems Manager</a> · <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatepolicy.html" target="_blank" rel="noopener">CloudFormation UpdatePolicy</a> · <a href="07_AWS设计背景与文档索引.html">完整索引 →</a></p>
+    </div>
+  </section>
+
+</main>
+<footer>
+  DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 配套 Markdown：01 高频错题复盘 / 02 易混服务对比 / 03 新考点评估 / 04 脑图与决策树
+</footer>
+</body>
+</html>
