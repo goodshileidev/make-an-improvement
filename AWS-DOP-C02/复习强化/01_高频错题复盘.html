@@ -43,923 +43,269 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <body id="top">
 <div class="topbar"><div class="wrap"><h1>高频错题复盘与纠偏清单</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
 <nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html" class="active">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
-<main><article class="card md-body"><h1 id="dop-c02">DOP-C02 本次未完成练习复盘：高频错误与纠偏清单</h1>
+<main><article class="card md-body"><h1 id="dop-c02">DOP-C02 练习复盘（读懂版）：先讲为什么，再讲选哪个</h1>
 <blockquote>
-<p>数据来源：<code>saved_sessions</code> 中保存的本次 <code>practice</code> 记录（session key <code>8e5922797463d1505653f6ec3806fcd3</code>），答题范围：DOP-C02 477 题题库、6 个领域。</p>
-<p><strong>口径说明</strong>：存档记录里实际是 <strong>已作答 239 题 / 未作答 238 题</strong>（共 477 题），不是 220 / 227。下面所有统计按存档记录计算；如果 220 / 227 是另一个时点的界面数字，结论方向不变，但具体题号与数量以本文件及 <code>13_错题清单</code> 为准。</p>
-<p>统计时间：2026-12-28。正确答案以 DOP-C02 题库答案键为准；个别题目在文本化时丢失了题内代码/策略片段（本文件会标注），这类题不要死记选项，抓住服务判定原则。</p>
+<p>这一版按“人能顺着读懂”的方式重写：先讲各个服务为什么存在、题目在考什么因果，再对应到本次错题；不把速记口诀放在正文前面。</p>
+<p>数据截至 2026-12-29：477 题中已作答 <strong>272</strong>、未作答 <strong>205</strong>；答对 <strong>140</strong>、答错 <strong>132</strong>；正确率 <strong>51.5%</strong>；标记 <strong>66</strong>；知识点覆盖 <strong>91/91</strong>。初始复盘（2026-12-28，239 作答）时是 125 对 / 114 错，后来新增 33 题（15 对 / 18 错）。新增 18 道错题逐项解析见 <code>11_新增错题补充_2026-12-29.md</code>；累计 132 道错题逐项解析见 <code>06_错题选项逐项解析.md</code>。</p>
 </blockquote>
 <hr />
-<h2 id="_1">一、总览：这次练到了什么水平</h2>
-<table>
-<thead>
-<tr>
-<th>指标</th>
-<th style="text-align: right;">数值</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>题库总数</td>
-<td style="text-align: right;">477</td>
-</tr>
-<tr>
-<td>已作答</td>
-<td style="text-align: right;">239（50.1%）</td>
-</tr>
-<tr>
-<td>未作答</td>
-<td style="text-align: right;">238（49.9%）</td>
-</tr>
-<tr>
-<td>答对</td>
-<td style="text-align: right;">125</td>
-</tr>
-<tr>
-<td>答错</td>
-<td style="text-align: right;"><strong>114</strong></td>
-</tr>
-<tr>
-<td>正确率</td>
-<td style="text-align: right;"><strong>52.3%</strong></td>
-</tr>
-<tr>
-<td>标记（不确信/有疑问）</td>
-<td style="text-align: right;">65 题（64 题已作答，1 题未作答 Q263）</td>
-</tr>
-<tr>
-<td>已作答且被标记</td>
-<td style="text-align: right;">64 题：其中 43 对、<strong>21 错</strong>（标记题正确率 67.2%）</td>
-</tr>
-<tr>
-<td>错题中题库置信度为 low</td>
-<td style="text-align: right;">15 题（可能有题干缺漏或答案键偏差，需回看原文）</td>
-</tr>
-</tbody>
-</table>
-<h3 id="_2">领域表现（按错误数排序）</h3>
-<table>
-<thead>
-<tr>
-<th>领域</th>
-<th style="text-align: right;">总题</th>
-<th style="text-align: right;">已答</th>
-<th style="text-align: right;">答对</th>
-<th style="text-align: right;">答错</th>
-<th style="text-align: right;">正确率</th>
-<th style="text-align: right;">未答</th>
-<th style="text-align: right;">标记</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>06_安全与合规</td>
-<td style="text-align: right;">99</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;"><strong>35</strong></td>
-<td style="text-align: right;"><strong>39.7%</strong></td>
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">21</td>
-</tr>
-<tr>
-<td>01_SDLC自动化</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: right;">59</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">52.5%</td>
-<td style="text-align: right;">59</td>
-<td style="text-align: right;">14</td>
-</tr>
-<tr>
-<td>03_弹性云方案</td>
-<td style="text-align: right;">81</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">57.5%</td>
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td>05_事件响应</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">56.7%</td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">11</td>
-</tr>
-<tr>
-<td>04_监控与日志</td>
-<td style="text-align: right;">55</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">59.3%</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td>02_配置管理与IaC</td>
-<td style="text-align: right;">57</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">60.0%</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">7</td>
-</tr>
-</tbody>
-</table>
-<p><strong>三个最明显的危险信号：</strong></p>
+<h2 id="aws">一、先建立一个总框架：一道 AWS 题到底在问什么</h2>
+<p>很多题看着像“选服务”，本质是在问<strong>事情发生在哪个阶段、哪一层</strong>。把下面几层分清，大部分题会变成读题而不是背题。</p>
+<h3 id="1-prevent">1. 请求发生前：预防 / 权限（Prevent）</h3>
+<p>当一个人或程序调用 AWS API 时，AWS 会先做认证和授权：
+- <strong>这个身份是谁？</strong>（用户、角色、临时会话、Kubernetes ServiceAccount → IAM Role）
+- <strong>它能不能做这个动作？</strong>（SCP → 权限边界 → 身份策略/资源策略/信任策略）</p>
+<p>能在这个阶段直接拒绝的机制：
+- <strong>SCP</strong>：组织/OU/账户级上限；
+- <strong>权限边界</strong>：单个 IAM 用户/角色的身份策略上限；
+- <strong>IAM 身份策略/资源策略</strong>：具体授予或拒绝；
+- <strong>CloudFormation Hooks/Guard</strong>：只针对经过 CloudFormation 的部署，在资源创建前校验模板属性；
+- <strong>IAM 条件 <code>Deny</code></strong>：例如没有加密头就拒绝创建桶。</p>
+<p><strong>这一层的特点：请求还没成功，资源还没被创建，因此叫“事前预防”。</strong></p>
+<h3 id="2-detect-audit">2. 请求已经发生：检测 / 审计（Detect / Audit）</h3>
+<p>资源创建或修改成功后，AWS 会留下不同记录：
+- <strong>CloudTrail</strong> 记录“<strong>谁调用了哪个 API</strong>”（操作审计）；
+- <strong>AWS Config</strong> 记录“<strong>资源现在和过去的配置是什么、是否合规</strong>”（配置历史 + 规则评估）；
+- <strong>GuardDuty / Inspector / Macie / Trusted Advisor</strong> 分别从威胁行为、漏洞、敏感数据、最佳实践角度分析；
+- <strong>CloudWatch Logs / Metrics</strong> 记录运行日志和指标。</p>
+<p>这些服务通常<strong>不阻止资源创建</strong>，因为它们是事后观察和分析。</p>
+<h3 id="3-remediate">3. 发现不合规之后：修复（Remediate）</h3>
+<p>检测出问题后，真正修改资源是另一回事：
+- <strong>AWS Config</strong> 自己不改资源；它的 remediation 会调用 <strong>Systems Manager Automation 文档</strong>；
+- 或者 <strong>EventBridge → Lambda / SSM Automation</strong> 做自动化处理；
+- 修复发生在资源已经存在之后，所以会有时间差。</p>
+<h3 id="4-operate">4. 对机器/节点执行动作：操作（Operate）</h3>
+<p>另外一类题和“资源是否合规”无关，而是“我要在服务器、on-prem 机器、IoT 设备上做某件事”：
+- 安装补丁、跑脚本、重启服务、收集已安装软件清单；
+- <strong>Systems Manager（SSM）</strong> 的 Agent 运行在节点上，主动向 SSM 服务拉取任务；它不负责配置合规评估。</p>
+<h3 id="5-deploy">5. 基础设施怎么被创建：部署（Deploy）</h3>
+<ul>
+<li><strong>CloudFormation</strong> 用模板声明资源，创建/更新栈；</li>
+<li><strong>CodeCommit / GitHub</strong> 存源码；</li>
+<li><strong>CodePipeline</strong> 编排阶段；</li>
+<li><strong>CodeBuild</strong> 构建和测试；</li>
+<li><strong>CodeDeploy</strong> 把版本部署到 EC2/ECS/Lambda 并做流量切换与回滚；</li>
+<li><strong>CodeArtifact</strong> 管软件依赖包；<strong>ECR</strong> 管容器镜像；<strong>S3 artifact bucket</strong> 存流水线通用文件。</li>
+</ul>
+<p><strong>做题时先问自己：题目要的是“阻止发生、发现它发生、事后修好、去机器上执行、还是按模板创建”？</strong> 很多错题就是把这五件事混在一起。</p>
+<hr />
+<h2 id="_1">二、用因果链重讲本次八类高频错误</h2>
+<h3 id="1">1. 为什么“阻止创建”和“检测不合规”总混？</h3>
+<p>因为题里都会出现“加密”“合规”“检查”这些词，但动作发生的时间不同。</p>
+<p><strong>例：要求所有 S3 桶必须加密</strong></p>
+<ul>
+<li>如果要求“<strong>创建新桶时立刻必须用 AES-256</strong>，不能让用户创建未加密桶”：</li>
+<li>资源还没被创建，不能等 Config 事后检测；</li>
+<li>正确思路是在<strong>请求时拒绝</strong>：IAM/SCP 条件拒绝 <code>s3:CreateBucket</code>，条件是 <code>s3:x-amz-server-side-encryption</code> 不是 AES-256（Q76）。</li>
+<li>如果要求“<strong>发现现有未加密桶/未打标签资源，把它标记为不合规并自动修正</strong>”：</li>
+<li>资源已经存在，应该用 <strong>AWS Config 规则</strong>记录合规状态；</li>
+<li>自动修正由 Config <strong>remediation</strong> 调用 SSM Automation 完成（Q4、Q308）。</li>
+<li>如果要求“<strong>通过 CloudFormation 部署时，只允许批准的实例类型</strong>”：</li>
+<li>这是 CloudFormation 部署路径上的事前拦截；</li>
+<li>用 <strong>CloudFormation Guard Hook</strong>；AWS Config <code>desired-instance-type</code> 是资源创建后才检测，不能阻止（Q447）。</li>
+</ul>
+<p><strong>因果关系一句话</strong>：<strong>在请求路径上拒绝 = 预防；在资源出现后判断 = 检测；检测后改资源 = 修复。</strong> 三者用的是不同服务，不要因为题干有同一个业务词就选同一个服务。</p>
+<hr />
+<h3 id="2-scp">2. 为什么 SCP 看起来“什么都能管”，实际却经常选错？</h3>
+<p>SCP 是 AWS Organizations 给<strong>成员账户里的 IAM 主体</strong>设置的最高权限边界。它的设计因果链是：</p>
 <ol>
-<li><strong>安全与合规只有 39.7%</strong>，其中 IAM 最小权限与角色设计一个考点就错 15 题（已答 23 题），且 14 题还没做。</li>
-<li><strong>几个“整套机制”考点几乎全军覆没</strong>：S3 跨区域复制 7 答 6 错；CodeArtifact 5 答 4 错；跨账户访问 5 答 4 错；跨账户流水线、Patch Manager、负载均衡故障恢复、S3 数据保护都是 4 答 3 错。</li>
-<li><strong>做过的题里正确率 100% 但样本极小</strong>的考点并不代表掌握：CodeConnections 1/10 已答（且错）、Application Auto Scaling 1/7 已答（且错）、ECS/EKS 容器弹性 2/7 已答（2 题全错）、数据库故障转移 1/6 已答（且错）。这些是下一轮的高风险盲区。</li>
+<li>企业有很多账户，逐个账户维护 IAM 不现实；</li>
+<li>所以在组织树 root → OU → account 每一层都可以挂 SCP；</li>
+<li>一个动作要被允许，<strong>路径上每一层都必须显式 Allow</strong>（默认的 <code>FullAWSAccess</code> 就是初始全通过）；</li>
+<li>任何一层出现显式 Deny，一票否决；</li>
+<li>SCP <strong>不授予权限</strong>，最终还要账户内 IAM/资源策略允许；</li>
+<li><strong>管理账户不受 SCP 限制</strong>，避免管理员写错把整个组织锁死；</li>
+<li>SCP 只能挂 root/OU/账户，不能挂到 IAM 用户/组/角色。</li>
+</ol>
+<p>对应错题：</p>
+<ul>
+<li><strong>Q174</strong>：子 OU 的 SCP 只允许 DynamoDB/Lambda、拒绝其他；账户管理员虽然有 <code>AdministratorAccess</code>，仍然开不了 EC2。因为 SCP 在 IAM 之上“先卡了一层”。要开 EC2 必须改<strong>子 OU 的 SCP</strong> 增加 EC2 允许；给账户再挂新 SCP 只会取交集，不会扩大权限；改 IAM 策略也没用。</li>
+<li><strong>Q186</strong>：用 IAM Access Analyzer 找出账户用到的服务，然后做 allow-list SCP。操作顺序是：建新 OU → 把账户移进去 → 挂 SCP → <strong>移除新 OU 上的 <code>FullAWSAccess</code></strong>（否则它仍允许所有动作）。不能挂到管理账户。</li>
+<li><strong>Q26</strong>：禁止别人修改审计角色。保护动作是“不许别人调用修改角色的 IAM API”，所以用 <strong>SCP Deny + 豁免可信管理员</strong>。错误选权限边界的原因是：权限边界限制的是“这个角色自己能做什么”，不是“别人能不能改它”。</li>
+<li><strong>Q221</strong>：改 S3 桶允许的 IP 段，是<strong>资源策略（桶策略）</strong>的事；撤销两个 OU 的访问要在 OU 上挂 <strong>SCP Deny S3</strong>。给 <code>OrganizationAccountAccessRole</code> 设权限边界只限制这一个角色，不能撤销整个 OU。</li>
+<li><strong>Q356</strong>：强制所有 S3 PutObject 用 KMS：SCP 拒绝 <code>s3:PutObject</code>，条件是加密头不等于 <code>aws:kms</code>。Config conformance pack 只能检测/通知，不能阻止上传。</li>
+<li><strong>Q391</strong>：只允许流水线部署生产，同时工程师紧急可介入：DevOps 组只读；工程师单独 permission set 可 <strong>AssumeRole 流水线角色</strong>；SCP 拒绝除流水线角色外的主体修改生产资源。如果 SCP 写成“只允许工程师修改”，工程师就可以绕开流水线直接部署，不满足“只允许 pipeline”。</li>
+<li><strong>Q184</strong>：限制 Region：SCP 用 <code>aws:RequestedRegion</code>/Deny 非全球服务，配合全区域 CloudTrail→CloudWatch Logs 告警。把 SCP 挂到 IAM users/groups/roles 是错的（SCP 不能挂 IAM 身份）。</li>
+</ul>
+<blockquote>
+<p>记住因果关系而不是背题：<strong>SCP 是组织级“能不能做”的上限，不是授权书；权限边界是单个角色/用户的“上限”；资源策略是资源自己的门禁；信任策略是角色“允许谁扮演我”。</strong></p>
+</blockquote>
+<p>更多 IAM 策略层的区别见 <code>12_IAM策略_权限边界_资源策略_信任策略速查.md</code>。</p>
+<hr />
+<h3 id="3-aws-config">3. 为什么 AWS Config 老是“检测到问题却不解决”？</h3>
+<p>因为 AWS Config 的职责链条是：</p>
+<ol>
+<li><strong>配置记录器</strong>观察支持的 AWS 资源，记录配置项及变化关系；</li>
+<li><strong>Config 规则</strong>按标准评估记录下来的配置 → <code>COMPLIANT</code> / <code>NON_COMPLIANT</code>；</li>
+<li>规则不会阻止资源创建；它也不直接修改资源；</li>
+<li>如果要修复，要给规则配 <strong>remediation action</strong>，真正动手的是 <strong>SSM Automation 文档</strong>；</li>
+<li>自定义 Lambda 规则要让 AWS Config 这个服务能调用你的 Lambda，所以需要在 <strong>Lambda resource policy</strong> 中允许 <code>config.amazonaws.com</code> invoke；只给 Lambda execution role 授权没用（Q228）；</li>
+<li>集中查看：多账户多用 <strong>Aggregator/Organization rule/Conformance pack</strong>；展示安全姿态可以用 <strong>Security Hub</strong>（聚合 findings，不是检测源）；</li>
+<li>历史保留：AWS Config 的配置历史可长期保留（题目里常考 7 年）；它和 SSM Inventory 的关系见下一节。</li>
+</ol>
+<p>对应错题：</p>
+<ul>
+<li><strong>Q4</strong>：EBS 卷必须有 <code>Backup_Frequency</code> 标签，没打标的要自动补 <code>weekly</code>。Config 托管规则检测 EC2::Volume 缺标签 → remediation 调自定义 SSM Automation runbook 打标签。用 CloudTrail/EventBridge 只捕获新卷事件，漏掉存量；自己写 custom rule 多开发量。</li>
+<li><strong>Q308</strong>：检测开放 0.0.0.0/0 的 SSH 并尽快修复 → Config 托管规则（定期/配置变更触发）+ Lambda/Automation remediation；不要 EventBridge 事件只删规则或每小时 SSM。</li>
+<li><strong>Q133</strong>：要求近实时检测非合规资源、15 分钟内自动修复、集中 dashboard → 所有账户启 Config recorder + Security Hub + Config managed/custom rules + conformance pack remediation；CloudFormation drift detection 只检测 CFN 管理资源且不自动修，CloudTrail→Athena 太慢。</li>
+<li><strong>Q470</strong>：见下一节，关键是：Inventory 采集当前清单；<strong>AWS Config</strong> 记录 <code>AWS::SSM::ManagedInstanceInventory</code> 配置历史并支持 7 年留存。</li>
+</ul>
+<hr />
+<h3 id="4-ssm-inventory-aws-config">4. 为什么 SSM Inventory 和 AWS Config 会被放在一起考？</h3>
+<p>因为它们名字里都有“配置/清单”，但做的事情不同：</p>
+<ul>
+<li><strong>SSM Inventory</strong> 是装在 EC2/on-prem 节点上的 SSM Agent <strong>采集当前状态清单</strong>：已安装应用、网络、Windows 更新等。你可以直接看“现在这台机器上有什么”，也可以把清单经 Resource Data Sync 发到 S3 做查询分析。</li>
+<li><strong>AWS Config</strong> 是记录<strong>资源配置随时间的变化</strong>并做合规评估。它可以把 <code>AWS::SSM::ManagedInstanceInventory</code> 当作一种资源配置类型，保留每次变化的历史，并支持最长 7 年留存。</li>
+</ul>
+<p>所以 Q470 的因果链是：</p>
+<pre><code class="language-text">需要“采集已安装应用清单” → SSM Agent + SSM Inventory
+需要“历史变化 + 7 年保留” → AWS Config 记录 ManagedInstanceInventory 的配置历史
+两者组合，运维开销最小
+</code></pre>
+<p>为什么其他选项错？</p>
+<ul>
+<li>选项 A 以为 SSM Inventory 有可设的 7 年保留期 → Inventory 本身没有这种合规历史能力；</li>
+<li>选项 B 用 Resource Data Sync 到 S3 + 7 年生命周期 → S3 同步的是当前/清单快照，不会自动形成 Config 式的配置时间线和合规评估；</li>
+<li>选项 D 自己写脚本/IAM Roles Anywhere → 开发运维开销大。</li>
+</ul>
+<p>同理记住 SSM 的补丁逻辑：</p>
+<ul>
+<li>补丁会中断业务，所以 <strong>Patch Baseline</strong>（打哪些补丁，可包含默认 OS 仓库 + 自定义应用仓库）和 <strong>Maintenance Window</strong>（什么时候打）分开；</li>
+<li><code>AWS-RunPatchBaseline</code> 执行时可以通过 <code>BaselineOverride</code> 参数指定自定义基线（Q333）；</li>
+<li>on-prem 机器用 <strong>Hybrid Activation</strong> 注册，EC2 用 <strong>instance profile</strong>，不给长期 access key（Q47、Q118）。</li>
+</ul>
+<hr />
+<h3 id="5-cicd">5. 为什么 CI/CD 错题总在“谁负责哪一步”上？</h3>
+<p>把交付链路拆成五段就不会混：</p>
+<pre><code class="language-text">源码（CodeCommit/Git）
+  → 编排与门禁（CodePipeline）
+  → 构建与测试（CodeBuild）
+  → 制品（S3 通用 artifact / CodeArtifact 依赖包 / ECR 镜像）
+  → 部署执行与流量切换（CodeDeploy / ECS / CloudFormation）
+</code></pre>
+<ul>
+<li><strong>CodePipeline</strong> 不执行构建或部署脚本，它只编排阶段动作；同一阶段相同 <code>runOrder</code> 的动作并行（Q94）。</li>
+<li>执行模式解决并发冲突：</li>
+<li><strong>PARALLEL</strong>：多个执行同时跑，适合 PR 快速反馈；</li>
+<li><strong>QUEUED</strong>：排队顺序执行，适合主分支必须等上一次测试+部署完成（Q410）；</li>
+<li><strong>SUPERSEDED</strong>：新执行会取消旧执行，只适合只关心最新一次的场景。</li>
+<li><strong>CodeBuild</strong> 做单元测试/构建/镜像 build；把镜像推到 ECR 前要有登录 token（<code>aws ecr get-login-password</code>，Q131）。</li>
+<li><strong>CodeDeploy</strong> 用 AppSpec 生命周期钩子（BeforeInstall → AfterInstall → ApplicationStart → ValidateService）执行部署与校验（Q46）；部署组标签规则是<strong>组内 OR、组间 AND</strong>，所以 Q204 需要拆成多个单标签组取交集，才能精确排除 <code>Name=ApplicationB</code> 的实例。</li>
+<li><strong>CodeArtifact</strong> 存包依赖（domain → repository → upstream），<strong>ECR</strong> 存镜像，<strong>S3</strong> 存流水线通用文件（如 <code>imagedefinitions.json</code>、CloudFormation 模板）。</li>
+<li><strong>跨账户部署</strong>不是“给流水线加权限”这么简单，要同时满足：目标账户部署角色 trust 信任流水线角色、目标角色有部署权限、制品桶 policy 允许读取、KMS key policy 允许解密（Q121）；而且 artifact 不能直接从非 pipeline 账户 B 传给非 pipeline 账户 C，必须在 pipeline account A 中转重新发布（Q464）。</li>
+<li><strong>CodeArtifact 包来源</strong>：repository policy 负责跨账户访问；package origin controls（<code>PUBLISH</code> / <code>EXTERNAL_UPSTREAM</code> / <code>INTERNAL_UPSTREAM</code>）控制包从哪来，防止依赖混淆（Q468）。</li>
+<li><strong>CodeDeploy 与 ASG</strong>：发布进行中 ASG 新扩出的实例拿到的是上一次成功修订，所以版本混跑 → 发布期间暂停扩缩或在发布后重跑（Q152）。</li>
+<li><strong>ECS 用 CodeDeploy 蓝绿 canary</strong>：验证部分客户，失败靠 CloudWatch alarm 回滚（Q452）。</li>
+<li><strong>EC2 蓝绿整批切换</strong>：绿色 ASG rolling restart 完成后，切 <strong>ALB target group</strong>，不是改 Route 53 记录（Q293）。</li>
+</ul>
+<hr />
+<h3 id="6-assumerole">6. 为什么跨账户 AssumeRole 总是搞反方向？</h3>
+<p>先看双方各自要做什么：</p>
+<pre><code class="language-text">调用方（服务账户/另一个 AWS 账户）
+  1. 我自己的 IAM 身份策略必须允许 sts:AssumeRole → 目标角色 ARN
+  2. 我去调用 sts:AssumeRole
+目标账户（被访问/业务账户）
+  3. 目标角色的 trust policy 必须信任调用方角色
+  4. 目标角色的 identity policy 决定代入后能做什么
+资源侧
+  5. 如果还要读 S3/KMS/Lambda，目标资源 policy/KMS key policy 也要授权
+</code></pre>
+<p>所以：</p>
+<ul>
+<li><strong>trust policy 写在“被代入的角色”所在账户</strong>，不是调用方账户（Q29、Q125）。</li>
+<li>应用账户角色信任集中 DevOps 账户（Q125）；如果反过来让中央角色信任应用账户，方向错。</li>
+<li><strong>Organizations 创建新账户</strong>的权限在管理账户；Lambda 迁到专用账户后要创建账户 → 在管理账户建一个有 <code>organizations:CreateAccount</code> 的角色，让新账户 Lambda execution role <code>AssumeRole</code>（Q247）。</li>
+<li><strong>CloudFormation 用 service role</strong>：开发者没有资源权限，但需要部署 → 创建 CFN service role 承载资源权限；开发者角色只需要 <code>iam:PassRole</code> 才能把角色传给 CloudFormation（Q61）。</li>
+<li><strong>API Gateway 限制 VPC 来源</strong>用资源策略（Q331）；<strong>认证调用者</strong>用 IAM 授权 + SigV4（Q233）；Lambda 被 S3/Config 调用要在 Lambda resource policy 授权（Q302/Q228）。</li>
+<li><strong>CloudFormation 服务角色的权限不是调用者本身的权限</strong>；<code>iam:PassRole</code> 和 <code>sts:AssumeRole</code> 是两种不同动作。</li>
+</ul>
+<p>跨账户角色和账户结构的更多内容见 <code>09_管理账户_服务账户_应用账户与AssumeRole.md</code>。</p>
+<hr />
+<h3 id="7-s3-15">7. 为什么 S3 复制题总有“存量对象 / 15 分钟 / 切换”三连？</h3>
+<p>理解三个事实：</p>
+<ol>
+<li><strong>复制是异步的</strong>：复制规则默认只作用于规则启用之后新增或更新的对象，已有的海量对象不会自动补复制；要复制存量要用 <strong>S3 Batch Operations</strong>（Q219）。</li>
+<li><strong>复制需要版本控制</strong>：要跟踪对象版本、删除标记、KMS 密钥授权、跨账户副本所有权，所以源/目标桶必须开启版本控制。</li>
+<li><strong>普通复制没有 15 分钟 SLA</strong>：要 15 分钟内复制用 <strong>RTC（Replication Time Control）</strong>，它提供 15 分钟 SLA 和复制指标（Q272/Q404）。</li>
+<li><strong>多区域故障切换</strong>用 <strong>S3 Multi-Region Access Point（MRAP）</strong> 提供全局端点，配置 active/passive 后调 <code>SubmitMultiRegionAccessPointRoutes</code> 切路由（Q272/Q404）；不是 Route 53 ARC routing control，也不是 Transfer Acceleration。</li>
+<li><strong>失败重试</strong>用 S3 Batch Operations Replication 重新复制；S3 没有“replication failed”事件通知可以给 EventBridge/SQS 直接监听（Q213）。</li>
+<li><strong>File Gateway 看不到第三方直写 S3 的对象</strong>：因为 File Gateway 有本地缓存，需要定时调用 <code>RefreshCache</code>（Q35）。</li>
+<li><strong>Object Lambda</strong>：多个应用要用同一份数据但需要不同脱敏视图时，在读取时由 Lambda 转换，而不是复制多份桶（Q205）。</li>
+<li><strong>S3 数据保护</strong>：<code>authenticated-read</code> ACL 虽然不是 public-read，但所有 AWS 账户可读，仍然过宽，应移除 ACL 并用桶策略限定账户（Q74）；要在<strong>创建桶时</strong>强制加密只能用 IAM/SCP 条件拒绝 <code>CreateBucket</code>（Q76），Config 事后检测不行。</li>
 </ol>
 <hr />
-<h2 id="top-20">二、高频错误考点 Top 20</h2>
-<blockquote>
-<p>正确率 =（已答 - 错）/ 已答。<code>错题题号</code> 只列本次答错的题。</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">#</th>
-<th>领域</th>
-<th>考点</th>
-<th style="text-align: right;">总题</th>
-<th style="text-align: right;">已答</th>
-<th style="text-align: right;">错</th>
-<th style="text-align: right;">正确率</th>
-<th style="text-align: right;">未答</th>
-<th>错题题号</th>
-<th>一句话诊断</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td>安全与合规</td>
-<td>IAM 最小权限与角色设计</td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;"><strong>15</strong></td>
-<td style="text-align: right;">34.8%</td>
-<td style="text-align: right;">14</td>
-<td>233,331,174,190,184,66,356,319,26,221,225,391,61,302,413</td>
-<td>把 SCP / 权限边界 / 资源策略 / 角色信任策略混成一个东西</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td>弹性云方案</td>
-<td>S3 跨区域复制与多区域接入点</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;"><strong>6</strong></td>
-<td style="text-align: right;">14.3%</td>
-<td style="text-align: right;">0</td>
-<td>272,35,219,404,400,213</td>
-<td>复制规则、存量对象、MRAP 故障切换、缓存刷新、失败重试混在一起</td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td>SDLC自动化</td>
-<td>CodeDeploy 部署与生命周期钩子</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;"><strong>5</strong></td>
-<td style="text-align: right;">54.5%</td>
-<td style="text-align: right;">8</td>
-<td>83,77,204,155,46</td>
-<td>部署组/标签/生命周期钩子/失败回滚的职责边界不清</td>
-</tr>
-<tr>
-<td style="text-align: right;">4</td>
-<td>SDLC自动化</td>
-<td>CodePipeline 流水线编排</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;"><strong>5</strong></td>
-<td style="text-align: right;">50.0%</td>
-<td style="text-align: right;">5</td>
-<td>276,94,397,410,90</td>
-<td>阶段并行、执行模式、流水线动作与事件驱动集成混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">5</td>
-<td>安全与合规</td>
-<td>跨账户访问与信任策略</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;"><strong>4</strong></td>
-<td style="text-align: right;">20.0%</td>
-<td style="text-align: right;">2</td>
-<td>122,29,247,125</td>
-<td>谁是信任方、谁被信任、资源策略 vs 代 AssumeRole 选反</td>
-</tr>
-<tr>
-<td style="text-align: right;">6</td>
-<td>SDLC自动化</td>
-<td>CodeArtifact 制品仓库</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;"><strong>4</strong></td>
-<td style="text-align: right;">20.0%</td>
-<td style="text-align: right;">5</td>
-<td>262,390,374,468</td>
-<td>domain / repository / upstream / 包来源控制记不清</td>
-</tr>
-<tr>
-<td style="text-align: right;">7</td>
-<td>事件响应</td>
-<td>Config 规则自动修复</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">50.0%</td>
-<td style="text-align: right;">4</td>
-<td>308,4,228</td>
-<td>自定义规则权限、托管规则、修复闭环和 CD 的分工混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">8</td>
-<td>安全与合规</td>
-<td>补丁基线与 Patch Manager</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">25.0%</td>
-<td style="text-align: right;">1</td>
-<td>333,47,118</td>
-<td>补丁基线/维护窗口/混合节点接入/补丁合规上报混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">9</td>
-<td>SDLC自动化</td>
-<td>Amazon ECR 容器镜像仓库</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">40.0%</td>
-<td style="text-align: right;">4</td>
-<td>131,322,376</td>
-<td>ECR 登录、pull-through cache、扫描与私有端点边界不清</td>
-</tr>
-<tr>
-<td style="text-align: right;">10</td>
-<td>SDLC自动化</td>
-<td>跨账户流水线与审批门禁</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">25.0%</td>
-<td style="text-align: right;">2</td>
-<td>121,464,463</td>
-<td>制品跨账户传递、角色链和 KMS 密钥策略没串起来</td>
-</tr>
-<tr>
-<td style="text-align: right;">11</td>
-<td>安全与合规</td>
-<td>S3 数据保护与公开访问控制</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">25.0%</td>
-<td style="text-align: right;">0</td>
-<td>205,74,76</td>
-<td>ACL <code>authenticated-read</code>、默认加密、S3 Object Lambda 区别不清</td>
-</tr>
-<tr>
-<td style="text-align: right;">12</td>
-<td>弹性云方案</td>
-<td>负载均衡跨区与后端故障恢复</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">25.0%</td>
-<td style="text-align: right;">1</td>
-<td>274,359,157</td>
-<td>跨区负载均衡、AZ 故障转移、ASG 健康检查类型混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">13</td>
-<td>事件响应</td>
-<td>EventBridge 事件驱动响应</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">60.0%</td>
-<td style="text-align: right;">9</td>
-<td>237,471</td>
-<td>DLQ/日志目标、EventBridge 直接集成与轮询混选</td>
-</tr>
-<tr>
-<td style="text-align: right;">14</td>
-<td>SDLC自动化</td>
-<td>CodeBuild 构建与测试自动化</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">66.7%</td>
-<td style="text-align: right;">6</td>
-<td>434,10</td>
-<td>Secrets Manager vs Parameter Store、CodeBuild 角色权限</td>
-</tr>
-<tr>
-<td style="text-align: right;">15</td>
-<td>安全与合规</td>
-<td>策略即代码与持续合规</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">60.0%</td>
-<td style="text-align: right;">7</td>
-<td>133,52</td>
-<td>Config 检测、Security Hub 聚合、SCP 预防的层级混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">16</td>
-<td>配置管理与IaC</td>
-<td>Organizations 与 Control Tower 账户工厂</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">50.0%</td>
-<td style="text-align: right;">6</td>
-<td>163,19</td>
-<td>账户工厂自定义、AFT 特性开关、Control Tower 定制混淆</td>
-</tr>
-<tr>
-<td style="text-align: right;">17</td>
-<td>安全与合规</td>
-<td>漏洞扫描与 Inspector</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">60.0%</td>
-<td style="text-align: right;">3</td>
-<td>238,312</td>
-<td>增强扫描 vs 基础连续扫描、镜像隔离工作流</td>
-</tr>
-<tr>
-<td style="text-align: right;">18</td>
-<td>事件响应</td>
-<td>ECS 与 EKS 故障排查</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">50.0%</td>
-<td style="text-align: right;">4</td>
-<td>396,332</td>
-<td>EKS 网络 CIDR 冲突、ECS ALB 健康检查宽限期</td>
-</tr>
-<tr>
-<td style="text-align: right;">19</td>
-<td>弹性云方案</td>
-<td>ECS 与 EKS 容器弹性</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">5</td>
-<td>282,162</td>
-<td>HPA/VPA/Cluster Autoscaler、Fargate 指标采集方式</td>
-</tr>
-<tr>
-<td style="text-align: right;">20</td>
-<td>配置管理与IaC</td>
-<td>CloudFormation StackSets</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">33.3%</td>
-<td style="text-align: right;">2</td>
-<td>382,63</td>
-<td>服务管理权限 + 自动部署 vs 自管理权限 vs Control Tower</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>其余有错考点（1–2 题）与全部 114 道错题明细见主工作簿 <code>12_高频错误排名</code>、<code>13_错题清单</code>。</p>
-</blockquote>
+<h3 id="8">8. 为什么监控/事件/容器题看起来杂，但逻辑其实统一？</h3>
+<p>它们都在回答三个问题之一：<strong>数据怎么流、事件怎么触发、资源怎么扩缩与排障</strong>。</p>
+<p><strong>日志与指标</strong>
+- <strong>日志→指标</strong>：CloudWatch <strong>Metric Filter</strong>；<strong>日志→下游</strong>：<strong>Subscription Filter</strong>（Lambda/Kinesis/Firehose/OpenSearch）（Q478、Q191）。
+- <strong>指标→外部</strong>：<strong>CloudWatch Metric Streams</strong> → Firehose → Lambda 转换 → S3；自动包含新增指标（Q341）。
+- <strong>EC2 内存/磁盘不是默认指标</strong>：必须装 CloudWatch agent（Q157）；<strong>网络 In/Out</strong> 是 EC2 默认指标，basic 5 分钟/detailed 1 分钟，和内存不一样（Q300）。
+- <strong>异常检测</strong>：WAF blocked 流量用日志 metric filter 生成自定义指标 → CloudWatch anomaly detection（Q349）；VPC Flow Logs 的托管 ML 分析用 Lookout for Metrics（Q146）。
+- <strong>合成监控</strong>：Synthetics canary 模拟用户旅程/API，部署后先验证再切流量，失败 alarm 可触发 ECS 回滚（Q416）。
+- <strong>审计</strong>：CloudTrail 记录 API 调用（组织跟踪 + S3 data events + Athena，Q289；root 登录告警 org trail + Logs metric filter/alarm，Q230）。</p>
+<p><strong>事件与自动化</strong>
+- EventBridge 规则目标失败 → <strong>DLQ（SQS standard，不支持 FIFO）</strong>；排查事件可把 Logs log group 作为 target（Q237）。
+- S3 ObjectCreated → EventBridge 直接启动 Step Functions，不需要再套 Lambda（Q337）；长任务 10–30 分钟不能走 Lambda 15 分钟上限，用 Glue Python Shell（Q471）。
+- Kinesis 延迟：enhanced fan-out、提高 ParallelizationFactor、增加 shard（Q217）；Lambda 批处理失败用 <code>ReportBatchItemFailures</code> 只重试失败消息（Q168）。</p>
+<p><strong>容器/无服务器</strong>
+- <strong>EKS Pod Identity vs IRSA</strong>：Pod Identity 用 EKS Auth + 节点 Agent，不需要 OIDC；IRSA 用 OIDC provider + trust <code>:sub</code> 条件（Q319、Q298）。
+- <strong>EKS 节点加入失败</strong>：检查 VPC 子网是否与 <code>172.17.0.0/16</code> 重叠（Q396）；EKS 服务 ClusterIP 默认 <code>10.100.0.0/16</code> 或 <code>172.20.0.0/16</code>，VPC CNI 的 Pod IP 来自 VPC 子网。
+- <strong>HPA/VPA</strong>：HPA 调副本数，分母是 requests；requests 设太低会利用率虚高、一部署就扩到 max → 用 VPA 调 requests/limits（Q162）。
+- <strong>ECS ALB health check 失败</strong>任务频繁起停：先看 health check grace period，给应用启动时间（Q332）。
+- <strong>Lambda 并发耗尽数据库连接</strong> → RDS Proxy；CPU 密集 → 增加 Lambda 内存（CPU 随内存提升）；S3 同前缀写入慢 → 分散前缀（Q465、Q211）。</p>
 <hr />
-<h2 id="114">二·补：错因分类诊断（114 道错题）</h2>
-<blockquote>
-<p>分类口径：按“主要错因”单选归类，基于你选错的选项与题干复盘；同一题可能兼有多因素，可在 <code>13_错题清单</code> 的 <code>错因分类（主因）</code> 列自行调整。逐题标签见 <code>06_错题选项逐项解析.md</code>。</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>错因分类</th>
-<th style="text-align: right;">题数</th>
-<th style="text-align: right;">占比</th>
-<th>含义</th>
-<th>对策</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>B 机制细节/配置边界不清</strong></td>
-<td style="text-align: right;"><strong>68</strong></td>
-<td style="text-align: right;"><strong>59.6%</strong></td>
-<td>方向大致对，但具体功能语义/API/限制记错（标签组 OR/AND、MRAP 切换 API、BaselineOverride、pull-through cache、资源策略等）</td>
-<td>用 <code>07_AWS设计背景</code> 理解设计动机；对高频服务做 60 秒口述；错题逐项解析对照</td>
-</tr>
-<tr>
-<td><strong>A 概念/服务分工混淆</strong></td>
-<td style="text-align: right;"><strong>38</strong></td>
-<td style="text-align: right;"><strong>33.3%</strong></td>
-<td>该用哪个服务/机制分不清（SCP/Config/SSM/CFN、CodeDeploy/CodeBuild、GuardDuty/SecurityHub 等）</td>
-<td>背四件套/服务决策表；先判题干问“预防/检测/修复/操作/部署”哪一层</td>
-</tr>
-<tr>
-<td><strong>C 审题/多选条件漏判</strong></td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3.5%</td>
-<td>漏掉题干限定条件或多选组合里混入违反条件的选项（Q184、Q186、Q391、Q397）</td>
-<td>圈出 ONLY/NOT/MOST/多选数量，再逐项验证所有条件</td>
-</tr>
-<tr>
-<td><strong>D 场景目标/优化词误判</strong></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1.8%</td>
-<td>LEAST/MOST/FEWEST / 成本 / 安全 / 高可用目标没优先满足（Q66、Q400）</td>
-<td>先写下题干优化目标，再排除“可行但不是最优”的方案</td>
-</tr>
-<tr>
-<td><strong>E 题干缺漏/低置信题</strong></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1.8%</td>
-<td>题干缺失关键片段或题库置信度低（Q79、Q190；另有部分低置信题散落各考点）</td>
-<td>不死记选项，回 <code>07</code> 看原则，考试以原文为准</td>
-</tr>
-</tbody>
-</table>
-<p><strong>结论</strong>：你的主要问题不是“粗心”或“时间不够”，而是 <strong>93% 的错题集中在 A 服务分工 + B 机制细节</strong>。剩 6 天提分重点应是：先把 14 个新考点的服务边界补齐（第 241–254 题），再用 <code>06</code> 逐项解析 + <code>07</code> 设计背景把 114 道错题归类二刷，而不是盲目刷新题。</p>
-<hr />
-<h2 id="_3">三、八大高频错误模式：为什么错，下次怎么判</h2>
-<h3 id="1">模式 1：把「预防 / 检测 / 修复 / 操作」四层混在一起（本次最高频根因）</h3>
-<p><strong>对应错题</strong>：174、184、186、221、356、391、66、308、4、52、133、228、447、8、470 等。</p>
-<p>先把四层放在脑子里：</p>
-<table>
-<thead>
-<tr>
-<th>层</th>
-<th>问题</th>
-<th>代表服务</th>
-<th>对资源的动作</th>
-<th>典型题干</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>预防 / 拦截</strong></td>
-<td>不允许这个 API 调用或这次部署发生</td>
-<td><strong>SCP</strong>、CloudFormation <strong>Hooks/Guard</strong>、IAM 策略、权限边界</td>
-<td>直接拒绝，资源不会创建/修改</td>
-<td>“must not be able to…” / “prevent…” / “prohibit…”</td>
-</tr>
-<tr>
-<td><strong>检测 / 评估</strong></td>
-<td>现在资源是否合规、历史怎么变</td>
-<td><strong>AWS Config</strong>、CloudFormation drift detection、CloudTrail（审计 API）</td>
-<td>只记录/标记不合规，不阻止创建</td>
-<td>“detect / identify / mark noncompliant / audit”</td>
-</tr>
-<tr>
-<td><strong>修复</strong></td>
-<td>发现后把它改回期望状态</td>
-<td>Config <strong>remediation</strong> 关联 <strong>SSM Automation</strong>、EventBridge→Lambda、Systems Manager Automation</td>
-<td>事后修改/删除/打标签</td>
-<td>“automatically remediate / fix within 15 minutes”</td>
-</tr>
-<tr>
-<td><strong>操作 / 运维</strong></td>
-<td>对机器/节点执行命令、打补丁、收集清单</td>
-<td><strong>Systems Manager</strong>（Run Command / Patch Manager / State Manager / Automation / Inventory）</td>
-<td>在被管节点上执行脚本或采集数据</td>
-<td>“install patches / run command / on-premises servers”</td>
-</tr>
-</tbody>
-</table>
-<p><strong>三个最容易错的结论：</strong></p>
+<h2 id="2026-12-29-18">三、2026-12-29 新增的 18 道错题：分别提醒了什么</h2>
+<p>新增错题已全部写入 <code>11_新增错题补充_2026-12-29.md</code> 和 <code>06_错题选项逐项解析.md</code>。这里用一句话串起来：</p>
 <ul>
-<li><strong>SCP 只做权限上限，不授予权限，也不“修复”资源。</strong> 看到“禁止在非美区域使用服务”选 SCP + <code>aws:RequestedRegion</code>（Q184）；看到“要求所有 S3 PutObject 必须用 KMS”选 SCP deny <code>s3:PutObject</code> + <code>s3:x-amz-server-side-encryption</code> 条件（Q356）；看到“禁止修改审计角色”选 SCP Deny + 可信管理员条件（Q26）。不要选 IAM policy（授不了权限上限）、权限边界（只限制被附加的实体，管不到别人改它）、Config（发现时已经发生了）。</li>
-<li><strong>Config 是检测 + 合规历史，不阻止创建。</strong> Config 检测到不合规后要“自动修复”，必须配 <strong>remediation action → SSM Automation 文档</strong>（Q4、Q308）；Config 自定义规则调用 Lambda 失败，先查 <strong>Lambda resource policy 是否允许 Config 服务主体 invoke</strong>，不是执行角色权限（Q228）。看到“想阻止未加密 EBS 创建”不能选 Config 规则，要选 IAM/SCP 条件拒绝（Q52 的考点在“标记 non-compliant”所以选 Config；Q76 的考点在“创建时就必须加密”所以选 IAM deny <code>s3:CreateBucket</code> 条件，不是 Config 事后修复）。</li>
-<li><strong>CloudFormation Hooks 只在 CloudFormation / Cloud Control API 部署路径上做事前拦截。</strong> 题干强调“开发者通过 CloudFormation 栈创建资源，必须只允许批准的实例类型”选 <strong>CloudFormation Guard Hook</strong>（Q447）；不要选 Config（事后检测）或 SCP（API 级，不专门针对 CFN 栈模板）。但如果是“任何主体/任何方式都不能做某 API 调用”，才是 SCP。</li>
+<li><strong>Q112 UpdatePolicy + Q80 cfn-init/cfn-signal</strong>：CloudFormation 看不到实例内部脚本结果 → 必须让实例用 <code>cfn-signal</code> 回传，并配 <code>WaitOnResourceSignals</code>；只改 UserData 不会更新运行中实例。</li>
+<li><strong>Q375 FIS</strong>：CodePipeline 没有原生 FIS action → Lambda action 调 <code>StartExperiment</code>。</li>
+<li><strong>Q341 指标流</strong>：指标 → Metric Streams → Firehose → Lambda → S3；订阅筛选器处理的是日志，不是指标。</li>
+<li><strong>Q433 Secrets Manager 轮换</strong>：Parameter Store 没有自动轮换；ElastiCache Redis 要用 Secrets Manager 提供的 rotation Lambda 模板并设 60 天；应用通过 Parameter Store 保留路径读取。</li>
+<li><strong>Q182 Trusted Advisor</strong>：服务配额检查用 Trusted Advisor，不是 AWS Health；Health 是 AWS 服务事件/维护通知。</li>
+<li><strong>Q73 ASG warm pool</strong>：成本最优是 <strong>Stopped</strong> 预热实例 + launching lifecycle hook，不是 Running；Q165 类似思路是 AMI 丢了要从运行实例重建。</li>
+<li><strong>Q265 Step Functions</strong>：多步骤失败只重跑失败步骤，要拆成状态机 state；Kinesis 解耦不是状态编排。</li>
+<li><strong>Q320 审计</strong>：组织 CloudTrail → S3 → Athena partition projection 查 top users/roles；Access Analyzer 未使用访问分析不是活跃用户排行。</li>
+<li><strong>Q364 流水线负载测试</strong>：CodeBuild 跑负载测试工具 + CloudWatch 指标阈值作为部署门禁，不要用 Elastic Beanstalk 代替。</li>
+<li><strong>Q16/Q69 CodeCommit 触发</strong>：EventBridge 规则/CodeCommit notification rule 触发流水线/测试；不是服务角色权限问题。</li>
+<li><strong>Q421 CloudFront</strong>：单一 CloudFront 分发 + Origin Shield + 源故障转移/S3 复制，最少运维；不要多分发 + 延迟路由。</li>
+<li><strong>Q300 CloudWatch 指标</strong>：NetworkIn 是 EC2 默认指标（60 秒要 detailed monitoring）；内存要 CloudWatch agent；detailed monitoring 不等于内存指标。</li>
+<li><strong>Q141 CloudWatch Alarm</strong>：3 小时窗口、1 小时评估、缺失数据不触发告警 → <code>3 out of 12</code> + <code>notBreaching</code> + EC2 action stop。</li>
+<li><strong>Q43 X-Ray/CloudWatch</strong>：本地 API 排延迟且不增加延迟 → CloudWatch agent 采集日志 + X-Ray daemon 异步批量上传，不在请求路径里同步上传。</li>
+<li><strong>Q305 EventBridge 跨账户</strong>：规则建在事件来源账户指向 DevOps 账户总线；<strong>DevOps 账户总线</strong> resource policy 允许这些来源账户发送事件。</li>
+<li><strong>Q432 GuardDuty Malware Protection</strong>：S3 对象恶意软件扫描用 GuardDuty Malware Protection for S3（对象标签）+ 基于标签的访问控制；GuardDuty S3 Protection 是异常访问行为检测，不扫恶意软件；Macie 是敏感数据发现。</li>
 </ul>
-<blockquote>
-<p><strong>口诀</strong>：<strong>SCP 管“能不能做”，Config 管“现在合不合规”，SSM 管“去机器上做什么”，CloudFormation 管“用模板创建/变更什么”。</strong></p>
-</blockquote>
-<p>更完整对比见 <code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>。</p>
 <hr />
-<h3 id="2scp-iam-15">模式 2：SCP 的继承、白名单与边界（IAM 15 错的核心）</h3>
-<p><strong>对应错题</strong>：174、186、184、26、221、356、391、66、190（部分）、61。</p>
-<p>必须背熟的 7 条：</p>
+<h2 id="_2">四、以后怎么复盘，避免“背题感”</h2>
+<p>每道错题只回答三个问题，写在题旁边：</p>
 <ol>
-<li><strong>SCP 不授予权限</strong>，只限制成员账户内 IAM 主体（含 root 用户）的最大权限；最终权限 = SCP 交集 ∩ IAM 身份策略 ∩ 权限边界 ∩ 资源策略等，显式 Deny 永远赢。</li>
-<li><strong>Allow-list 模式</strong>：从 root 到目标 OU/账户，每一层都必须允许该动作；默认 <code>FullAWSAccess</code> 要和自定义 allow-list 一起保留/移除要看清。Q174 子 OU 的 SCP 只允许 DynamoDB/Lambda，账户管理员有 <code>AdministratorAccess</code> 也开不了 EC2，正确做法是修改<strong>子 OU 的 SCP</strong> 增加 EC2 允许——给账户额外挂新 SCP 不会增加权限（交集不会变大），挂到 root 也没用，加 IAM 策略更没用。</li>
-<li><strong>SCP 只能挂到 root / OU / account</strong>，不能挂到 IAM user / group / role。Q184 的 E 选项“挂到所有 users, groups, roles”直接错。</li>
-<li><strong>管理账户不受 SCP 限制</strong>；保护组织内资源要挂在成员账户/OU/root，不是管理账户。</li>
-<li><strong>保护具体资源</strong>：SCP 的 Deny 语句用资源 ARN 或标签条件限制 <code>iam:UpdateRole</code>、<code>iam:DeleteRole</code>、<code>s3:PutObject</code> 等，并给可信管理员/流水线角色留 <code>ArnNotEquals</code> 条件（Q26、Q391）。</li>
-<li><strong>SCP 不是 permissions boundary</strong>：权限边界附加到某个 IAM 用户/角色上，只限制这个实体能做什么，不能阻止其他主体修改这个角色（Q26 D 错）；也不能用来“撤销某个 OU 对 S3 的访问”除非挂到该 OU 的所有主体路径上（Q221 应选 SCP 挂到两个 OU，而不是给 <code>OrganizationAccountAccessRole</code> 设边界——那样只限制一个角色）。</li>
-<li><strong>SCP 管不到资源策略授予的匿名/跨账户直连访问</strong>：比如 S3 桶允许某个 IP 段访问，需要同时改<strong>桶资源策略</strong>限制 IP；如果还要撤销两个 OU 的权限，再给这两个 OU 挂 SCP 拒绝 S3（Q221）。同理，API Gateway 限制特定 VPC 访问应使用<strong>资源策略</strong>（Q331），不是给 API 加安全组或 IAM role；要认证调用方并传递身份用 IAM 授权 + SigV4 签名（Q233），不是 Lambda authorizer。</li>
+<li><strong>题干要解决什么结果？</strong>（在请求前阻止 / 后发现不合规 / 修好 / 去机器执行 / 按模板部署）</li>
+<li><strong>每个选项分别作用在哪一层？为什么不能满足题干中的一个约束？</strong></li>
+<li><strong>如果换一个约束词，答案会怎么变？</strong>（例如把“阻止上传”改成“检测并通知”，答案就从 SCP 变成 Config conformance pack）</li>
 </ol>
-<p><strong>补充错题：</strong></p>
-<ul>
-<li><strong>Q186</strong>：<code>IAM Access Analyzer</code> 找出账户已使用的服务 → 创建 allow-list SCP → 建新 OU、把账户移进去、给新 OU 挂 SCP、<strong>移除新 OU 上的 <code>FullAWSAccess</code></strong>。不能挂到管理账户（管理账户不受限）。</li>
-<li><strong>Q61</strong>：开发者角色没有创建资源的权限，又要最小权限 → 创建 <strong>CloudFormation service role</strong> 承载资源创建权限，开发者角色只需 <code>iam:PassRole</code> 才能把该角色传给 CloudFormation；不要把 <code>cloudformation:*</code> 给开发者，也不要直接把资源权限给开发者。</li>
-<li><strong>Q190</strong>：跨账户 CodeCommit 主分支保护 → SAML 断言传 team name → 角色信任策略写 <code>access-team</code> session tag；仓库打 <code>access-team</code> 标签；用 approval rule template + <code>aws:ResourceTag/... == aws:PrincipalTag/...</code> 条件，再配合 SCP 限制；不要用按账号建模板或 IAM permissions boundary。</li>
-<li><strong>Q233</strong>：API Gateway 接口 VPC endpoint 调用报 <code>User: anonymous is not authorized</code> → 打开 API 方法的 <strong>IAM 认证</strong>，客户端用 <strong>SigV4</strong> 签名；不是 Cognito/Lambda authorizer。</li>
-<li><strong>Q331</strong>：限制 API 只能被指定 VPC 访问 → API Gateway <strong>resource policy</strong> 按 VPC/VPC endpoint/IP 条件允许；API Gateway 没有可挂安全组/ACL 的 API 对象。</li>
-</ul>
+<p>配合工具：
+- <strong><code>06_错题选项逐项解析.md</code> / <code>.html</code></strong>：遮住解析，先自己说 A/B/C/D 为什么错/对；
+- <strong><code>07_AWS设计背景与文档索引.md</code></strong>：对反复错的机制看设计动机和官方文档；
+- <strong><code>10_AWS服务关联关系与常见配置图谱.md</code></strong>：看服务之间如何协作的流程图；
+- <strong><code>12_IAM策略_权限边界_资源策略_信任策略速查.md</code></strong>：权限类题查这张表；
+- <strong><code>08_六天冲刺计划_2026-12-29至2026-01-03.md</code></strong>：按日期执行，不再刷无意义的重复题。</p>
 <hr />
-<h3 id="3aws-config">模式 3：AWS Config 的规则、权限、修复闭环与历史保留</h3>
-<p><strong>对应错题</strong>：4、52、66、133、228、308、359、470、447、8。</p>
-<ul>
-<li><strong>Config 规则类型</strong>：托管规则优先（如 <code>vpc-sg-openonly-to-authorized-ports</code>、<code>s3-bucket-server-side-encryption-enabled</code>、<code>desired-instance-type</code>）；自定义 Lambda 规则用于托管规则覆盖不到的逻辑；自定义规则要处理返回格式和 <code>configurationItem</code>，并给 <strong>Lambda resource policy</strong> 授予 Config invoke 权限。</li>
-<li><strong>修复</strong>：Config remediation action 调用 <strong>SSM Automation runbook</strong>（Q4 给缺 <code>Backup_Frequency</code> 标签的 EBS 打标签；Q308 删除开放 SSH 的安全组规则）。题干要“最少开发量/持续检查并修复”优先 Config 托管规则 + remediation；不要每次都手写 CloudTrail→EventBridge→Lambda。</li>
-<li><strong>Config 不是全能的</strong>：</li>
-<li>跨账户日志/指标分析：CloudTrail 组织跟踪投递到管理账户的 CloudWatch Logs + metric filter/alarm（Q230、Q289），Config 不记录 API 调用者。</li>
-<li>Config 记录资源配置历史，最长可保留 7 年（Q470 用它跟踪 SSM Inventory 变化满足 7 年留存）；SSM Inventory 负责把已安装应用目录采集出来，两者组合用。</li>
-<li>Orchestration/修复流程用 SSM <strong>Automation</strong>（可以是 Config remediation 的目标），单纯用 Run Command 或 Lambda 不等于配置历史/合规评估。</li>
-<li>组织级统一规则用 <strong>Config organization rule / conformance pack</strong> 经 Organizations 下发；不要用 SCP 来“开启 Config”，SCP 只能允许/限制 API，不是部署机制（Q63 用 CloudFormation StackSets 自动给新账户启用 Config）。</li>
-<li><strong>Config drift vs CloudFormation drift detection</strong>：Q133 要求近实时发现并 15 分钟内自动修复、集中仪表盘展示不合规资源与事件 → <strong>Config recorder + Config rules/conformance packs + Security Hub 集中看板</strong>。CloudFormation drift detection 只针对 CFN 管理的资源且不自动修复；CloudTrail→Athena 延迟大、工作量大。</li>
-<li><strong>Config vs Security Hub</strong>：Config 评估单个资源配置并给合规结果；<strong>Security Hub</strong> 聚合 Config/GuardDuty/Inspector/Macie 等发现并按安全标准评分；Q133 用 Security Hub 做集中 dashboard。<strong>Firewall Manager</strong> 用来组织级统一管理 WAF/Shield/Security Group/NACL/DNS Firewall 策略（Q8 用 Firewall Manager 策略自动给新建 ALB/API Gateway 关联 WAF Web ACL；Config 规则只能检测，不能自动 attach WAF）。</li>
-</ul>
-<hr />
-<h3 id="4systems-manager">模式 4：Systems Manager 的补丁、混合节点与节点运维</h3>
-<p><strong>对应错题</strong>：4、47、118、333、470、276（ECR/SSM 分支之外），以及 Q123（AWS Health）。</p>
-<ul>
-<li><strong>Patch Manager 基线</strong>：一个自定义 <strong>patch baseline</strong> 可以同时包含默认 OS 仓库与自定义仓库；用 <code>AWS-RunPatchBaseline</code> 文档通过 Run Command 执行扫描/安装，执行时用 <strong>BaselineOverride</strong> API 指定自定义基线，而不是建两个基线（Q333）。</li>
-<li><strong>混合节点（on-premises）</strong>：必须用 <strong>Hybrid Activations</strong>（Activation Code + Activation ID）安装 SSM Agent，并给节点配置具有 <code>AmazonSSMManagedInstanceCore</code> 权限的 IAM service role；EC2 用 <strong>instance profile</strong>。不要给 on-prem 机器创建 IAM access key（不推荐/不安全，Q47）。</li>
-<li><strong>补丁排程</strong>：用 <strong>Maintenance Windows</strong> 在非业务时段调度 <code>AWS-RunPatchBaseline</code>（Q47 选 Maintenance Windows，不选每小时跑 Automation 或 EventBridge 自己写调度）。Patch Manager 是“安装补丁”的，不是 Inspector（发现漏洞）或 Config（检查是否合规）。Q118 的 IoT Greengrass 设备要通过 <strong>token exchange role</strong> 部署 SSM Agent，on-prem 用 hybrid activation，EC2 用 instance profile；然后 Patch Manager + Maintenance Window 统一调度。</li>
-<li><strong>SSM Inventory vs AWS Config（Q470）</strong>：这里的 Config 指 <strong>AWS Config</strong>，不是“配置文件”。两者是<strong>采集 vs 留存/合规</strong>的配合关系：</li>
-<li><strong>SSM Inventory（采集当前清单）</strong>：SSM Agent 在 EC2/on-prem 节点上采集<strong>当前</strong>已安装应用、网络、Windows 更新等清单；可以在 SSM 控制台查看，也可以用 Resource Data Sync 把清单同步到 S3 做查询分析。它回答“<strong>现在这台机器装了什么</strong>”。</li>
-<li><strong>AWS Config（保留历史 + 合规）</strong>：AWS Config 把 <code>AWS::SSM::ManagedInstanceInventory</code> 作为一种资源配置记录到配置时间线中，保存每次配置变化，支持最长 7 年留存，并可用 Config 规则/合规包评估历史合规状态。它回答“<strong>过去装了什么、什么时候变的、是否合规</strong>”。</li>
-<li>注意：Inventory 本身没有“可设 7 年的保留期”这样的合规历史能力；Resource Data Sync 只是把清单同步到 S3（还可能需要自行处理版本/生命周期），不等于 Config 的配置时间线与合规评估。Q470 要求“已安装应用清单 + 历史变化 + 7 年保留 + 最少运维”，所以选 SSM Inventory 采集 + AWS Config 记录历史。</li>
-<li><strong>SSM Automation / State Manager / Run Command</strong>：</li>
-<li>Run Command：一次性在目标上执行文档。</li>
-<li>State Manager：按计划/事件维持关联（Association），持续把配置状态拉回期望值。</li>
-<li>Automation：多步骤 runbook，可审批/分支/调其他 AWS API；Config 自动修复的执行体就是 Automation。</li>
-<li><strong>Q196</strong>：CloudFormation 模板改了 UserData，已运行实例不会重跑 UserData → 把 UserData 改为 <code>cfn-init</code> + <code>cfn-hup</code> 监控 metadata 变更，或把配置逻辑改为 SSM State Manager Association。</li>
-<li><strong>Q4</strong> 自动修复打标签也是 Config remediation → SSM Automation runbook。</li>
-</ul>
-<hr />
-<h3 id="5cicd-sdlc-28">模式 5：CI/CD 编排、制品与跨账户（SDLC 28 错里最集中的一块）</h3>
-<p><strong>对应错题</strong>：46、77、83、94、121、131、152、155、204、262、276、322、374、376、390、397、410、434、452、463、464、468、58 等。</p>
-<h4 id="51-codepipeline-codebuild-codedeploy">5.1 CodePipeline / CodeBuild / CodeDeploy 分工</h4>
-<ul>
-<li><strong>CodePipeline 只编排</strong>阶段与动作（source/build/test/deploy/approval/Lambda/CloudFormation/S3/ECS 等），制品的实际构建在 <strong>CodeBuild</strong>，实例/ECS/Lambda 的部署执行与生命周期钩子在 <strong>CodeDeploy</strong>，镜像在 <strong>ECR</strong>，包依赖在 <strong>CodeArtifact</strong>，Bucket 存通用流水线制品。</li>
-<li><strong>Q46</strong>：LAMP 部署从 bash 脚本迁移：单元测试给 <strong>CodeBuild</strong>；服务重启用 <strong>AppSpec hooks 调脚本</strong>；从 ALB 注销/注册由 <strong>CodeDeploy 部署组内置生命周期钩子</strong>负责（不需要自己写脚本）；改权限用 AppSpec 的 <code>permissions</code>。</li>
-<li><strong>Q83</strong>：CodeDeploy 部署全部事件 <code>Skipped</code>、代码没部署 → 常见两个原因：实例无法访问 CodeDeploy endpoint（网络/NAT/路由）或实例缺少带权限的 <strong>instance profile</strong>（且目标实例未正确注册），不是 IAM 用户没权限或 app 包没 appSpec 那么直接。选项答案 AD（网络 + instance profile）。</li>
-<li><strong>Q77</strong>：多个 ALB/ASG 需要<strong>并行同时</strong>部署、且不需要 build → 一个 CodePipeline + <strong>单个 CodeDeploy application + 每个 ALB/ASG 一个 deployment group</strong>，动作相同 runOrder 并行；不要每条流水线/每个应用重复建。</li>
-<li><strong>Q155</strong>：逐台部署、CPU 超 85% 自动回滚 → CodeDeploy + ASG，部署配置 <code>OneAtATime</code>，CloudWatch 告警关联自动回滚；不是 Elastic Beanstalk/SSM。</li>
-<li><strong>Q94</strong>：流水线串行处理 5 个 Lambda 太慢 → 同一 stage 的多个动作设置相同 <strong>runOrder</strong> 并行执行；不是加网络吞吐/自建多进程环境。</li>
-<li><strong>Q410</strong>：PR 流水线要尽快并行反馈 → <strong>PARALLEL</strong>；主分支要顺序、等上次测试+部署完成 → <strong>QUEUED</strong>；SUPERSEDED 会取消前一次执行，不满足“等上一次完成”。</li>
-<li><strong>Q276</strong>：ECS 集成测试：CodeBuild 建镜像并产出 <code>imagedefinitions.json</code> → CodePipeline 用 ECS deploy action 部署到测试集群 → Lambda 做接口连通/API 测试作为单独 action；不是 CodeDeploy provider，也不需要 appspec.yml 给 ECS 测试环境（答案 ADE）。注意 ECS 蓝绿部署才用 CodeDeploy。</li>
-<li><strong>Q452</strong>：ECS 用 CodeDeploy 做 canary 先验证部分客户再全量、失败自动回滚 → CodeDeploy deployment group 用 <strong>blue/green</strong> 部署策略 + 自定义 canary 配置 + CloudWatch alarm rollback；不是给 CodePipeline 配 canary。</li>
-<li><strong>Q152</strong>：ASG 与 CodeDeploy 集成，部署成功但两台旧版本 → 部署进行期间 ASG 扩出了新实例，新实例获取的是“上一次成功修订”；应在发布窗口暂停 ASG 扩缩/或发布后再跑一次。</li>
-<li><strong>Q204</strong>：CodeDeploy 标签组要精确匹配目标实例（避免 <code>Name=ApplicationB</code> 的新实例被装 ApplicationA）→ 把单标签组拆成多个单标签组（<code>Environment=Production</code> 和 <code>Name=ApplicationA</code>）。规则是<strong>组内标签 OR、多个标签组间 AND</strong>：原单组 <code>Environment=Production OR Name=ApplicationA</code> 会命中只带 <code>Name=ApplicationB</code> 但 <code>Environment=Production</code> 的实例；拆成两组后要求同时满足两个组。不要缩窄/放宽到只含 Environment 或 Marketing。</li>
-<li><strong>Q293</strong>：EC2 蓝绿一次性切流量 → 绿色 ASG rolling restart 完成后，用 AWS CLI 把 <strong>ALB 的 target group 切换</strong>到绿色；Route 53 指向 ALB 不应改，改 DNS 是另一层且不即时（答案 A）。</li>
-<li><strong>Q58</strong>：CFN 变更需人工审批且尽量自动化 → CodePipeline 调 CodeBuild，创建 <strong>CloudFormation change set</strong> 并暂停 Manual Approval，审批后执行 change set，再启动 CodeDeploy 部署；不要直接执行 stack update 绕过审批。</li>
-<li><strong>Q256</strong>：SAM <code>CodeUri</code> 指向 S3 对象，上传同名覆盖后 <code>sam deploy</code> 报 no changes（因为模板里的 S3 对象位置没变）→ 把 CodeUri 改回本地代码目录再 <code>sam deploy</code>/<code>sam package+deploy</code>，让 template 的 artifact hash 变化；不是 <code>update-stack-instances</code>。</li>
-</ul>
-<h4 id="52-kms">5.2 流水线制品、KMS 与跨账户</h4>
-<ul>
-<li><strong>Q121</strong>：CodePipeline 在 build account，CloudFormation 部署到 dev/prod account，用 <code>aws/s3</code> AWS 托管 KMS key 加密制品，CFN action 被拒 → 改用 <strong>customer managed KMS key</strong>，在 key policy 中允许目标账户 CFN/CodePipeline 角色 decrypt；同时在 dev/prod 建 <strong>CodePipeline 角色</strong>（CFN 权限 + 读制品桶/decrypt），并修改制品桶策略允许这些角色读；选项 B+E。</li>
-<li><strong>Q464</strong>：pipeline 在 Account A，Build 在 B 产出 artifact，下一个 Build 在 C 读 artifact 报错 → CodePipeline 不能在两个都不是 pipeline account 的账户之间直接传 artifact，需要 A 中的中转动作先消费并重新发布制品（答案 B），不是给 C 的 CodeBuild 加权限就行。</li>
-<li><strong>Q463</strong>：共享服务账户集中构建、代码部署到 test/prod 的 Lambda 镜像 → 4 个 IAM 角色（pipeline execution，test/prod 跨账户 role，CodeBuild service role），流水线制品用 <strong>S3</strong>，Lambda 镜像用 <strong>ECR</strong>；阶段是 source → build（构建容器镜像）→ deploy test → deploy prod；不要用 CodeArtifact 存流水线通用制品（它存软件包）。</li>
-<li><strong>Q397</strong>：前端 S3 静态站 + 后端 EC2 独立部署 → <strong>两条独立 CodePipeline</strong>（独立触发/部署），前端部署用 S3 action，后端用 CodeDeploy，共享同一个 GitHub repo；用一条流水线无法做到独立发布。</li>
-<li><strong>Q90</strong>：API Gateway 部署后自动导出 SDK 到 S3 并刷新 CloudFront → CodePipeline 部署后接 Lambda action：调用 API Gateway 导出 SDK、上传 S3、创建 CloudFront invalidation；CodePipeline 没有内置的“API Gateway export SDK → S3”action，不能靠 S3 集成刷新 CloudFront。</li>
-</ul>
-<h4 id="53-codeartifact-ecr">5.3 CodeArtifact 与 ECR</h4>
-<ul>
-<li><strong>Q262</strong>：组织内 CodeArtifact 最小管理成本 → 在 <strong>shared services account 建一个 domain</strong>，给组织读权限和 <code>CreateRepository</code> 权限；每个团队在<strong>自己账户建 repository</strong> 并设为可读写；共享库放 shared services 的 repository 并设为各团队 repo 的 <strong>upstream</strong>；不是每个团队建 domain 或跨团队写 resource-based policy（答案 BCD）。</li>
-<li><strong>Q390</strong>：开发/生产共享库隔离 + 测试后才能进生产 → <strong>dev / prod 两个 CodeArtifact repository</strong>；dev repo policy 只允许开发者；EventBridge rule 启动 CodePipeline 测试包后再复制到 prod repo；不要单个中央 repo 用 IAM 区分。</li>
-<li><strong>Q374</strong>：语义化版本 + 缓存开源依赖 + 发布编译产物 → <strong>CodeArtifact repository + upstream 关联公共仓库</strong>，CodeBuild 取 token 认证、构建并发布语义化版本；不要用 Artifact/CodeDeploy + EFS。</li>
-<li><strong>Q468</strong>：私有网络拉 Java 包、只用 on-prem 仓库作为来源 → CodeArtifact <strong>VPC endpoint</strong> + repository；package group origin controls 设 <code>EXTERNAL_UPSTREAM=BLOCK</code>、<code>INTERNAL_UPSTREAM=ALLOW</code>、<code>PUBLISH=ALLOW</code>；不要用 NAT Gateway 或 AssociateExternalConnection 连 on-prem（CodeArtifact 外部连接不能直连私有 on-prem 仓库；使用 package group 控制允许发布）。</li>
-<li><strong>Q131</strong>：CodeBuild 构建 Docker 镜像推 ECR 失败 → buildspec 先执行 <code>aws ecr get-login-password</code> 获取临时 token，再用 <code>docker login</code>；不是 assume 角色/<code>SECRETS_MANAGER</code> 环境变量。</li>
-<li><strong>Q322</strong>：VPC 去掉 NAT/IGW 后仍要拉公有 ECR + 私有 ECR，公共镜像 24h 内更新 → 给公有 ECR 配 <strong>pull-through cache rule</strong>，任务定义引用 pull-through cache 镜像；给私有/公有 ECR API 建 <strong>ECR interface VPC endpoint</strong>，给层数据建 <strong>S3 gateway endpoint</strong>；不需要 Lambda 定时拉或 CodeBuild（答案 CEF）。</li>
-<li><strong>Q376</strong>：构建镜像存 ECR、漏洞扫描、上游仓库故障韧性 → 私有 ECR repository + <strong>pull-through cache rule</strong> 缓存上游镜像 + 启用 <strong>basic scanning/增强扫描</strong>；不是 public repository 或复制规则（答案 D）。</li>
-</ul>
-<hr />
-<h3 id="6">模式 6：跨账户访问、资源策略与信任策略</h3>
-<p><strong>对应错题</strong>：29、122、125、239、247、391、61、413、190。</p>
-<ul>
-<li><strong>跨账户角色方向</strong>：<strong>目标账户/被访问账户</strong>里的角色要信任来源账户（或具体来源 principal）并允许 <code>sts:AssumeRole</code>；来源账户用户/角色需要 <code>sts:AssumeRole</code> 权限。Q29：operations 账户集中管理用户 → 每个 workload 账户建 <code>SysAdmin</code> 角色、信任 operations 账户；operations 账户建 <code>IAM user group</code> + 允许 assume 各 workload 角色的策略，把成员加入组。不要在每个 workload 账户建 Cognito/IAM 用户。</li>
-<li><strong>Q247</strong>：Lambda 从管理账户移到专用账户后仍要创建 Organizations 账户 → 在<strong>管理账户</strong>建一个有 <code>organizations:CreateAccount</code> 的角色，允许新账户的 Lambda execution role assume；Lambda 代码中 sts:AssumeRole。Organizations 的 CreateAccount 不能在成员账户/委派管理员随便做（B 的 delegated administration 不适用于 CreateAccount）。</li>
-<li><strong>Q125</strong>：集中 DevOps 账户的 CodeBuild 部署到应用账户的 EKS → 应用账户的部署角色信任 <strong>集中 DevOps 账户</strong>（trust policy 允许 sts:AssumeRole）；角色有 EKS 权限并映射到 <code>aws-auth</code>/access entry；不要反过来让中央角色信任应用账户，也不要把控制塔管理账户当信任方。</li>
-<li><strong>Q122</strong>：Account B 的 Lambda 访问 Account A 的 EFS → 需要 <strong>EFS file system policy</strong> 允许 Account B 挂载/写、<strong>VPC peering</strong>（或共享 VPC/同 VPC 网络打通）、B 的 Lambda execution role 有 VPC ENI + EFS 权限；不能只靠“Lambda 假设 A 的角色”（跨账户角色无法直接给 Lambda 访问另一个账户的 EFS 挂载点）。</li>
-<li><strong>Q239</strong>：EKS service account 的 IAM role 读 Secrets Manager 403 → Secrets 用 KMS CMK 加密时，需 <strong>KMS key policy</strong> 允许该 service account 的 IAM role 使用 key（还需 IAM 角色允许 secretsmanager:GetSecretValue）；不是节点角色或 EKS 集群角色。</li>
-<li><strong>Q413</strong>：基于标签的 ABAC 最小权限：为每个项目+岗位建 IAM role 并打项目/岗位标签；改岗位 policy 用 <code>aws:ResourceTag/project</code> 与 <code>aws:PrincipalTag/project</code> 条件；给所有用户附加“只能 assume 标签匹配的 role”的 policy；不是建 IAM group 或给 policy 打标签。</li>
-<li><strong>Q29</strong> 与 <strong>Q391</strong> 对比：Centrally managed users vs pipeline-only deployment. Q391：生产环境只允许流水线部署、工程师紧急可介入 → DevOps 组给只读权限；工程师用户单独 permission set 允许 assume pipeline role；SCP 拒绝除 <strong>pipeline role</strong> 外任何实体修改生产资源。不是拒绝除工程师外所有实体（那样工程师仍可绕过流水线）。</li>
-</ul>
-<hr />
-<h3 id="7s3-mraprtcbatchstorage-gateway">模式 7：S3 容灾与数据保护：复制/MRAP/RTC/Batch/Storage Gateway</h3>
-<p><strong>对应错题</strong>：272、404、219、213、35、400、205、74、76。</p>
-<ul>
-<li><strong>Q272 / Q404</strong>（同型）：跨区域双桶双向复制 + 15 分钟内复制 + 故障切换 → 三条：
-  1. 每个复制规则开 <strong>S3 Replication Time Control (RTC)</strong>（15 分钟 SLA）；
-  2. 建 <strong>S3 Multi-Region Access Point</strong>，配置 active-passive；
-  3. 故障切换调用 <strong><code>SubmitMultiRegionAccessPointRoutes</code></strong> API 切换路由。
-  不是 Transfer Acceleration，也不是 Route 53 Recovery Controller routing control（那是 Route 53 ARC，不是 S3 MRAP）。</li>
-<li><strong>Q219</strong>：已有对象和新对象都要跨区域同步，最省事 → <strong>CRR 规则</strong>复制新对象 + <strong>S3 Batch Operations</strong> 复制存量对象；Batch Operations 的 IAM 角色要允许 S3 Batch Operations 服务主体 assume（答案 ADF）；不需要 AWS Batch/Fargate sync 脚本，也不是双向复制。</li>
-<li><strong>Q213</strong>：双向复制中对象复制失败要重试 → 用 <strong>S3 Batch Operations</strong> 对失败对象重试复制，由 S3 事件通知触发 Lambda（实际上 S3 没有“replication failed”事件通知，需使用 S3 Batch Operations replication 任务/指标驱动）；答案是 D，不是 EventBridge/SQS 监听“failed replication events”。</li>
-<li><strong>Q35</strong>：Storage Gateway File Gateway 看不到第三方直接写入 S3 的对象 → 定时触发 Lambda 调用 Storage Gateway <strong><code>RefreshCache</code></strong>；不是 S3 同区域复制或 Transfer SFTP。</li>
-<li><strong>Q400</strong>：多区域主动-主动最低改动：ECR 跨区域复制 + 每区 NLB/ECS Fargate + DynamoDB global table（本地读写）+ S3 MRAP + 双向复制 + Route 53 <strong>latency</strong> 路由（不是 failover，因为两边都要服务）（答案 ACE）。</li>
-<li><strong>S3 数据保护</strong>：</li>
-<li><strong>Q74</strong>：buildspec <code>--acl authenticated-read</code> 让任何拥有 AWS 账户的人可读（注意 authenticated-read 不是 public-read，但仍是过度授权）→ 删除 <code>--acl authenticated-read</code>，改用桶策略只授权相关账户（答案 D）。</li>
-<li><strong>Q76</strong>：新桶创建时就必须 AES-256 加密 → IAM policy 条件拒绝 <code>s3:CreateBucket</code> 当 <code>s3:x-amz-server-side-encryption</code> 不为 AES-256；Config 事后检测/Lambda 定时扫描都不能“创建时立即”满足（答案 D）。</li>
-<li><strong>Q205</strong>：同一原始数据按应用脱敏后提供读取 → <strong>S3 Object Lambda access point</strong> 每个应用一个，Lambda 在 <code>GetObject</code> 时重写内容；不是复制多份桶或 Kinesis（答案 D）。</li>
-</ul>
-<hr />
-<h3 id="8">模式 8：监控、日志、事件与容器排障</h3>
-<p><strong>对应错题</strong>：157、274、359、349、146、289、230、237、471、191、478、62、288、195、298、217、396、332、282、162、465、168、211、255、271、266、480、414、123、170、169、270、8、239 等。</p>
-<h4 id="81">8.1 监控与日志</h4>
-<ul>
-<li><strong>EC2 内存/磁盘是自定义指标</strong>：CloudWatch 默认不采集内存，必须装 <strong>CloudWatch agent</strong>（Q157 用 agent 采内存 + alarm SNS，同时 ASG 用 ELB 健康检查替换异常实例）。不是<code>CloudWatch 默认指标</code>或只调 target group health check 间隔。</li>
-<li><strong>告警</strong>：CloudWatch alarm <strong>不能直接调 Lambda/SNS?</strong> Alarm 可以触发 SNS、Auto Scaling、EC2 action，也可以接 Lambda 通过 EventBridge/直接 alarm action（SNS 是常规）；Q288 SQS 队列积压用 <code>ApproximateNumberOfMessagesVisible</code> 指标 + 静态阈值 sum alarm → SNS；不要用 <code>ApproximateNumberOfMessagesDelayed</code> 或自己轮询 API。</li>
-<li><strong>异常检测</strong>：CloudWatch anomaly detection 建立在<strong>指标</strong>（如 WAF blocked requests 的自定义 metric filter）上，机器学习检测突然变化且不被静态阈值干扰（Q349）。VPC Flow Logs 的网络流量异常如果需要托管 ML 分析，Q146 选 <strong>CloudWatch Logs subscription → Kinesis Data Firehose → S3 → Lookout for Metrics → EventBridge/Lambda</strong>，不是自己订阅 Lambda 写检测逻辑或 Kinesis Analytics SQL。</li>
-<li><strong>日志管道</strong>：Q478 ECS 应用日志用 <strong>awslogs</strong> driver → CloudWatch Logs；Logs subscription filter → <strong>Firehose</strong> → S3（近实时分析）；ALB access logs 直接开 ALB access logging 写 S3（桶策略允许 ELB 服务账户写）；不要 awsfirelens 乱配、不要用 Lambda 每 60 秒导出。</li>
-<li><strong>CloudTrail</strong>：Q289 跨多账户 S3 访问审计 → <strong>CloudTrail organization trail</strong> 投递到管理账户 CloudWatch Logs，启用 <strong>S3 data events</strong>；用 CloudWatch anomaly detection + <strong>Athena</strong> 查 S3 里的日志（不是 CloudWatch Metrics Insights 做 SQL 查询）。Q230 root 登录告警 → CloudTrail org trail → CloudWatch Logs → metric filter + alarm + SNS；dashboard 用 <strong>Logs Insights query</strong>；不要用 Config aggregator 或 subscription filter 直接到 SNS。</li>
-<li><strong>Q79</strong>：CodePipeline 失败通知的 EventBridge 自定义事件模式（题干 pattern 缺失，但答案按“rejected/failed approval actions”）：抓审批动作状态而不是所有 deploy/build 失败。</li>
-<li><strong>WAF 日志分析</strong>：Q191 用 WAF → CloudWatch Logs + metric filters，最省运维；OpenSearch/Firehose/Athena 都更重。</li>
-<li><strong>Q62</strong>：EC2 手工登录后 24h 内终止 → CloudWatch Logs subscription filter → Lambda 打标签 → EventBridge 每日 Lambda 终止带标签实例；不要用 alarm、SQS worker。</li>
-<li><strong>Q195 Timestream</strong>：每次日志 5 个指标、每 0.1 秒 → 批量写入（batch write）、多 measure record、memory store 保留时间长于 magnetic store；不是单条写/单 measure。</li>
-<li><strong>Q479 S3 去重</strong>：S3 Inventory 报告（含 ETag）→ Athena 查询重复 → S3 Batch Operations 调 Lambda 删除；不是 Storage Lens 或 CloudTrail 数据事件。</li>
-<li><strong>Q298 EKS 可观测性</strong>：ADOT Collector DaemonSet + IRSA（service account role）带 <code>CloudWatchAgentServerPolicy</code> 最小权限 + OIDC provider；Fargate 上不是 CloudWatch agent StatefulSet，也不要用 Admin 策略。</li>
-</ul>
-<h4 id="82">8.2 事件响应与容器/无服务器</h4>
-<ul>
-<li><strong>EventBridge DLQ 与日志</strong>：Q237 排查/防丢事件 → 规则目标加 <strong>CloudWatch Logs log group</strong> + 用 <strong>SQS standard queue 作为 DLQ</strong>（EventBridge DLQ 只支持 SQS standard，不支持 FIFO）；不要 Device Farm/CloudTrail/X-Ray。</li>
-<li><strong>Q471</strong>：批处理 10–30 分钟 Python 脚本 + 完成通知 → <strong>AWS Glue Python Shell job</strong> 由 S3 事件→EventBridge 触发，完成事件→SNS；Lambda 超 15 分钟限制不适合。</li>
-<li><strong>EKS 排障</strong>：Q396 <code>NodeCreationFailure: Instances failed to join cluster</code>（节点 EC2 在运行）→ 检查 VPC 子网是否与 EKS 默认 Pod CIDR <strong>172.17.0.0/16</strong> 重叠；不是更新 kubeconfig/OIDC。</li>
-<li><strong>ECS 排障</strong>：Q332 新 task definition 后 ALB health check 失败、任务反复停启 → 增大 <strong>ALB health check grace period</strong>（给容器启动时间）；不是调小 interval、加 security group 或 min healthy percent。</li>
-<li><strong>ECS 扩缩容</strong>：Q282 Fargate JVM 线程数扩缩 → CloudWatch agent sidecar 抓 9404 指标 + CloudWatch alarm + step scaling <strong>或</strong> ADOT sidecar → Managed Prometheus + target tracking；不要用 log metric filter 抓端口指标或 ECS 服务端固定 concurrency。</li>
-<li><strong>EKS 扩缩容</strong>：Q162 新应用部署后立即扩到 max pod（还没有流量）→ <strong>Vertical Pod Autoscaler</strong> 调整 requests/limits，避免 HPA 因 CPU request 过低误扩容；不是 HPA/Cluster Autoscaler/ALB controller。</li>
-<li><strong>Serverless 数据库与吞吐</strong>：Q465 Lambda → Aurora 连接耗尽 + CPU 密集 + 同前缀 S3 写入慢 → <strong>RDS Proxy</strong>、<strong>增加 Lambda 内存</strong>（同步提高 CPU）、<strong>S3 PutObject 分散到多个前缀</strong>（答案 CDF）；不是读副本/API Gateway/NLB。Q211 Lambda 读 Aurora → RDS Proxy 连 cluster <strong>reader endpoint</strong> + 设置 max connections % + Lambda 代码把 DB 连接初始化放 handler 外 + 连 proxy endpoint（答案 ACE）；不要在 handler 里频繁开关连接。</li>
-<li><strong>SQS 重复处理</strong>：Q168 Lambda 读 SQS → 开启 <strong>ReportBatchItemFailures</strong>（<code>FunctionResponseTypes</code>），只重试失败消息避免已成功消息重复；不是 batch size=1/visibility timeout。</li>
-<li><strong>Kinesis 延迟</strong>：Q217 降低 Kinesis → Lambda 日志处理延迟 → <strong>enhanced fan-out</strong>、提高 event source mapping <code>ParallelizationFactor</code>、增加 shard 数（答案 ABF）；不要增加 batch size（可能加大延迟）或关 ReportBatchItemFailures。</li>
-<li><strong>数据库容灾</strong>：Q255 MySQL RPO 2h/RTO 10min → <strong>Aurora Global Database</strong> 跨区副本 + 故障时手动 promote 副区，应用切副区 endpoint；应用两区部署 + <strong>Route 53 failover</strong> 到两区 ALB；不要 Global Accelerator 单 endpoint group（单组端点不会自动故障转移？健康检查会但 Global Accelerator 两个 ALB 同组不能按区域 failover 保证），也不是 Aurora 多区 cluster/单区。</li>
-<li><strong>AWS Backup 跨账户</strong>：Q271 源账户备份复制到新账户 vault 失败 → 新账户 vault access policy 允许源账户 + 源账户 KMS key policy 共享给新账户（答案 AD）；别改反方向。</li>
-<li><strong>SMB+NFS 跨区共享存储</strong>：Q266 → <strong>FSx for NetApp ONTAP</strong> + SnapMirror；不是 S3/EBS/Storage Gateway Volume Gateway。</li>
-<li><strong>GuardDuty vs Security Hub</strong>：Q480 加密货币挖矿立即终止 EC2 → <strong>GuardDuty</strong> 检测 finding → EventBridge → Lambda terminate；Security Hub 是聚合 finding，检测由 GuardDuty 做。Q170 合并被收购账户并集中收集 findings → Security Hub 自动发现组织新账户并汇总（B/C）；Firewall Manager 不管 finding 汇总，Inspector 也不做统一 finding 汇总。</li>
-<li><strong>EC2 硬件/网络自愈</strong>：Q414 底层硬件/网络连通性自动恢复 → CloudWatch alarm on <strong>StatusCheckFailed_System</strong> + <strong>EC2 recover action</strong>（保留实例/EBS）；不是 ASG lifecycle hook 或 NetworkOut。</li>
-<li><strong>AWS Health 维护通知</strong>：Q123 计划内 EC2 维护通知到 Slack/邮箱（含 Name/Owner tag）→ EventBridge 监听 <strong>AWS Health</strong> 事件 → SNS/Lambda 处理 tag 并投递；不是 Trusted Advisor/CloudWatch metrics/CloudTrail。</li>
-<li><strong>Macie 成本</strong>：Q169 → 排除 CloudTrail 日志桶 + 只对 production tag 对象（答案 AD? got AE exp AD）做自动化发现；不要对所有桶每日全量扫描。注意题库答案 AD 里 D 是“按 last modified 过滤”？我们复盘时以答案键 D 为准，但原理是<strong>范围收窄到业务关键桶/对象</strong>，排除日志桶。Macie 是敏感数据发现，不是漏洞扫描/配置合规。</li>
-<li><strong>Identity Center</strong>：Q270 → IAM 团队最小权限管理 Identity Center：<strong>独立新账户</strong>启用 Identity Center，管理账户将其注册为 <strong>delegated administrator</strong>；给团队 <code>AWSSSOMemberAccountAdministrator</code>（不是 DirectoryAdministrator）；权限集分配给新账户而不是管理账户（答案 ADF，注意 A/B 差异在在哪个账户启用；以题库答案为准，理解委派管理员和最小权限）。</li>
-</ul>
-<hr />
-<h2 id="aws">三·补：设计背景——为什么会这样设计（AWS 文档依据）</h2>
-<blockquote>
-<p>完整版见 <code>07_AWS设计背景与文档索引.md</code>。这里把 8 大错误模式背后的设计动机压缩成考前可读版：理解“为什么”，比背“选什么”更不容易在变体题上翻车。</p>
-</blockquote>
-<h3 id="1-scp">1. SCP 为什么是“权限上限”而不是“授权”？</h3>
-<p>企业有几十到几千个账户，不可能逐账户维护 IAM 护栏。Organizations 把 SCP 附加在组织树的 root / OU / account 上，求值时<strong>从 root 到目标账户每一层都要显式 Allow</strong>（默认 <code>FullAWSAccess</code> 就是保证初始全通过），任何一条显式 Deny 一票否决。因此：
-- allow-list 场景必须移除目标层的 <code>FullAWSAccess</code>（否则它仍然允许所有动作，Q186）；
-- 在子 OU 已拒绝 EC2 时，再给账户挂一个“允许 EC2”的 SCP 不会扩大权限——交集不会变大（Q174）；
-- SCP <strong>不授予权限</strong>，否则会破坏 IAM 最小权限模型；所以还要账户内 IAM/资源策略允许；
-- <strong>管理账户不受 SCP 限制</strong>，防止管理员一个策略把整个组织锁死；
-- SCP 只能挂组织节点，不能挂 IAM 用户/组/角色；主体级上限由 permissions boundary 表达，但边界只限制被附加的实体，不能阻止别人改它（Q26）。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html" target="_blank" rel="noopener">SCP evaluation</a></p>
-</blockquote>
-<h3 id="2-aws-config">2. AWS Config 为什么“只发现、不阻止”？</h3>
-<p>Config 要回答的是“资源现在是什么配置、关联关系如何、过去怎么变化、是否合规”。很多规则需要跨资源关系与历史上下文，无法在创建 API 的同步路径里可靠评估；如果在请求路径里同步做合规，会让 Config 成为关键依赖。因此 Config 采用<strong>异步记录配置项 → 规则评估 → 结果发 EventBridge/SNS</strong> 的检测模型，修复交给 <strong>SSM Automation</strong>（职责分离，可复用/审批/重试）。所以：
-- 要“创建时立即禁止未加密桶/未批准实例类型”应选 IAM/SCP 条件拒绝或 CloudFormation Hooks，不是 Config（Q76、Q447）；
-- 自定义 Config 规则调用 Lambda 失败，先查 Lambda resource policy 是否允许 <code>config.amazonaws.com</code> invoke（Q228）。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noopener">What Is AWS Config</a>、<a href="https://docs.aws.amazon.com/config/latest/developerguide/remediation.html" target="_blank" rel="noopener">Config remediation</a></p>
-</blockquote>
-<h3 id="3-systems-manager-agent">3. Systems Manager 为什么用 Agent + 出站拉取？</h3>
-<p>节点可能在私网/本地机房/其他云，不能要求开放入站端口。SSM Agent 主动<strong>出站</strong>连接 SSM 服务端点拉取任务；身份靠 EC2 instance profile 或 Hybrid Activation + IAM service role，而不是长期 access key。补丁会中断业务，所以 Patch Manager 把“打什么补丁”（Baseline，可同时含默认 OS 仓库与自定义仓库，<code>BaselineOverride</code> 动态指定）和“什么时候打”（Maintenance Window）拆开。Run Command 是一次性执行，State Manager 维持持续期望状态，Automation 是多步骤 runbook，Inventory 是节点级清单采集；所以“7 年配置历史”要配合 Config（Q470）。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html" target="_blank" rel="noopener">What is Systems Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html" target="_blank" rel="noopener">Patch Manager</a></p>
-</blockquote>
-<h3 id="4-cloudformation-cfn-signal-hooks">4. CloudFormation 为什么既有声明式栈，还要 cfn-signal / Hooks？</h3>
-<p>CloudFormation 控制面只看资源 API 是否成功，看不到 EC2 内部 UserData 脚本是否成功。因此需要实例内 helper（<code>cfn-init</code> 按 <code>AWS::CloudFormation::Init</code> metadata 执行、<code>cfn-hup</code> 监听变化）和 <code>cfn-signal</code> 回传结果，配合 <code>CreationPolicy</code>/<code>UpdatePolicy</code>（如 <code>WaitOnResourceSignals</code>）让栈等待——否则栈可能 <code>UPDATE_COMPLETE</code> 但应用启动失败（Q112）。另外 UserData 只在首次启动执行，运行中实例不重跑（Q80/Q196）。Hooks/Guard 在 CloudFormation provider 调用前校验资源属性，是<strong>部署路径上的预防控制</strong>，所以只拦 CFN/Cloud Control 变更，拦不住控制台直接创建（Q447）；drift detection 只是对比模板与真实资源、故意只报告不自动修（避免覆盖人工紧急变更）；StackSets service-managed 借助 Organizations 自动创建执行角色并给新账户自动部署（Q382/Q63）。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatepolicy.html" target="_blank" rel="noopener">UpdatePolicy</a>、<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html" target="_blank" rel="noopener">cfn helper scripts</a>、<a href="https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/what-are-cloudformation-hooks.html" target="_blank" rel="noopener">Hooks</a></p>
-</blockquote>
-<h3 id="5-cicd-codepipeline-codebuild-codedeploy-codeartifact-ecr">5. CI/CD 为什么拆成 CodePipeline / CodeBuild / CodeDeploy / CodeArtifact / ECR？</h3>
-<ul>
-<li><strong>编排与执行分离</strong>：CodePipeline 只管阶段/动作与状态流转；构建在 CodeBuild、部署在 CodeDeploy。执行模式（Queued/Parallel/Superseded）是给并发执行制定冲突策略：PR 要并行反馈、主分支要顺序不重叠（Q410；<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-execution-modes.html" target="_blank" rel="noopener">文档</a>）。</li>
-<li><strong>部署需要应用级校验与渐进流量</strong>：CodeDeploy 的 AppSpec 生命周期钩子让应用在每台实例上先安装、后启动、最后 VerifyService；部署配置限制批次，失败/告警可回滚；标签组<strong>组内 OR、组间 AND</strong> 精确圈定实例（Q204）；发布中 ASG 新扩实例拿上一次成功修订，所以要暂停扩缩/发布后再跑（Q152）。文档：<a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html" target="_blank" rel="noopener">AppSpec hooks</a>、<a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-tagging.html" target="_blank" rel="noopener">Tagging instances</a>。</li>
-<li><strong>制品类型不同</strong>：CodeArtifact 管包与公共源代理/缓存（domain → repository → upstream，仓库策略 + package origin controls 防依赖混淆，Q262/Q468）；ECR 管容器镜像（pull-through cache 让私网无公网也能拉上游/公有镜像并缓存，enhanced scanning 由 Inspector 驱动，Q322/Q312/Q376）；S3 存流水线通用制品。跨账户还要制品桶策略 + customer managed KMS key policy（aws/s3 托管 key 不能改 key policy，Q121）。<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html" target="_blank" rel="noopener">ECR pull through cache</a>、<a href="https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html" target="_blank" rel="noopener">CodeArtifact</a></p>
-</blockquote>
-</li>
-</ul>
-<h3 id="6_1">6. 跨账户与资源策略为什么总是成对出现？</h3>
-<p>IAM 授权模型分身份侧和资源侧：角色信任策略回答“谁可以 assume 这个角色”（写在<strong>被代入角色</strong>所在账户）；身份策略回答“assume 后能做什么”；资源策略（S3/KMS/Lambda/API GW）回答“哪些外部主体可以直接操作这个资源”。KMS 还有独立的 key policy，跨账户使用 CMK 时必须 key policy 授权；Secrets Manager 读密钥还需要 kms:Decrypt（Q239）。Config 调 Lambda、S3 调 Lambda 也是目标资源侧授权（Q228、Q302）。这就是为什么“只给执行角色加权限”经常不够。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" target="_blank" rel="noopener">IAM 策略求值</a>、<a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html" target="_blank" rel="noopener">Secrets Manager rotation</a></p>
-</blockquote>
-<h3 id="7-s3-rtc-batch-operations-mrap">7. S3 复制为什么有 RTC / Batch Operations / MRAP 这些拆分？</h3>
-<p>跨区域复制是<strong>异步</strong>的：为了处理版本、删除标记、KMS 密钥和跨账户所有权，必须先开启版本控制；新加复制规则默认只作用于之后写入的对象（避免意外复制海量存量），存量用 <strong>Batch Operations/Batch Replication</strong>（Q219）。要可预期的 15 分钟时效用 <strong>RTC</strong>（带 SLA 与复制指标，Q272/Q404）；要单一全局端点和主动/被动切换用 <strong>MRAP</strong>（底层 Global Accelerator，<code>SubmitMultiRegionAccessPointRoutes</code> 切换）。复制失败有指标，受控重试用 Batch Operations replication，S3 并没有“replication failed”事件通知（Q213）。Storage Gateway File Gateway 有本地缓存，第三方直接写 S3 后需 <code>RefreshCache</code>（Q35）；S3 Object Lambda 用于读取时实时转换/脱敏，避免复制多份数据（Q205）。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target="_blank" rel="noopener">S3 replication</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html" target="_blank" rel="noopener">S3 RTC</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html" target="_blank" rel="noopener">S3 MRAP</a></p>
-</blockquote>
-<h3 id="8_1">8. 监控/事件/容器：为什么行为是现在这样？</h3>
-<p>CloudWatch metric streams 是持续推送模型（指标→Firehose→S3/第三方），与 Logs subscription filter（日志）不同；Synthetics canary 是主动合成脚本，用于切流量前验证完整业务旅程，ALB health check 只探测单个 target；CloudWatch anomaly detection 用历史基线适应流量波动，避免静态阈值在 WAF 规则调优时误报；CloudWatch Logs data protection 在日志管道层 mask 新日志并可用 <code>logs:Unmask</code> 授权解掩码（不追溯旧日志）。EventBridge DLQ 只支持 SQS standard；Step Functions 把多步骤状态机化以支持状态级重试、只重跑失败步骤（Standard 最长 1 年/恰好一次，Express ≤5 分钟/至少一次）。EKS Pod Identity 用 EKS Auth + 节点 Agent 换角色凭证，省去每集群 OIDC 配置并可在多集群复用角色；EKS 节点默认网络与 <code>172.17.0.0/16</code> 冲突会 node join 失败。Lambda 并发会耗尽 DB 连接，所以用 RDS Proxy；SQS 批处理失败会整批重试，所以用 <code>ReportBatchItemFailures</code> 只重试失败消息。</p>
-<blockquote>
-<p>文档：<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html" target="_blank" rel="noopener">Metric streams</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html" target="_blank" rel="noopener">Synthetics</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html" target="_blank" rel="noopener">Logs data protection</a>、<a href="https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html" target="_blank" rel="noopener">EKS Pod Identity</a>、<a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html" target="_blank" rel="noopener">Lambda SQS</a></p>
-</blockquote>
-<hr />
-<h2 id="30">四、考前速记：30 条纠错口诀</h2>
+<h2 id="12">五、最后保留的 12 条“有理由”的口诀（不是纯背诵）</h2>
 <ol>
-<li>SCP 只限权不授权；从 root 到目标层每一层都要 Allow；Deny 永远赢。</li>
-<li>SCP 挂 root/OU/account，不挂 IAM 用户/组/角色；管理账户不受限。</li>
-<li>权限边界限制“被附加的实体能做什么”，不阻止别人修改这个角色。</li>
-<li>资源策略管跨账户/匿名/资源自身条件（S3 IP、API GW VPC、Lambda invoke by S3/Config。</li>
-<li>角色信任策略写在“被代入的角色”所在账户；身份策略写在“发起代入”的账户。</li>
-<li>跨账户 Lambda 调另一个账户的 S3/Lambda/Config：看目标资源策略；跨账户 EC2/EKS 控制面：看 AssumeRole。</li>
-<li>CloudFormation service role 用来最小权限部署资源，调用者需要 <code>iam:PassRole</code>。</li>
-<li>Config 是事后检测与合规历史；要阻止创建用 IAM/SCP/Hooks。</li>
-<li>Config 自动修复的执行体是 SSM Automation 文档；Config 自身不改资源。</li>
-<li>Config 自定义规则调 Lambda 失败：先补 Lambda resource policy 让 <code>config.amazonaws.com</code> invoke。</li>
-<li>CloudFormation Hooks 拦截经 CloudFormation/Cloud Control 的部署，Config 检测所有已存在资源。</li>
-<li>CloudFormation drift detection 只发现 CFN 管理资源的漂移，不自动修复，也不负责非 CFN 资源。</li>
-<li>SSM Patch Manager 管补丁安装；Inspector 管漏洞发现；Config 管合规评估。</li>
-<li>Patch Manager 一个自定义基线可同时含 OS 默认仓库 + 自定义仓库，运行时 BaselineOverride。</li>
-<li>混合节点用 Hybrid Activation + SSM Agent + IAM service role；EC2 用 instance profile；不给长期 access key。</li>
-<li>补丁/运维窗口用 Maintenance Windows；State Manager 持续维持关联；Automation 编排多步骤。</li>
-<li>CFN UserData 只在实例首次启动跑；更新运行中实例靠 cfn-init + cfn-hup 或 SSM State Manager。</li>
-<li>cfn-signal + <code>UpdatePolicy/WaitOnResourceSignals</code> 才能让栈更新等 UserData 成功，否则栈会 UPDATE_COMPLETE 但应用失败。</li>
-<li>CodePipeline 编排、CodeBuild 构建、CodeDeploy 部署、CodeArtifact 包、ECR 镜像、S3 通用制品。</li>
-<li>同一 stage 多个动作相同 runOrder 并行；执行模式区分 PARALLEL/SUPERSEDED/QUEUED。</li>
-<li>跨账户流水线制品：目标账户角色 + 制品桶策略 + customer managed KMS key policy（aws/s3 托管 key 不够）。</li>
-<li>制品不能直接从 Account B 经 A 传到 C，需要在 pipeline account 重新打包/发布。</li>
-<li>CodeArtifact 的 domain 在共享账户、repo 在团队账户、共享仓做 upstream、用 repo policy 授权。</li>
-<li>ECR 私有 registry：pull-through cache 缓存公有/上游镜像；VPC 无公网要 ECR interface endpoint + S3 gateway endpoint。</li>
-<li>S3 复制默认只复制新对象；存量用 S3 Batch Operations；15min SLA 用 RTC；全局故障切换用 MRAP + SubmitMultiRegionAccessPointRoutes。</li>
-<li>Storage Gateway File Gateway 看不到直接写 S3 的对象 → RefreshCache。</li>
-<li>S3 Object Lambda access point 读取时变换/脱敏，不复制多份数据。</li>
-<li>EKS Pod Identity 需要 EKS Auth API 可达 + Pod Identity Agent add-on；IRSA 需要 OIDC provider。</li>
-<li>EKS 默认 Pod CIDR 172.17.0.0/16，VPC 子网别冲突；ECS ALB 健康检查失败先看 grace period。</li>
-<li>Lambda 读 SQS 用 ReportBatchItemFailures 防重复；Lambda 读 RDS/Aurora 用 RDS Proxy；Lambda 内存增大同步提高 CPU。</li>
+<li><strong>SCP 是上限，不是授权</strong>：因为 SCP 只与 IAM 求交集；管理账户不受限，避免把自己锁死。</li>
+<li><strong>权限边界限制身份策略，不阻止别人改角色</strong>：它挂在被限制主体上，不是保护壳。</li>
+<li><strong>Config 只检测，修复调 SSM Automation</strong>：Config 不在请求路径上；真正改资源的是 Automation。</li>
+<li><strong>自定义 Config 规则 Lambda 失败先看 resource policy</strong>：Config 是服务主体，需要被允许 invoke。</li>
+<li><strong>CloudFormation 看不到实例内脚本</strong>：所以有 cfn-signal/WaitOnResourceSignals；UserData 不重跑运行实例。</li>
+<li><strong>CloudFormation Hooks 只拦 CFN 路径</strong>：它不是防火墙，控制台直接创建拦不住。</li>
+<li><strong>S3 复制只管新对象、要版本控制</strong>：存量用 Batch Operations；15 分钟用 RTC；全局切换用 MRAP。</li>
+<li><strong>Storage Gateway 有缓存</strong>：第三方直写 S3 后要 RefreshCache。</li>
+<li><strong>CodeDeploy 标签组内 OR、组间 AND</strong>：多标签组取交集才能精确圈定实例。</li>
+<li><strong>跨账户四件套</strong>：目标角色 trust + 调用方 sts:AssumeRole + 目标角色权限 + 资源桶/KMS policy。</li>
+<li><strong>Lambda 只有 15 分钟</strong>：长批处理用 Glue/Step Functions/ECS。</li>
+<li><strong>HPA 的分母是 requests</strong>：requests 太低会导致利用率虚高；要先用 VPA/压测校准。</li>
 </ol>
 <hr />
-<h2 id="_4">五、下一轮复习建议</h2>
-<ol>
-<li><strong>先做 114 道错题</strong>：用主工作簿 <code>13_错题清单</code> 或练习模式“按错题次数排序”，每道题只回答两问：①我原来选了哪个错项？②正确项对应上面哪一条口诀？目标是把 15 个 <code>IAM</code> 错题和 6 个 <code>S3 复制</code> 错题全部降到 0。</li>
-<li><strong>再复习 64 道标记题</strong>：标记题里明明有 43 对但不确定，说明你是“蒙对”；把这 64 题当错题重做，重点看错因。</li>
-<li><strong>补 14 个未覆盖考点（19 题）+ 低覆盖预警考点</strong>：详见 <code>03_未作答新考点评估与学习材料.md</code>。它们不一定会在大考出现，但属于你这次完全没验证过的知识面。</li>
-<li><strong>针对 4 个服务做一次口头讲解</strong>：合上资料，用 60 秒讲清“Systems Manager / AWS Config / SCP / CloudFormation 各解决什么问题、什么时候选谁”；讲不出来的点回到 <code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>。</li>
-<li><strong>重做整套 477 题时</strong>：先按领域做，安全与合规/安全基线题要求 ≥75% 正确率；SDLC 题要求 ≥70%；每次做完把新错题写回 <code>13_错题清单</code>（或主工作簿个人笔记）。</li>
-</ol>
-<hr />
-<h2 id="2026-12-29-18">六、2026-12-29 进度更新：新考点覆盖完成 + 新增 18 道错题</h2>
-<p>当前累计：已作答 <strong>272 / 477</strong>，答对 <strong>140</strong>，答错 <strong>132</strong>，未作答 <strong>205</strong>；知识点覆盖 <strong>91/91</strong>（14 个新考点种子题已完成，5 对 / 9 错）。相对初始 239 题新增 33 题：<strong>15 对 / 18 错</strong>。</p>
-<p>累计错题错因：<strong>B 机制细节 79 题（59.8%）+ A 服务分工 44 题（33.3%）</strong>；C 4、D 3、E 2。</p>
-<h3 id="18-11__2026-12-29md">新增 18 道错题（详细逐项解析见 <code>11_新增错题补充_2026-12-29.md</code>）</h3>
-<table>
-<thead>
-<tr>
-<th>题号</th>
-<th>领域</th>
-<th>考点</th>
-<th>你的答案 → 正确答案</th>
-<th>错因</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Q16</td>
-<td>01_SDLC自动化</td>
-<td>源码仓库与 CodeConnections 集成</td>
-<td>B → A</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q43</td>
-<td>04_监控与日志</td>
-<td>X-Ray 与 OpenTelemetry</td>
-<td>C、E → A、C</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q69</td>
-<td>01_SDLC自动化</td>
-<td>源码仓库与 CodeConnections 集成</td>
-<td>D → B</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q73</td>
-<td>05_事件响应</td>
-<td>Auto Scaling 活动与生命周期排查</td>
-<td>C → A</td>
-<td>D 场景目标/优化词误判</td>
-</tr>
-<tr>
-<td>Q80</td>
-<td>02_配置管理与IaC</td>
-<td>cfn-init 与 cfn-signal 实例引导</td>
-<td>C → D</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q112</td>
-<td>02_配置管理与IaC</td>
-<td>UpdatePolicy 与 Auto Scaling 组更新</td>
-<td>D → A</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q141</td>
-<td>04_监控与日志</td>
-<td>CloudWatch 告警与复合告警</td>
-<td>D → B</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q182</td>
-<td>05_事件响应</td>
-<td>Trusted Advisor 与服务配额监控</td>
-<td>C → B</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q265</td>
-<td>05_事件响应</td>
-<td>Lambda 与 Step Functions 修复编排</td>
-<td>C → D</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q300</td>
-<td>04_监控与日志</td>
-<td>CloudWatch 代理与自定义指标</td>
-<td>A → C</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q305</td>
-<td>05_事件响应</td>
-<td>EventBridge 事件驱动响应</td>
-<td>B → C</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q320</td>
-<td>06_安全与合规</td>
-<td>审计与取证</td>
-<td>B → C</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q341</td>
-<td>04_监控与日志</td>
-<td>CloudWatch 指标流</td>
-<td>D → A</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q364</td>
-<td>01_SDLC自动化</td>
-<td>流水线自动化测试分层</td>
-<td>A → D</td>
-<td>A 概念/服务分工混淆</td>
-</tr>
-<tr>
-<td>Q375</td>
-<td>03_弹性云方案</td>
-<td>故障隔离与混沌工程</td>
-<td>A → C</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q421</td>
-<td>03_弹性云方案</td>
-<td>缓存与 CDN 加速</td>
-<td>A → B</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q432</td>
-<td>05_事件响应</td>
-<td>安全事件响应</td>
-<td>A、E → B、E</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-<tr>
-<td>Q433</td>
-<td>06_安全与合规</td>
-<td>Secrets Manager 凭证轮换</td>
-<td>A → D</td>
-<td>B 机制细节/配置边界不清</td>
-</tr>
-</tbody>
-</table>
-<p><strong>下一步</strong>：先用 <code>11</code>/<code>06</code> 把新增 18 错题按选项复盘；同考点仍有 5 道备选题未作答（Q196、Q165、Q337、Q86、Q60）可作二刷；然后沿 <code>08_六天冲刺计划</code> 继续 Day 1 下午 IAM/SCP 与后续计划。</p>
-<hr />
-<p><em>配套文件：<code>index.html</code>（HTML 总导航）、<code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>、<code>03_未作答新考点评估与学习材料.md</code>、<code>04_脑图与决策树.md</code>、<code>05_复习脑图.html</code>、<code>06_错题选项逐项解析.md</code>、<code>07_AWS设计背景与文档索引.md</code>，以及主工作簿新增表 <code>11</code>–<code>18</code>。</em></p></article></main>
+<p><em>配套：<code>index.html</code>（HTML 总导航）、<code>06_错题选项逐项解析.md</code>（132 题逐项解析）、<code>07_AWS设计背景与文档索引.md</code>、<code>10_AWS服务关联关系与常见配置图谱.md</code>、<code>11_新增错题补充_2026-12-29.md</code>、<code>12_IAM策略_权限边界_资源策略_信任策略速查.md</code>、<code>13_DOP概念答疑速查.md</code>、<code>08_六天冲刺计划_2026-12-29至2026-01-03.md</code>。</em></p></article></main>
 <a class="backtop" href="#top" title="回到顶部">↑</a>
 
 </body></html>

@@ -43,625 +43,356 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <body id="top">
 <div class="topbar"><div class="wrap"><h1>AWS 服务关联关系与常见配置图谱</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
 <nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html" class="active">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a></div></nav>
-<main><article class="card md-body"><h1 id="aws-dop-c02">AWS DOP-C02 服务关联关系与常见配置图谱</h1>
+<main><article class="card md-body"><h1 id="aws-dop-c02">AWS DOP-C02 服务关联关系与常见配置图谱（读懂版）</h1>
 <blockquote>
-<p>目的：把容易孤立记忆的服务放回它们真实协作的链路里——<strong>谁调用谁、谁信任谁、数据/事件往哪里流、常见配置长什么样</strong>。过一遍流程图，再做 <code>06_错题选项逐项解析</code> 和 <code>08_六天冲刺计划</code>，能显著减少“知道每个服务却选错组合”的问题。</p>
-<p>本文覆盖 8 条主链路 + 常见配置清单 + 考试关系陷阱；所有 AWS 官方文档链接 2026-12-28 已验证可访问。</p>
+<p>这版先给每条链路讲一个“业务故事/要解决的问题”，再看流程图和配置。考试里很多题不是选单个服务，而是选<strong>服务之间怎么连接</strong>；先把链路想明白，再记配置。</p>
 </blockquote>
+<h2 id="0">0. 读图前先记住三句话</h2>
+<ol>
+<li><strong>账户边界用 Organizations/Control Tower 管</strong>（谁能做什么、账户基线）。</li>
+<li><strong>身份边界用 IAM/AssumeRole 管</strong>（谁扮演谁、权限给到哪个角色）。</li>
+<li><strong>资源边界用资源策略/KMS/网络控制</strong>（S3/KMS/Lambda/VPC/ECR 各自的门禁）。</li>
+</ol>
 <hr />
-<h2 id="1-control-tower">1. 组织治理与 Control Tower 全景</h2>
-<h3 id="_1">流程图</h3>
+<h2 id="1-organizations-control-tower">1. Organizations + Control Tower：多账户怎么“开局”</h2>
+<p><strong>业务故事</strong>：公司要开几十个 AWS 账户，不可能每个账户手工开 CloudTrail、建 Config、配 IAM Identity Center、建 S3 日志桶。需要一套标准 landing zone，并保证以后新建的账户自动继承基线。</p>
 <div class="mermaid">flowchart TD
     Root[Organizations Root&lt;br/&gt;管理账户 Management Account]
-    Root --&gt;|OU: Security| Sec[Audit / Security Account&lt;br/&gt;GuardDuty Security Hub Config 委派管理员]
-    Root --&gt;|OU: Core| Log[Log Archive Account&lt;br/&gt;S3 日志桶 + KMS]
-    Root --&gt;|OU: Core| Shared[Service / Shared Services Account&lt;br/&gt;CI/CD Artifact CodeArtifact ECR]
-    Root --&gt;|OU: Workload| AppA[Application Account A&lt;br/&gt;dev/test]
-    Root --&gt;|OU: Workload| AppB[Application Account B&lt;br/&gt;prod]
-    Root --&gt; CT[Control Tower&lt;br/&gt;Landing zone]
-    CT --&gt; CT1[Landing zone baseline&lt;br/&gt;CloudTrail org trail / Config / IAM Identity Center / KMS]
-    CT --&gt; CT2[Controls 旧称 guardrails]
-    CT2 --&gt; P[Preventive 预防型&lt;br/&gt;SCP 拒绝 API]
-    CT2 --&gt; D[Detective 检测型&lt;br/&gt;Config 规则]
-    CT2 --&gt; PR[Proactive 主动型&lt;br/&gt;CloudFormation Hooks/Guard]
+    Root --&gt; Sec[Audit / Security Account&lt;br/&gt;GuardDuty/Security Hub 委派管理员]
+    Root --&gt; Log[Log Archive Account&lt;br/&gt;S3 日志桶 + KMS]
+    Root --&gt; Shared[Service / Shared Services Account&lt;br/&gt;CI/CD 制品 共享网络]
+    Root --&gt; Workload[Workload OU]
+    Workload --&gt; App[Application Accounts&lt;br/&gt;dev/test/prod]
+    Root --&gt; CT[Control Tower Landing Zone]
+    CT --&gt; Baseline[基线: CloudTrail/Config/Identity Center/S3/KMS/角色]
+    CT --&gt; Controls[Controls 旧称 guardrails]
+    Controls --&gt; SCP[预防型 = SCP 拒绝 API]
+    Controls --&gt; Config[检测型 = Config 规则]
+    Controls --&gt; Hooks[主动型 = CloudFormation Hooks]
     CT --&gt; AF[Account Factory&lt;br/&gt;Service Catalog + CloudFormation]
-    CT --&gt; CfCT[CfCT / AFT&lt;br/&gt;自定义基线 / Terraform 账户工厂]
-    Shared -. sts:AssumeRole 部署 .-&gt; AppA
-    Shared -. sts:AssumeRole 部署 .-&gt; AppB
-    Sec -. 聚合 findings .-&gt; CT2
-    Log -. 集中日志 .-&gt; CT1</div>
-<h3 id="_2">关系与职责</h3>
-<table>
-<thead>
-<tr>
-<th>服务/组件</th>
-<th>与其它服务的关系</th>
-<th>解决什么问题</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Organizations</strong></td>
-<td>管理账户、OU、成员账户、SCP 组织树；是 Control Tower/StackSets/Service Catalog 的组织基础</td>
-<td>多账户统一管理、账单、权限护栏</td>
-</tr>
-<tr>
-<td><strong>SCP</strong></td>
-<td>挂 root/OU/account；Control Tower 预防型 control 的底层；与 IAM policy 求交集</td>
-<td>限制成员账户 IAM 主体最高权限，不可被账户内管理员绕过</td>
-</tr>
-<tr>
-<td><strong>Control Tower</strong></td>
-<td>基于 Organizations；编排 CloudTrail、Config、IAM Identity Center、S3/KMS、Service Catalog、SCP、CFN Hooks；管理 landing zone 与 Account Factory</td>
-<td>快速建立安全合规多账户 landing zone + 标准化账户开通 + 持续护栏与漂移检测</td>
-</tr>
-<tr>
-<td><strong>AWS Config</strong></td>
-<td>检测型 control 底层；记录配置历史、规则评估、合规包/聚合器；remediation 调 SSM Automation；finding 可发 EventBridge/Security Hub</td>
-<td>资源配置合规检测与历史</td>
-</tr>
-<tr>
-<td><strong>CloudFormation StackSets</strong></td>
-<td>跨账户/区域部署同一模板；service-managed 依赖 Organizations trusted access；可用于替代/补充 Control Tower 自定义基线</td>
-<td>给现有+未来账户统一部署模板</td>
-</tr>
-<tr>
-<td><strong>IAM Identity Center</strong></td>
-<td>landing zone 启用；permission sets 分配到 OU/账户；生成各账户 IAM role；可委派管理员到独立账户</td>
-<td>中央 workforce 单点登录与跨账户授权，避免每账户 IAM 用户</td>
-</tr>
-<tr>
-<td><strong>CloudTrail</strong></td>
-<td>组织跟踪投递到 Log archive account 的 S3/CloudWatch Logs；是 GuardDuty 的重要事件源之一</td>
-<td>API 调用审计与取证</td>
-</tr>
-<tr>
-<td><strong>Security Hub / GuardDuty</strong></td>
-<td>通常把 Security account 注册为委派管理员；Security Hub 聚合 GuardDuty/Inspector/Macie/Config findings</td>
-<td>威胁检测与集中安全姿态</td>
-</tr>
-</tbody>
-</table>
-<h3 id="_3">常见配置</h3>
-<ol>
-<li>
-<p><strong>SCP：禁止非指定区域（示例）</strong>
-   <code>json
-   {
-     "Version": "2012-10-17",
-     "Statement": [{
-       "Sid": "DenyOutsideUS",
-       "Effect": "Deny",
-       "Action": "*",
-       "Resource": "*",
-       "Condition": {
-         "StringNotEquals": { "aws:RequestedRegion": ["us-east-1", "us-west-2"] },
-         "Bool": { "aws:PrincipalIsAWSService": "false" }
-       }
-     }]
-   }</code>
-   - 挂到 root/OU；不需要在账户内逐 IAM 用户配置；
-   - 需要告警时配 CloudTrail 全区域 + CloudWatch Logs metric filter/alarm。</p>
-</li>
-<li>
-<p><strong>SCP：强制 S3 PutObject 使用 KMS 加密（示例）</strong>
-   <code>json
-   {
-     "Version": "2012-10-17",
-     "Statement": [{
-       "Sid": "DenyUnencryptedS3PutObject",
-       "Effect": "Deny",
-       "Action": "s3:PutObject",
-       "Resource": "arn:aws:s3:::example-bucket/*",
-       "Condition": {
-         "StringNotEquals": { "s3:x-amz-server-side-encryption": "aws:kms" }
-       }
-     }]
-   }</code>
-   - 注意动作是 <code>s3:PutObject</code>，不是 <code>s3:CreateBucket</code>（Q356）。</p>
-</li>
-<li>
-<p><strong>SCP：保护基线角色/资源（示例思路）</strong>
-   - Deny <code>iam:UpdateRole/DeleteRole</code> 等，Resource 指向基线角色 ARN；
-   - Condition <code>ArnNotEquals</code> 让可信管理员/管理账户角色例外（Q26、Q391）。</p>
-</li>
-<li>
-<p><strong>Control Tower landing zone</strong>
-   - 在 home region 启用；
-   - 建立 Log archive、Audit 账户与 OU；
-   - 启用基线：CloudTrail org trail、Config recorder、IAM Identity Center、S3 log bucket、KMS；
-   - 按 OU 启用 controls：预防型（SCP）、检测型（Config rule）、主动型（CFN Hook）；
-   - 新账户通过 <strong>Account Factory</strong> 创建，自动放入指定 OU 并应用 controls/network；
-   - 自定义 OU 基线用 <strong>CfCT</strong>（Service Catalog product + CFN template + <code>AWSControlTowerBlueprintAccess</code> role，Q163）或 <strong>AFT</strong>（Terraform，Q19 配置 <code>aft_feature_enterprise_support</code>）；
-   - 出现 Control Tower drift：修复/重新注册 OU 或账户基线，不要手工改 Control Tower 托管资源。</p>
-</li>
-</ol>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html" target="_blank" rel="noopener">Organizations</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html" target="_blank" rel="noopener">Control Tower</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/controls.html" target="_blank" rel="noopener">Controls</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html" target="_blank" rel="noopener">Account Factory</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/cfct-overview.html" target="_blank" rel="noopener">CfCT</a>、<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html" target="_blank" rel="noopener">SCP evaluation</a></p>
+    Shared -. sts:AssumeRole 部署 .-&gt; App
+    Log -. 集中日志 .-&gt; CT</div>
+<p><strong>为什么这样设计</strong>：
+- <strong>Control Tower 不是替代四件套</strong>：预防型 controls 底层是 SCP，检测型底层是 Config 规则，主动型底层是 CFN Hooks；它负责把它们和 Organizations、CloudTrail、S3、KMS、IAM Identity Center 一起编排成 landing zone。
+- <strong>Account Factory</strong> 用 Service Catalog/CloudFormation 创建标准账户，自动放入 OU 并套 controls；CfCT 用 CloudFormation + Service Catalog 做 OU 自定义基线（Q163）；AFT 用 Terraform 管账户工厂（Q19 用 <code>aft_feature_enterprise_support</code> feature flag，不是 Control Tower parameter）。
+- <strong>它不做 SSM 的节点运维</strong>：给 EC2/on-prem 打补丁仍是 Systems Manager 的事；Config remediation 可以调 SSM Automation。</p>
+<p><strong>常见配置</strong>：
+- landing zone 在某个 home region 启动；建立 Log Archive / Audit 账户与 OU 结构；
+- 按 OU 启用 controls：预防型 SCP、检测型 Config rule、主动型 CFN Hook；
+- 新账户走 Account Factory；自定义基线走 CfCT/AFT；
+- 防止 Config recorder 被停用/修改：SCP 保护基线资源（Q52/Q66）；
+- 需求只是“现有+新账户统一 IAM 模板”时，用 CloudFormation StackSets service-managed + auto deployment 更直接（Q382/Q63）。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html" target="_blank" rel="noopener">Organizations 管理账户</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html" target="_blank" rel="noopener">Control Tower</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/controls.html" target="_blank" rel="noopener">Controls</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/cfct-overview.html" target="_blank" rel="noopener">CfCT</a></p>
 <hr />
-<h2 id="2-assumerole">2. 身份、账户与 AssumeRole 关系</h2>
-<h3 id="_4">流程图</h3>
+<h2 id="2-assumerole">2. 管理账户 / 服务账户 / 应用账户与 AssumeRole</h2>
+<p><strong>业务故事</strong>：流水线在共享服务账户，代码要部署到应用账户；员工不希望在每个账户都有 IAM 用户。</p>
 <div class="mermaid">flowchart LR
-    subgraph Mgmt[Management Account]
-      Org[Organizations / SCP root / Billing]
-      CT[Control Tower Landing Zone]
-      IC[IAM Identity Center]
-    end
-    subgraph Shared[Service / Shared Services Account]
-      Pipeline[CodePipeline Service Role]
-      Build[CodeBuild Service Role]
-      Artifact[(S3 Artifact Bucket)]
-      KMS[KMS CMK]
-      CFNRole[CloudFormation Service Role]
+    User[员工] --&gt;|Identity Center Permission Set| SSORole[各账户 SSO Role]
+    subgraph Shared[Service Account]
+      Pipeline[CodePipeline Role]
+      Build[CodeBuild Role]
+      Artifact[(S3 Artifact Bucket + KMS CMK)]
     end
     subgraph App[Application Account]
-      DeployRole[AppDeployRole&lt;br/&gt;Trust: Pipeline Role]
-      Workload[EC2 / ECS / EKS / Lambda / S3]
-      EKS[EKS Access Entry / aws-auth]
+      DeployRole[AppDeployRole&lt;br/&gt;trust Pipeline Role]
+      Workload[EC2/ECS/EKS/Lambda]
     end
-    User[员工 / SSO 用户] --&gt;|Identity Center Permission Set| Role[各账户 AWSReservedSSO Role]
-    IC --&gt; Role
+    subgraph Mgmt[Management Account]
+      Org[Organizations / SCP root]
+      CT[Control Tower]
+    end
     Pipeline --&gt;|sts:AssumeRole + RoleArn| DeployRole
-    Build --&gt;|sts:AssumeRole| DeployRole
     DeployRole --&gt; Workload
-    DeployRole --&gt; EKS
-    Artifact --&gt;|s3:GetObject| DeployRole
-    KMS --&gt;|kms:Decrypt| DeployRole
-    Pipeline --&gt; CFNRole
+    Artifact --&gt;|bucket policy + KMS key policy| DeployRole
     Org --&gt;|OrganizationAccountAccessRole| DeployRole</div>
-<h3 id="_5">关系与常见配置</h3>
-<ul>
-<li><strong>Trust policy 在目标角色账户</strong>：应用账户 <code>AppDeployRole</code> 的 trust policy principal 写服务账户的 CodePipeline/CodeBuild/Lambda role ARN；可加 <code>aws:PrincipalOrgID</code>、ExternalId。</li>
-<li><strong>调用方 identity policy</strong>：服务账户流水线/构建角色需 <code>sts:AssumeRole</code> Resource 指向目标 role ARN。</li>
-<li><strong>目标角色 identity policy</strong>：定义 assume 后能做什么（最小权限，如 CloudFormation/ECS/EKS/S3 读）。</li>
-<li><strong>跨账户流水线四件套</strong>：
-  1. 应用账户部署角色 trust policy 信任流水线角色；
-  2. 目标角色权限授予部署动作；
-  3. 制品桶 policy 允许目标角色 <code>s3:GetObject</code>；
-  4. KMS key policy 允许目标角色 <code>kms:Decrypt</code>（用 customer managed key，不用不可改策略的 aws/s3 托管 key，Q121）。</li>
-<li><strong>跨账户 Lambda/EKS/CFN</strong>：</li>
-<li>Q125：应用账户部署角色信任集中 DevOps 账户；把该角色映射到 EKS 权限（access entry/aws-auth）；</li>
-<li>Q61：CloudFormation service role + <code>iam:PassRole</code>；</li>
-<li>Q247：管理账户创建角色允许新账户 Lambda role assume 来调用 Organizations <code>CreateAccount</code>；</li>
-<li>Q29：workload 账户角色信任 operations 账户；operations 账户用户组有 <code>sts:AssumeRole</code> 权限。</li>
-<li><strong>Kubernetes ServiceAccount</strong>：IRSA 用 OIDC trust（<code>:sub</code> 条件）；Pod Identity 用 EKS Auth + Agent add-on；不是 AWS account。</li>
-<li><strong>排查顺序</strong>：CloudTrail 看是谁在 AssumeRole / 调用被拒 → 查 trust policy → 查调用方 identity policy（<code>sts:AssumeRole</code>）→ 查目标角色 permission policy → 查资源策略（S3 bucket policy/KMS key policy/ECR repo policy/Lambda resource policy）→ 查 SCP/权限边界。</li>
-</ul>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html" target="_blank" rel="noopener">IAM cross-account roles</a>、<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html" target="_blank" rel="noopener">PassRole</a>、<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html" target="_blank" rel="noopener">CodePipeline cross-account</a>、<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html" target="_blank" rel="noopener">CloudFormation service role</a>、<a href="https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html" target="_blank" rel="noopener">EKS access entries</a></p>
+<p><strong>为什么这样设计</strong>：AWS 账户是强隔离边界，但跨账户又需要临时凭证，不能复制长期 access key。所以用 <strong>角色信任 + AssumeRole</strong>：目标账户角色 trust 调用方角色；调用方身份策略允许 <code>sts:AssumeRole</code>；代入后由目标角色权限决定能做什么。</p>
+<p><strong>常见配置</strong>：
+- 应用账户部署角色 trust policy principal = 服务账户流水线角色 ARN；调用方 identity policy 允许 <code>sts:AssumeRole</code>；
+- 跨账户 CodePipeline 还要：制品桶 policy 允许目标角色 <code>s3:GetObject</code>、customer managed KMS key policy 允许 <code>kms:Decrypt</code>（Q121）；AWS managed <code>aws/s3</code> key 的 key policy 不能改，不能跨账户共享；
+- 反例：artifact 不能从非 pipeline 账户 B 直接给非 pipeline 账户 C，必须经 A 中转重新发布（Q464）；
+- CloudFormation service role + 调用者 <code>iam:PassRole</code>（Q61）；管理账户建角色让新账户 Lambda AssumeRole 创建 Organizations 账户（Q247）；
+- 跨账户 EKS：应用账户角色信任集中 DevOps 账户角色，并在应用账户配置 EKS access entry/aws-auth（Q125）；
+- 第三方访问：角色 + ExternalId 防 confused deputy。</p>
+<p>更多细节见 <code>09_管理账户_服务账户_应用账户与AssumeRole.md</code>。</p>
 <hr />
-<h2 id="3">3. 安全检测、合规与自动响应链路</h2>
-<h3 id="_6">流程图</h3>
+<h2 id="3">3. 安全检测、合规与自动响应</h2>
+<p><strong>业务故事</strong>：安全团队要同时回答四个问题：①有没有人调用敏感 API？②资源配置是否合规？③有没有漏洞/敏感数据/威胁？④发现后能不能自动处理？</p>
 <div class="mermaid">flowchart TD
-    API[API 调用 / 资源变更 / 日志流量] --&gt; CTrail[CloudTrail&lt;br/&gt;API 审计]
-    API --&gt; VPC[VPC Flow Logs / DNS 日志 / EKS audit]
-    API --&gt; Config[AWS Config&lt;br/&gt;配置项 + 配置历史]
-    API --&gt; S3[S3 对象]
-    CTrail --&gt; GD[GuardDuty 威胁检测]
-    VPC --&gt; GD
-    S3 --&gt; Macie[Macie 敏感数据发现]
-    Config --&gt; Rules[Config Rules / Organization Rules / Conformance Packs]
+    API[API 调用 / 资源变更] --&gt; CT[CloudTrail 审计]
+    API --&gt; Config[AWS Config 配置记录]
+    API --&gt; Logs[VPC Flow/DNS/EKS/S3 日志]
+    CT --&gt; GD[GuardDuty 威胁检测]
+    Logs --&gt; GD
+    Config --&gt; Rules[Config Rules/Conformance Packs]
     Rules --&gt;|不合规| EB[EventBridge]
-    Rules --&gt;|remediation| SSM[SSM Automation runbook]
-    GD --&gt;|findings| EB
-    Macie --&gt;|findings| EB
-    Inspector[Inspector 漏洞扫描&lt;br/&gt;EC2/ECR/Lambda] --&gt; EB
-    Trusted[Trusted Advisor 账户体检/配额] --&gt; EB
-    EB --&gt; Lambda[Lambda / Step Functions / SNS / SQS]
-    EB --&gt; SH[Security Hub 聚合评分]
-    GD --&gt; SH
-    Inspector --&gt; SH
-    Macie --&gt; SH
-    Rules --&gt; SH
-    FW[Firewall Manager] --&gt;|组织级 WAF/SG/NACL 策略| WAF[AWS WAF / Shield / VPC SG]
-    EB --&gt; Auto[自动修复/工单/通知/终止实例]</div>
-<h3 id="_7">关系与常见配置</h3>
-<ul>
-<li><strong>CloudTrail</strong>：组织跟踪（管理账户创建）→ S3 日志归档 + CloudWatch Logs；管理事件默认，S3 对象/Lambda 调用等数据事件需显式开启且额外计费；长期查询用 Athena 或 CloudTrail Lake。</li>
-<li><strong>Config</strong>：在所有目标区域启用 recorder；organization rule/conformance pack 统一下发；聚合器集中查看；remediation 关联 SSM Automation（可自动/手动/重试）；自定义 Lambda 规则要授权 Config invoke（Lambda resource policy）。</li>
-<li><strong>EventBridge 事件驱动</strong>：Config compliance change、GuardDuty finding、Security Hub findings、Trusted Advisor check refresh status、AWS Health event 都可通过 EventBridge 规则路由到 Lambda/SNS/Step Functions/SSM Automation。</li>
-<li><strong>Security Hub</strong>：聚合 GuardDuty/Inspector/Macie/Config 等 findings，按安全标准评分；<strong>不是检测源</strong>。</li>
-<li><strong>Firewall Manager</strong>：组织级下发 WAF Web ACL、Shield Advanced、安全组、NACL、DNS Firewall 策略；可自动关联新创建资源（Q8）。</li>
-<li><strong>Macie 成本</strong>：排除 CloudTrail 日志桶、按标签/前缀/时间范围缩小 discovery job（Q169）。</li>
-<li><strong>GuardDuty 自动响应</strong>：finding → EventBridge → Lambda 终止 EC2/隔离资源（Q480）。</li>
-<li><strong>Trusted Advisor</strong>：服务配额/最佳实践检查；定时 Lambda <code>RefreshTrustedAdvisorCheck</code>，EventBridge 匹配 Trusted Advisor 事件 → Lambda 通知第三方（Q182）。</li>
-</ul>
+    Rules --&gt;|remediation| SSM[SSM Automation]
+    GD --&gt; EB
+    Inspector[Inspector 漏洞扫描] --&gt; EB
+    Macie[Macie S3 敏感数据] --&gt; EB
+    Trusted[Trusted Advisor 配额/最佳实践] --&gt; EB
+    EB --&gt; SH[Security Hub 聚合/评分]
+    EB --&gt; Lambda[Lambda/Step Functions/SNS/SSM]
+    Firewall[Firewall Manager] --&gt; WAF[组织级 WAF/SG/NACL]</div>
+<p><strong>为什么这样设计</strong>：不同安全服务看的数据面不同：
+- <strong>CloudTrail</strong> = API 调用审计（谁做了什么）；
+- <strong>AWS Config</strong> = 资源配置状态/合规历史（事后检测，不阻止创建）；
+- <strong>GuardDuty</strong> = 威胁检测（异常行为、挖矿、恶意 IP）；
+- <strong>Inspector</strong> = 软件/镜像/函数漏洞；
+- <strong>Macie</strong> = S3 敏感内容发现；
+- <strong>Trusted Advisor</strong> = 账户最佳实践/服务配额体检；
+- <strong>Security Hub</strong> = 聚合 findings 和标准评分（不是检测源）；
+- <strong>Firewall Manager</strong> = 组织级下发 WAF/SG/NACL 策略。</p>
+<p><strong>常见配置</strong>：
+- Config：所有区域开 recorder → organization rule/conformance pack → remediation 调 SSM Automation；自定义规则 Lambda 要允许 <code>config.amazonaws.com</code> invoke；
+- CloudTrail：管理账户创建 organization trail → S3/CloudWatch Logs；S3 对象访问要显式启用 data events（额外计费）；root 登录告警用 Logs metric filter + alarm + SNS；
+- GuardDuty：启用 finding → EventBridge 规则 → Lambda 自动终止/隔离（Q480）；
+- Security Hub/GuardDuty/Config 常把安全账户注册为 <strong>delegated administrator</strong>；
+- Macie 成本优化：排除 CloudTrail 日志桶、缩小扫描范围/标签过滤（Q169）。</p>
 <p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html" target="_blank" rel="noopener">CloudTrail org trail</a>、<a href="https://docs.aws.amazon.com/config/latest/developerguide/remediation.html" target="_blank" rel="noopener">Config remediation</a>、<a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html" target="_blank" rel="noopener">GuardDuty</a>、<a href="https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html" target="_blank" rel="noopener">Inspector</a>、<a href="https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html" target="_blank" rel="noopener">Macie</a>、<a href="https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html" target="_blank" rel="noopener">Trusted Advisor</a></p>
 <hr />
-<h2 id="4-systems-manager">4. Systems Manager 节点运维关系</h2>
-<h3 id="_8">流程图</h3>
+<h2 id="4-systems-manager">4. Systems Manager 节点运维链路</h2>
+<p><strong>业务故事</strong>：机器可能在私网、本地机房或边缘，不能开放入站端口；还需要统一打补丁、跑脚本、维持状态、查当前安装清单。</p>
 <div class="mermaid">flowchart LR
-    Node[EC2 / On-prem / IoT Greengrass&lt;br/&gt;SSM Agent 出站 HTTPS]
-    Node --&gt; Run[Run Command 一次性脚本]
-    Node --&gt; State[State Manager Association&lt;br/&gt;持续期望状态]
+    Node[EC2 / On-prem / IoT Greengrass&lt;br/&gt;SSM Agent 主动出站]
+    Node --&gt; Run[Run Command 一次性执行]
+    Node --&gt; State[State Manager 持续 Association]
     Node --&gt; Patch[Patch Manager&lt;br/&gt;Baseline + Maintenance Window]
-    Node --&gt; Auto[Automation Runbook&lt;br/&gt;多步骤/审批/调用 AWS API]
-    Node --&gt; Inv[Inventory&lt;br/&gt;软件/网络/补丁清单]
-    Node --&gt; Param[Parameter Store&lt;br/&gt;配置参数/SecureString]
-    Patch --&gt; CW[CloudWatch / Config 合规]
-    Inv --&gt; Config[AWS Config 配置历史]
-    Config --&gt;|remediation| Auto
-    Secrets[Secrets Manager&lt;br/&gt;自动轮换 Lambda] --&gt;|Parameter Store 保留路径| Param
-    EB[EventBridge] --&gt; Auto
-    EB --&gt; Run</div>
-<h3 id="_9">常见配置</h3>
-<ul>
-<li><strong>EC2 接入</strong>：IAM instance profile 附 <code>AmazonSSMManagedInstanceCore</code>；SSM Agent 能出站连 SSM endpoint（无公网时用 VPC interface endpoint 或代理/NAT）。</li>
-<li><strong>On-prem 接入</strong>：Hybrid Activation（Activation Code + ID）安装 SSM Agent，配置 IAM service role；不要给机器建长期 access key。</li>
-<li><strong>补丁</strong>：Patch baseline（可含默认 OS 仓库 + 自定义仓库）+ Patch Group 标签 + Maintenance Window 执行 <code>AWS-RunPatchBaseline</code>；需要动态指定基线时用 <code>BaselineOverride</code>。</li>
-<li><strong>State Manager vs Run Command vs Automation</strong>：持续维持配置/计划任务用 State Manager；一次性命令用 Run Command；多步骤编排/审批/跨资源调用用 Automation。</li>
-<li><strong>SSM Inventory vs AWS Config（Q470）</strong>：这里的 Config 是 <strong>AWS Config</strong>。</li>
-<li>SSM Agent 采集 → <strong>SSM Inventory</strong> 保存/展示节点<strong>当前</strong>软件、网络、Windows 更新清单；Resource Data Sync 可同步到 S3 供查询。</li>
-<li><strong>AWS Config</strong> 将 <code>AWS::SSM::ManagedInstanceInventory</code> 作为资源配置项记录随时间的变化，提供配置历史、合规规则评估和最长 7 年留存。</li>
-<li>流程：<code>SSM Agent → SSM Inventory（当前清单）→（AWS Config 记录为资源配置项）→ 配置时间线/合规规则/7年留存</code>；如果只要“现在装了什么”，Inventory 足够；要“历史变化 + 合规 + 7 年”，Inventory + AWS Config。</li>
-<li><strong>Parameter Store vs Secrets Manager</strong>：配置参数放 Parameter Store；需要自动轮换的密钥放 Secrets Manager，应用通过 <code>/aws/reference/secretsmanager/...</code> 保留路径读取（Q433）。</li>
-</ul>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html" target="_blank" rel="noopener">SSM 概览</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html" target="_blank" rel="noopener">Hybrid/multicloud managed nodes</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html" target="_blank" rel="noopener">Patch Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory.html" target="_blank" rel="noopener">Inventory</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-vs-secrets-manager.html" target="_blank" rel="noopener">Parameter Store vs Secrets Manager</a></p>
+    Node --&gt; Auto[Automation Runbook]
+    Node --&gt; Inv[Inventory 当前清单]
+    Patch --&gt; ConfigC[CloudWatch/Config 合规]
+    Inv --&gt; ConfigH[AWS Config 记录历史/7年]
+    ConfigH --&gt;|remediation| Auto
+    Secrets[Secrets Manager 轮换] --&gt;|Parameter Store 保留路径| Param[Parameter Store]</div>
+<p><strong>为什么这样设计</strong>：SSM Agent 主动出站拉取任务，避免给每台机器开入站端口；身份用 EC2 instance profile 或 Hybrid Activation + IAM service role，不用长期 access key。补丁会中断业务，所以 <strong>Patch Baseline（打什么）</strong> 与 <strong>Maintenance Window（何时打）</strong> 分开；一个自定义 baseline 可以同时含默认 OS 仓库 + 自定义仓库，运行时用 <code>BaselineOverride</code> 指定（Q333）。</p>
+<p><strong>常见配置</strong>：
+- EC2：instance profile 附 <code>AmazonSSMManagedInstanceCore</code>；私网需能访问 SSM endpoint（VPC interface endpoint/代理）；
+- on-prem：Hybrid Activation 注册 + IAM service role；IoT Greengrass 用 token exchange role 部署 SSM Agent（Q47、Q118）；
+- 补丁：Patch Group 标签 + Maintenance Window + <code>AWS-RunPatchBaseline</code>（Scan/Install）；
+- <strong>Inventory vs AWS Config</strong>：Inventory 是当前安装应用/网络/Windows 更新清单；AWS Config 记录 <code>AWS::SSM::ManagedInstanceInventory</code> 的配置历史和 7 年留存/合规（Q470）；
+- Parameter Store 存配置参数；自动轮换密钥放 Secrets Manager，应用用 <code>/aws/reference/secretsmanager/...</code> 读取（Q433）。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html" target="_blank" rel="noopener">Systems Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html" target="_blank" rel="noopener">Hybrid nodes</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html" target="_blank" rel="noopener">Patch Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory.html" target="_blank" rel="noopener">Inventory</a></p>
 <hr />
-<h2 id="5-cicd">5. CI/CD、制品与镜像构建关系</h2>
-<h3 id="51">5.1 流程图</h3>
+<h2 id="5-cicd">5. CI/CD、制品与镜像构建</h2>
+<p><strong>业务故事</strong>：源码提交后自动测试、构建、打包，部署到多个账户；镜像、软件包、流水线中间产物需要不同存储；标准基础镜像要定期重建。</p>
 <div class="mermaid">flowchart LR
-    Git[CodeCommit / GitHub&lt;br/&gt;main + testing + feature PR] --&gt; CP[CodePipeline 编排&lt;br/&gt;PARALLEL / QUEUED / SUPERSEDED]
-    CP --&gt; CB[CodeBuild 构建/测试&lt;br/&gt;buildspec]
-    CB --&gt; S3Art[(S3 通用流水线制品)]
-    CB --&gt; CA[CodeArtifact&lt;br/&gt;domain repo upstream 包]
-    CB --&gt; ECR[ECR 私有镜像仓库&lt;br/&gt;scan / pull-through cache]
-    S3Art --&gt; CD[CodeDeploy&lt;br/&gt;AppSpec 生命周期钩子 / 标签组]
-    S3Art --&gt; CFN[CloudFormation&lt;br/&gt;ChangeSet / StackSets]
-    ECR --&gt; ECS[ECS / EKS / Lambda 容器镜像]
-    CD --&gt; EC2[EC2 / ASG / ECS]
-    CFN --&gt; Target[应用账户资源]
-    IB[EC2 Image Builder&lt;br/&gt;image recipe → AMI&lt;br/&gt;container recipe → ECR 镜像] --&gt; ECR
-    IB --&gt; AMI[Golden AMI]
-    AMI --&gt; EC2
-    KMS[KMS CMK key policy] -.-&gt; S3Art
+    Git[CodeCommit/Git&lt;br/&gt;main/testing/feature PR] --&gt; CP[CodePipeline 编排&lt;br/&gt;PARALLEL/QUEUED/SUPERSEDED]
+    CP --&gt; CB[CodeBuild 构建/测试]
+    CB --&gt; S3[(S3 流水线通用制品)]
+    CB --&gt; CA[CodeArtifact 包仓库&lt;br/&gt;domain/repo/upstream]
+    CB --&gt; ECR[ECR 镜像仓库&lt;br/&gt;scan/pull-through]
+    S3 --&gt; CD[CodeDeploy&lt;br/&gt;AppSpec/标签组/回滚]
+    S3 --&gt; CFN[CloudFormation&lt;br/&gt;ChangeSet/StackSets]
+    ECR --&gt; ECS[ECS/EKS/Lambda 容器]
+    CD --&gt; EC2[EC2/ASG/ECS]
+    IB[EC2 Image Builder&lt;br/&gt;image recipe→AMI&lt;br/&gt;container recipe→ECR] --&gt; ECR
+    IB --&gt; AMI[Golden AMI] --&gt; EC2
+    KMS[KMS CMK key policy] -.-&gt; S3
     KMS -.-&gt; ECR
     KMS -.-&gt; CA</div>
-<h3 id="52">5.2 每个服务的边界</h3>
-<table>
-<thead>
-<tr>
-<th>服务</th>
-<th>负责什么</th>
-<th>不负责什么</th>
-<th>常见配置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>CodeCommit/Git</strong></td>
-<td>源码版本、分支、PR</td>
-<td>构建/部署</td>
-<td>main 保护：Deny 直接 <code>GitPush/PutFile</code> main；feature→testing/main PR</td>
-</tr>
-<tr>
-<td><strong>CodePipeline</strong></td>
-<td>阶段与动作编排、审批、执行模式</td>
-<td>不执行构建/部署脚本</td>
-<td>同 stage 同 <code>runOrder</code> 并行；PR <code>PARALLEL</code>，主分支 <code>QUEUED</code>；跨账户 <code>RoleArn</code></td>
-</tr>
-<tr>
-<td><strong>CodeBuild</strong></td>
-<td>构建/测试/Docker build，临时凭证</td>
-<td>不负责生产部署编排</td>
-<td>buildspec phases；Push ECR 前 <code>aws ecr get-login-password</code>；<code>CODEBUILD_KMS_KEY_ID</code></td>
-</tr>
-<tr>
-<td><strong>CodeDeploy</strong></td>
-<td>EC2/ECS/Lambda 部署执行、生命周期钩子、流量切换、回滚</td>
-<td>不构建、不编排</td>
-<td>AppSpec hooks；部署组标签<strong>组内 OR、组间 AND</strong>；OneAtATime；alarm rollback</td>
-</tr>
-<tr>
-<td><strong>CodeArtifact</strong></td>
-<td>软件包仓库、代理公共源、缓存依赖、权限</td>
-<td>不存容器镜像/流水线通用制品</td>
-<td>domain（共享）→ repository（团队）→ upstream；repo policy；origin controls</td>
-</tr>
-<tr>
-<td><strong>ECR</strong></td>
-<td>容器镜像仓库、扫描、跨区域复制、pull-through cache</td>
-<td>不构建镜像</td>
-<td>私有 repo + pull-through cache；enhanced scanning（Inspector）；lifecycle policy；immutable tag</td>
-</tr>
-<tr>
-<td><strong>S3</strong></td>
-<td>通用流水线制品存储、静态站点、数据湖</td>
-<td>不等于包/镜像仓库</td>
-<td>制品桶 policy + KMS key policy；版本控制；生命周期</td>
-</tr>
-<tr>
-<td><strong>EC2 Image Builder</strong></td>
-<td>构建并维护标准 <strong>AMI 或容器镜像</strong>，测试并分发到多区域/账户</td>
-<td>不是应用部署服务，也不是运行时扩缩容</td>
-<td>image/container recipe、components、distribution settings、schedule pipeline</td>
-</tr>
-</tbody>
-</table>
-<h3 id="53-ec2-image-builderami-docker">5.3 EC2 Image Builder：AMI 用还是 Docker 用？</h3>
-<p><strong>答案：两者都用。</strong> EC2 Image Builder 支持两类构建产物：</p>
-<table>
-<thead>
-<tr>
-<th>产物</th>
-<th>使用的配方</th>
-<th>典型用途</th>
-<th>分发目标</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Amazon Machine Image（AMI）</strong></td>
-<td><strong>Image recipe</strong>（基础 AMI + components + 测试）</td>
-<td>标准化 Golden AMI：操作系统补丁、安全基线、预装 agent/应用依赖；供 EC2/ASG/ECS EC2 launch template 使用</td>
-<td>区域/账户共享 AMI</td>
-</tr>
-<tr>
-<td><strong>容器镜像（Docker 镜像）</strong></td>
-<td><strong>Container recipe</strong>（基础镜像如 Amazon Linux/EKS 优化镜像 + Dockerfile/components + 测试）</td>
-<td>标准化容器基础镜像：安全配置、补丁、依赖预装；推送到 ECR</td>
-<td>ECR（可多区域/账户）</td>
-</tr>
-</tbody>
-</table>
-<p><strong>核心概念</strong>：</p>
-<ul>
-<li><strong>Component</strong>：构建/测试脚本（YAML），定义安装、配置、测试步骤；可复用、版本化。</li>
-<li><strong>Image recipe / Container recipe</strong>：基础镜像（AMI 或 Docker base image）+ 组件 + 目标存储/工作目录等配置。</li>
-<li><strong>Distribution settings</strong>：把构建好的 AMI 或容器镜像分发到多个 AWS Region / 账户 / ECR 仓库。</li>
-<li><strong>Pipeline</strong>：可定时（cron/rate）或手动触发，执行构建、测试、分发；支持多阶段。</li>
-<li><strong>Infrastructure configuration</strong>：构建时使用的实例类型、VPC/子网/安全组、IAM instance profile、S3 临时桶等。</li>
-<li><strong>与 CodeBuild/CodePipeline 区别</strong>：</li>
-<li>CodeBuild 更适合<strong>每次提交</strong>构建/测试应用代码或按 Dockerfile 构建镜像；</li>
-<li>Image Builder 更适合<strong>定时维护标准基础镜像</strong>（打补丁、CIS/安全基线、跨区域分发、自动测试），产出 Golden AMI 或标准 ECR 基础镜像；</li>
-<li><strong>Q250</strong>：每周把标准容器基础镜像发布到 3 个 Region → <strong>EC2 Image Builder pipeline + container recipe + distribution settings 分发到 3 个 ECR</strong>；不要用 CodePipeline+CodeBuild+CodeDeploy 混淆职责。</li>
-<li>Image Builder 不把镜像部署成运行中的 ECS 服务，也不替代 CodeDeploy/Pipeline 的应用发布。</li>
-</ul>
-<p><strong>常见配置清单</strong>：
-1. 基础镜像/基础 AMI：Amazon Linux/EKS 优化镜像/Ubuntu 等；
-2. 安全基线 component（打补丁、安装/配置 CloudWatch agent/SSM agent、CIS 加固）；
-3. 测试 component；
-4. Infrastructure configuration（VPC 子网/SG/IAM role/S3 bucket）；
-5. Pipeline schedule（如每周一次）与 Distribution settings（多 Region、ECR repo）；
-6. 输出 AMI ID 传给 ASG launch template 版本，或 ECR image tag 给 ECS/EKS 部署。</p>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html" target="_blank" rel="noopener">EC2 Image Builder</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/image-recipes.html" target="_blank" rel="noopener">Image recipes</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/container-recipes.html" target="_blank" rel="noopener">Container recipes</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/distribution-settings.html" target="_blank" rel="noopener">Distribution settings</a></p>
-<h3 id="54-cicd">5.4 跨账户 CI/CD 常见配置</h3>
-<ul>
-<li><strong>CodePipeline 跨账户</strong>：pipeline 在 Service account；application account 建 deploy role，trust 服务账户 CodePipeline service role；action 指定 <code>RoleArn</code>；制品桶 policy + customer managed KMS key policy；Q121/Q463。</li>
-<li><strong>制品传递限制</strong>：artifact 不能直接从非 pipeline 账户 B 到非 pipeline 账户 C，必须经 pipeline account 重新发布（Q464）。</li>
-<li><strong>CodeDeploy/EKS/ECS</strong>：目标账户角色需 EKS access entry / aws-auth、ECS 权限、CodeDeploy 权限；EKS 跨账户（Q125）方向是 app account role 信任集中 DevOps account role。</li>
-<li><strong>CodeBuild</strong>：service role 负责拉源码、拉包、推 ECR、调目标账户 STS；不要给长期 access key。</li>
-</ul>
+<p><strong>为什么拆这么多服务</strong>：
+- <strong>CodePipeline</strong> 只编排阶段（不执行脚本）；同阶段相同 <code>runOrder</code> 并行；
+- <strong>CodeBuild</strong> 构建/测试/按 Dockerfile 构建镜像；
+- <strong>CodeDeploy</strong> 执行部署、生命周期钩子、蓝绿/滚动/流量切换与回滚（标签组内 OR、组间 AND）；
+- <strong>CodeArtifact</strong> 管软件依赖包（npm/PyPI/Maven），<strong>ECR</strong> 管容器镜像，<strong>S3 artifact bucket</strong> 存流水线通用文件（源码 zip、构建输出、测试报告、CFN 模板、<code>imagedefinitions.json</code>）；
+- <strong>EC2 Image Builder</strong> 有两种产物：<strong>image recipe → AMI</strong>（Golden AMI）、<strong>container recipe → Docker 镜像/ECR</strong>（标准容器基础镜像）；用 pipeline 定时构建、测试、分发；它不是应用部署服务（Q250 是 container recipe 发到 3 个 ECR）。</p>
+<p><strong>常见配置</strong>：
+- 执行模式：PR 验证用 PARALLEL；主分支发布用 QUEUED（等前一次完成）；SUPERSEDED 会取消旧执行；
+- CodeBuild 推 ECR 前 <code>aws ecr get-login-password</code>；构建产物加密用 <code>CODEBUILD_KMS_KEY_ID</code> + CodeBuild service role 的 KMS 权限；
+- 跨账户：目标账户角色 trust 流水线、制品桶 policy、customer managed KMS key policy（Q121）；artifact 不能直接从 B 到 C，要经 A 重新发布（Q464）；
+- CodeArtifact：domain 在共享账户；repository policy 控制跨账户；package origin controls：<code>PUBLISH</code>/<code>EXTERNAL_UPSTREAM</code>/<code>INTERNAL_UPSTREAM</code> ALLOW/BLOCK（Q468）；
+- ECR：pull-through cache 用于私网/上游故障；enhanced scanning 由 Inspector 驱动（Q312/Q322/Q376）；
+- Image Builder：组件/配方/基础设施配置/分发设置/定时 pipeline；分发到多 Region ECR 或共享 AMI。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html" target="_blank" rel="noopener">CodePipeline cross-account</a>、<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-execution-modes.html" target="_blank" rel="noopener">Execution modes</a>、<a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html" target="_blank" rel="noopener">CodeDeploy hooks</a>、<a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html" target="_blank" rel="noopener">ECR pull-through</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html" target="_blank" rel="noopener">Image Builder</a></p>
 <hr />
-<h2 id="6-s3">6. S3 容灾与数据保护关系</h2>
-<h3 id="_10">流程图</h3>
+<h2 id="6-s3">6. S3 容灾与数据保护</h2>
+<p><strong>业务故事</strong>：一个 S3 桶要在另一个区域保留副本，15 分钟内复制完，能在一分钟内切换；已有对象也要复制，且不能因为误删/未加密泄露数据。</p>
 <div class="mermaid">flowchart LR
-    App[应用/用户] --&gt; MRAP[S3 Multi-Region Access Point&lt;br/&gt;全局端点]
-    MRAP --&gt; B1[S3 Bucket Primary Region]
-    MRAP --&gt; B2[S3 Bucket DR Region]
-    B1 &lt;--&gt;|CRR 双向复制 + RTC 15min SLA| B2
-    B1 --&gt;|存量对象 Batch Operations| B2
-    B1 --&gt;|replication failed retry Batch Replication| B2
-    B1 --&gt; OL[S3 Object Lambda&lt;br/&gt;读取时脱敏/转换]
-    FG[Storage Gateway File Gateway&lt;br/&gt;需 RefreshCache] --&gt; B1
-    Backup[AWS Backup&lt;br/&gt;跨账户/跨区域恢复点 + Vault Lock] --&gt; B1
-    B1 --&gt; KMS[KMS CMK 密钥策略&lt;br/&gt;跨账户解密]
-    B1 --&gt; CT[CloudTrail data events / Server access logs]
-    B1 --&gt; Config[AWS Config 合规检测]</div>
-<h3 id="_11">常见配置</h3>
-<ul>
-<li><strong>CRR</strong>：源/目标桶都开启版本控制；复制 IAM role；目标桶 KMS 密钥授权；可选复制删除标记；跨账户副本所有权变更。</li>
-<li><strong>RTC</strong>：在复制规则启用 <code>ReplicationTime</code> + <code>Metrics</code>；99.9% 对象 15 分钟内复制（SLA）；注意 RTC 不适用于 Batch Replication。</li>
-<li><strong>MRAP</strong>：配置 active/passive 路由；故障时调 <code>SubmitMultiRegionAccessPointRoutes</code>；配合双向复制避免故障后数据丢失。</li>
-<li><strong>存量对象</strong>：S3 Batch Operations Replication；失败重试也用 Batch Operations，不依赖 S3 事件通知。</li>
-<li><strong>Storage Gateway File Gateway</strong>：第三方直接写入 S3 后，网关需 Lambda 定时调用 <code>RefreshCache</code>。</li>
-<li><strong>S3 Object Lambda</strong>：每应用/视图一个 Object Lambda access point，在 GetObject 时执行 Lambda 转换/脱敏。</li>
-<li><strong>S3 数据保护</strong>：账户级/桶级 Block Public Access；对象所有权禁用 ACL；TLS 强制 <code>aws:SecureTransport=false Deny</code>；SSE-KMS + Bucket Key 降成本；创建时强制加密用 IAM/SCP 条件 deny <code>s3:CreateBucket</code>（Q76）。</li>
-</ul>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target="_blank" rel="noopener">S3 replication</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html" target="_blank" rel="noopener">S3 RTC</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html" target="_blank" rel="noopener">MRAP</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html" target="_blank" rel="noopener">Batch Operations</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lambda.html" target="_blank" rel="noopener">Object Lambda</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">S3 VPC endpoint</a></p>
+    App[应用] --&gt; MRAP[S3 Multi-Region Access Point]
+    MRAP --&gt; B1[S3 Bucket Primary]
+    MRAP --&gt; B2[S3 Bucket DR]
+    B1 &lt;--&gt;|CRR + RTC 15 min| B2
+    B1 --&gt;|存量对象: Batch Operations| B2
+    B1 --&gt;|失败重试: Batch Replication| B2
+    B1 --&gt; OL[S3 Object Lambda 读取时脱敏]
+    FG[Storage Gateway File Gateway&lt;br/&gt;需要 RefreshCache] --&gt; B1
+    Backup[AWS Backup 跨账户/区域恢复点] --&gt; B1
+    B1 --&gt; KMS[KMS CMK 密钥策略]
+    B1 --&gt; Audit[CloudTrail data events + S3 access logs]</div>
+<p><strong>为什么这样设计</strong>：跨区域复制是<strong>异步</strong>的；要跟踪版本、删除标记、KMS 授权和跨账户所有权，所以需要版本控制。新加复制规则默认只作用于之后写入的对象，避免意外复制海量历史；存量用 Batch Operations。普通复制没有 15 分钟 SLA，所以用 <strong>RTC</strong>；要有全局端点和主备切换，用 <strong>MRAP + SubmitMultiRegionAccessPointRoutes</strong>。</p>
+<p><strong>常见配置</strong>：
+- CRR：两桶开启版本控制；复制 IAM role；目标 KMS key 授权；删除标记复制可选；
+- RTC：复制规则启用 <code>ReplicationTime</code> + <code>Metrics</code>（15 分钟 SLA）；
+- MRAP：active/passive 故障切换；双向复制避免切回丢数据；
+- 存量/失败重试：S3 Batch Operations（按 manifest 批量复制/调用 Lambda/改标签等）；S3 没有 replication failed 事件通知；
+- <strong>File Gateway</strong> 有缓存，第三方直接写 S3 后要调用 <code>RefreshCache</code>（Q35）；
+- <strong>S3 Object Lambda</strong>：读取时 Lambda 转换/脱敏，避免复制多份数据（Q205）；
+- S3 数据保护：阻止公共访问、禁用 ACL、<code>authenticated-read</code> 仍过宽（Q74）；创建桶时强制加密用 IAM/SCP Deny 条件（Q76）；SSE-KMS 跨账户要 customer managed key policy；
+- AWS Backup：跨账户需要目标 vault policy + 源 KMS key policy（Q271）；Vault Lock 防删除。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target="_blank" rel="noopener">S3 replication</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html" target="_blank" rel="noopener">RTC</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html" target="_blank" rel="noopener">MRAP</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html" target="_blank" rel="noopener">Batch Operations</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lambda.html" target="_blank" rel="noopener">Object Lambda</a></p>
 <hr />
-<h2 id="7">7. 监控、日志与事件链路</h2>
-<h3 id="_12">流程图</h3>
+<h2 id="7">7. 监控、日志与事件</h2>
+<p><strong>业务故事</strong>：应用在 ECS/EC2 上跑，既要收集日志/指标/追踪，也要在异常时告警和自动处理。</p>
 <div class="mermaid">flowchart TD
-    App[应用/服务] --&gt; CWLogs[CloudWatch Logs&lt;br/&gt;日志组]
-    App --&gt; CWMetrics[CloudWatch Metrics&lt;br/&gt;默认/自定义指标]
-    App --&gt; XRay[X-Ray / OpenTelemetry 追踪]
-    CWLogs --&gt; MF[Logs Metric Filter&lt;br/&gt;日志→指标]
-    MF --&gt; CWMetrics
-    CWMetrics --&gt; Alarm[CloudWatch Alarm / Anomaly Detection]
-    CWLogs --&gt; Sub[Subscription Filter&lt;br/&gt;→ Lambda / Firehose / OpenSearch]
-    Sub --&gt; FH[Data Firehose → S3 / OpenSearch]
-    CWMetrics --&gt; MS[CloudWatch Metric Stream&lt;br/&gt;→ Firehose → S3/第三方]
-    Alarm --&gt; SNS[SNS 通知]
+    App[应用/服务] --&gt; Logs[CloudWatch Logs]
+    App --&gt; Metrics[CloudWatch Metrics]
+    App --&gt; Trace[X-Ray/OpenTelemetry]
+    Logs --&gt; MF[Logs Metric Filter 日志→指标]
+    MF --&gt; Metrics
+    Logs --&gt; Sub[Subscription Filter 日志→下游]
+    Sub --&gt; FH[Firehose → S3/OpenSearch]
+    Metrics --&gt; Alarm[Alarm/Anomaly Detection]
+    Metrics --&gt; MS[Metric Stream → Firehose → S3/第三方]
+    Alarm --&gt; SNS[SNS]
     Alarm --&gt; EB[EventBridge]
-    EB --&gt; Lambda[Lambda / Step Functions / SSM Automation]
-    CTrail[CloudTrail API 审计] --&gt; CWLogs
-    CTrail --&gt; S3Log[(S3 日志存储 → Athena)]
-    Syn[CloudWatch Synthetics Canary] --&gt; Alarm
-    Health[AWS Health 事件] --&gt; EB
-    GD[GuardDuty Findings] --&gt; EB
-    Config[Config Changes] --&gt; EB</div>
-<h3 id="_13">常见配置</h3>
-<ul>
-<li><strong>指标流</strong>：CloudWatch metric stream → Firehose → Lambda 转换 → S3；按 namespace/metric 过滤并自动包含新指标（Q341）。</li>
-<li><strong>日志管道</strong>：ECS 应用日志用 <code>awslogs</code> → CloudWatch Logs；subscription filter → Firehose → S3（近实时分析）；ALB access logs 直接写 S3（桶策略授权 ELB 写入）。</li>
-<li><strong>告警</strong>：内存/磁盘需 CloudWatch agent 采集；WAF blocked 流量异常用自定义 metric filter + anomaly detection；SQS 积压用 <code>ApproximateNumberOfMessagesVisible</code> + sum alarm；不要用 <code>ApproximateNumberOfMessagesDelayed</code>。</li>
-<li><strong>合成监控</strong>：CloudWatch Synthetics canary 模拟用户旅程/API，部署后切流量前验证；失败 alarm 可触发 ECS 回滚。</li>
-<li><strong>日志保护</strong>：CloudWatch Logs data protection policy 自定义 data identifier mask 新日志；IAM Deny <code>logs:Unmask</code>；不追溯已有日志。</li>
-<li><strong>审计</strong>：CloudTrail organization trail → S3 / CloudWatch Logs；S3 对象访问审计需开启 data events；root 登录告警用 Logs metric filter + alarm + SNS。</li>
-<li><strong>事件自动化</strong>：EventBridge 规则加 CloudWatch Logs target 排查事件；失败事件放 DLQ（SQS standard）；S3 ObjectCreated → EventBridge 直接启动 Step Functions。</li>
-<li><strong>Trace</strong>：X-Ray/OpenTelemetry 追踪跨服务调用；EKS ADOT + CloudWatch/AMP。</li>
-</ul>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html" target="_blank" rel="noopener">Metric Streams</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html" target="_blank" rel="noopener">Synthetics</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html" target="_blank" rel="noopener">Anomaly Detection</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html" target="_blank" rel="noopener">Logs data protection</a>、<a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html" target="_blank" rel="noopener">CloudTrail org trail</a>、<a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html" target="_blank" rel="noopener">EventBridge DLQ</a></p>
+    EB --&gt; Lambda[Lambda/Step Functions/SSM]
+    CT[CloudTrail] --&gt; Logs
+    CT --&gt; S3Log[S3 → Athena]
+    Syn[Synthetics Canary] --&gt; Alarm
+    Health[AWS Health] --&gt; EB
+    GD[GuardDuty Findings] --&gt; EB</div>
+<p><strong>为什么这样设计</strong>：
+- <strong>日志 → 指标</strong>用 metric filter；<strong>日志 → 下游</strong>用 subscription filter；<strong>指标 → 外部</strong>用 metric streams；三者对象不同；
+- EC2 默认指标没有内存/磁盘 → CloudWatch agent；NetworkIn/Out 是默认指标，basic 5 分钟 / detailed 1 分钟；
+- 合成监控用 Synthetics Canary 模拟用户旅程，适合部署后切流量前验证（Q416）；
+- 异常检测用历史基线适应流量变化（Q349）；VPC Flow Logs 托管 ML 用 Lookout for Metrics（Q146）；
+- CloudTrail 记 API 调用，Config 记资源配置，两者互补；S3 秒级操作日志可用 server access logs/CloudTrail data events + Athena；
+- EventBridge DLQ 用 SQS <strong>standard</strong>（不支持 FIFO）；Step Functions 编排长流程/并行/重试（Standard 1 年，Express 5 分钟）；Lambda 最大 15 分钟，长批处理用 Glue Python Shell（Q471）。</p>
+<p><strong>常见配置</strong>：
+- ECS 日志 <code>awslogs</code> → CloudWatch Logs；subscription filter → Firehose → S3；ALB access logs 直接写 S3；
+- 指标流：CloudWatch metric stream → Firehose → Lambda transform → S3；
+- WAF/安全日志：Logs metric filter + anomaly detection；CloudTrail org trail → Logs metric filter/alarm；
+- EventBridge 规则目标失败 → DLQ；需要查看事件把 Logs log group 设为 target；
+- Kinesis 延迟：enhanced fan-out + ParallelizationFactor + 增加 shard（Q217）；Lambda 消费 SQS/Kinesis 用 <code>ReportBatchItemFailures</code> 只重试失败项（Q168）。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html" target="_blank" rel="noopener">Metric Streams</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html" target="_blank" rel="noopener">Synthetics</a>、<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html" target="_blank" rel="noopener">Logs data protection</a>、<a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html" target="_blank" rel="noopener">EventBridge DLQ</a>、<a href="https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html" target="_blank" rel="noopener">Step Functions</a></p>
 <hr />
 <h2 id="8-privatelink">8. 网络、私有访问与 PrivateLink</h2>
-<h3 id="_14">流程图</h3>
+<p><strong>业务故事</strong>：实例在私网、不能上网，但要拉 S3/ECR 镜像；多个账户的 VPC 用了同一个 CIDR，又想微服务互相私网访问。</p>
 <div class="mermaid">flowchart LR
-    subgraph VPC1[VPC A 10.0.0.0/16]
-      EC2[EC2 私有子网] --&gt; SG[Security Group 有状态]
-      SG --&gt; RT[Route Table]
+    subgraph VPC1[VPC A]
+      EC2[EC2 私有子网] --&gt; SG[安全组有状态]
+      SG --&gt; RT[路由表]
       RT --&gt; GWEP[S3 Gateway Endpoint]
-      RT --&gt; IFEP[Interface Endpoint&lt;br/&gt;ECR API/DKR/SSM/Secrets]
+      RT --&gt; IFEP[Interface Endpoint&lt;br/&gt;ECR/SSM/KMS/Secrets]
     end
     GWEP --&gt; S3[(S3)]
-    IFEP --&gt; ECR[ECR Private Service]
-    subgraph VPC2[VPC B 10.0.0.0/16 或重叠 CIDR]
-      App2[客户端微服务] --&gt; NLB[N LB]
+    IFEP --&gt; Svc[AWS 服务/PrivateLink]
+    subgraph VPC2[VPC B 重叠 CIDR]
+      App[微服务] --&gt; EP[PrivateLink Endpoint]
     end
-    NLB --&gt; EPS[VPC Endpoint Service]
-    App2 --&gt; EP[PrivateLink VPC Endpoint]
-    EP --&gt; EPS
-    App2 --&gt; RT2[Route 53 / DNS endpoint name]
-    NACL[Subnet NACL 无状态] -.-&gt; VPC1</div>
-<h3 id="_15">常见配置</h3>
-<ul>
-<li><strong>安全组 vs NACL</strong>：安全组实例级、有状态、只 Allow（隐式 Deny）；NACL 子网级、无状态、支持 Allow/Deny、按编号匹配，返回流量要开 ephemeral ports。</li>
-<li><strong>无公网访问 S3</strong>：S3 <strong>gateway VPC endpoint</strong> + 路由表 prefix list + instance profile 权限；不需要 NAT/IGW（Q15）。</li>
-<li><strong>VPC 无公网访问 ECR</strong>：ECR <strong>interface endpoint</strong>（API/DKR）+ <strong>S3 gateway endpoint</strong>（镜像层）；公共/上游镜像用 <strong>pull-through cache</strong>（Q322/Q376）。</li>
-<li><strong>多账户重叠 CIDR</strong>：不能用 VPC peering/TGW（路由冲突）；用 <strong>PrivateLink</strong> 服务提供方 NLB + VPC endpoint service，消费方 VPC endpoint + endpoint DNS（Q86）。</li>
-<li><strong>PrivateLink 常见服务</strong>：SSM、ECR、Secrets Manager、KMS、S3（gateway）、CloudWatch Logs 等 interface endpoints；需要安全组允许入站 443。</li>
-<li><strong>Route 53 / 负载均衡</strong>：跨区故障切应用流量用 Route 53 failover + 多区 ALB；ALB zonal shift 用 Route 53 ARC + 目标组 ARN；Aurora Global Database 跨区 DR 手动 promote + Route 53 failover。</li>
-</ul>
-<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noopener">PrivateLink</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">S3 gateway VPC endpoint</a>、<a href="https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html" target="_blank" rel="noopener">EKS access entries</a></p>
+    NLB[NLB + Endpoint Service] --&gt; EP</div>
+<p><strong>为什么这样设计</strong>：
+- <strong>安全组</strong>是实例/ENI 级、有状态、只 Allow；<strong>NACL</strong> 是子网级、无状态、支持 Allow/Deny、按序匹配，返回流量需放行临时端口；
+- 无公网访问 S3 用 <strong>gateway VPC endpoint</strong>（路由表 prefix list）+ instance profile；不需要 NAT/IGW（Q15）；
+- VPC 无公网访问 ECR 用 <strong>interface endpoint</strong>（API/DKR）+ <strong>S3 gateway endpoint</strong>（镜像层），上游/公有镜像用 <strong>pull-through cache</strong>（Q322/Q376）；
+- 多账户 CIDR 重叠时 VPC peering/TGW 路由会冲突 → <strong>PrivateLink</strong>（NLB + endpoint service + endpoint，使用 endpoint DNS）避免重叠（Q86）；
+- Route 53/ALB 跨区故障切换、Aurora Global Database DR 是另一层（DNS/数据库复制）。</p>
+<p><strong>官方文档</strong>：<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noopener">PrivateLink</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">S3 gateway endpoint</a></p>
 <hr />
 <h2 id="9">9. 常见配置目标 → 服务组合速查</h2>
 <table>
 <thead>
 <tr>
 <th>目标</th>
-<th>常见服务组合</th>
+<th>服务组合</th>
 <th>关键配置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>多账户快速建成安全 landing zone</td>
-<td>Organizations + <strong>Control Tower</strong> + IAM Identity Center + CloudTrail + Config + S3/KMS + SCP</td>
-<td>home region 启用 landing zone；Log archive/Audit 账户；OU controls</td>
+<td>多账户快速 landing zone</td>
+<td>Organizations + <strong>Control Tower</strong> + Identity Center + CloudTrail + Config + S3/KMS + SCP</td>
+<td>home region；Log archive/Audit 账户；OU controls</td>
 </tr>
 <tr>
 <td>组织级禁止某 API/Region/非加密上传</td>
-<td><strong>SCP</strong>（+ CloudTrail/Logs 告警）</td>
+<td><strong>SCP</strong></td>
 <td>挂 root/OU/account；每层 Allow；显式 Deny；管理账户不受限</td>
 </tr>
 <tr>
-<td>持续检测资源配置合规并自动修复</td>
-<td><strong>AWS Config</strong> + organization rule/conformance pack + <strong>SSM Automation</strong> remediation</td>
-<td>所有区域 recorder；自动 remediation role；Lambda 自定义规则 resource policy</td>
+<td>持续检测配置合规并自动修复</td>
+<td><strong>AWS Config</strong> + conformance pack + <strong>SSM Automation</strong></td>
+<td>所有区域 recorder；remediation role；自定义规则 Lambda resource policy</td>
 </tr>
 <tr>
 <td>现有+未来账户统一部署模板</td>
-<td><strong>CloudFormation StackSets</strong>（service-managed + auto deployment）</td>
-<td>Organizations trusted access；max concurrent/failure tolerance；target OUs</td>
+<td><strong>CloudFormation StackSets</strong> service-managed + auto deployment</td>
+<td>Organizations trusted access；target OUs</td>
 </tr>
 <tr>
-<td>CloudFormation 部署前拦截不合规模板</td>
-<td><strong>CloudFormation Hooks / Guard</strong></td>
-<td>Guard rule；Hook target；FailureMode FAIL；仅 CFN/Cloud Control 路径</td>
+<td>CFN 部署前拦截不合规模板</td>
+<td><strong>CloudFormation Hooks/Guard</strong></td>
+<td>Guard rule；FailureMode FAIL；仅 CFN 路径</td>
 </tr>
 <tr>
-<td>给 EC2/on-prem 打补丁/执行命令</td>
-<td><strong>SSM</strong> Patch Manager / Run Command / State Manager / Automation / Inventory</td>
+<td>EC2/on-prem 打补丁/执行命令</td>
+<td><strong>SSM</strong> Patch Manager/Run Command/State Manager/Automation/Inventory</td>
 <td>Agent 出站；instance profile/Hybrid Activation；Maintenance Window；BaselineOverride</td>
 </tr>
 <tr>
-<td>中心 CI/CD 部署到应用账户</td>
-<td>CodePipeline/CodeBuild + 目标账户部署角色 + S3 制品桶 + KMS CMK</td>
+<td>跨账户 CI/CD 部署</td>
+<td>CodePipeline/CodeBuild + 目标角色 + 制品桶 + CMK</td>
 <td>trust policy + sts:AssumeRole + bucket policy + key policy + RoleArn</td>
 </tr>
 <tr>
 <td>标准 AMI/容器基础镜像周期发布</td>
-<td><strong>EC2 Image Builder</strong>（image recipe→AMI / container recipe→ECR）+ distribution settings</td>
-<td>基础镜像、components、测试、infrastructure config、schedule、多区分发</td>
+<td><strong>EC2 Image Builder</strong></td>
+<td>image/container recipe + components + distribution settings + schedule</td>
 </tr>
 <tr>
-<td>S3 跨区容灾 + 15min 复制 + 故障切换</td>
+<td>S3 跨区容灾/15min/切换</td>
 <td>CRR + <strong>RTC</strong> + <strong>MRAP</strong> + Batch Operations</td>
-<td>双桶版本控制、复制 role、双向复制、RTC、SubmitMultiRegionAccessPointRoutes</td>
-</tr>
-<tr>
-<td>S3 敏感数据发现且控制成本</td>
-<td><strong>Macie</strong></td>
-<td>discovery job 排除日志桶/限定标签/前缀/修改时间范围</td>
+<td>版本控制、复制 role、双向复制、SubmitMultiRegionAccessPointRoutes</td>
 </tr>
 <tr>
 <td>发现 EC2 挖矿自动终止</td>
 <td><strong>GuardDuty</strong> + EventBridge + Lambda</td>
-<td>finding event pattern；Lambda 解析 instanceId 并 terminate；最小权限</td>
+<td>finding pattern；Lambda 解析 instanceId</td>
 </tr>
 <tr>
-<td>ECR/EC2/Lambda 漏洞扫描</td>
-<td><strong>Inspector</strong></td>
-<td>ECR enhanced scanning；EC2 SSM 管理；Lambda 函数扫描</td>
+<td>审计谁调用 API</td>
+<td><strong>CloudTrail</strong> org trail</td>
+<td>管理账户创建；S3/CloudWatch Logs；按需 data events</td>
 </tr>
 <tr>
-<td>多账户安全 findings 汇总</td>
-<td><strong>Security Hub</strong>（委派管理员）</td>
-<td>聚合 GuardDuty/Inspector/Macie/Config；标准评分/看板</td>
+<td>重叠 CIDR 多账户私网通信</td>
+<td><strong>PrivateLink</strong></td>
+<td>NLB + endpoint service + endpoint；endpoint DNS</td>
 </tr>
 <tr>
-<td>组织级 WAF/安全组策略</td>
-<td><strong>Firewall Manager</strong>（委派管理员）</td>
-<td>policy 关联 OU/账户；自动 attachment</td>
-</tr>
-<tr>
-<td>审计谁调用了 API</td>
-<td><strong>CloudTrail</strong> organization trail</td>
-<td>管理账户创建；S3+CloudWatch Logs；按需启用 data events；Athena/Logs Insights</td>
-</tr>
-<tr>
-<td>重叠加 CIDR 多账户私网通信</td>
-<td><strong>PrivateLink</strong>（NLB + endpoint service + endpoint）</td>
-<td>endpoint service 白名单/接受连接；endpoint DNS；安全组 443</td>
-</tr>
-<tr>
-<td>无公网访问 AWS 服务</td>
-<td>VPC <strong>gateway endpoint</strong>（S3）/ <strong>interface endpoint</strong>（ECR/SSM/KMS）</td>
-<td>路由表 prefix list / 安全组入站 443；IAM 实例/任务角色</td>
-</tr>
-<tr>
-<td>需要自动轮换的密钥</td>
-<td><strong>Secrets Manager</strong> 轮换 + Parameter Store 引用</td>
-<td>rotation Lambda 模板/托管轮换；<code>/aws/reference/secretsmanager/...</code>；KMS key policy</td>
+<td>自动轮换密钥</td>
+<td><strong>Secrets Manager</strong> + Parameter Store 引用</td>
+<td>rotation Lambda 模板/托管轮换；<code>/aws/reference/secretsmanager/...</code></td>
 </tr>
 <tr>
 <td>Pod 访问 AWS 服务</td>
 <td><strong>EKS Pod Identity</strong> 或 <strong>IRSA</strong></td>
-<td>Pod Identity：Agent add-on + EKS Auth API；IRSA：OIDC provider + trust <code>:sub</code> 条件</td>
+<td>Pod Identity Agent + EKS Auth API；或 OIDC + <code>:sub</code></td>
 </tr>
 <tr>
-<td>Lambda 并发压垮数据库 / SQS 重复</td>
+<td>Lambda 连接耗尽 / SQS 重复</td>
 <td><strong>RDS Proxy</strong> / <strong>ReportBatchItemFailures</strong></td>
-<td>Proxy reader endpoint、连接池；Lambda event source mapping FunctionResponseTypes</td>
+<td>Proxy reader endpoint；FunctionResponseTypes</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="10-12">10. 关系型选择题的 12 个常见陷阱</h2>
 <ol>
-<li><strong>信任策略写反账户</strong>：角色在被访问/目标账户，trust policy 应信任调用方账户角色，而不是反向（Q29、Q125）。</li>
-<li><strong>以为 SCP 能授权</strong>：SCP 只设上限；还需要 IAM/资源策略允许（Q186）。</li>
-<li><strong>以为 SCP 限制管理账户</strong>：管理账户不受 SCP 限制，不能把 SCP 挂到管理账户当保护（Q186）。</li>
-<li><strong>忽略调用方 <code>sts:AssumeRole</code> 权限</strong>：trust policy 正确但调用方没有 sts:AssumeRole 也会 AccessDenied。</li>
-<li><strong>忽略资源策略/KMS key policy</strong>：跨账户 S3/KMS/Lambda/Config 调用要同时满足资源侧授权（Q121、Q228、Q239、Q302）。</li>
-<li><strong>把 aws/s3 托管 KMS key 用于跨账户</strong>：托管 key 的 key policy 不能改，跨账户要用 customer managed KMS key（Q121）。</li>
-<li><strong>把 CloudFormation service role 与 PassRole 分开看</strong>：service role 给资源权限，调用者还需要 <code>iam:PassRole</code>（Q61）。</li>
-<li><strong>以为 Control Tower 替换了 SCP/Config/SSM</strong>：Control Tower 是编排器，预防=SCP、检测=Config、主动=CFN Hooks；SSM 仍管节点运维。</li>
-<li><strong>把 Config 当预防控制</strong>：Config 只检测不合规；要阻止创建用 SCP/IAM/Hooks。</li>
-<li><strong>把 Security Hub 当检测源</strong>：GuardDuty 检测威胁、Inspector 扫漏洞、Macie 找敏感数据；Security Hub 聚合。</li>
-<li><strong>把 CodePipeline/CodeBuild/CodeDeploy/CodeArtifact/ECR/Image Builder 混用</strong>：Pipeline 编排、Build 构建、Deploy 部署、Artifact 包、ECR 镜像仓库、Image Builder 构建标准 AMI/容器基础镜像。</li>
-<li><strong>把 container image 和 AMI 搞混</strong>：Image Builder 的 image recipe → AMI；container recipe → Docker 镜像/ECR；Q250 是容器镜像、Q84 类题是 AMI。</li>
+<li><strong>trust policy 写反账户</strong>：trust 在被代入角色账户（Q29/Q125）。</li>
+<li><strong>以为 SCP 能授权</strong>：SCP 只设上限，要 IAM/资源策略允许。</li>
+<li><strong>以为 SCP 限制管理账户</strong>：管理账户不受 SCP 限制。</li>
+<li><strong>忽略调用方 <code>sts:AssumeRole</code> 权限</strong>。</li>
+<li><strong>忽略资源策略/KMS key policy</strong>：跨账户 S3/KMS/Lambda/Config 要资源侧授权（Q121/Q228/Q239/Q302）。</li>
+<li><strong>用 aws/s3 托管 KMS key 做跨账户</strong>：key policy 不能改，要用 CMK。</li>
+<li><strong>把 CFN service role 与 PassRole 分开看</strong>：service role 给资源权限，调用方要 <code>iam:PassRole</code>。</li>
+<li><strong>以为 Control Tower 替代 SCP/Config/SSM</strong>：它是编排器。</li>
+<li><strong>把 Config 当预防控制</strong>：Config 只能检测，阻止创建用 SCP/IAM/Hooks。</li>
+<li><strong>把 Security Hub 当检测源</strong>：GuardDuty 检测威胁、Inspector 扫漏洞、Macie 找敏感数据，Security Hub 聚合。</li>
+<li><strong>把 CodePipeline/CodeBuild/CodeDeploy/CodeArtifact/ECR/Image Builder 混用</strong>。</li>
+<li><strong>把 container image 和 AMI 搞混</strong>：Image Builder 的 image recipe→AMI，container recipe→Docker/ECR（Q250）。</li>
 </ol>
 <hr />
-<h2 id="11">11. 官方文档索引（按链路）</h2>
-<ul>
-<li><strong>组织与 Control Tower</strong>：<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html" target="_blank" rel="noopener">Organizations 管理账户</a>、<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html" target="_blank" rel="noopener">成员账户访问角色</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html" target="_blank" rel="noopener">Control Tower</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/controls.html" target="_blank" rel="noopener">Controls</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html" target="_blank" rel="noopener">Account Factory</a>、<a href="https://docs.aws.amazon.com/controltower/latest/userguide/cfct-overview.html" target="_blank" rel="noopener">CfCT</a>、<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html" target="_blank" rel="noopener">SCP evaluation</a></li>
-<li><strong>IAM / AssumeRole</strong>：<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html" target="_blank" rel="noopener">跨账户角色</a>、<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html" target="_blank" rel="noopener">IAM roles 概念</a>、<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html" target="_blank" rel="noopener">PassRole</a>、<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html" target="_blank" rel="noopener">Principal</a></li>
-<li><strong>监控/合规/安全</strong>：<a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noopener">AWS Config</a>、<a href="https://docs.aws.amazon.com/config/latest/developerguide/remediation.html" target="_blank" rel="noopener">Config remediation</a>、<a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html" target="_blank" rel="noopener">CloudTrail org trail</a>、<a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html" target="_blank" rel="noopener">GuardDuty</a>、<a href="https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html" target="_blank" rel="noopener">Inspector</a>、<a href="https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html" target="_blank" rel="noopener">Macie</a>、<a href="https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html" target="_blank" rel="noopener">Trusted Advisor</a></li>
-<li><strong>节点运维</strong>：<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html" target="_blank" rel="noopener">Systems Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html" target="_blank" rel="noopener">Hybrid managed nodes</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html" target="_blank" rel="noopener">Patch Manager</a>、<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory.html" target="_blank" rel="noopener">Inventory</a></li>
-<li><strong>CI/CD / 镜像</strong>：<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html" target="_blank" rel="noopener">CodePipeline 跨账户</a>、<a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-execution-modes.html" target="_blank" rel="noopener">Execution modes</a>、<a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-tagging.html" target="_blank" rel="noopener">CodeDeploy tags</a>、<a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html" target="_blank" rel="noopener">CodeDeploy hooks</a>、<a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html" target="_blank" rel="noopener">ECR pull-through cache</a>、<a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html" target="_blank" rel="noopener">ECR enhanced scanning</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html" target="_blank" rel="noopener">Image Builder</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/container-recipes.html" target="_blank" rel="noopener">Container recipes</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/image-recipes.html" target="_blank" rel="noopener">Image recipes</a>、<a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/distribution-settings.html" target="_blank" rel="noopener">Distribution settings</a></li>
-<li><strong>S3 / 网络</strong>：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target="_blank" rel="noopener">S3 replication</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html" target="_blank" rel="noopener">RTC</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html" target="_blank" rel="noopener">MRAP</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html" target="_blank" rel="noopener">Batch Operations</a>、<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lambda.html" target="_blank" rel="noopener">Object Lambda</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noopener">PrivateLink</a>、<a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">S3 VPC endpoint</a></li>
-</ul>
-<hr />
-<p><em>配套：<code>09_管理账户_服务账户_应用账户与AssumeRole.md</code>、<code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>、<code>03_未作答新考点评估与学习材料.md</code>、<code>06_错题选项逐项解析.md</code>、<code>07_AWS设计背景与文档索引.md</code>。</em></p></article></main>
+<p><em>配套：<code>09_管理账户_服务账户_应用账户与AssumeRole.md</code>、<code>02_易混服务对比_SSM_Config_SCP_CloudFormation.md</code>、<code>07_AWS设计背景与文档索引.md</code>、<code>13_DOP概念答疑速查.md</code>。</em></p></article></main>
 <a class="backtop" href="#top" title="回到顶部">↑</a>
 <script src="assets/mermaid.min.js"></script>
 <script>mermaid.initialize({startOnLoad:true,theme:"default",securityLevel:"loose"});</script>
