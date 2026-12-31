@@ -614,7 +614,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 - <strong>Grants</strong>：临时给某个 principal 使用密钥的细粒度授权（可撤销）；<strong>Multi-Region Key</strong> 可在多区域复制同一密钥材料，解密跨区域数据；自动轮换（CMK 密钥材料）由 KMS 管理。
 - <strong>S3 SSE-S3 vs SSE-KMS</strong>：SSE-S3 用 S3 管理密钥，无 KMS key policy；SSE-KMS 用 CMK 控制权限、审计与跨账户授权。</p>
 <p><strong>ACM（AWS Certificate Manager）</strong>：
-- 提供/管理 <strong>TLS 证书</strong>（公有证书用于 ALB/CloudFront/API Gateway 等；私有 CA 给内部服务）；支持 DNS/Email 验证、自动续期；导入证书需自己负责续期。
+- 提供/管理 <strong>TLS 证书</strong>（公有证书用于 ALB/API Gateway 等，CloudFront 证书需签在 us-east-1；私有 CA 给内部服务）；支持 DNS/Email 验证、自动续期；导入证书需自己负责续期。
 - <strong>ACM 管证书</strong>（HTTPS 身份），<strong>KMS 管加密密钥</strong>；不要混淆。</p>
 <p><strong>易错</strong>：跨账户无法用 AWS managed key / SSE-S3 key policy 授权；KMS key policy 改错导致“IAM 有权限但 KMS 拒绝”；证书过期是 TLS 问题不是 KMS。</p>
 <h2 id="45-amazon-macie-s3">45. Amazon Macie：怎么知道 S3 里有没有敏感数据？</h2>
@@ -643,7 +643,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <li><strong>依赖安全</strong>：CodeArtifact 做依赖代理、<strong>package origin controls</strong>（限制外部源/内部源/发布）、版本不可变策略；防止 <strong>dependency confusion/依赖投毒</strong>；CodeBuild/ECR 镜像扫描减少漏洞。</li>
 <li><strong>最小权限</strong>：CodeBuild/CodePipeline role 只给必要动作；分离构建/部署角色；跨账户部署用目标角色 trust + 条件。</li>
 <li><strong>区别</strong>：OIDC 解决“身份认证和短期凭证”，签名解决“制品完整性”，两者防的威胁不同，不能互相替代。</li>
-<li><strong>易错</strong>：GitHub OIDC 不是 GitHub Actions 用 Web Identity <code>AssumeRoleWithWebIdentity</code> 的 IAM user key 轮换；trust policy 必须用 OIDC provider 作为 Principal，不能只写组织账号。</li>
+<li><strong>易错</strong>：GitHub OIDC 不是把 IAM 用户 access key 放进 GitHub Secrets；trust policy 的 Principal 是 OIDC provider（不是整个 AWS 账户），并用 <code>:sub</code>/<code>:aud</code> 条件限制仓库与分支。</li>
 </ul>
 <h2 id="48">48. 审计与取证：出事后怎么证明“谁做过什么”，以及证据怎么保全？</h2>
 <p><strong>矛盾</strong>：运行时日志可能被篡改/删除，证据链不完整无法追责/满足合规；取证要尽量不污染原环境。</p>
