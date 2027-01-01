@@ -4896,11 +4896,12 @@
   "tag": "",
   "question": "A company has application code in an AWS CodeConnections compatible Git repository. The company wants to configure unit tests to run when pull requests are opened. The company wants to ensure that the test status is visible in pull requests when the tests are completed. The company wants to save output data files that the tests generate to an Amazon S3 bucket after the tests are finished.\nWhich combination of solutions will meet these requirements? (Choose three.)",
   "options": [
-   "A. Create an IAM service role to allow access to the resources that are required to run the tests.\nB Create a pipeline in AWS CodePipeline that has a test stage. Create a trigger to run the pipeline when pull requests are created or updated. Add a source action to report test results.",
-   "B. Create an AWS CodeBuild project to run the tests. Enable webhook triggers to run the tests when pull requests are created or updated. Enable build status reporting to report test results.",
-   "C. Create a buildspec.yml file that has a reports section to upload output files when the tests have finished running.",
-   "D. Create a buildspec.yml file that has an artifacts section to upload artifacts when the tests have finished running.",
-   "E. Create an appspec.yml file that has a files section to upload output files when the tests have finished running."
+   "A. Create an IAM service role to allow access to the resources that are required to run the tests.",
+   "B. Create a pipeline in AWS CodePipeline that has a test stage. Create a trigger to run the pipeline when pull requests are created or updated. Add a source action to report test results.",
+   "C. Create an AWS CodeBuild project to run the tests. Enable webhook triggers to run the tests when pull requests are created or updated. Enable build status reporting to report test results.",
+   "D. Create a buildspec.yml file that has a reports section to upload output files when the tests have finished running.",
+   "E. Create a buildspec.yml file that has an artifacts section to upload artifacts when the tests have finished running.",
+   "F. Create an appspec.yml file that has a files section to upload output files when the tests have finished running."
   ],
   "answer": "ACE",
   "explanation": "Explanation:\nCodeBuild needs an IAM service role to pull your source, write logs, report build status, and upload artifacts to S3, so defining that role is required.\nA CodeBuild project with webhook triggers on pull-request events and “build status reporting” enabled will automatically run your unit tests on each PR and post pass/fail back to the PR.\nIn your buildspec.yml, the artifacts section tells CodeBuild which files to bundle and push to an S3 bucket when the build (your tests) completes."
@@ -4992,7 +4993,7 @@
   "options": [
    "A. Create an S3 event notification on the S3 bucket to invoke the Lambda function for s3:ObjectTagging:Put events. Enable bucket versioning on the S3 bucket.",
    "B. Enable server access logging on the S3 bucket. Create an S3 event notification on the S3 bucket for s3:ObjectTagging:* events.",
-   "C. Enable AWS Config in the account. Configure the required-tags AWS managed rule to check and update the required tags.\nD Create an Amazon EventBridge rule that uses Amazon EC2 as the event source. Configure the rule to match events that CloudTrail delivers. Configure the rule to target the Lambda function.",
+   "C. Enable AWS Config in the account. Configure the required-tags AWS managed rule to check and update the required tags.",
    "D. Create an Amazon EventBridge rule that uses Amazon EC2 as the event source. Configure the rule to match events that CloudTrail delivers. Configure the rule to target the Lambda function."
   ],
   "answer": "D",
