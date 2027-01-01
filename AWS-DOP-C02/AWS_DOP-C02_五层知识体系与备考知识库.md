@@ -513,482 +513,482 @@
 
 ## 15_全部477题状态与错题核查
 
-| 练习位置 | 原题号 | 领域 | 考点 | 你的答案 | 正确答案 | 结果 | 是否标记 | 是否新完成 | 是否新增错题 | 错题批次 | 违背基本事实点 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 83 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 2 | 276 | 01_SDLC自动化 | CodePipeline 流水线编排 | BDE | ADE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 3 | 383 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |
-| 4 | 272 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | BDF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 5 | 144 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 |  |  |  |  |  |
-| 6 | 217 | 05_事件响应 | Kinesis 事件流处理 | BDF | ABF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 7 | 233 | 06_安全与合规 | IAM 最小权限与角色设计 | AB | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 8 | 325 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | CD | CD | 正确 |  |  |  |  |  |
-| 9 | 33 | 06_安全与合规 | 补丁基线与 Patch Manager | A | A | 正确 | 是 |  |  |  |  |
-| 10 | 98 | 03_弹性云方案 | EC2 Auto Scaling | B | B | 正确 |  |  |  |  |  |
-| 11 | 237 | 05_事件响应 | EventBridge 事件驱动响应 | CEF | BCE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 12 | 248 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | A | A | 正确 |  |  |  |  |  |
-| 13 | 293 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 14 | 372 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | A | A | 正确 |  |  |  |  |  |
-| 15 | 411 | 01_SDLC自动化 | CodePipeline 流水线编排 | A | A | 正确 |  |  |  |  |  |
-| 16 | 399 | 05_事件响应 | AWS Health 事件集成 | B | B | 正确 |  |  |  |  |  |
-| 17 | 436 | 05_事件响应 | 变更失败回滚 | A | A | 正确 |  |  |  |  |  |
-| 18 | 158 | 05_事件响应 | AWS Health 事件集成 | D | D | 正确 | 是 |  |  |  |  |
-| 19 | 238 | 06_安全与合规 | 漏洞扫描与 Inspector | DE | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 20 | 68 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | B | B | 正确 |  |  |  |  |  |
-| 21 | 306 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ACF | ACF | 正确 | 是 |  |  |  |  |
-| 22 | 122 | 06_安全与合规 | 跨账户访问与信任策略 | ADF | ADE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 23 | 329 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 |  |  |  |  |  |
-| 24 | 308 | 05_事件响应 | Config 规则自动修复 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 25 | 382 | 02_配置管理与IaC | CloudFormation StackSets | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 26 | 353 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 | 是 |  |  |  |  |
-| 27 | 35 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 28 | 453 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | A | 正确 |  |  |  |  |  |
-| 29 | 333 | 06_安全与合规 | 补丁基线与 Patch Manager | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 30 | 37 | 06_安全与合规 | 跨账户访问与信任策略 | BCE | BCE | 正确 |  |  |  |  |  |
-| 31 | 452 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 32 | 349 | 04_监控与日志 | CloudWatch 异常检测 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 33 | 443 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BDE | BDE | 正确 |  |  |  |  |  |
-| 34 | 271 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | BE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 35 | 13 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  |  |  |  |  |
-| 36 | 121 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | BE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 37 | 120 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | A | 正确 |  |  |  |  |  |
-| 38 | 101 | 06_安全与合规 | Security Hub 多账户集中与自动化 | ACE | ACE | 正确 | 是 |  |  |  |  |
-| 39 | 357 | 05_事件响应 | 根因分析与故障定位 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 40 | 4 | 05_事件响应 | Config 规则自动修复 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 41 | 94 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 42 | 331 | 06_安全与合规 | IAM 最小权限与角色设计 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 43 | 99 | 06_安全与合规 | 策略即代码与持续合规 | D | D | 正确 | 是 |  |  |  |  |
-| 44 | 174 | 06_安全与合规 | IAM 最小权限与角色设计 | A | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 45 | 108 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | B | B | 正确 |  |  |  |  |  |
-| 46 | 424 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | B | B | 正确 | 是 |  |  |  |  |
-| 47 | 345 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 |  |  |  |  |  |
-| 48 | 131 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 49 | 202 | 03_弹性云方案 | 多可用区与多区域架构 | B | B | 正确 | 是 |  |  |  |  |
-| 50 | 132 | 06_安全与合规 | IAM Identity Center 与身份联合 | A | A | 正确 | 是 |  |  |  |  |
-| 51 | 279 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | B | 正确 | 是 |  |  |  |  |
-| 52 | 190 | 06_安全与合规 | IAM 最小权限与角色设计 | CD | ADE | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 53 | 323 | 06_安全与合规 | 漏洞扫描与 Inspector | AB | AB | 正确 |  |  |  |  |  |
-| 54 | 211 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | BDF | ACE | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 55 | 282 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | AB | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 56 | 205 | 06_安全与合规 | S3 数据保护与公开访问控制 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 57 | 474 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 | 是 |  |  |  |  |
-| 58 | 146 | 04_监控与日志 | CloudWatch 异常检测 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 59 | 254 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  |  |  |  |  |
-| 60 | 212 | 05_事件响应 | EventBridge 事件驱动响应 | C | C | 正确 | 是 |  |  |  |  |
-| 61 | 480 | 05_事件响应 | 安全事件响应 | D | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 62 | 330 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  |  |  |  |  |
-| 63 | 338 | 01_SDLC自动化 | ECS 部署控制器与断路器 | AD | AD | 正确 |  |  |  |  |  |
-| 64 | 133 | 06_安全与合规 | 策略即代码与持续合规 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 65 | 166 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | BC | 正确 |  |  |  |  |  |
-| 66 | 284 | 03_弹性云方案 | SQS 与 SNS 队列背压 | B | B | 正确 |  |  |  |  |  |
-| 67 | 184 | 06_安全与合规 | IAM 最小权限与角色设计 | BC | AB | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 68 | 289 | 04_监控与日志 | CloudTrail 与组织跟踪 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 69 | 84 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | C | C | 正确 |  |  |  |  |  |
-| 70 | 27 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | D | D | 正确 |  |  |  |  |  |
-| 71 | 29 | 06_安全与合规 | 跨账户访问与信任策略 | BEF | BDE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 72 | 66 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 73 | 434 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 74 | 123 | 05_事件响应 | AWS Health 事件集成 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 75 | 442 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | B | B | 正确 |  |  |  |  |  |
-| 76 | 356 | 06_安全与合规 | IAM 最小权限与角色设计 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 77 | 219 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ACD | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 78 | 8 | 06_安全与合规 | WAF、Shield 与 Network Firewall | DE | AC | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 79 | 163 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | ACE | BCF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 80 | 285 | 03_弹性云方案 | Route 53 路由策略与区域切换 | C | C | 正确 |  |  |  |  |  |
-| 81 | 465 | 03_弹性云方案 | 无服务器弹性与异步调用 | CEF | CDF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 82 | 319 | 06_安全与合规 | IAM 最小权限与角色设计 | D | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 83 | 298 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ADF | BCE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 84 | 457 | 01_SDLC自动化 | 流水线自动化测试分层 | A | A | 正确 |  |  |  |  |  |
-| 85 | 317 | 05_事件响应 | ECS 与 EKS 故障排查 | B | B | 正确 | 是 |  |  |  |  |
-| 86 | 220 | 05_事件响应 | 安全事件响应 | AE | AE | 正确 | 是 |  |  |  |  |
-| 87 | 19 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 88 | 26 | 06_安全与合规 | IAM 最小权限与角色设计 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 89 | 358 | 06_安全与合规 | IAM 最小权限与角色设计 | AB | AB | 正确 | 是 |  |  |  |  |
-| 90 | 207 | 02_配置管理与IaC | 配置漂移检测与治理 | D | D | 正确 | 是 |  |  |  |  |
-| 91 | 10 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 92 | 78 | 03_弹性云方案 | Route 53 路由策略与区域切换 | D | D | 正确 |  |  |  |  |  |
-| 93 | 340 | 06_安全与合规 | WAF、Shield 与 Network Firewall | D | D | 正确 | 是 |  |  |  |  |
-| 94 | 322 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | ACE | CEF | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 95 | 470 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 96 | 376 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 97 | 194 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 | 是 |  |  |  |  |
-| 98 | 17 | 05_事件响应 | EventBridge 事件驱动响应 | C | C | 正确 |  |  |  |  |  |
-| 99 | 74 | 06_安全与合规 | S3 数据保护与公开访问控制 | C | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 100 | 236 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | B | 正确 | 是 |  |  |  |  |
-| 101 | 342 | 06_安全与合规 | 流水线供应链安全 | D | D | 正确 |  |  |  |  |  |
-| 102 | 63 | 02_配置管理与IaC | CloudFormation StackSets | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 103 | 266 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | C | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 104 | 186 | 06_安全与合规 | IAM Access Analyzer 访问分析 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 105 | 221 | 06_安全与合规 | IAM 最小权限与角色设计 | D | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 106 | 396 | 05_事件响应 | ECS 与 EKS 故障排查 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 107 | 246 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | B | 正确 | 是 |  |  |  |  |
-| 108 | 262 | 01_SDLC自动化 | CodeArtifact 制品仓库 | CDE | BCD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 109 | 429 | 01_SDLC自动化 | CodePipeline 流水线编排 | D | D | 正确 |  |  |  |  |  |
-| 110 | 195 | 04_监控与日志 | CloudWatch 指标与维度 | ADE | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 111 | 309 | 05_事件响应 | Run Command 与 Session Manager | B | B | 正确 |  |  |  |  |  |
-| 112 | 447 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 113 | 348 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | C | C | 正确 |  |  |  |  |  |
-| 114 | 20 | 05_事件响应 | AWS Health 事件集成 | A | A | 正确 |  |  |  |  |  |
-| 115 | 475 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  |  |  |  |  |
-| 116 | 96 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |
-| 117 | 255 | 03_弹性云方案 | 数据库故障转移与切换演练 | BE | BD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 118 | 451 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | AD | AD | 正确 |  |  |  |  |  |
-| 119 | 270 | 06_安全与合规 | IAM Identity Center 与身份联合 | BCF | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 120 | 312 | 06_安全与合规 | 漏洞扫描与 Inspector | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 121 | 225 | 06_安全与合规 | IAM 最小权限与角色设计 | CE | AB | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 122 | 115 | 03_弹性云方案 | EC2 Auto Scaling | D | D | 正确 |  |  |  |  |  |
-| 123 | 393 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  |  |  |  |  |
-| 124 | 210 | 04_监控与日志 | CloudWatch 代理与自定义指标 | AD | AD | 正确 |  |  |  |  |  |
-| 125 | 471 | 05_事件响应 | EventBridge 事件驱动响应 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 126 | 203 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | C | C | 正确 |  |  |  |  |  |
-| 127 | 87 | 06_安全与合规 | IAM 最小权限与角色设计 | BD | BD | 正确 |  |  |  |  |  |
-| 128 | 67 | 06_安全与合规 | 策略即代码与持续合规 | AE | AE | 正确 |  |  |  |  |  |
-| 129 | 152 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 130 | 391 | 06_安全与合规 | IAM 最小权限与角色设计 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 131 | 408 | 04_监控与日志 | X-Ray 与 OpenTelemetry | A | A | 正确 |  |  |  |  |  |
-| 132 | 386 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | B | 正确 |  |  |  |  |  |
-| 133 | 160 | 06_安全与合规 | IAM 最小权限与角色设计 | BE | BE | 正确 |  |  |  |  |  |
-| 134 | 444 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | B | 正确 |  |  |  |  |  |
-| 135 | 151 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | D | D | 正确 |  |  |  |  |  |
-| 136 | 38 | 03_弹性云方案 | SQS 与 SNS 队列背压 | C | C | 正确 |  |  |  |  |  |
-| 137 | 214 | 03_弹性云方案 | CloudFront 源组故障转移 | B | B | 正确 | 是 |  |  |  |  |
-| 138 | 36 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ADE | ADE | 正确 |  |  |  |  |  |
-| 139 | 3 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |
-| 140 | 199 | 01_SDLC自动化 | CodeArtifact 制品仓库 | BD | BD | 正确 | 是 |  |  |  |  |
-| 141 | 162 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 142 | 397 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 143 | 460 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |
-| 144 | 61 | 06_安全与合规 | IAM 最小权限与角色设计 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 145 | 18 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | D | 正确 |  |  |  |  |  |
-| 146 | 104 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 | 是 |  |  |  |  |
-| 147 | 14 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | A | A | 正确 |  |  |  |  |  |
-| 148 | 302 | 06_安全与合规 | IAM 最小权限与角色设计 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 149 | 77 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 150 | 111 | 02_配置管理与IaC | 变更集与嵌套栈 | D | D | 正确 |  |  |  |  |  |
-| 151 | 253 | 06_安全与合规 | 策略即代码与持续合规 | D | D | 正确 | 是 |  |  |  |  |
-| 152 | 307 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | D | D | 正确 | 是 |  |  |  |  |
-| 153 | 256 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | BE | CE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 154 | 410 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 155 | 413 | 06_安全与合规 | IAM 最小权限与角色设计 | ADF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 156 | 49 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | C | C | 正确 |  |  |  |  |  |
-| 157 | 258 | 05_事件响应 | Run Command 与 Session Manager | C | C | 正确 | 是 |  |  |  |  |
-| 158 | 79 | 05_事件响应 | 告警到工单与聊天自动化 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 159 | 114 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  |  |  |  |  |
-| 160 | 478 | 04_监控与日志 | 实时日志处理管道 | ADE | BDF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 161 | 172 | 06_安全与合规 | KMS 与 ACM 加密管理 | AE | AE | 正确 | 是 |  |  |  |  |
-| 162 | 274 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 163 | 390 | 01_SDLC自动化 | CodeArtifact 制品仓库 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 164 | 374 | 01_SDLC自动化 | CodeArtifact 制品仓库 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 165 | 169 | 06_安全与合规 | Macie 敏感数据发现 | AE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 166 | 142 | 02_配置管理与IaC | CloudFormation StackSets | C | C | 正确 |  |  |  |  |  |
-| 167 | 263 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |
-| 168 | 240 | 03_弹性云方案 | 多可用区与多区域架构 | C | C | 正确 |  |  |  |  |  |
-| 169 | 414 | 05_事件响应 | 自愈与故障转移 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 170 | 204 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 171 | 430 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |
-| 172 | 52 | 06_安全与合规 | 策略即代码与持续合规 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 173 | 332 | 05_事件响应 | ECS 与 EKS 故障排查 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 174 | 155 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 175 | 446 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | B | B | 正确 | 是 |  |  |  |  |
-| 176 | 12 | 03_弹性云方案 | 无服务器弹性与异步调用 | AD | AD | 正确 |  |  |  |  |  |
-| 177 | 404 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ACF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 178 | 327 | 01_SDLC自动化 | CodePipeline 流水线编排 | BD | BD | 正确 |  |  |  |  |  |
-| 179 | 400 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | CEF | ACE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 180 | 90 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 181 | 89 | 06_安全与合规 | S3 数据保护与公开访问控制 | BD | BD | 正确 | 是 |  |  |  |  |
-| 182 | 213 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 183 | 257 | 06_安全与合规 | 漏洞扫描与 Inspector | A | A | 正确 | 是 |  |  |  |  |
-| 184 | 218 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  |  |  |  |  |
-| 185 | 168 | 03_弹性云方案 | 无服务器弹性与异步调用 | D | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 186 | 47 | 06_安全与合规 | 补丁基线与 Patch Manager | ACF | ABF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 187 | 247 | 06_安全与合规 | 跨账户访问与信任策略 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 188 | 46 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 189 | 281 | 04_监控与日志 | 集中日志与跨账户归档 | D | D | 正确 |  |  |  |  |  |
-| 190 | 464 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 191 | 235 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 192 | 437 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | BC | 正确 | 是 |  |  |  |  |
-| 193 | 468 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 194 | 198 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  |  |  |  |  |
-| 195 | 405 | 01_SDLC自动化 | 流水线自动化测试分层 | A | A | 正确 | 是 |  |  |  |  |
-| 196 | 118 | 06_安全与合规 | 补丁基线与 Patch Manager | CDE | CEF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 197 | 441 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | A | 正确 | 是 |  |  |  |  |
-| 198 | 359 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 199 | 62 | 04_监控与日志 | 实时日志处理管道 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 200 | 367 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 | 是 |  |  |  |  |
-| 201 | 315 | 01_SDLC自动化 | 流水线自动化测试分层 | B | B | 正确 |  |  |  |  |  |
-| 202 | 250 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 203 | 275 | 04_监控与日志 | 实时日志处理管道 | D | D | 正确 |  |  |  |  |  |
-| 204 | 31 | 04_监控与日志 | 实时日志处理管道 | A | A | 正确 |  |  |  |  |  |
-| 205 | 150 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | C | 正确 |  |  |  |  |  |
-| 206 | 469 | 05_事件响应 | 安全事件响应 | A | A | 正确 | 是 |  |  |  |  |
-| 207 | 352 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | C | 正确 | 是 |  |  |  |  |
-| 208 | 401 | 04_监控与日志 | X-Ray 与 OpenTelemetry | B | B | 正确 |  |  |  |  |  |
-| 209 | 76 | 06_安全与合规 | S3 数据保护与公开访问控制 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 210 | 192 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | B | 正确 |  |  |  |  |  |
-| 211 | 58 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | AE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 212 | 273 | 02_配置管理与IaC | IaC 测试与合规校验 | AD | AD | 正确 |  |  |  |  |  |
-| 213 | 419 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | C | C | 正确 | 是 |  |  |  |  |
-| 214 | 65 | 03_弹性云方案 | 多可用区与多区域架构 | CDF | CDF | 正确 |  |  |  |  |  |
-| 215 | 148 | 05_事件响应 | Kinesis 事件流处理 | B | B | 正确 |  |  |  |  |  |
-| 216 | 170 | 06_安全与合规 | Security Hub 多账户集中与自动化 | BE | BC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 217 | 159 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 218 | 448 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | B | B | 正确 |  |  |  |  |  |
-| 219 | 450 | 06_安全与合规 | Macie 敏感数据发现 | B | B | 正确 | 是 |  |  |  |  |
-| 220 | 232 | 06_安全与合规 | 漏洞扫描与 Inspector | BD | BD | 正确 |  |  |  |  |  |
-| 221 | 157 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | BE | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 222 | 81 | 04_监控与日志 | 日志保留导出与成本优化 | BD | BD | 正确 |  |  |  |  |  |
-| 223 | 283 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | C | C | 正确 | 是 |  |  |  |  |
-| 224 | 239 | 06_安全与合规 | KMS 与 ACM 加密管理 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 225 | 228 | 05_事件响应 | Config 规则自动修复 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 226 | 191 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 227 | 427 | 02_配置管理与IaC | CloudFormation 模板与栈 | A | A | 正确 |  |  |  |  |  |
-| 228 | 288 | 04_监控与日志 | CloudWatch 告警与复合告警 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 229 | 106 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 230 | 463 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | BEF | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 231 | 454 | 05_事件响应 | ECS 与 EKS 故障排查 | A | A | 正确 | 是 |  |  |  |  |
-| 232 | 472 | 03_弹性云方案 | 缓存与 CDN 加速 | B | B | 正确 |  |  |  |  |  |
-| 233 | 234 | 04_监控与日志 | SLI SLO 与业务指标监控 | B | B | 正确 |  |  |  |  |  |
-| 234 | 316 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |
-| 235 | 406 | 04_监控与日志 | 日志保留导出与成本优化 | D | D | 正确 |  |  |  |  |  |
-| 236 | 125 | 06_安全与合规 | 跨账户访问与信任策略 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 237 | 39 | 02_配置管理与IaC | Service Catalog 自助交付 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 238 | 350 | 03_弹性云方案 | 缓存与 CDN 加速 | B | B | 正确 | 是 |  |  |  |  |
-| 239 | 230 | 04_监控与日志 | CloudTrail 与组织跟踪 | ACF | CEF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 240 | 479 | 04_监控与日志 | 日志保留导出与成本优化 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 241 | 103 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |
-| 242 | 300 | 04_监控与日志 | CloudWatch 代理与自定义指标 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 243 | 141 | 04_监控与日志 | CloudWatch 告警与复合告警 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 244 | 182 | 05_事件响应 | Trusted Advisor 与服务配额监控 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 245 | 154 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | B | 正确 |  |  |  |  |  |
-| 246 | 292 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 |  |  |  |  |  |
-| 247 | 147 | 06_安全与合规 | 跨账户访问与信任策略 | C | C | 正确 |  |  |  |  |  |
-| 248 | 364 | 01_SDLC自动化 | 流水线自动化测试分层 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 249 | 387 | 03_弹性云方案 | 多可用区与多区域架构 | ACE | ACE | 正确 |  |  |  |  |  |
-| 250 | 438 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |
-| 251 | 440 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | D | D | 正确 |  |  |  |  |  |
-| 252 | 23 | 01_SDLC自动化 | CodePipeline 流水线编排 | CE | CE | 正确 | 是 |  |  |  |  |
-| 253 | 16 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 254 | 388 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |
-| 255 | 421 | 03_弹性云方案 | 缓存与 CDN 加速 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 256 | 305 | 05_事件响应 | EventBridge 事件驱动响应 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 257 | 416 | 04_监控与日志 | 健康检查与合成监控 | D | D | 正确 |  |  |  |  |  |
-| 258 | 69 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 259 | 43 | 04_监控与日志 | X-Ray 与 OpenTelemetry | CE | AC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 260 | 432 | 05_事件响应 | 安全事件响应 | AE | BE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 261 | 156 | 01_SDLC自动化 | Git 分支策略与 Trunk-based 开发 | A | A | 正确 |  |  |  |  |  |
-| 262 | 112 | 02_配置管理与IaC | UpdatePolicy 与 Auto Scaling 组更新 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 263 | 80 | 02_配置管理与IaC | cfn-init 与 cfn-signal 实例引导 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 264 | 375 | 03_弹性云方案 | 故障隔离与混沌工程 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 265 | 341 | 04_监控与日志 | CloudWatch 指标流 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 266 | 355 | 04_监控与日志 | 日志加密与敏感数据保护 | A | A | 正确 |  |  |  |  |  |
-| 267 | 243 | 04_监控与日志 | 跨账户可观测性与仪表盘 | ACE | ACE | 正确 |  |  |  |  |  |
-| 268 | 73 | 05_事件响应 | Auto Scaling 活动与生命周期排查 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 269 | 265 | 05_事件响应 | Lambda 与 Step Functions 修复编排 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 270 | 433 | 06_安全与合规 | Secrets Manager 凭证轮换 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 271 | 15 | 06_安全与合规 | 安全组与网络 ACL 设计 | C | C | 正确 |  |  |  |  |  |
-| 272 | 320 | 06_安全与合规 | 审计与取证 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 |
-| 273 | 260 | 02_配置管理与IaC | 变更集与嵌套栈 | A | A | 正确 |  | 是 |  |  |  |
-| 274 | 222 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | C | B | 错误 |  | 是 | 是 | 新增(104) | C 用 StackSets 部署 Config 规则不提供预防性控制；A、D 同样只覆盖单一类型控制，不满足“预防 + 检测”组合。 |
-| 275 | 153 | 06_安全与合规 | 策略即代码与持续合规 | C | B | 错误 |  | 是 | 是 | 新增(104) | D 中“给 EC2 实例的 IAM role 加 deny associate-address 权限即可阻止开发者操作”不成立（实例角色只限制实例上的 API 调用）；C 的“没有权限”不能替代 Deny 策略。 |
-| 276 | 209 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |
-| 277 | 268 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ACF | ACE | 错误 |  | 是 | 是 | 新增(104) | F 用节点级指标回答应用级需求（指标存在但粒度不对）；D 把 ADOT 说成收集 performance logs，且不能产出题目要的 CloudWatch 内存指标。 |
-| 278 | 251 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | C 中“把 Inspector findings 关联到 Systems Manager document”不是 Inspector 的用法；D 中“把 Systems Manager Inventory 与 document 关联自动安装”不存在。Inspector/Inventory 都不是软件安装机制。 |
-| 279 | 102 | 05_事件响应 | 安全事件响应 | D | A | 错误 |  | 是 | 是 | 新增(104) | C、D 的“用 SCP 为每个账户启用 VPC Flow Logs”不成立（SCP 是权限护栏，不部署或启用服务）；D 的 “CloudTrail administrator account” 概念不存在。 |
-| 280 | 310 | 01_SDLC自动化 | CodePipeline 流水线编排 | DE | CE | 错误 |  | 是 | 是 | 新增(104) | D 误把 S3 CRR 当成 CodePipeline 跨区域工件机制（CodePipeline 需要目标区域的 artifact store 桶，CRR 不是）；A 默认“跨区域 S3 地址可直接部署”不成立。 |
-| 281 | 365 | 03_弹性云方案 | 数据库故障转移与切换演练 | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“用 EBS Multi-Attach 让多个 AZ 的 EC2 共用同一 EBS 卷”不存在（仅 io1/io2 且同 AZ）；C 的“read replica 做自动故障转移、ALB 分发到 read replica”不符合 RDS 实际行为；A 用 Route 53 health checks 为 DynamoDB global tables 做自动故障转移也不成立。 |
-| 282 | 277 | 03_弹性云方案 | 多可用区与多区域架构 | BDE | BDE | 正确 |  | 是 |  |  |  |
-| 283 | 223 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  | 是 | 是 | 新增(104) | CodeCommit 的 tag-resource 只是资源标签而非 Git tag，不存在通过 AWS CLI 创建 Git tag 的 API；AWS CLI 也不能直接复制仓库代码，需 git clone。 |
-| 284 | 206 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | A | B | 错误 |  | 是 | 是 | 新增(104) | A 的 SCP 条件针对 PutObject 加密头，不会强制桶创建时使用 KMS；C 的 detective controls 不具备创建时阻断能力。 |
-| 285 | 126 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  | 是 |  |  |  |
-| 286 | 244 | 05_事件响应 | ECS 与 EKS 故障排查 | BCE | BCE | 正确 |  | 是 |  |  |  |
-| 287 | 343 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | D | 正确 | 是 | 是 |  |  |  |
-| 288 | 165 | 05_事件响应 | Auto Scaling 活动与生命周期排查 | BDE | ABE | 错误 |  | 是 | 是 | 新增(104) | 无（D 并非虚构概念，只是仍引用不存在的 AMI ID，无法满足需求）。 |
-| 289 | 24 | 05_事件响应 | 自愈与故障转移 | D | B | 错误 |  | 是 | 是 | 新增(104) | A、C 的“S3 event notification 推送到 EC2 实例”不存在（目标只有 SNS/SQS/Lambda/EventBridge）；D 把 UserData 当作每次重启都执行，与 EC2 实际行为相反。 |
-| 290 | 6 | 06_安全与合规 | KMS 与 ACM 加密管理 | ACF | ADF | 错误 |  | 是 | 是 | 新增(104) | C 中跨账户使用 KMS key 必须先由 key policy 授权目标账户（CreateGrant/Decrypt），不能只靠源账户单方面建 grant；B 的默认 EBS 加密密钥（如 AWS 托管 key）不可用于跨账户解密共享 AMI。 |
-| 291 | 384 | 06_安全与合规 | Macie 敏感数据发现 | A | A | 正确 |  | 是 |  |  |  |
-| 292 | 143 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |
-| 293 | 252 | 06_安全与合规 | 漏洞扫描与 Inspector | BD | BD | 正确 |  | 是 |  |  |  |
-| 294 | 425 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | B | B | 正确 |  | 是 |  |  |  |
-| 295 | 314 | 05_事件响应 | AWS Health 事件集成 | A | A | 正确 |  | 是 |  |  |  |
-| 296 | 138 | 06_安全与合规 | KMS 与 ACM 加密管理 | AD | BD | 错误 |  | 是 | 是 | 新增(104) | A 与 KMS 实际行为相反（AWS 托管密钥的密钥策略不可修改）；E 会导致功能不可用。 |
-| 297 | 136 | 01_SDLC自动化 | 流水线自动化测试分层 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 中的“Update requires: Replacement property”只是 CloudFormation 文档的标注，并非可编写的配置属性；D 的 failover 只切换可用性，不会撤销已执行的数据库变更。 |
-| 298 | 347 | 02_配置管理与IaC | 配置漂移检测与治理 | A | A | 正确 |  | 是 |  |  |  |
-| 299 | 176 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |
-| 300 | 2 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | C | C | 正确 |  | 是 |  |  |  |
-| 301 | 179 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | BCF | BCE | 错误 |  | 是 | 是 | 新增(104) | 无（F 的 rolling 是真实策略，只是 EB 的 rolling 部署不支持回滚，需重新部署）。 |
-| 302 | 9 | 06_安全与合规 | 策略即代码与持续合规 | B | C | 错误 | 是 | 是 | 是 | 新增(104) | A、D 的“KMS/Security Hub 在密钥超过 90 天时发布到 SNS”均无此功能；B 的 Trusted Advisor 无此检查项。 |
-| 303 | 197 | 06_安全与合规 | IAM Identity Center 与身份联合 | ACE | BDE | 错误 |  | 是 | 是 | 新增(104) | A 与 Identity Center 实际行为相反（不支持 OIDC-only IdP）；C 的 `sts.amazonaws.com:aud` 条件键不存在；F 的 GetFederationToken 不适用于 OIDC 联合。 |
-| 304 | 60 | 06_安全与合规 | 审计与取证 | B | B | 正确 |  | 是 |  |  |  |
-| 305 | 361 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 用 appspec.yaml 配置 CodeBuild 构建属概念错误；C/D 把 CodeCommit 当作 NPM 私有仓库源（CodeCommit 非 npm registry，不支持 npm registry 协议）。 |
-| 306 | 75 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | B | B | 正确 |  | 是 |  |  |  |
-| 307 | 261 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 | 是 | 是 |  |  |  |
-| 308 | 420 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | A | A | 正确 |  | 是 |  |  |  |
-| 309 | 379 | 01_SDLC自动化 | 流水线自动化测试分层 | C | C | 正确 |  | 是 |  |  |  |
-| 310 | 458 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | C | D | 错误 |  | 是 | 是 | 新增(104) | A 的 resource type `applications` 不存在（应为 `instance`）；C 的“CodeDeploy deployment group tag specification”不存在；B 误以为 AMI 标签会传给实例。 |
-| 311 | 407 | 04_监控与日志 | CloudTrail 与组织跟踪 | C | C | 正确 |  | 是 |  |  |  |
-| 312 | 189 | 05_事件响应 | Config 规则自动修复 | C | C | 正确 |  | 是 |  |  |  |
-| 313 | 167 | 05_事件响应 | EventBridge 事件驱动响应 | A | A | 正确 | 是 | 是 |  |  |  |
-| 314 | 180 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | CE | 错误 |  | 是 | 是 | 新增(104) | A、B 描述的“CodePipeline 将 action 写入 CloudWatch Logs / 每阶段末写入 S3”配置项均不存在。 |
-| 315 | 72 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | B | 正确 |  | 是 |  |  |  |
-| 316 | 88 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | D 用 UserData 实现“持续监听新增实例并更新所有节点”，与 UserData 只在首次启动运行的实际行为相反；B、C 依赖人工编辑提交。 |
-| 317 | 328 | 03_弹性云方案 | 缓存与 CDN 加速 | D | D | 正确 |  | 是 |  |  |  |
-| 318 | 477 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 的 Fargate 无法选择操作系统/AMI；D 误以为 connection draining 能让任务优雅停止并阻止调度（它只管 LB 连接）；ASG 更新模板应使用 instance refresh 而非 blue/green。 |
-| 319 | 335 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | B | B | 正确 |  | 是 |  |  |  |
-| 320 | 360 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | D | 正确 | 是 | 是 |  |  |  |
-| 321 | 311 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | B | B | 正确 | 是 | 是 |  |  |  |
-| 322 | 227 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  | 是 |  |  |  |
-| 323 | 117 | 04_监控与日志 | 日志保留导出与成本优化 | BCE | BCE | 正确 |  | 是 |  |  |  |
-| 324 | 417 | 04_监控与日志 | 集中日志与跨账户归档 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 误以为中央账户订阅可收集其他账户日志（subscription filter 作用于本账户 log group），且 ARN 存 Parameter Store 没有投递作用；C 的复杂自建链路不满足最小运营开销。 |
-| 325 | 371 | 04_监控与日志 | 日志保留导出与成本优化 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 把 Logs Insights 当作成本/数据量分析工具（不返回摄取字节数和费用）；C 误以为 Cost Explorer 能按 log group 细分成本；D 的 CloudTrail 事件不含数据量信息。 |
-| 326 | 461 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | AD | AB | 错误 |  | 是 | 是 | 新增(104) | C 误把 reserved concurrency 当预热（provisioned concurrency 才是）；D 的 VPC 部署只会增加冷启动/网络开销；E 的 Lambda layer 不改善延迟。 |
-| 327 | 51 | 02_配置管理与IaC | 变更集与嵌套栈 | B | C | 错误 |  | 是 | 是 | 新增(104) | A 的 StackSets “Count 参数”不存在；B、D 的“Fn::ImportValue 用于 Parameters 段”不符合 CloudFormation 语法。 |
-| 328 | 57 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  | 是 |  |  |  |
-| 329 | 402 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 |  | 是 | 是 | 新增(104) | B 误解 SCP Allow 的作用并写错条件键名（`lambd:Vpclds` → `lambda:VpcIds`）；A 假设 Control Tower 存在可定制的 Lambda VPC proactive control；C 把事后检测当作“确保只能部署”的预防手段。 |
-| 330 | 134 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |
-| 331 | 324 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | A | A | 正确 |  | 是 |  |  |  |
-| 332 | 422 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | D | D | 正确 |  | 是 |  |  |  |
-| 333 | 59 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | C | C | 正确 |  | 是 |  |  |  |
-| 334 | 201 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | BE | BCE | 错误 |  | 是 | 是 | 新增(104) | D 与 Lambda 实际行为相反（handler 外的 init 阶段才可跨调用复用连接/包）。 |
-| 335 | 245 | 06_安全与合规 | 跨账户访问与信任策略 | AD | BD | 错误 |  | 是 | 是 | 新增(104) | E 与 EFS 实际行为相反（TLS 需 amazon-efs-utils）；A 的 AmazonElasticFileSystemFullAccess 违反最小权限，且每设备 IAM 用户+AK 不是推荐的最小权限方案。 |
-| 336 | 295 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  | 是 |  |  |  |
-| 337 | 105 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | B | 错误 |  | 是 | 是 | 新增(104) | C 把根因归到并不必需的 UpdateStack 权限；A 误以为代码退出即等于自定义资源完成。 |
-| 338 | 185 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  | 是 |  |  |  |
-| 339 | 56 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | AE | 正确 |  | 是 |  |  |  |
-| 340 | 183 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | B | B | 正确 | 是 | 是 |  |  |  |
-| 341 | 85 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |
-| 342 | 127 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | BE | CD | 错误 |  | 是 | 是 | 新增(104) | B 声称用 drift detection“自动恢复资源”，不存在这种修复能力；E 与 CloudFormation 实际行为相反（该状态禁止普通更新）。 |
-| 343 | 354 | 04_监控与日志 | CloudTrail 与组织跟踪 | D | A | 错误 |  | 是 | 是 | 新增(104) | D 误以为默认 trail 就能记录 S3 对象级调用（对象级需显式开启 data events）；B 的 S3 访问日志不是 API 审计日志。 |
-| 344 | 193 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |
-| 345 | 28 | 03_弹性云方案 | EC2 Auto Scaling | C | D | 错误 |  | 是 | 是 | 新增(104) | C 的“用 CloudWatch subscription filter 匹配 EC2 事件”“事件触发 CloudWatch agent”均不存在；B 的 Config 规则名不存在；A 状态用错。 |
-| 346 | 415 | 06_安全与合规 | 补丁基线与 Patch Manager | A | A | 正确 |  | 是 |  |  |  |
-| 347 | 431 | 05_事件响应 | ECS 与 EKS 故障排查 | A | C | 错误 |  | 是 | 是 | 新增(104) | A 把“ECS infrastructure IAM role”当作 awslogs 权限来源（EC2 启动类型用的是 container instance role）；B 的 non-blocking 模式与权限无关；D 方向相反（false 要求日志组已存在）。 |
-| 348 | 161 | 05_事件响应 | 安全事件响应 | A | A | 正确 |  | 是 |  |  |  |
-| 349 | 337 | 05_事件响应 | Lambda 与 Step Functions 修复编排 | D | AD | 错误 |  | 是 | 是 | 新增(104) | B 的 Synchronous Express 工作流不能被 S3/EventBridge 事件异步触发；Map 状态不适用于“同时执行多个不同任务”（应用 Parallel）。 |
-| 350 | 267 | 03_弹性云方案 | EC2 Auto Scaling | CD | BD | 错误 |  | 是 | 是 | 新增(104) | E 的“预定义内存利用率指标类型”不存在（EC2 默认不提供内存指标）；A 用 Spot 承载不可中断负载违背要求。 |
-| 351 | 462 | 03_弹性云方案 | 缓存与 CDN 加速 | A | D | 错误 |  | 是 | 是 | 新增(104) | C 编造了“CloudFront 分发的 identity-based policy”（CloudFront 无此请求访问控制机制）；A 的 VPC Flow Logs 不能拦截，也不覆盖 API Gateway 公网端点；B 的 WAF 无法阻止绕过 CloudFront 的直连。 |
-| 352 | 55 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  | 是 |  |  |  |
-| 353 | 280 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |
-| 354 | 380 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | C | C | 正确 |  | 是 |  |  |  |
-| 355 | 394 | 05_事件响应 | 根因分析与故障定位 | AC | AB | 错误 |  | 是 | 是 | 新增(104) | E 的“Configure Amazon Athena to send … when anomalies are identified”不成立（Athena 不做异常检测、不会自动发 SNS）；C/D 的 Athena/QuickSight 不提供异常检测和推荐修复操作。 |
-| 356 | 423 | 05_事件响应 | 安全事件响应 | B | B | 正确 |  | 是 |  |  |  |
-| 357 | 32 | 04_监控与日志 | 实时日志处理管道 | BDF | BDF | 正确 |  | 是 |  |  |  |
-| 358 | 140 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | A | 错误 |  | 是 | 是 | 新增(104) | C 中“为 pipeline stage 配置 CloudWatch alarm action”这一配置不存在；D 中 CloudWatch agent 向 Route 53 health check 上报状态、CloudWatch alarm action 直接使 pipeline 出错退出均不存在。 |
-| 359 | 426 | 04_监控与日志 | CloudWatch 代理与自定义指标 | D | A | 错误 |  | 是 | 是 | 新增(104) | D 把 Logs Insights 当作指标提取/发布服务（它只做查询，不生成指标）；B 的“用 CloudWatch agent 转发 Prometheus 指标”不是 CloudWatch agent 的能力；C 的轮询无法测量真实响应时间/查询延迟。 |
-| 360 | 455 | 01_SDLC自动化 | ECS 部署控制器与断路器 | D | C | 错误 |  | 是 | 是 | 新增(104) | D 误认为可直接对 rolling update（ECS deployment controller）服务套用 CodeDeploy；A 的运行时指标告警不能检测任务启动失败；B 需自研回滚 Lambda。 |
-| 361 | 91 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | A | A | 正确 |  | 是 |  |  |  |
-| 362 | 259 | 06_安全与合规 | IAM 最小权限与角色设计 | ACE | ADF | 错误 |  | 是 | 是 | 新增(104) | E/B 与“只有 CloudFormation 能使用角色”相反；另注意不存在 `iam:AssumeRole` 这个 IAM 动作，信任策略应写 `sts:AssumeRole`（D 的含义即 sts:AssumeRole）。 |
-| 363 | 428 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 误以为 EKS Auto Mode 自动升级集群版本（Auto Mode 负责节点/计算自动化，不负责控制面版本自动升级）；C 的 eksctl 不是 AWS 官方 CLI 命令；D 的 IaC 不会自动触发升级。 |
-| 364 | 30 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |
-| 365 | 299 | 01_SDLC自动化 | 流水线自动化测试分层 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 用 Inspector 扫源码（服务用途不符）；C/D 中“把 DevOps Guru / CodeGuru Security 作为 CodePipeline action provider”不存在。 |
-| 366 | 418 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | ABE | AEF | 错误 |  | 是 | 是 | 新增(104) | C 的 standard tier 参数不可共享（只有 advanced 支持 RAM）；D 的 AWS managed key 无法跨账户授权解密；B 仅靠 IAM policy 引用他账户参数的 ARN 不足（缺 RAM share，资源访问需资源所在账户授权）。 |
-| 367 | 34 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |
-| 368 | 445 | 04_监控与日志 | 集中日志与跨账户归档 | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“Set the Kinesis data stream as the source for the S3 bucket”不是真实配置（S3 不能以 Kinesis 流为 source，Firehose 才是向 S3 投递的组件）；A 的 export task 非实时；account-level subscription filter 是真实功能。 |
-| 369 | 95 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | D | B | 错误 |  | 是 | 是 | 新增(104) | D 的 rollback-stack CLI 命令不存在；C 的 cancel-update-stack 适用状态与题目相反。 |
-| 370 | 241 | 06_安全与合规 | Macie 敏感数据发现 | BE | AD | 错误 |  | 是 | 是 | 新增(104) | B 中“S3 replication 复制过程中由 Macie 脱敏”不成立（replication 不改对象内容）；C 中 Object Lambda 不修改存储数据；E 引用了未定义的 S3 Batch Operations 作业。 |
-| 371 | 378 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | B | 错误 |  | 是 | 是 | 新增(104) | D 把 SSM 当作 Lambda/ECS 部署服务（无此原生部署控制器能力）；C 把 Step Functions 当作内置金丝雀/蓝绿工具；A 的 resource replacement 会造成中断。 |
-| 372 | 326 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 | 是 | 是 |  |  |  |
-| 373 | 45 | 05_事件响应 | 自愈与故障转移 | D | C | 错误 |  | 是 | 是 | 新增(104) | B 的“生命周期钩子 detach EBS 卷”不存在；D 把 Instance 状态检查/reboot 用于主机级 system 故障，与 CloudWatch/EC2 实际行为不符。 |
-| 374 | 403 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | C | B | 错误 |  | 是 | 是 | 新增(104) | A/C 的 `TagManager` 并非 CDK 公开的标签管理 API（正确为 `Tags` 类）；C/D 把 AWS Service Catalog product 当作 CDK construct 使用（Service Catalog 是产品治理/预配服务，product 不能直接在 CDK 代码中组合）。 |
-| 375 | 473 | 05_事件响应 | ECS 与 EKS 故障排查 | CD | CE | 错误 |  | 是 | 是 | 新增(104) | A 误认为 ELB 健康检查失败会让 ECS 停任务（不会）；D 把 task role 当作启动任务所需角色（启动/拉镜像/日志用 execution role 或 instance role）；B 的权限问题不会表现为任务已启动后停止。 |
-| 376 | 466 | 05_事件响应 | Run Command 与 Session Manager | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“把命令结果拷到 S3 每实例一个文件”不是补丁合规报告；A 的 SSM/EC2 VPC 端点不能满足 Patch Manager 访问 yum/Windows Update 补丁源（仍需经 NAT 出网）；D 的 DHMC 确实要求 IMDSv2。 |
-| 377 | 296 | 06_安全与合规 | IAM Identity Center 与身份联合 | BCF | ADF | 错误 |  | 是 | 是 | 新增(104) | C 的“将管理账户移入 OU 并靠 SCP 拒绝”与 Organizations 实际行为相反（管理账户不能移入 OU，SCP 不限制管理账户）。 |
-| 378 | 385 | 03_弹性云方案 | 数据库故障转移与切换演练 | A | A | 正确 |  | 是 |  |  |  |
-| 379 | 53 | 06_安全与合规 | 漏洞扫描与 Inspector | ACD | ABE | 错误 |  | 是 | 是 | 新增(104) | C 的 assessment run 是 Inspector Classic 概念，Inspector v2 无此流程；F 把 EC2 当本地服务器用 activation 注册，实际应通过 instance profile。 |
-| 380 | 188 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | D | D | 正确 |  | 是 |  |  |  |
-| 381 | 82 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | BCF | BCF | 正确 |  | 是 |  |  |  |
-| 382 | 297 | 03_弹性云方案 | 数据库故障转移与切换演练 | D | C | 错误 |  | 是 | 是 | 新增(104) | D 的“为 global database 配置 synchronous replication”不存在——Aurora 全球数据库跨 Region 复制本质为异步，没有同步复制开关，RPO 由参数控制。 |
-| 383 | 459 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | D | B | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API；错误在指标与策略不匹配：A 用内存、D 用 CPU 预测，均不反映 SQS 积压；C 定时扩展应对不了突发积压。 |
-| 384 | 124 | 05_事件响应 | 告警到工单与聊天自动化 | B | B | 正确 |  | 是 |  |  |  |
-| 385 | 100 | 05_事件响应 | Kinesis 事件流处理 | B | B | 正确 |  | 是 |  |  |  |
-| 386 | 412 | 04_监控与日志 | 容器可观测性与托管 Prometheus | B | B | 正确 | 是 | 是 |  |  |  |
-| 387 | 226 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | B | C | 错误 |  | 是 | 是 | 新增(104) | B 的 BeforeBlockTraffic 钩子执行时机错误（应为 BeforeAllowTraffic）；minimum healthy hosts 是 in-place 部署配置参数，不用于蓝绿。 |
-| 388 | 97 | 06_安全与合规 | 漏洞扫描与 Inspector | D | D | 正确 |  | 是 |  |  |  |
-| 389 | 116 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | A | 正确 |  | 是 |  |  |  |
-| 390 | 318 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | CDF | CDE | 错误 |  | 是 | 是 | 新增(104) | F 的“subscription filter 以 EventBridge 为目标”不存在；统计次数应使用 metric filter（E）。 |
-| 391 | 177 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 | 是 | 是 |  |  |  |
-| 392 | 149 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | C | C | 正确 |  | 是 |  |  |  |
-| 393 | 363 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 |  | 是 |  |  |  |
-| 394 | 249 | 05_事件响应 | EventBridge 事件驱动响应 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 中“EventBridge 规则变更 CloudWatch alarm 状态”不存在该能力；D 的 CloudTrail data events 范围不包含 RDS 存储自动扩缩事件。 |
-| 395 | 50 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | B | 错误 |  | 是 | 是 | 新增(104) | A 误以为每 Region 独立表即可满足全球可靠（无复制）；D 的“单区域 Lambda 在离用户最近的 Region 执行”与 Lambda 实际行为相反。 |
-| 396 | 139 | 03_弹性云方案 | SQS 与 SNS 队列背压 | CD | CD | 正确 |  | 是 |  |  |  |
-| 397 | 54 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | C | 错误 |  | 是 | 是 | 新增(104) | D、A 把 pullRequestStatusChanged 当作“PR 创建/有新代码”的触发器，与 CodeCommit 事件语义不符；CodeCommit 对应的是 pullRequestCreated / pullRequestSourceBranchUpdated。 |
-| 398 | 21 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | D | 正确 |  | 是 |  |  |  |
-| 399 | 389 | 02_配置管理与IaC | CloudFormation StackSets | D | A | 错误 |  | 是 | 是 | 新增(104) | C 误解 macro 可跨账户整体部署，并误称 Organizations 负责维护 StackSet 的目标列表（应为 StackSets 对 Organizations 的自动部署功能）；D 误以为 Control Tower landing zone 可直接引用 CDK construct 并自动应用其变更。 |
-| 400 | 130 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | A | 正确 |  | 是 |  |  |  |
-| 401 | 181 | 02_配置管理与IaC | Service Catalog 自助交付 | A | C | 错误 |  | 是 | 是 | 新增(104) | D 中 EventBridge 不具备漂移检测能力；A 中 CloudFormation drift detection 不是自动持续监控。 |
-| 402 | 137 | 06_安全与合规 | WAF、Shield 与 Network Firewall | C | C | 正确 |  | 是 |  |  |  |
-| 403 | 22 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | B | B | 正确 |  | 是 |  |  |  |
-| 404 | 366 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | ABD | ACE | 错误 |  | 是 | 是 | 新增(104) | B 的“CodePipeline source action 用于报告测试结果”不存在；F 把 CodeDeploy 的 appspec.yml 用于 CodeBuild 上传 S3；D 的 reports 段用途不是上传任意输出数据文件到 S3（应使用 artifacts 段）。 |
-| 405 | 339 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |
-| 406 | 128 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BDE | BDE | 正确 |  | 是 |  |  |  |
-| 407 | 48 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | D | 错误 |  | 是 | 是 | 新增(104) | C 的“EventBridge 以 Service Catalog 为目标自动部署资源”不存在；B 的“StackSet 部署到组织管理账户”不成立；A 中 Service Catalog 不负责 SCP 部署。 |
-| 408 | 92 | 05_事件响应 | EventBridge 事件驱动响应 | C | A | 错误 |  | 是 | 是 | 新增(104) | C 的“对 SNS topic 调用 SSM Run Command”不存在；B 的“Config 直接推评估结果到 SNS”与“SNS filter policy 按正文文本过滤”不符合实际。 |
-| 409 | 93 | 03_弹性云方案 | 多可用区与多区域架构 | BD | BD | 正确 |  | 是 |  |  |  |
-| 410 | 44 | 03_弹性云方案 | 数据库故障转移与切换演练 | B | D | 错误 |  | 是 | 是 | 新增(104) | A、B 的“CloudTrail 触发 Lambda/promote”不符合实际（CloudTrail 只记录日志）；C 的“CloudWatch alarm 直接调用 Lambda”不是 alarm 的直接动作；B 把 custom endpoint 误当自动切换端点。 |
-| 411 | 395 | 01_SDLC自动化 | CodeArtifact 制品仓库 | C | C | 正确 |  | 是 |  |  |  |
-| 412 | 278 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 |  | 是 | 是 | 新增(104) | A 的“把管理账户移入新 OU”与 Organizations 行为相反（管理账户不能放入 OU，且 SCP 从不限制管理账户）；B 误以为 SCP 能约束管理账户。 |
-| 413 | 70 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | D | 错误 |  | 是 | 是 | 新增(104) | A 的“配置 SNS 直接调用 runbook”不存在；C 的“Lambda 作为 SNS event destination”概念错误（是 SNS 订阅 Lambda，不是 event destination）。 |
-| 414 | 286 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | C | A | 错误 |  | 是 | 是 | 新增(104) | B 的“用 S3 跨构建主机缓存 Docker 层”不存在（CodeBuild 的 Docker layer cache 仅支持 local）；C 的“始终用最新镜像版本”不缓存层，无法提速。 |
-| 415 | 231 | 06_安全与合规 | IAM Identity Center 与身份联合 | BE | BE | 正确 | 是 | 是 |  |  |  |
-| 416 | 7 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | BD | AD | 错误 |  | 是 | 是 | 新增(104) | B 的“AppSpec file grants access to CodeDeploy”不存在；C 的“CodeDeploy 部署新建 AMI”不存在；E 的“以具体 EC2 实例列表为部署目标”不是 CodeDeploy 的支持方式。 |
-| 417 | 439 | 01_SDLC自动化 | ECS 部署控制器与断路器 | A | A | 正确 |  | 是 |  |  |  |
-| 418 | 362 | 03_弹性云方案 | CloudFront 源组故障转移 | B | A | 错误 |  | 是 | 是 | 新增(104) | B/C 的“在某个 Region 创建 CloudFront distribution”不存在（CloudFront 为全球服务）；“OpenSearch Multi-AZ with Standby 的 standby 放另一个 Region”不存在（standby 在同 Region 不同 AZ，跨 Region 用 cross-cluster replication）。 |
-| 419 | 392 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | C | C | 正确 |  | 是 |  |  |  |
-| 420 | 109 | 05_事件响应 | EventBridge 事件驱动响应 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 把周期性 Config 评估当作实时检测；本题要求最少停机，轮询类方案（B/C/D）都产生明显延迟窗口。 |
-| 421 | 287 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 |  | 是 |  |  |  |
-| 422 | 173 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | B | 错误 |  | 是 | 是 | 新增(104) | A 的 launch template 不存在 SSMAssociation 属性；C 的 runbook 名称不存在且 Association 不能以 ASG 为目标；D 的 SecretsManagerReadWrite 权限过宽。 |
-| 423 | 5 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | A | A | 正确 | 是 | 是 |  |  |  |
-| 424 | 119 | 03_弹性云方案 | 缓存与 CDN 加速 | D | D | 正确 |  | 是 |  |  |  |
-| 425 | 449 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  | 是 |  |  |  |
-| 426 | 187 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  | 是 |  |  |  |
-| 427 | 467 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 | 是 | 是 |  |  |  |
-| 428 | 334 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | BDF | CDE | 错误 |  | 是 | 是 | 新增(104) | 无（均为真实服务/机制，差异在触发事件与跨账户代入方案是否正确）。 |
-| 429 | 398 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | B | A | 错误 |  | 是 | 是 | 新增(104) | C/D 的 AWS managed key 无法修改 key policy、不支持跨账户共享；B 的“用源账户 KMS key 加密中央 vault”依赖跨账户密钥共享（备份复制应使用目标账户自己的 CMK 重新加密），违背最安全要求。 |
-| 430 | 110 | 01_SDLC自动化 | CodeArtifact 制品仓库 | BD | AD | 错误 |  | 是 | 是 | 新增(104) | C 的“用 AWS RAM 共享 CodeArtifact 仓库”不是支持的共享方式；B 忽视已有组织条件策略，改 Principal 不能解决根因（缺少 S3 连通性和角色权限）。 |
-| 431 | 200 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | B | B | 正确 |  | 是 |  |  |  |
-| 432 | 196 | 02_配置管理与IaC | cfn-init 与 cfn-signal 实例引导 | CE | BE | 错误 |  | 是 | 是 | 新增(104) | C 中 AutoScalingScheduledAction update policy 不用于更新元数据；D 中 user data 不能对已运行实例重新执行。 |
-| 433 | 164 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 |  | 是 |  |  |  |
-| 434 | 336 | 02_配置管理与IaC | CloudFormation StackSets | C | A | 错误 |  | 是 | 是 | 新增(104) | C/D 的“self-managed permissions + 以 root OU 为部署目标”不成立——OU 目标仅支持 service-managed 权限。 |
-| 435 | 71 | 05_事件响应 | EventBridge 事件驱动响应 | BCE | ACE | 错误 |  | 是 | 是 | 新增(104) | B 的 GetLoginProfile 不会在新建用户时发生；F 的“把邮箱订阅到 SQS 队列”不存在。 |
-| 436 | 476 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | D | D | 正确 |  | 是 |  |  |  |
-| 437 | 321 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | A | A | 正确 |  | 是 |  |  |  |
-| 438 | 264 | 01_SDLC自动化 | CodeArtifact 制品仓库 | AE | CD | 错误 |  | 是 | 是 | 新增(104) | A 把 unlisted 当成“不可下载”，与 CodeArtifact 实际行为相反（unlisted 仍可按版本号下载）；E 的 origin control 配置方向与要求相反。 |
-| 439 | 369 | 02_配置管理与IaC | 变更集与嵌套栈 | A | B | 错误 |  | 是 | 是 | 新增(104) | D 编造了“模板可配置 CloudFormation 把日志发到 CloudWatch”的功能；A 的 detect root cause capability 不是 CloudFormation 的标准 API 能力；C 的 runbook 用途错误（Custom Resource，不是 nested stack），且 SSM 不需要激活。 |
-| 440 | 41 | 05_事件响应 | 告警到工单与聊天自动化 | D | C | 错误 |  | 是 | 是 | 新增(104) | A 把 EventBridge 事件当成 CloudWatch Logs 日志，且 subscription filter 不能直接订阅 SNS；B 把 CodePipeline 状态变化当作 CloudTrail 事件；D 的方式不满足“审批请求/状态变化自动通知”。 |
-| 441 | 294 | 03_弹性云方案 | EC2 Auto Scaling | C | C | 正确 |  | 是 |  |  |  |
-| 442 | 208 | 04_监控与日志 | 容器可观测性与托管 Prometheus | BCE | BCD | 错误 |  | 是 | 是 | 新增(104) | E 与 AMP 实际行为相反（AMP alert manager 通过 SNS 主题策略向 aps.amazonaws.com 授权，不使用客户 IAM role）；A 把 remote write 当作告警通道。 |
-| 443 | 370 | 03_弹性云方案 | Route 53 路由策略与区域切换 | C | A | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API；C/D 错在 ALB 是负载均衡器（与该服务约束冲突）且非最小改动，另外 simple routing 记录不能附健康检查，必须先改加权。 |
-| 444 | 346 | 04_监控与日志 | CloudWatch 告警与复合告警 | AD | AD | 正确 |  | 是 |  |  |  |
-| 445 | 301 | 05_事件响应 | Run Command 与 Session Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | C 把 patch baseline 当作能安装 SSM Agent（Patch Manager 只装补丁）；B 针对的是“Agent 缺失”，与题干 Agent 已装不符。 |
-| 446 | 216 | 03_弹性云方案 | 无服务器弹性与异步调用 | B | D | 错误 |  | 是 | 是 | 新增(104) | A 中“把现有标准队列改为 FIFO 队列”不成立（SQS 不支持原地转换队列类型，需新建队列）；C 的 S3 Transfer Acceleration 与该问题无关。 |
-| 447 | 373 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  | 是 |  |  |  |
-| 448 | 178 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |
-| 449 | 304 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | A | A | 正确 | 是 | 是 |  |  |  |
-| 450 | 368 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | ACF | ADE | 错误 |  | 是 | 是 | 新增(104) | B 把 SCP 的 Allow 当作“允许列表”（SCP 只是权限上限，不能授权也不能限制已 Allow * 的权限）；C 误认为连接可跨 Region 复用（连接是 Regional 资源）；F 中 “CodePipefine” 为拼写错误，且 CodePipeline 流水线不是 CloudFormation Git sync 方案。 |
-| 451 | 175 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | D | D | 正确 |  | 是 |  |  |  |
-| 452 | 224 | 05_事件响应 | ECS 与 EKS 故障排查 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 的 ContainerInstanceCount 指标不能记录 stopped task；D 中 EC2_INSTANCE_TERMINATING lifecycle hook 与 ECS 任务停止无关，“SystemEventLog”并非 ECS 停止任务日志文件。 |
-| 453 | 135 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | A | A | 正确 |  | 是 |  |  |  |
-| 454 | 86 | 06_安全与合规 | 安全组与网络 ACL 设计 | B | B | 正确 | 是 | 是 |  |  |  |
-| 455 | 242 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | C | C | 正确 | 是 | 是 |  |  |  |
-| 456 | 11 | 06_安全与合规 | IAM Identity Center 与身份联合 | ADE | BCF | 错误 |  | 是 | 是 | 新增(104) | D 的“assign to OUs and IAM policies”不存在（OU 是 Organizations 概念，Permission Set 绑定 account）；E 的“在 Identity Center 给用户打标签并映射”不是受支持做法。 |
-| 457 | 40 | 03_弹性云方案 | 多可用区与多区域架构 | BE | BD | 错误 |  | 是 | 是 | 新增(104) | E 的跨 AZ NAT gateway 不存在；A 把 NAT instance 放进 ASG 不可行；C 的单实例 recover 不满足多 AZ 高可用。 |
-| 458 | 129 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | ABC | BCE | 错误 |  | 是 | 是 | 新增(104) | A 的“临时容器会被其他 CodeBuild 用户看到”不成立；F 把混淆当加密不符合安全实践；D 在 S3 中存明文变量不安全。 |
-| 459 | 215 | 06_安全与合规 | IAM 最小权限与角色设计 | C | C | 正确 |  | 是 |  |  |  |
-| 460 | 107 | 03_弹性云方案 | 数据库故障转移与切换演练 | D | D | 正确 |  | 是 |  |  |  |
-| 461 | 269 | 05_事件响应 | 安全事件响应 | C | B | 错误 |  | 是 | 是 | 新增(104) | 无（各错误项都是真实服务，问题在于缺少 Detective 式摘要视图/网络流量分析或开销过大）。 |
-| 462 | 381 | 01_SDLC自动化 | 流水线自动化测试分层 | AC | BD | 错误 |  | 是 | 是 | 新增(104) | A 的“configure the deployment stage for automatic rollback”不是 CodePipeline 的原生配置（自动回滚需由 CodeDeploy 部署组等实现）；C 把 Inspector 当作构建期源码扫描器；E 检查时机错误。 |
-| 463 | 377 | 03_弹性云方案 | 多可用区与多区域架构 | B | B | 正确 |  | 是 |  |  |  |
-| 464 | 1 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | A | 错误 |  | 是 | 是 | 新增(104) | B 的“用 Logs Insights query 自动 populate CloudWatch metrics”不是原生功能；C 的“Lambda 响应元数据写入 ALB access logs”不存在；D 的 X-Ray insights 不会生成带自定义维度的 CloudWatch 指标。 |
-| 465 | 344 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | C | A | 错误 |  | 是 | 是 | 新增(104) | 无（均为真实服务；错误项的问题是开发量更大/需额外封装，而非不存在）。 |
-| 466 | 303 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | AC | DE | 错误 |  | 是 | 是 | 新增(104) | A/B 的“Create an EventBridge event”不存在——EventBridge 不能用来创建托管账户；C 手动创建 AWSControlTowerExecution 角色不等于注册账户。 |
-| 467 | 409 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API（CodeConnections source action、CodePipeline manual approval、CloudFormation Git sync 都是真实功能）；D 的问题是引入持续的部署内人工审批且未使用 Git sync/PR 评审，不是最低开销。 |
-| 468 | 42 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |
-| 469 | 113 | 05_事件响应 | Run Command 与 Session Manager | A | C | 错误 |  | 是 | 是 | 新增(104) | A 的“EventBridge 监听 EC2 登录事件”不存在；D 的“AWS Config 附加 SCP”与“SCP 用于允许连接 SSM”均不存在且与 SCP 行为相反；B 与无互联网前提冲突。 |
-| 470 | 456 | 03_弹性云方案 | 无服务器弹性与异步调用 | B | B | 正确 | 是 | 是 |  |  |  |
-| 471 | 435 | 04_监控与日志 | CloudWatch 代理与自定义指标 | A | A | 正确 |  | 是 |  |  |  |
-| 472 | 290 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | D | 正确 | 是 | 是 |  |  |  |
-| 473 | 313 | 05_事件响应 | EventBridge 事件驱动响应 | ADE | BDE | 错误 |  | 是 | 是 | 新增(104) | F 把调用权限归到被调用的状态机自身（实际是 EventBridge 规则目标角色的权限，E 已覆盖）；A 把 schema discovery 当作 pattern 匹配调试工具，不符合其用途。 |
-| 474 | 351 | 06_安全与合规 | IAM 最小权限与角色设计 | AC | CE | 错误 |  | 是 | 是 | 新增(104) | B 的“用 SCP 授予权限”与 SCP 实际行为相反（SCP 从不授予权限）；A 的“把 CreateAndManageUsers 角色附加给开发者”概念错误。 |
-| 475 | 171 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | B | 错误 |  | 是 | 是 | 新增(104) | D 中“在 buildspec 将 report group 配置为 artifact”不存在（report group 与 artifacts 是不同的输出类型）；C 中“report expiration time”配置项不存在。 |
-| 476 | 229 | 06_安全与合规 | IAM 最小权限与角色设计 | A | D | 错误 |  | 是 | 是 | 新增(104) | B 与 PowerUserAccess 实际权限相反（其不授予 IAM 操作）；C 的 Deny iam:* 会阻断 SLR 创建；A 的管理账户 IAM 用户不是推荐做法。 |
-| 477 | 64 | 01_SDLC自动化 | CodePipeline 流水线编排 | D | D | 正确 |  | 是 |  |  |  |
+| 练习位置 | 原题号 | 领域 | 考点 | 你的答案 | 正确答案 | 结果 | 是否标记 | 是否新完成 | 是否新增错题 | 错题批次 | 违背基本事实点 | 我的选项与错因 | 应选或漏选的理由 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 83 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　如果发起人无权创建部署，请求会在调用 API 时就被拒绝。题中已经产生了部署记录，而且实例上的生命周期事件全部是 Skipped，故障发生在后面的执行环节。<br>错选 C　EC2 实例通过伸缩组或标签进入部署组，无需逐台向 CodeDeploy 端点注册。题中实例已在部署组内，选错目标解释不了这些实例的所有步骤都被跳过。 | 漏选 A　实例无法访问 CodeDeploy 端点时，代理收不到部署指令，生命周期脚本根本没有开始执行，所以全部显示 Skipped。<br>漏选 D　代理用实例配置文件里的角色权限获取部署所需的资源。缺少合适的角色时，即使部署请求已受理，实例也无法完成部署准备。 |
+| 2 | 276 | 01_SDLC自动化 | CodePipeline 流水线编排 | BDE | ADE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 D、E　这些选项可以保留。<br>错选 B　CodeDeploy 也能部署，但需要额外维护应用、部署组以及 AppSpec 等文件。题目要求尽量少的配置，增加这层部署管理没有解决新的需求。 | 漏选 A　CodePipeline 的 Amazon ECS 动作提供程序直接更新 ECS 服务，管理开销最低，无需 CodeDeploy 额外配置。 |
+| 3 | 383 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |  |  |
+| 4 | 272 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | BDF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B　这些选项可以保留。<br>错选 D　S3 Transfer Acceleration 只加速客户端上传下载，不控制复制时限，也不能实现区域故障切换。<br>错选 F　UpdateRoutingControlStates 是 Route 53 ARC 的 API，用于操作路由控制，不适用于 MRAP 的桶路由。 | 漏选 A　S3 RTC 为复制提供 15 分钟内完成的服务等级目标，直接满足复制时限要求。<br>漏选 C　SubmitMultiRegionAccessPointRoutes 可更新 MRAP 路由，把流量切到另一区域的桶，无需改应用或改 DNS。 |
+| 5 | 144 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 |  |  |  |  |  |  |  |
+| 6 | 217 | 05_事件响应 | Kinesis 事件流处理 | BDF | ABF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B、F　这些选项可以保留。<br>错选 D　增大批次没有增加消费者的读取带宽。多个消费者仍会竞争同一分片的吞吐量，单次需要处理的记录却更多。 | 漏选 A　增强扇出为消费者提供专用吞吐，减少与其他消费者争用分片读取。 |
+| 7 | 233 | 06_安全与合规 | IAM 最小权限与角色设计 | AB | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A　这些选项可以保留。<br>错选 B　端点策略先于 API 的 Lambda 授权器检查请求。Bearer token 在这一步仍被当作匿名身份，请求到达授权器之前就被拒绝。 | 漏选 E　用 AWS 凭证对请求做 SigV4 签名，端点才能识别调用方的 IAM 身份并与策略中的主体匹配。 |
+| 8 | 325 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | CD | CD | 正确 |  |  |  |  |  |  |  |
+| 9 | 33 | 06_安全与合规 | 补丁基线与 Patch Manager | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 10 | 98 | 03_弹性云方案 | EC2 Auto Scaling | B | B | 正确 |  |  |  |  |  |  |  |
+| 11 | 237 | 05_事件响应 | EventBridge 事件驱动响应 | CEF | BCE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、E　这些选项可以保留。<br>错选 F　X-Ray SDK 埋点要改代码并重新部署，违反‘无需重新部署’，且不解决规则目标未收到事件。 | 漏选 B　启用 CloudTrail 并以 S3 为存储，可记录 EventBridge 相关事件供查看追踪，无需改应用。 |
+| 12 | 248 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | A | A | 正确 |  |  |  |  |  |  |  |
+| 13 | 293 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　Route 53 记录指向 ALB，流量进入哪个目标组由 ALB 监听器决定，而非 Route 53。目标组也没有可供 Route 53 指向的独立端点，更新 Route 53 不能把流量切到绿色目标组。 | 应选 A　先在绿色环境完成滚动重启部署新版本，再用 AWS CLI 更新 ALB 把流量切到绿色目标组，顺序正确且一次性切换。 |
+| 14 | 372 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | A | A | 正确 |  |  |  |  |  |  |  |
+| 15 | 411 | 01_SDLC自动化 | CodePipeline 流水线编排 | A | A | 正确 |  |  |  |  |  |  |  |
+| 16 | 399 | 05_事件响应 | AWS Health 事件集成 | B | B | 正确 |  |  |  |  |  |  |  |
+| 17 | 436 | 05_事件响应 | 变更失败回滚 | A | A | 正确 |  |  |  |  |  |  |  |
+| 18 | 158 | 05_事件响应 | AWS Health 事件集成 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 19 | 238 | 06_安全与合规 | 漏洞扫描与 Inspector | DE | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 E　这些选项可以保留。<br>错选 D　为每个扫描前仓库各建一条 CodePipeline 加 CodeBuild，仓库越多流水线越多，配置与维护开销明显高于事件驱动的 Lambda 方案。 | 漏选 A　集中一套扫描前/后仓库并用资源策略按组织授权，管理点单一，扫描前后仓库分离且无需逐账户维护。 |
+| 20 | 68 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | B | B | 正确 |  |  |  |  |  |  |  |
+| 21 | 306 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ACF | ACF | 正确 | 是 |  |  |  |  |  |  |
+| 22 | 122 | 06_安全与合规 | 跨账户访问与信任策略 | ADF | ADE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A、D　这些选项可以保留。<br>错选 F　让函数代入另一账户的角色不会建立到 EFS 挂载目标的网络路径。即使拿到临时凭证，NFS 流量仍到不了文件系统。 | 漏选 E　跨账户、跨 VPC 挂载 EFS 要求网络可达，VPC 对等连接连接 Account A 与 Account B 的 VPC 是必需条件。 |
+| 23 | 329 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 |  |  |  |  |  |  |  |
+| 24 | 308 | 05_事件响应 | Config 规则自动修复 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　自定义规则需自写评估逻辑、运维成本更高。托管规则即可检测，且把规则评估与调用 Lambda 修复混为一谈，不满足尽快落地。 | 应选 A　Config 托管规则原生检查安全组是否对 0.0.0.0/0 开放 SSH，周期触发可及时评估并调用 Lambda 修复，覆盖全账户检测与修复。 |
+| 25 | 382 | 02_配置管理与IaC | CloudFormation StackSets | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　Account Factory 自定义需先启用 Control Tower 并使用其账户工厂，题干未说明已使用 Control Tower，且其定制主要面向账户创建流程，比服务管理型 StackSet 更重。服务管理型 StackSet 可直接覆盖所有现有和未来账户。 | 应选 B　启用 StackSets 可信访问并使用服务管理权限加自动部署，可集中定义一次并传播到现有及未来所有账户，运维效率最高。 |
+| 26 | 353 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 27 | 35 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　同区域复制是 S3 桶之间的复制，Storage Gateway 不是 S3 复制目标，无法把直接写入 S3 的变更复制到网关缓存。必须通过 RefreshCache 刷新。 | 应选 A　每晚由 EventBridge 定时触发 Lambda 执行 RefreshCache，刷新网关缓存，使第三方直接写入 S3 的对象早晨可见。 |
+| 28 | 453 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | A | 正确 |  |  |  |  |  |  |  |
+| 29 | 333 | 06_安全与合规 | 补丁基线与 Patch Manager | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　拆成两个基线后，一次 BaselineOverride 只能指定一个基线，两个来源无法同时生效，需要额外切换和多次运行，复杂度和工作量都高于合为一个基线。 | 应选 A　单个自定义基线整合默认 OS 仓库和自定义仓库，运行 AWS-RunPatchBaseline 并通过 BaselineOverride 选用即可，配置与调用都最简洁。 |
+| 30 | 37 | 06_安全与合规 | 跨账户访问与信任策略 | BCE | BCE | 正确 |  |  |  |  |  |  |  |
+| 31 | 452 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　金丝雀只说明先把多少流量给新版本。B 没有交代哪个告警会触发回滚，也没有明确用蓝绿部署保留可切回的旧任务集。 | 应选 A　ECS 蓝绿部署配合金丝雀流量配置只让部分用户先验证，告警触发时自动回滚，满足子集验证与失败恢复。 |
+| 32 | 349 | 04_监控与日志 | CloudWatch 异常检测 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　LogAnomalyPriority 用 medium，且按每小时异常总和与期望值比较，检测的是全量日志异常而非仅被阻止流量突变，配置逻辑也不符合异常检测告警用法。 | 应选 A　针对被阻止请求建立自定义指标，再用异常检测学习基线，仅在被阻止流量异常突变时告警，避免其它日志行为与规则调优造成误报。 |
+| 33 | 443 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BDE | BDE | 正确 |  |  |  |  |  |  |  |
+| 34 | 271 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | BE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　需要修改的是目标（新账户）保管库的访问策略以允许主账户写入，而不是主账户的保管库。主账户保管库策略不影响复制目标。<br>错选 E　新账户的 KMS 密钥由新账户自身使用，不需要共享回主账户。真正缺失的是主账户密钥未共享给新账户，以及目标保管库策略未允许主账户。 | 漏选 A　修改新账户目标保管库的访问策略允许主账户写入，是跨账户复制的必要条件。<br>漏选 D　修改主账户 KMS 密钥的密钥策略，与目标新账户共享密钥，使新账户能解密源端备份进行复制。 |
+| 35 | 13 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  |  |  |  |  |  |  |
+| 36 | 121 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | BE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 E　这些选项可以保留。<br>错选 A　无需在各账户建制品桶并复制制品。跨账户动作可直接读取流水线账户的制品桶，复制增加复杂度且不解决 KMS 授权问题。 | 漏选 B　创建客户托管 KMS 密钥并在密钥策略中允许 CloudFormation 动作角色解密，再让流水线使用该密钥加密制品，解决 AWS 托管密钥无法跨账户使用的问题。 |
+| 37 | 120 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | A | 正确 |  |  |  |  |  |  |  |
+| 38 | 101 | 06_安全与合规 | Security Hub 多账户集中与自动化 | ACE | ACE | 正确 | 是 |  |  |  |  |  |  |
+| 39 | 357 | 05_事件响应 | 根因分析与故障定位 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　未在集群上开启 DevOps Guru，无法监控该集群。额外用 EventBridge 接收数据库事件属冗余。 | 应选 A　在集群开启 Performance Insights 与 DevOps Guru，并由 DevOps Guru 经 SNS 通知，正好满足主动洞察与推荐动作。 |
+| 40 | 4 | 05_事件响应 | Config 规则自动修复 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　你要检查的是 EBS 卷。把自定义规则指向全部 EC2 资源，既扩大了评估范围，又要自己维护判断卷是否缺少 Backup_Frequency 标签的逻辑。 | 应选 B　托管规则按 EC2::Volume 资源类型检测标签缺失，不合规时自动运行自定义 SSM Automation 打上 weekly 标签，满足持续保障。 |
+| 41 | 94 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　单个 CodeBuild 内多进程并行无法让流水线中五个串行动作并行，需在流水线层面并行。 | 应选 C　相同阶段和相同 runOrder 的动作并行执行，各 Lambda 独立互不依赖，适合并行加速。 |
+| 42 | 331 | 06_安全与合规 | IAM 最小权限与角色设计 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　API Gateway 的公有端点不通过安全组控制入站（安全组作用于 VPC 内 ENI），无法把安全组“加到 API”上。且按 IP 段也不等同于按 VPC ID 限定。 | 应选 A　资源策略用 aws:SourceVpc 仅允许指定 VPC ID 访问 API，直接满足“仅特定 VPC 可访问”，是 API Gateway 原生支持的方式。 |
+| 43 | 99 | 06_安全与合规 | 策略即代码与持续合规 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 44 | 174 | 06_安全与合规 | IAM 最小权限与角色设计 | A | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　AdministratorAccess 已含 EC2 权限，再加 AmazonEC2FullAccess 也无法突破 SCP 拒绝边界。 | 应选 C　修改子 OU SCP 允许 EC2 动作，使该 OU 下账户的 IAM 权限得以生效。 |
+| 45 | 108 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | B | B | 正确 |  |  |  |  |  |  |  |
+| 46 | 424 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 47 | 345 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 |  |  |  |  |  |  |  |
+| 48 | 131 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　构建环境本身已使用该服务角色，无需再 assume role。仓库策略控制访问，不能完成 docker login，缺少的是 get-login-password 换取令牌。 | 应选 A　get-login-password 用服务角色临时凭证换取 ECR 登录令牌，docker login 完成认证后即可推送镜像。 |
+| 49 | 202 | 03_弹性云方案 | 多可用区与多区域架构 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 50 | 132 | 06_安全与合规 | IAM Identity Center 与身份联合 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 51 | 279 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 52 | 190 | 06_安全与合规 | IAM 最小权限与角色设计 | CD | ADE | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 D　这些选项可以保留。<br>错选 C　审批模板约束拉取请求合入前需要哪些审批。直接推送或写入 main 不经过这套审批，模板也不能用 IAM 的团队标签条件统一拒绝这些写入。 | 漏选 A　把团队名随 SAML 断言传入，角色信任策略允许传递会话标签，访问仓库时才能取到调用方的 access-team 值。<br>漏选 E　SCP 同时检查 main 分支引用和团队标签。当调用者与仓库的 access-team 不匹配时，直接拒绝推送、写文件或合并，补上审批模板覆盖不到的路径。 |
+| 53 | 323 | 06_安全与合规 | 漏洞扫描与 Inspector | AB | AB | 正确 |  |  |  |  |  |  |  |
+| 54 | 211 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | BDF | ACE | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　Lambda 每个并发实例独立运行，代码内连接池无法跨并发实例共享连接，效果有限。应由 RDS Proxy 统一管理连接池。<br>错选 D　在 handler 内每次调用都打开和关闭连接会为每个请求新建连接，增加数据库连接压力，使问题更严重。<br>错选 F　直连 Aurora 集群端点会绕过 RDS Proxy 的连接池与保护机制，高并发下连接数激增导致延迟上升。 | 漏选 A　RDS Proxy 连接 Aurora reader 端点并设置最大连接比例，可池化保护数据库，缓解高并发下的延迟与吞吐问题。<br>漏选 C　在 handler 外初始化数据库连接，同一执行环境的后续调用可复用连接，避免每次调用新建连接。<br>漏选 E　Lambda 连接代理端点，才能利用 RDS Proxy 的连接池和连接数保护。 |
+| 55 | 282 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | AB | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A　这些选项可以保留。<br>错选 B　metric filter 只能从 CloudWatch Logs 日志事件中提取指标，而 JVM 指标是通过 9404 端口抓取的指标端点，不是日志，采集方式不成立。 | 漏选 D　ADOT sidecar 从 9404 端口采集 JVM 指标发布到 Managed Prometheus，再用 target tracking 策略以该指标为目标扩缩 Fargate。 |
+| 56 | 205 | 06_安全与合规 | S3 数据保护与公开访问控制 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　同区域复制只是原样复制对象，不做也不支持按应用差异脱敏，复制出的仍是原始敏感数据。 | 应选 D　为每个应用建 Object Lambda 访问点，读取时由各自 Lambda 按需脱敏，共享原始数据桶且满足每应用不同脱敏要求。 |
+| 57 | 474 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 58 | 146 | 04_监控与日志 | CloudWatch 异常检测 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　把日志送入数据流、把 Lambda 接到输出端，只搭好了传输路径。A 没有说明如何把日志转换为检测所需的指标、产生异常判断并只对异常启动响应。 | 应选 B　旧题用 Firehose 把数据送到 S3，由 Lookout for Metrics 检测指标异常，再经 Lambda 发送事件。该服务已于 2025 年 10 月 10 日停用，此处仅解释历史评分。 |
+| 59 | 254 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  |  |  |  |  |  |  |
+| 60 | 212 | 05_事件响应 | EventBridge 事件驱动响应 | C | C | 正确 | 是 |  |  |  |  |  |  |
+| 61 | 480 | 05_事件响应 | 安全事件响应 | D | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　Security Hub 可以集中查看发现，但仍需接入能识别挖矿行为的检测服务。如果只对这一种发现做响应，先汇聚再转发多了一层配置。 | 应选 C　GuardDuty 直接检测挖矿 finding 并推 EventBridge，事件驱动 Lambda 终止实例，最快且开发量最少。 |
+| 62 | 330 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  |  |  |  |  |  |  |
+| 63 | 338 | 01_SDLC自动化 | ECS 部署控制器与断路器 | AD | AD | 正确 |  |  |  |  |  |  |  |
+| 64 | 133 | 06_安全与合规 | 策略即代码与持续合规 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　CloudFormation 漂移检测只对 CFN 管理的资源且需触发运行，控制台直接修改资源或非 CFN 资源无法近实时发现，也没有集中合规仪表盘，还会误用于支持团队的手工操作场景。 | 应选 C　Config 持续记录与规则近实时识别偏差，conformance pack 自动修复，Security Hub 集中展示不合规资源与事件及时间戳，全部为托管功能，开发量最小。 |
+| 65 | 166 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | BC | 正确 |  |  |  |  |  |  |  |
+| 66 | 284 | 03_弹性云方案 | SQS 与 SNS 队列背压 | B | B | 正确 |  |  |  |  |  |  |  |
+| 67 | 184 | 06_安全与合规 | IAM 最小权限与角色设计 | BC | AB | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B　这些选项可以保留。<br>错选 C　每小时轮询告警不及时，且需逐区域部署，新区域出现时不会自动启用。 | 漏选 A　根级 SCP 限制非全球服务仅限美国区域，自动覆盖现有与未来新区域，满足治理限制。 |
+| 68 | 289 | 04_监控与日志 | CloudTrail 与组织跟踪 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　CloudWatch Metrics Insights 只能查询 CloudWatch 指标，不能对 CloudTrail 日志做 SQL 查询，无法满足活动洞察要求。 | 应选 B　组织跟踪统一覆盖所有账户并集中投递到管理账户。数据事件覆盖 S3 访问，CloudWatch 异常检测自动发现异常，Athena 直接对日志做 SQL 查询。 |
+| 69 | 84 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | C | C | 正确 |  |  |  |  |  |  |  |
+| 70 | 27 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | D | D | 正确 |  |  |  |  |  |  |  |
+| 71 | 29 | 06_安全与合规 | 跨账户访问与信任策略 | BEF | BDE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B、E　这些选项可以保留。<br>错选 F　Cognito user pool 是应用用户的注册登录目录，不能替代 IAM 用户，也无法承载对 workload 账户角色的 AssumeRole 授权。 | 漏选 D　在 operations 账户为每位团队成员创建 IAM 用户，满足集中管理用户且不在 workload 账户建用户的要求。 |
+| 72 | 66 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　给管理员访问权限没有限制他们修改或删除基线资源。即使基线已经部署，账户管理员仍可以破坏它。 | 应选 D　StackSets 统一部署基线，SCP 仅保护基线资源防止账户管理员改删，且保留其管理自有资源的能力。 |
+| 73 | 434 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　选择 Secrets Manager 可以处理凭证轮换，但仅授权流水线角色使用密钥，没有给执行构建并写出制品的 CodeBuild 角色相应权限。 | 应选 C　题库抓住了两点，给 CodeBuild 角色密钥使用权限，并为凭证设置每月轮换。注意 CODEBUILD_KMS_KEY_ID 反映构建使用的密钥，实际应在项目中配置加密密钥。 |
+| 74 | 123 | 05_事件响应 | AWS Health 事件集成 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　CloudTrail 记录 API 调用审计，不包含 AWS 计划维护通知，AWS Support 与 CloudTrail 集成也不是事件通知渠道。 | 应选 B　EventBridge 可接收 AWS Health 事件并筛选 EC2 计划维护通知，经 SNS 与 Lambda 分发到 Slack 和邮箱，并附带实例标签信息。 |
+| 75 | 442 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | B | B | 正确 |  |  |  |  |  |  |  |
+| 76 | 356 | 06_安全与合规 | IAM 最小权限与角色设计 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　Config 托管规则只检测桶是否启用加密并报告/发 SNS 通知，属于发现合规偏差，不能阻止未加密对象上传，不满足“ensure”。 | 应选 D　SCP 拒绝 s3:putObject 且条件为加密头不是 aws:kms，挂在组织根覆盖所有账户，从源头上强制 KMS 加密。 |
+| 77 | 219 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ACD | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A、D　这些选项可以保留。<br>错选 C　单向 CRR 规则只复制规则启用后的新对象，不覆盖源桶已有对象，也无法实现双向故障切换，缺少已有对象复制且方向不对。 | 漏选 F　用 S3 Batch Operations 复制操作把源桶已有对象批量复制到目标桶，覆盖存量对象，无需自写同步脚本。 |
+| 78 | 8 | 06_安全与合规 | WAF、Shield 与 Network Firewall | DE | AC | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　GuardDuty 负责发现威胁。新建 ALB 或 API 时，它没有把 Web ACL 关联上去的策略动作。<br>错选 E　Config 托管规则可以报告资源缺少 Web ACL。E 仅配置检查规则，没有另外配置补救动作，新资源仍可能没有保护。 | 漏选 A　指定安全账户为 Firewall Manager 的委派管理员，是跨整个组织集中管理 WAF 策略的前提。<br>漏选 C　Firewall Manager 的 WAF 策略可自动把 Web ACL 关联到组织内新建的 ALB 与 API Gateway，从源头预防违规。 |
+| 79 | 163 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | ACE | BCF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C　这些选项可以保留。<br>错选 A　为 CloudFormation 启用 Organizations 可信访问、使用服务管理权限是 StackSets 的配置，用于批量部署到 OU/账户，不是让账户自助请求定制的机制。<br>错选 E　CfCT 用于把模板自动部署到指定 OU 的账户，属于集中推送方案，不是通过 Control Tower 提供给账户请求的服务目录产品。 | 漏选 B　创建信任 AWSControlTowerAdmin 的 AWSControlTowerBlueprintAccess 角色并授予 Service Catalog 管理权限，可让 Control Tower 代表账户部署定制产品。<br>漏选 F　先创建包含各定制资源的 CloudFormation 模板，作为 Service Catalog 产品的基础。 |
+| 80 | 285 | 03_弹性云方案 | Route 53 路由策略与区域切换 | C | C | 正确 |  |  |  |  |  |  |  |
+| 81 | 465 | 03_弹性云方案 | 无服务器弹性与异步调用 | CEF | CDF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、F　这些选项可以保留。<br>错选 E　读副本用于分担读流量，本 API 主要是写 Aurora，且不能解决连接数配额问题。 | 漏选 D　Lambda 的 CPU 与内存成正比，提高内存可加快 CPU 密集任务，降低响应时间。 |
+| 82 | 319 | 06_安全与合规 | IAM 最小权限与角色设计 | D | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　设置 STS 端点只改变凭证请求发到哪里。它没有把 Pod 的服务账号与 IAM 角色关联起来，不能完成 Pod Identity 授权。 | 应选 B　确保节点可达 EKS Auth API 并部署配置 Pod Identity Agent 插件，是 Pod Identity 正常工作的必要前提。 |
+| 83 | 298 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ADF | BCE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　CloudWatch agent 以 StatefulSet 部署不适合节点级指标采集，也不是在 EKS 上观测应用延迟的推荐方式。<br>错选 D　CloudWatchAgentAdminPolicy 权限过大，违反最小必要权限要求。<br>错选 F　控制平面日志记录集群管理和审计活动，其中没有应用请求耗时。仅开启这类日志得不到题干要求的应用延迟。 | 漏选 B　ADOT Collector 可采集应用与基础设施指标、追踪并发送到 CloudWatch，适合排查响应时间与稳定性问题。<br>漏选 C　IRSA 将服务账户映射到最小权限 IAM 角色，CloudWatchAgentServerPolicy 只授予向 CloudWatch 写入所需权限，符合最小权限。<br>漏选 E　IRSA 依赖集群的 IAM OIDC 提供方做身份联合，必须先配置 OIDC。 |
+| 84 | 457 | 01_SDLC自动化 | 流水线自动化测试分层 | A | A | 正确 |  |  |  |  |  |  |  |
+| 85 | 317 | 05_事件响应 | ECS 与 EKS 故障排查 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 86 | 220 | 05_事件响应 | 安全事件响应 | AE | AE | 正确 | 是 |  |  |  |  |  |  |
+| 87 | 19 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　AWS Config conformance pack 与 account-part-of-organizations 规则用于检测账户是否属于组织，不会设置或更改账户的支持计划，无法解决 Basic→Enterprise 的问题。 | 应选 D　在 AFT 部署输入配置中把 aft_feature_enterprise_support 设为 True 并重新部署，AFT 创建新账户时即使用 Enterprise Support。 |
+| 88 | 26 | 06_安全与合规 | IAM 最小权限与角色设计 | D | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　给审计角色加权限边界，只限制这个角色能调用哪些 API。其他人删除或修改它时，用的是他们自己的权限，边界拦不住这次调用。 | 应选 A　在组织根挂 SCP，拒绝受约束的成员账户主体修改审计角色，用条件排除受信任管理员。管理账户和服务关联角色不受 SCP 限制。 |
+| 89 | 358 | 06_安全与合规 | IAM 最小权限与角色设计 | AB | AB | 正确 | 是 |  |  |  |  |  |  |
+| 90 | 207 | 02_配置管理与IaC | 配置漂移检测与治理 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 91 | 10 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　AllowedBuckets 只是项目层的桶限制配置，不会让请求变为已认证，也未授予下载凭证，仍是不认证访问。 | 应选 C　桶策略禁止未认证访问，服务角色提供临时凭证，AWS CLI 自动签名请求，安全且符合项目需求。 |
+| 92 | 78 | 03_弹性云方案 | Route 53 路由策略与区域切换 | D | D | 正确 |  |  |  |  |  |  |  |
+| 93 | 340 | 06_安全与合规 | WAF、Shield 与 Network Firewall | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 94 | 322 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | ACE | CEF | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、E　这些选项可以保留。<br>错选 A　用 CodeBuild 定时复制需自行维护项目、规则和失败处理，运维开销大。拉取缓存是托管能力，无需自建同步。 | 漏选 F　ECR 镜像层存储在 S3，缺少 S3 gateway endpoint 时无公网将无法下载镜像层。 |
+| 95 | 470 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　Inventory 资源数据同步到 S3 每次同步覆盖同一对象（写入当前快照），不能天然形成历史变更记录，还需额外的版本化设计。仅靠生命周期删除对象也无法保留历史追踪。 | 应选 C　SSM Inventory 采集清单，AWS Config 记录 ManagedInstanceInventory 的配置历史并追踪变更，保留期可设 7 年，满足要求且运维开销最小。 |
+| 96 | 376 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　ECR 复制规则只在私有注册表之间（跨区域/跨账号）复制，不能从上游公共仓库拉取镜像，无法抵御上游故障。 | 应选 D　私有仓库存自有镜像并开启基本扫描，拉取缓存规则缓存上游镜像，单个私有注册表即兼顾扫描和上游故障韧性。 |
+| 97 | 194 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 98 | 17 | 05_事件响应 | EventBridge 事件驱动响应 | C | C | 正确 |  |  |  |  |  |  |  |
+| 99 | 74 | 06_安全与合规 | S3 数据保护与公开访问控制 | C | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　对所有主体无条件拒绝读取，会连需要下载制品的账户一起拒绝。显式拒绝优先于允许，给这些账户另写 Allow 也无法恢复访问。 | 应选 D　先从上传命令移除 --acl authenticated-read，防止新制品继续向所有 AWS 账户开放，再用桶策略授权指定账户。存量对象也要清理宽泛的 ACL。 |
+| 100 | 236 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 101 | 342 | 06_安全与合规 | 流水线供应链安全 | D | D | 正确 |  |  |  |  |  |  |  |
+| 102 | 63 | 02_配置管理与IaC | CloudFormation StackSets | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　SCP 只是权限边界，规定可执行哪些 API，不会主动开启 Config。允许 Config API 调用不等于已启用 Config，还需创建记录器与投递渠道。 | 应选 B　服务管理权限的 StackSet 配置为对新账户自动部署，可在新账户创建时自动启用 AWS Config，是官方原生方案。 |
+| 103 | 266 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | C | D | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Volume Gateway 提供 iSCSI 块卷，不提供 SMB/NFS 文件共享。且 Volume Gateway 不支持跨区域复制（CRR 是 S3 功能），无法把存储复制到 DR 区域供实例访问。 | 应选 D　FSx for NetApp ONTAP 同时支持 SMB 与 NFS，并可通过 SnapMirror 跨区域复制到 DR 区域，满足 Windows/Linux 共享与复制要求。 |
+| 104 | 186 | 06_安全与合规 | IAM Access Analyzer 访问分析 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　D 已把账户移入新 OU，却把允许列表挂在管理账户上。移除 OU 的 FullAWSAccess 后，这张列表没有在目标 OU 生效，可能连原来使用的服务也被拦住。 | 应选 A　把只含活跃服务的允许列表挂在目标 OU，再分离该 OU 的 FullAWSAccess。这样 OU 中的账户才会受到这份服务范围限制。 |
+| 105 | 221 | 06_安全与合规 | IAM 最小权限与角色设计 | D | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　权限边界附加到 OrganizationAccountAccessRole 只影响该角色，OU 内其他用户/角色仍可访问，作用范围过窄。 | 应选 C　更新桶策略允许新 IP 段，并把拒绝 S3 访问的 SCP 附加到两个 OU，同时满足改 IP 与撤销两个 OU 权限。 |
+| 106 | 396 | 05_事件响应 | ECS 与 EKS 故障排查 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　OIDC provider 用于 IRSA 给 Pod 授 IAM 角色，与节点加入无关。 | 应选 A　排除 VPC 子网与 172.17.0.0/16 重叠，消除地址冲突，节点才能注册到集群。 |
+| 107 | 246 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 108 | 262 | 01_SDLC自动化 | CodeArtifact 制品仓库 | CDE | BCD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、D　这些选项可以保留。<br>错选 E　逐个团队编写资源策略是一对多维护，团队增多后开销大。用上游仓库即可集中共享。 | 漏选 B　域在共享服务账号集中管理，授予组织只读和 CreateRepository，各团队可在本账号建仓库加入该域。 |
+| 109 | 429 | 01_SDLC自动化 | CodePipeline 流水线编排 | D | D | 正确 |  |  |  |  |  |  |  |
+| 110 | 195 | 04_监控与日志 | CloudWatch 指标与维度 | ADE | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A、D　这些选项可以保留。<br>错选 E　把更多历史数据留在内存并不等于日查询会更快。若查询只覆盖最近一天，额外的旧数据不参与此次查询，反而增加内存存储用量。 | 漏选 F　题库假设热数据留在内存、历史数据在磁存储保留更久。实际应先让内存窗口覆盖日查询范围，单凭两个保留期的大小关系不能断定查询速度。 |
+| 111 | 309 | 05_事件响应 | Run Command 与 Session Manager | B | B | 正确 |  |  |  |  |  |  |  |
+| 112 | 447 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　SCP 挂在组织根上会影响整个组织所有账户，而题干只要求新账户。且 SCP 拦的是 RunInstances API，在堆栈执行中才失败，而非用 Guard Hook 在模板校验阶段提前阻断，不是最贴合要求的 CloudFormation 原生控制。 | 应选 D　Guard 规则校验实例类型是否在批准列表，Guard Hook 在新账户激活后在堆栈操作前评估，阻止不合规资源创建。 |
+| 113 | 348 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | C | C | 正确 |  |  |  |  |  |  |  |
+| 114 | 20 | 05_事件响应 | AWS Health 事件集成 | A | A | 正确 |  |  |  |  |  |  |  |
+| 115 | 475 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  |  |  |  |  |  |  |
+| 116 | 96 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |  |  |
+| 117 | 255 | 03_弹性云方案 | 数据库故障转移与切换演练 | BE | BD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B　这些选项可以保留。<br>错选 E　Global Accelerator 的端点组绑定单一区域，不能把两个区域的 ALB 放入同一个端点组，选项描述不成立。 | 漏选 D　两区 ALB 加 Route 53 故障转移路由与健康检查，主区异常时切到备区 ALB，ASG 保障容量，满足 10 分钟 RTO。 |
+| 118 | 451 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | AD | AD | 正确 |  |  |  |  |  |  |  |
+| 119 | 270 | 06_安全与合规 | IAM Identity Center 与身份联合 | BCF | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 F　这些选项可以保留。<br>题库未计分 B　这项与题库给分不同，但路径有依据。组织实例在管理账户启用，再把日常管理委派给成员账户，并不会因此授予团队登录管理账户的权限。<br>错选 C　AWSSSODirectoryAdministrator 授予目录管理权限。题目要为成员账户配置权限集和分配，开放目录管理既超出需要，也没有解决这项授权。 | 题库选项 A　题库想让团队只使用新账户。但在成员账户单独启用的账户实例不能管理组织内各账户的访问权限。这里要区分组织实例的位置和日常管理的账户。<br>漏选 D　将面向成员账户管理的 AWSSSOMemberAccountAdministrator 放入权限集后分配给团队组，按职责限制管理范围。 |
+| 120 | 312 | 06_安全与合规 | 漏洞扫描与 Inspector | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　基础扫描在推送时发现的主要是操作系统包漏洞。以后才披露的依赖漏洞不会因为这次推送自动被持续复查。 | 应选 A　增强扫描自动对私有仓库镜像做持续、定期漏洞扫描，检测软件包漏洞并按严重程度出报告，满足常规扫描要求。 |
+| 121 | 225 | 06_安全与合规 | IAM 最小权限与角色设计 | CE | AB | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　IAM 用户长期密钥不会自动轮换，不是临时凭证，多实例共享风险高。<br>错选 E　将密钥写入用户数据会把长期密钥暴露在启动模板中，不安全。 | 漏选 A　IAM 角色放入实例配置，供 EC2 获取临时凭证，符合最小权限。<br>漏选 B　启动模板指定实例配置，使 ASG 启动的所有实例都自动绑定该角色。 |
+| 122 | 115 | 03_弹性云方案 | EC2 Auto Scaling | D | D | 正确 |  |  |  |  |  |  |  |
+| 123 | 393 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  |  |  |  |  |  |  |
+| 124 | 210 | 04_监控与日志 | CloudWatch 代理与自定义指标 | AD | AD | 正确 |  |  |  |  |  |  |  |
+| 125 | 471 | 05_事件响应 | EventBridge 事件驱动响应 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Lambda 单次执行最长 15 分钟，无法可靠跑完 10–30 分钟脚本。Step Functions 重试不能突破限制，组件更多。 | 应选 A　托管 Glue 直接复用 Python 脚本、支持 10–30 分钟运行，事件驱动加 SNS 通知，运维最省。 |
+| 126 | 203 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | C | C | 正确 |  |  |  |  |  |  |  |
+| 127 | 87 | 06_安全与合规 | IAM 最小权限与角色设计 | BD | BD | 正确 |  |  |  |  |  |  |  |
+| 128 | 67 | 06_安全与合规 | 策略即代码与持续合规 | AE | AE | 正确 |  |  |  |  |  |  |  |
+| 129 | 152 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　AfterInstall 脚本失败会留下钩子失败记录，代理不会因此单独把两台机器自动还原。题中部署整体成功，更应核对两台实例加入伸缩组的时间。 | 应选 D　ASG 在部署过程中启动的新实例未被当前部署覆盖，启动配置/上一版本使其保持旧版本，导致两台仍是旧版本。 |
+| 130 | 391 | 06_安全与合规 | IAM 最小权限与角色设计 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　让 DevOps 组直接承担 pipeline 角色，等于允许团队绕过流水线自行部署。SCP 又仅排除 DevOps 工程师，而非限定只有 pipeline 角色可改资源，违背核心要求。 | 应选 A　组只读 + 工程师独立管理员权限集并可 AssumeRole pipeline 角色 + SCP 仅允许 pipeline 角色改资源，同时满足隔离与应急，运维效率最高。 |
+| 131 | 408 | 04_监控与日志 | X-Ray 与 OpenTelemetry | A | A | 正确 |  |  |  |  |  |  |  |
+| 132 | 386 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | B | 正确 |  |  |  |  |  |  |  |
+| 133 | 160 | 06_安全与合规 | IAM 最小权限与角色设计 | BE | BE | 正确 |  |  |  |  |  |  |  |
+| 134 | 444 | 01_SDLC自动化 | ECS 部署控制器与断路器 | B | B | 正确 |  |  |  |  |  |  |  |
+| 135 | 151 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | D | D | 正确 |  |  |  |  |  |  |  |
+| 136 | 38 | 03_弹性云方案 | SQS 与 SNS 队列背压 | C | C | 正确 |  |  |  |  |  |  |  |
+| 137 | 214 | 03_弹性云方案 | CloudFront 源组故障转移 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 138 | 36 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ADE | ADE | 正确 |  |  |  |  |  |  |  |
+| 139 | 3 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 140 | 199 | 01_SDLC自动化 | CodeArtifact 制品仓库 | BD | BD | 正确 | 是 |  |  |  |  |  |  |
+| 141 | 162 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　HPA 已配置了最大 Pod 数，立刻扩到最大是症状。HPA 只依据 requests 计算的利用率扩缩，不能修正不合理的资源 requests，无法解决根本原因。 | 应选 B　VPA 根据实际使用量调整 Pod 的 CPU/内存 requests，纠正导致 HPA 误判的资源配置，从而解决部署即扩满的问题。 |
+| 142 | 397 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　两条流水线满足独立部署，但前端静态网站不能用 CodeDeploy 部署到 S3，应使用 S3 动作提供程序。 | 应选 D　两条独立流水线分别构建部署，后端用 CodeDeploy 到 EC2、前端用 S3 动作到存储桶，满足独立发布。 |
+| 143 | 460 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 144 | 61 | 06_安全与合规 | IAM 最小权限与角色设计 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　cloudformation:* 开放了不必要的栈操作，又没有授权开发者把指定的服务角色传给 CloudFormation，资源权限仍无法生效。 | 应选 D　让服务角色持有所需的资源权限。开发者保留必要的栈操作权限，另授予只针对该角色的 iam:PassRole，部署时即可使用它。 |
+| 145 | 18 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | D | 正确 |  |  |  |  |  |  |  |
+| 146 | 104 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 147 | 14 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | A | A | 正确 |  |  |  |  |  |  |  |
+| 148 | 302 | 06_安全与合规 | IAM 最小权限与角色设计 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　改用 SQS 作 S3 通知目标并改 Lambda 消费会改动原架构、增加组件与延迟。根因仍是缺 Lambda 资源策略。 | 应选 B　为 Lambda 添加允许 S3 调用的资源策略，直接修复事件触发被拒的根因，不引入额外组件。 |
+| 149 | 77 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　同一部署组可以覆盖多个伸缩组，但把所有实例放进同一部署组，没有分别定义每个 ALB 与其专属实例组的部署关系，也没有独立的并行动作。 | 应选 C　每对 ALB 和伸缩组使用独立部署组，共用应用和流水线。让这些部署动作以相同顺序号并行运行，就能同时发布又保留各自的目标范围。 |
+| 150 | 111 | 02_配置管理与IaC | 变更集与嵌套栈 | D | D | 正确 |  |  |  |  |  |  |  |
+| 151 | 253 | 06_安全与合规 | 策略即代码与持续合规 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 152 | 307 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | D | D | 正确 | 是 |  |  |  |  |  |  |
+| 153 | 256 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | BE | CE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 E　这些选项可以保留。<br>错选 B　update-stack-instances 用于 CloudFormation StackSets 实例更新，不是更新 Lambda 代码的命令。 | 漏选 C　CodeUri 指向本地目录时 sam deploy 会自动打包上传新代码并更新栈，能部署新版本。 |
+| 154 | 410 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　PR 并行验证符合要求。问题在主分支，SUPERSEDED 会让较新的执行替代仍在等待进入下一阶段的版本。即使正在部署的版本能完成，中间版本仍可能被跳过。 | 应选 A　PR 使用 PARALLEL 并行验证，主分支使用 QUEUED 依次部署。每次发布都排队等前一次完成，因而不会跳过中间版本。 |
+| 155 | 413 | 06_安全与合规 | IAM 最小权限与角色设计 | ADF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A　这些选项可以保留。<br>错选 D　策略附在角色而不是用户上，普通用户没有 AssumeRole 权限，无法承担对应角色，链路的起点缺失。<br>错选 F　用 IAM 组按项目组织用户不能实现基于标签的细粒度匹配，组本身也不能作为 AssumeRole 的标签条件对象，仍缺少用户侧 AssumeRole 策略。 | 漏选 B　在既有岗位策略中加 StringEquals 比较资源标签与 PrincipalTag，使用户只能访问本项目资源，同时保留开发/数据库管理员的服务边界。<br>漏选 C　把允许 AssumeRole 的策略附加到所有 IAM 用户，并以 ResourceTag 与 PrincipalTag 匹配为条件，员工只能承担所属项目与岗位的角色。 |
+| 156 | 49 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | C | C | 正确 |  |  |  |  |  |  |  |
+| 157 | 258 | 05_事件响应 | Run Command 与 Session Manager | C | C | 正确 | 是 |  |  |  |  |  |  |
+| 158 | 79 | 05_事件响应 | 告警到工单与聊天自动化 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　构建、部署失败虽然也会出现 FAILED，但动作类别是 Build 或 Deploy。过滤条件还要求 category 等于 Approval，所以这两类事件都会被排除。 | 应选 B　同时满足 Approval 和 FAILED 的审批动作才会命中，包括被拒绝而失败的审批。模式没有限定流水线名称，因而覆盖所有流水线。 |
+| 159 | 114 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  |  |  |  |  |  |  |
+| 160 | 478 | 04_监控与日志 | 实时日志处理管道 | ADE | BDF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 D　这些选项可以保留。<br>错选 A　awsfirelens 需要额外配置日志路由和 Firehose 目标，container insights 与 enhanced observability 与日志投递 S3 无关。<br>错选 E　目标组没有访问日志开关，ECS 服务也不直接向 S3 写日志，访问日志只能由负载均衡器发出。 | 漏选 B　awslogs 驱动把容器应用日志发送到 CloudWatch Logs，是后续订阅 Firehose 的基础。<br>漏选 F　CloudWatch Logs 订阅筛选器将日志实时转发到 Firehose，Firehose 投递 S3，实现近实时分析。 |
+| 161 | 172 | 06_安全与合规 | KMS 与 ACM 加密管理 | AE | AE | 正确 | 是 |  |  |  |  |  |  |
+| 162 | 274 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　目标组 ARN 加 ElbV2TargetGroupsCanServeTraffic 的 readiness check 只做就绪检查与告警，不会把 ALB 流量移出故障可用区，无法实现分区转移。 | 应选 B　关闭目标组跨区负载均衡后各可用区仅服务本区实例，再用 ARC zonal shift 将 ALB 流量移出故障可用区，满足要求。 |
+| 163 | 390 | 01_SDLC自动化 | CodeArtifact 制品仓库 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　开发和生产共用一个仓库无法隔离环境，也不能保证包进入生产前先独立测试。EventBridge role 的说法也不准确。 | 应选 B　开发与生产仓库分账号隔离，开发仓库策略限制开发者访问，EventBridge 触发流水线先测试再把包复制到生产。 |
+| 164 | 374 | 01_SDLC自动化 | CodeArtifact 制品仓库 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　AWS Artifact 是合规审计报告服务，不是制品仓库。CodeBuild 本地缓存只加速构建，不是可版本管理的依赖和产物仓库。 | 应选 A　CodeArtifact 关联上游可缓存开源库，CodeBuild 构建并发布带语义版本的产物，一步满足全部要求。 |
+| 165 | 169 | 06_安全与合规 | Macie 敏感数据发现 | AE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A　这些选项可以保留。<br>错选 E　题干未说明桶按 production 标签区分，只扫描标记为 production 的对象会漏掉其他环境与未打标签桶的敏感数据发现，不能只靠假设的标签做成本优化。 | 漏选 D　用最后修改时间条件限定扫描范围，只发现近期变更对象，避免反复扫描历史数据而不损失新数据发现能力。 |
+| 166 | 142 | 02_配置管理与IaC | CloudFormation StackSets | C | C | 正确 |  |  |  |  |  |  |  |
+| 167 | 263 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 168 | 240 | 03_弹性云方案 | 多可用区与多区域架构 | C | C | 正确 |  |  |  |  |  |  |  |
+| 169 | 414 | 05_事件响应 | 自愈与故障转移 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　设置容量为 1 只能保证伸缩组补回一台实例。新建实例的 ID 会变，无法按题意保留故障实例的身份与配置。 | 应选 C　StatusCheckFailed_System 的 ALARM 配合 EC2 recover 动作，在健康硬件上恢复原实例。 |
+| 170 | 204 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | A | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　新增 Department=Marketing 组并与原组取 AND，只会部署到有 Marketing 标签的实例（包括新实例），反而误部署。 | 应选 A　拆成两个标签组后需同时满足 Environment=Production 和 Name=ApplicationA，新实例不满足 Name 条件被排除。 |
+| 171 | 430 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |  |  |
+| 172 | 52 | 06_安全与合规 | 策略即代码与持续合规 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　Inspector 没有按 EBS 加密状态判定合规的规则。CloudFormation 模板只是部署定义，不能保证持续评估，也不会自动覆盖新账户合规状态。 | 应选 B　Config 组织规则检查 EBS 加密并给未加密卷标记不合规，SCP 阻止关闭或删除 Config，保证检查始终存在并自动部署到各账户。 |
+| 173 | 332 | 05_事件响应 | ECS 与 EKS 故障排查 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　缩短间隔后，检查会在应用还没启动完成时更快累计失败次数，任务反而更早被替换。需要延长的是启动阶段的健康检查宽限期。 | 应选 B　延长健康检查宽限期给新任务更多启动时间，避免未就绪就被回收。 |
+| 174 | 155 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Beanstalk 滚动部署和增强健康关注实例健康状况，不提供基于 CPU 告警阈值的自动回滚，还需迁移应用平台。 | 应选 B　OneAtATime 逐台部署，CPU 告警关联部署组并开启告警回滚，满足监控和自动回滚。 |
+| 175 | 446 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 176 | 12 | 03_弹性云方案 | 无服务器弹性与异步调用 | AD | AD | 正确 |  |  |  |  |  |  |  |
+| 177 | 404 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | ACF | ABC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A、C　这些选项可以保留。<br>错选 F　用 Route 53 ARC 迁移流量涉及 DNS 与健康检查协调，不能直接切换 S3 桶路由，运维效率低。正确 API 是 SubmitMultiRegionAccessPointRoutes。 | 漏选 B　主备模式的多区域接入点提供单一全局端点，集中管理两个区域的桶。 |
+| 178 | 327 | 01_SDLC自动化 | CodePipeline 流水线编排 | BD | BD | 正确 |  |  |  |  |  |  |  |
+| 179 | 400 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | CEF | ACE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、E　这些选项可以保留。<br>错选 F　重新部署镜像需要自行维护两地同步，故障转移路由还会让备区在正常时不分担流量。与镜像复制和按延迟路由相比，额外操作更多。 | 漏选 A　ECR 复制复用镜像更省改动，延迟路由把用户导向较低延迟区域，符合高可用且配置最少的要求。 |
+| 180 | 90 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　CodePipeline 没有 API Gateway 导出 SDK 的原生集成，也没有可通过 S3 动作调用 CloudFront 失效的集成。 | 应选 A　Lambda 封装拉取 SDK、上传 S3 和 CloudFront 缓存失效，作为部署后动作保证新 SDK 自动可用。 |
+| 181 | 89 | 06_安全与合规 | S3 数据保护与公开访问控制 | BD | BD | 正确 | 是 |  |  |  |  |  |  |
+| 182 | 213 | 03_弹性云方案 | S3 跨区域复制与多区域接入点 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　下载对象再 PutObject 只是手工拷贝，不保留原对象的元数据、标签和复制状态，也不会按复制配置处理版本。在双向复制场景还可能与复制规则冲突，不是原生重试复制。 | 应选 D　Lambda 用 S3 Batch Operations 的 Replicate 操作对失败对象原生重试复制，保留元数据与复制状态，由复制失败通知触发，符合要求。 |
+| 183 | 257 | 06_安全与合规 | 漏洞扫描与 Inspector | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 184 | 218 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  |  |  |  |  |  |  |
+| 185 | 168 | 03_弹性云方案 | 无服务器弹性与异步调用 | D | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　可见性超时控制消息何时重新可见，不能指出同一批中哪几条已成功。只改超时仍会在整批失败时重新处理成功的记录。 | 应选 C　ReportBatchItemFailures 支持部分批处理响应，函数可只上报失败消息，成功消息无需重试，避免重复处理，同时保留批量并行扩展能力。 |
+| 186 | 47 | 06_安全与合规 | 补丁基线与 Patch Manager | ACF | ABF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A、F　这些选项可以保留。<br>错选 C　本地机器应通过 Hybrid Activation 注册并由 IAM 服务角色授权，不推荐也不需要在每台机器创建长期 IAM access key，安全性和管理性都更差。 | 漏选 B　给 EC2 实例附加允许 SSM 管理的 IAM 实例角色（instance profile），实例才能被 Systems Manager 纳管打补丁。 |
+| 187 | 247 | 06_安全与合规 | 跨账户访问与信任策略 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　Organizations 有委派策略，但 CreateAccount 只能从管理账户调用。只给成员账户中的 Lambda 角色加上同名权限，调用仍发生在错误的账户中。 | 应选 A　管理账户角色承载组织创建权限并信任新账户 Lambda 执行角色，代码承担角色后调用，既能在新账户运行又满足仅创建账户所需权限。 |
+| 188 | 46 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　CodeDeploy 部署组不负责单元测试，测试应由 CodeBuild 完成，仅靠部署组无法实现功能迁移。 | 应选 D　CodePipeline 触发 CodeBuild 测试，CodeDeploy 用 appspec 钩子重启服务、files 更新权限，部署组关联 ALB 自动处理注册。 |
+| 189 | 281 | 04_监控与日志 | 集中日志与跨账户归档 | D | D | 正确 |  |  |  |  |  |  |  |
+| 190 | 464 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　制品无法从非流水线账户 B 直接传给非流水线账户 C 是架构限制，不是 C 的 CodeBuild 缺少读取权限。即使补齐权限，制品也须经 Account A 的制品存储中转，根因是缺少回到流水线账户的中间步骤。 | 应选 B　缺少在流水线账户 Account A 中取回并重新发布制品的中间步骤，导致 B 生成的制品无法被 C 引用，这是根因。 |
+| 191 | 235 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　S3 资源的 DeletionPolicy 不支持 Empty 取值，合法取值只有 Retain、Delete、Snapshot 等。CloudFormation 不会因该属性自动清空桶，仍需在删除流程中清空对象。 | 应选 B　删除失败因桶非空。修改自定义资源 Lambda 在 Delete 请求时递归清空桶，之后再删除桶即可成功。 |
+| 192 | 437 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BC | BC | 正确 | 是 |  |  |  |  |  |  |
+| 193 | 468 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　AssociateExternalConnection 只能连接支持的公共外部仓库（如 Maven Central），不能连接本地仓库，也没有来源控制阻止公共上游。 | 应选 A　VPC 端点提供私有访问。来源控制阻止外部公共上游入库，同时允许本地和域内上游发布。 |
+| 194 | 198 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  |  |  |  |  |  |  |
+| 195 | 405 | 01_SDLC自动化 | 流水线自动化测试分层 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 196 | 118 | 06_安全与合规 | 补丁基线与 Patch Manager | CDE | CEF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、E　这些选项可以保留。<br>错选 D　监听基线更新事件触发 Run Command 打补丁不符合按计划窗口打补丁的流程，基线更新不代表应立即在所有设备执行，还需额外事件匹配开发，非计划化自动化方案。 | 漏选 F　on-prem 用激活码/ID 安装 SSM Agent 并注册，Greengrass 更新 IAM token exchange 角色以部署 SSM Agent，使两类设备都被纳管。 |
+| 197 | 441 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 198 | 359 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　合成探测只有在访问失败时才告警。路由配置发生了改变，应用仍可能正常响应，这时探测会通过，支持团队却收不到变更通知。 | 应选 A　ELB 健康检查依据应用响应判断健康，异常实例停止接收流量。AWS Config 规则持续合规检查并在流量路由配置变更时经 SNS 通知支持团队。 |
+| 199 | 62 | 04_监控与日志 | 实时日志处理管道 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　登录记录先作为日志事件到达，不能直接当成指标告警。再引入队列和工作实例来安排清理，也增加了需要维护的组件。 | 应选 D　CloudWatch Logs 订阅 Lambda 实时处理登录事件并为实例打标签，EventBridge 每日定时 Lambda 清理带标签实例，自动满足 24 小时要求。 |
+| 200 | 367 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 201 | 315 | 01_SDLC自动化 | 流水线自动化测试分层 | B | B | 正确 |  |  |  |  |  |  |  |
+| 202 | 250 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | C | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　容器镜像是构建并推送到 ECR，CodeDeploy 用于部署应用/EC2/ECS，并非向 ECR 发布镜像的工具。且未使用 Image Builder 的容器配方。 | 应选 C　用 EC2 Image Builder 容器配方构建基础镜像，直接分发到三个区域的 ECR 仓库并每周运行，原生满足要求。 |
+| 203 | 275 | 04_监控与日志 | 实时日志处理管道 | D | D | 正确 |  |  |  |  |  |  |  |
+| 204 | 31 | 04_监控与日志 | 实时日志处理管道 | A | A | 正确 |  |  |  |  |  |  |  |
+| 205 | 150 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | C | 正确 |  |  |  |  |  |  |  |
+| 206 | 469 | 05_事件响应 | 安全事件响应 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 207 | 352 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | C | 正确 | 是 |  |  |  |  |  |  |
+| 208 | 401 | 04_监控与日志 | X-Ray 与 OpenTelemetry | B | B | 正确 |  |  |  |  |  |  |  |
+| 209 | 76 | 06_安全与合规 | S3 数据保护与公开访问控制 | B | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　Config 要先发现桶、评估配置，再运行补救。它能帮助处理存量桶，但评估到补救之间存在时间差，无法保证在创建瞬间强制配置。 | 题库选项 D　题库把 D 当成创建前拦截，但它把上传对象的加密条件用在 CreateBucket 上，无法设置桶默认加密或修复旧桶。新上传对象已默认至少使用 SSE-S3，D 不宜照搬。 |
+| 210 | 192 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | B | 正确 |  |  |  |  |  |  |  |
+| 211 | 58 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | AE | AD | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 A　这些选项可以保留。<br>错选 E　只创建变更集不执行，基础设施改动不会生效。审批后必须执行变更集才能更新资源。 | 漏选 D　先创建变更集预览基础设施改动并暂停审批，批准后执行变更集再触发 CodeDeploy，完整且安全。 |
+| 212 | 273 | 02_配置管理与IaC | IaC 测试与合规校验 | AD | AD | 正确 |  |  |  |  |  |  |  |
+| 213 | 419 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | C | C | 正确 | 是 |  |  |  |  |  |  |
+| 214 | 65 | 03_弹性云方案 | 多可用区与多区域架构 | CDF | CDF | 正确 |  |  |  |  |  |  |  |
+| 215 | 148 | 05_事件响应 | Kinesis 事件流处理 | B | B | 正确 |  |  |  |  |  |  |  |
+| 216 | 170 | 06_安全与合规 | Security Hub 多账户集中与自动化 | BE | BC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 B　这些选项可以保留。<br>错选 E　Amazon Inspector 只做工作负载漏洞扫描，结果有限，不能跨账户汇聚并分组各类安全发现形成整体安全态势，应使用 Security Hub。 | 漏选 C　Security Hub 可跨账户集中收集、分组安全发现，并能在账户加入组织时自动检测/启用新账户，维持统一安全态势。 |
+| 217 | 159 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Fn::GetAtt 只能获取同一模板内已声明资源的属性，不能查询账户中是否已启用 GuardDuty，也无法在创建资源前动态决定是否创建。 | 应选 A　自定义资源可调用 Lambda 动态检查并仅在未启用时启用 GuardDuty，避免重复启用导致 StackSet 部署失败。 |
+| 218 | 448 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | B | B | 正确 |  |  |  |  |  |  |  |
+| 219 | 450 | 06_安全与合规 | Macie 敏感数据发现 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 220 | 232 | 06_安全与合规 | 漏洞扫描与 Inspector | BD | BD | 正确 |  |  |  |  |  |  |  |
+| 221 | 157 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | BE | AE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 E　这些选项可以保留。<br>错选 B　缩短 HealthCheckIntervalSeconds 只让检测更快，不能替换已故障实例，也无法应对内存泄漏。 | 漏选 A　将 ASG 健康检查类型设为 ELB，实例未通过负载均衡健康检查即判为不健康并自动替换，恢复服务。 |
+| 222 | 81 | 04_监控与日志 | 日志保留导出与成本优化 | BD | BD | 正确 |  |  |  |  |  |  |  |
+| 223 | 283 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | C | C | 正确 | 是 |  |  |  |  |  |  |
+| 224 | 239 | 06_安全与合规 | KMS 与 ACM 加密管理 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　题干已说明有一个专门创建、供服务账号承担的 IAM 角色去访问 Secrets Manager，问题不在 EKS 集群角色，而在 KMS 密钥策略未授权该调用角色。 | 应选 B　密钥策略缺少对服务账号所承担 IAM 角色的解密授权，是 Secrets Manager 因 KMS 拒绝而返回 403 的根因。 |
+| 225 | 228 | 05_事件响应 | Config 规则自动修复 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Lambda 执行角色决定函数自身访问 AWS 服务的权限，不决定 AWS Config 能否调用该函数，调用仍会被拒绝。 | 应选 A　Lambda 的资源策略控制谁能调用该函数，AWS Config 需要针对 config.amazonaws.com 的调用权限，补充授权即可修复调用失败。 |
+| 226 | 191 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　Athena 适合临时 SQL 查询而非日志告警，且 CloudWatch 指标筛选器作用于日志而非 Athena 查询结果，方案不可行。 | 应选 A　WAF 原生支持把日志发送到 CloudWatch Logs，metric filter 可按模式生成指标并建告警，团队无需自建基础设施，运维开销最小。 |
+| 227 | 427 | 02_配置管理与IaC | CloudFormation 模板与栈 | A | A | 正确 |  |  |  |  |  |  |  |
+| 228 | 288 | 04_监控与日志 | CloudWatch 告警与复合告警 | A | B | 错误 | 是 |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　ApproximateNumberOfMessagesDelayed 只统计设置了延迟投递、尚不可见的消息，不反映积压队列大小，且用 average 不合适。 | 应选 B　ApproximateNumberOfMessagesVisible 反映可被消费的积压消息数，sum 加静态阈值配合 1 小时周期可直接告警，并复用现有 SNS，运维效率最高。 |
+| 229 | 106 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　新的 Allow 只描述了可以推送的功能分支。开发者的原策略仍允许直推 main，新增一条范围更小的许可不会收回原来的权限。 | 应选 A　补充策略中的显式 Deny 覆盖托管策略的 Allow，Resource 限定具体仓库、条件限定 main 分支，既禁止直推 main，又保留功能分支与其他仓库的权限。 |
+| 230 | 463 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | BEF | ADF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 F　这些选项可以保留。<br>错选 B　CodeArtifact 存 npm、pip、Maven 等软件包，不是流水线构建/测试制品存储。制品应放 S3，容器镜像放 ECR。<br>错选 E　把跨账户角色也建在共享账户后，测试和生产账户内都没有供流水线代入的部署角色，无法在目标账户内取得相应权限。 | 漏选 A　共享账户提供流水线执行角色和 CodeBuild 服务角色，测试、生产账户各提供一个受信任的部署角色。这样流水线能分别进入两个目标账户执行部署。<br>漏选 D　S3 用于保存流水线构建/测试制品，ECR 存储 Lambda 容器镜像，符合制品存储要求。 |
+| 231 | 454 | 05_事件响应 | ECS 与 EKS 故障排查 | A | A | 正确 | 是 |  |  |  |  |  |  |
+| 232 | 472 | 03_弹性云方案 | 缓存与 CDN 加速 | B | B | 正确 |  |  |  |  |  |  |  |
+| 233 | 234 | 04_监控与日志 | SLI SLO 与业务指标监控 | B | B | 正确 |  |  |  |  |  |  |  |
+| 234 | 316 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |  |  |
+| 235 | 406 | 04_监控与日志 | 日志保留导出与成本优化 | D | D | 正确 |  |  |  |  |  |  |  |
+| 236 | 125 | 06_安全与合规 | 跨账户访问与信任策略 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　把信任方向写反，且 sts:AssumeRoleWithSAML 只适用于 SAML 联合身份，CodeBuild 使用 IAM 服务角色，不是 SAML，链路无法建立。 | 应选 A　应用账户的部署角色信任 DevOps 账户中的 CodeBuild 角色，随后由 EKS 将部署身份映射为集群权限。调用方向和授权对象都对应上了。 |
+| 237 | 39 | 02_配置管理与IaC | Service Catalog 自助交付 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　StackSets 面向管理员跨账户/跨区域批量部署，不提供带审批、约束、版本和标签选项的自助产品目录，开发者难以按版本自助部署，也无法强制标签与区域限制。 | 应选 D　用经审批模板创建 Service Catalog 产品，按版本提供自助部署并配合约束、标签选项和区域限制，保证资源合规。 |
+| 238 | 350 | 03_弹性云方案 | 缓存与 CDN 加速 | B | B | 正确 | 是 |  |  |  |  |  |  |
+| 239 | 230 | 04_监控与日志 | CloudTrail 与组织跟踪 | ACF | CEF | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C、F　这些选项可以保留。<br>错选 A　AWS Config 与多账户聚合器不捕获 CloudTrail 管理事件中的 root 登录调用，也不能把日志转发到 CloudWatch Logs。 | 漏选 E　CloudTrail 组织跟踪覆盖组织内所有账户，并把事件投递到 CloudWatch Logs，是后续筛选与查询的基础。 |
+| 240 | 479 | 04_监控与日志 | 日志保留导出与成本优化 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　S3 Storage Lens 提供存储用量与活动聚合指标及建议，不能生成对象级重复清单，也不能调用 Lambda 删除对象。 | 应选 C　Inventory 提供对象清单，Athena 根据 ETag 筛出疑似重复对象，再由 Batch Operations 调用 Lambda。分段上传等情况下 ETag 不等于整个文件的 MD5，删除前还要核实内容。 |
+| 241 | 103 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |  |  |
+| 242 | 300 | 04_监控与日志 | CloudWatch 代理与自定义指标 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　基础监控 5 分钟一次不满足 60 秒要求，且 MemoryBytesUsed 不是 EC2 内置指标，不装代理无法获得。 | 应选 C　详细监控以 1 分钟间隔提供 NetworkIn，CloudWatch 代理采集 mem_used，满足 60 秒粒度及内存监控要求。 |
+| 243 | 141 | 04_监控与日志 | CloudWatch 告警与复合告警 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　每个数据点代表 1 小时。9/12 要求 12 小时内有 9 小时越界，只有 3 小时越界时不会停机。这里还应选 EC2 停止操作。 | 应选 B　3 out of 12 对应 3 小时，not breaching 保证缺失数据不停止实例，EC2 操作可直接停止实例。 |
+| 244 | 182 | 05_事件响应 | Trusted Advisor 与服务配额监控 | C | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　AWS Health Dashboard 反映服务事件与账户健康问题，并不监控服务配额使用是否接近上限，其事件模式不适用。 | 应选 B　用 Lambda 定期刷新 Trusted Advisor 检查，EventBridge 规则匹配 Trusted Advisor 事件并触发 Lambda 通知负责人，复用现成检查，开发量最小。 |
+| 245 | 154 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | B | B | 正确 |  |  |  |  |  |  |  |
+| 246 | 292 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 |  |  |  |  |  |  |  |
+| 247 | 147 | 06_安全与合规 | 跨账户访问与信任策略 | C | C | 正确 |  |  |  |  |  |  |  |
+| 248 | 364 | 01_SDLC自动化 | 流水线自动化测试分层 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　用 Elastic Beanstalk 部署应用并托管压测工具增加管理负担，且 EventBridge 无法直接控制流水线放行或失败，回滚发生在部署之后而非测试门禁，不符合要求。 | 应选 D　CodeBuild 托管运行测试、S3 存产物、CloudWatch 告警和 Lambda 自定义操作，端到端复用原生 CI/CD 服务，最少运维且能在指标不达标时阻止生产部署。 |
+| 249 | 387 | 03_弹性云方案 | 多可用区与多区域架构 | ACE | ACE | 正确 |  |  |  |  |  |  |  |
+| 250 | 438 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  |  |  |  |  |  |  |
+| 251 | 440 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | D | D | 正确 |  |  |  |  |  |  |  |
+| 252 | 23 | 01_SDLC自动化 | CodePipeline 流水线编排 | CE | CE | 正确 | 是 |  |  |  |  |  |  |
+| 253 | 16 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | B | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　如果服务角色读不到代码，通常能看到流水线已启动、源操作失败。题干是提交十分钟后仍没有执行记录，先检查触发规则。 | 应选 A　检查是否存在针对 main 分支的 EventBridge 规则，可直接定位流水线未被触发的原因。 |
+| 254 | 388 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  |  |  |  |  |  |  |
+| 255 | 421 | 03_弹性云方案 | 缓存与 CDN 加速 | A | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　多个 CloudFront 分发加 Route 53 延迟路由需分别管理和同步，延迟路由按 DNS 位置选路而非利用边缘节点，且缺少源故障转移，运维工作量更大。 | 应选 B　单分发加 Origin Shield、缓存行为 TTL、跨 Region 源故障转移和 S3 复制，最简洁地满足全球性能与高可用。 |
+| 256 | 305 | 05_事件响应 | EventBridge 事件驱动响应 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　规则建在 DevOps 账户、目标为其他账户总线是把事件从 DevOps 发出去，而非汇聚进来。且资源策略应配置在接收方（DevOps）总线上。 | 应选 C　更新 DevOps 账户默认事件总线的资源策略允许来自各账户的事件，并在每个账户建规则匹配 Amazon Connect 事件、目标为 DevOps 总线，实现集中接收。 |
+| 257 | 416 | 04_监控与日志 | 健康检查与合成监控 | D | D | 正确 |  |  |  |  |  |  |  |
+| 258 | 69 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | B | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　CodeCommit 通知规则不能把 CodeBuild 项目当作直接通知目标。PR 创建时，即使产生通知也不会自动启动测试。 | 应选 B　EventBridge 规则匹配 CodeCommit 的 pullRequestCreated 事件并带仓库、分支信息触发 CodeBuild，满足合并前对 PR 跑测试的要求。 |
+| 259 | 43 | 04_监控与日志 | X-Ray 与 OpenTelemetry | CE | AC | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 C　这些选项可以保留。<br>错选 E　每个请求都要计算指标并发起上传调用，统计本身就增加了用户等待的时间。汇总指标也无法像请求追踪那样定位耗时发生在哪个环节。 | 漏选 A　在本地服务器侧安装 CloudWatch agent 采集并上传相关日志，采集在代理中完成，不阻塞请求，能提供排障所需数据。 |
+| 260 | 432 | 05_事件响应 | 安全事件响应 | AE | BE | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 已选对 E　这些选项可以保留。<br>错选 A　GuardDuty S3 Protection 关注异常访问行为。没有发现可疑访问，并不代表照片已经通过恶意软件扫描，因而不能把这类发现作为放行条件。 | 漏选 B　配合对象标签使用基于标签的访问控制（TBAC），只允许读取扫描结果为无威胁的对象，阻止未扫描或含威胁的照片被其他用户访问。 |
+| 261 | 156 | 01_SDLC自动化 | Git 分支策略与 Trunk-based 开发 | A | A | 正确 |  |  |  |  |  |  |  |
+| 262 | 112 | 02_配置管理与IaC | UpdatePolicy 与 Auto Scaling 组更新 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　安装 CloudWatch 代理加订阅过滤器和 Lambda 调用 SignalResource 过于复杂，仍需更新策略配合，且日志流式处理有延迟、可靠性差。 | 应选 A　cfn-signal 上报结果配合 WaitOnResourceSignals 和超时设置，CloudFormation 能感知 user data 失败并令部署失败。 |
+| 263 | 80 | 02_配置管理与IaC | cfn-init 与 cfn-signal 实例引导 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　SSM Resource Data Sync 只同步 SSM 资源数据（如 Inventory），不能把配置文件内容推送到实例。 | 应选 D　CloudFormation Init 元数据承载配置，cfn-init 启动时写入、cfn-hup 轮询更新，满足源码同管和最小延迟要求。 |
+| 264 | 375 | 03_弹性云方案 | 故障隔离与混沌工程 | A | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　CodePipeline 阶段不支持直接配置 AWS FIS 操作来引用实验模板，没有这种内置 action。 | 应选 C　Lambda 函数调用 StartExperiment 并作为流水线 Lambda 操作执行，集成简单、运维开销最小。 |
+| 265 | 341 | 04_监控与日志 | CloudWatch 指标流 | D | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 D　订阅筛选器处理的是日志而非指标，无法收集和转换应用的自定义指标，也不能自动捕获新增指标，不满足题干对指标数据的要求。 | 应选 A　指标流按命名空间过滤收集应用及 CloudWatch 指标，新增指标自动包含。Firehose + Lambda 完成转换并写到 S3，满足全部要求。 |
+| 266 | 355 | 04_监控与日志 | 日志加密与敏感数据保护 | A | A | 正确 |  |  |  |  |  |  |  |
+| 267 | 243 | 04_监控与日志 | 跨账户可观测性与仪表盘 | ACE | ACE | 正确 |  |  |  |  |  |  |  |
+| 268 | 73 | 05_事件响应 | Auto Scaling 活动与生命周期排查 | C | A | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Running 状态的预热池实例持续产生计算费用，虽然能缩短启动时间，但不是最具成本效益的方案。 | 应选 A　Stopped 状态的预热实例仅产生存储费用，需要时快速启动。生命周期钩子在应用就绪后再完成，避免过早接收流量，成本最低。 |
+| 269 | 265 | 05_事件响应 | Lambda 与 Step Functions 修复编排 | C | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 C　Kinesis + Lambda 只解决了输入解耦和并行消费，多步顺序、每步状态保存与失败步骤单独重试仍需自己在代码中实现，未满足只重跑失败步骤。 | 应选 D　用 Step Functions 把各步骤解耦为任务并调用 Lambda（每步 5 分钟内，适配 Lambda），借助状态机重试与捕获，仅重跑失败步骤。 |
+| 270 | 433 | 06_安全与合规 | Secrets Manager 凭证轮换 | A | D | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 A　Secrets Manager 托管轮换不支持 ElastiCache(Redis OSS) 用户凭证，需使用对应 Lambda 模板。且未设置轮换窗口与保留路径，无法满足轮换要求。 | 应选 D　Secrets Manager 提供 ElastiCache(Redis OSS) 轮换 Lambda 模板，设 60 天计划和轮换窗口即可自动轮换。应用通过 Parameter Store 保留路径读取机密，满足全部要求。 |
+| 271 | 15 | 06_安全与合规 | 安全组与网络 ACL 设计 | C | C | 正确 |  |  |  |  |  |  |  |
+| 272 | 320 | 06_安全与合规 | 审计与取证 | B | C | 错误 |  |  |  | 旧错题(132) | 见总手册 Part 4.3 逐题解析 | 错选 B　IAM Access Analyzer 未使用访问分析给出的是未使用权限的发现，用于最小权限评估，并不统计最常用或最活跃的用户和角色。 | 应选 C　创建组织级 CloudTrail 轨迹，在 Athena 建带分区投影的表加载日志并查询，跨账户找出 top 用户与角色，无服务器即席查询，运维效率最高。 |
+| 273 | 260 | 02_配置管理与IaC | 变更集与嵌套栈 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 274 | 222 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | C | B | 错误 |  | 是 | 是 | 新增(104) | C 用 StackSets 部署 Config 规则不提供预防性控制；A、D 同样只覆盖单一类型控制，不满足“预防 + 检测”组合。 | 错选 C　StackSets 部署 AWS Config rules 只是检测控制，缺预防控制。 | 应选 B　Control Tower landing zone + OUs + controls + trusted access，既有账号注册到对应 OU，新账号用 Account Factory 开通。 |
+| 275 | 153 | 06_安全与合规 | 策略即代码与持续合规 | C | B | 错误 |  | 是 | 是 | 新增(104) | D 中“给 EC2 实例的 IAM role 加 deny associate-address 权限即可阻止开发者操作”不成立（实例角色只限制实例上的 API 调用）；C 的“没有权限”不能替代 Deny 策略。 | 错选 C　“确保各 IAM 组没有 associate-address 权限”只是移除允许、不是显式 Deny，若用户通过其他策略获得权限仍可附着。定时 Lambda 也非持续检测。 | 应选 B　IAM 组附加 Deny associate-address 策略进行预防。自定义 AWS Config rule 持续检查带 production 标签的实例是否绑定 EIP 并告警。 |
+| 276 | 209 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 277 | 268 | 04_监控与日志 | 容器可观测性与托管 Prometheus | ACF | ACE | 错误 |  | 是 | 是 | 新增(104) | F 用节点级指标回答应用级需求（指标存在但粒度不对）；D 把 ADOT 说成收集 performance logs，且不能产出题目要的 CloudWatch 内存指标。 | 已选对 A、C　这些选项可以保留。<br>错选 F　node_memory_utilization 是节点级指标，按 ClusterName 维度只是节点/集群汇总，无法定位到具体应用的内存问题。 | 漏选 E　Service 维度的 pod_memory_utilization 是应用（Pod/Service）级内存利用率，可分析应用内存随时间的变化。 |
+| 278 | 251 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | C 中“把 Inspector findings 关联到 Systems Manager document”不是 Inspector 的用法；D 中“把 Systems Manager Inventory 与 document 关联自动安装”不存在。Inspector/Inventory 都不是软件安装机制。 | 错选 B　AWS Config 自定义规则（用 Lambda 判定软件是否安装）+ 自动补救虽可调用 SSM document，但依赖 Config 录制与事后评估，还要开发自定义规则 Lambda，不是“检测所有实例并主动安装”的最直接方案。 | 应选 A　State Manager association 指向全部 managed nodes 并引用 SSM document，持续按状态执行，新加入的受管节点也会被覆盖，符合“检测 + 缺失即装”。 |
+| 279 | 102 | 05_事件响应 | 安全事件响应 | D | A | 错误 |  | 是 | 是 | 新增(104) | C、D 的“用 SCP 为每个账户启用 VPC Flow Logs”不成立（SCP 是权限护栏，不部署或启用服务）；D 的 “CloudTrail administrator account” 概念不存在。 | 错选 D　CloudTrail 可以委派管理员，但跟踪记录本身不能识别受侵实例。SCP 也无法主动打开流日志，这条路径缺少产生威胁发现的检测服务。 | 应选 A　在管理账户指定 GuardDuty administrator account。把现有账户加为成员（新账户可组织级自动启用）。在管理员账户建 EventBridge 规则匹配 GuardDuty 事件并转发到 SNS。 |
+| 280 | 310 | 01_SDLC自动化 | CodePipeline 流水线编排 | DE | CE | 错误 |  | 是 | 是 | 新增(104) | D 误把 S3 CRR 当成 CodePipeline 跨区域工件机制（CodePipeline 需要目标区域的 artifact store 桶，CRR 不是）；A 默认“跨区域 S3 地址可直接部署”不成立。 | 已选对 E　这些选项可以保留。<br>错选 D　用 S3 CRR 把对象异步复制到 us-east-1，CRR 有延迟且不是 CodePipeline 的 artifact store，pipeline 不会把它当作该区域工件存储。 | 漏选 C　在 us-east-1 新建 S3 桶，并在桶策略中允许 CodePipeline 读写（作为该区域 artifact store 的前提）。 |
+| 281 | 365 | 03_弹性云方案 | 数据库故障转移与切换演练 | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“用 EBS Multi-Attach 让多个 AZ 的 EC2 共用同一 EBS 卷”不存在（仅 io1/io2 且同 AZ）；C 的“read replica 做自动故障转移、ALB 分发到 read replica”不符合 RDS 实际行为；A 用 Route 53 health checks 为 DynamoDB global tables 做自动故障转移也不成立。 | 错选 C　RDS read replica 只用于读扩展，不提供对主库的自动故障转移。ALB 也不能把 RDS 实例当目标做高可用分发。 | 应选 D　把 RDS 改为 Multi-AZ deployment，跨 AZ 同步 standby，主实例不可用时自动 failover。 |
+| 282 | 277 | 03_弹性云方案 | 多可用区与多区域架构 | BDE | BDE | 正确 |  | 是 |  |  |  |  |  |
+| 283 | 223 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  | 是 | 是 | 新增(104) | CodeCommit 的 tag-resource 只是资源标签而非 Git tag，不存在通过 AWS CLI 创建 Git tag 的 API；AWS CLI 也不能直接复制仓库代码，需 git clone。 | 错选 D　复制源码不会保留 Git 提交历史。AWS CLI 的仓库资源标签也不会给测试通过的那个提交添加 Git 标签。 | 应选 A　用 native Git clone CodeCommit，测试通过后用 native Git 创建并推送 Git tag。 |
+| 284 | 206 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | A | B | 错误 |  | 是 | 是 | 新增(104) | A 的 SCP 条件针对 PutObject 加密头，不会强制桶创建时使用 KMS；C 的 detective controls 不具备创建时阻断能力。 | 错选 A　这个条件只在对象上传时检查加密请求头。即使桶在 CloudFormation 创建时没有配置 SSE-KMS，也不会触发 PutObject 的拒绝条件。 | 应选 B　Control Tower proactive controls + CloudFormation hooks，在创建前主动阻断不合规资源。 |
+| 285 | 126 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 286 | 244 | 05_事件响应 | ECS 与 EKS 故障排查 | BCE | BCE | 正确 |  | 是 |  |  |  |  |  |
+| 287 | 343 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | D | 正确 | 是 | 是 |  |  |  |  |  |
+| 288 | 165 | 05_事件响应 | Auto Scaling 活动与生命周期排查 | BDE | ABE | 错误 |  | 是 | 是 | 新增(104) | 无（D 并非虚构概念，只是仍引用不存在的 AMI ID，无法满足需求）。 | 已选对 B、E　这些选项可以保留。<br>错选 D　仅把 desired capacity 加 1 仍引用已删除的 AMI，扩容继续失败。 | 漏选 A　原启动模板引用的 AMI 已删除。用可用的新 AMI 建模板并让伸缩组引用它，扩容时才有可启动的镜像。 |
+| 289 | 24 | 05_事件响应 | 自愈与故障转移 | D | B | 错误 |  | 是 | 是 | 新增(104) | A、C 的“S3 event notification 推送到 EC2 实例”不存在（目标只有 SNS/SQS/Lambda/EventBridge）；D 把 UserData 当作每次重启都执行，与 EC2 实际行为相反。 | 错选 D　用户数据默认在首次启动时运行。仅把脚本放进去，没有持续探测实例是否失去响应，也没有触发重启的机制。 | 应选 B　用 OpsWorks auto healing 在实例无响应时 stop/start，并通过生命周期事件从 S3 拉取元数据。 |
+| 290 | 6 | 06_安全与合规 | KMS 与 ACM 加密管理 | ACF | ADF | 错误 |  | 是 | 是 | 新增(104) | C 中跨账户使用 KMS key 必须先由 key policy 授权目标账户（CreateGrant/Decrypt），不能只靠源账户单方面建 grant；B 的默认 EBS 加密密钥（如 AWS 托管 key）不可用于跨账户解密共享 AMI。 | 已选对 A、F　这些选项可以保留。<br>错选 C　选项只在源账户直接建 grant，跳过了题库采用的跨账户授权步骤。共享 AMI 不会随之授予目标账户 Auto Scaling 使用加密密钥的权限。 | 漏选 D　源账户先在密钥策略中允许目标账户创建授权，再由目标账户为自己的 Auto Scaling 服务关联角色创建 grant，使它能使用加密快照。 |
+| 291 | 384 | 06_安全与合规 | Macie 敏感数据发现 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 292 | 143 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 293 | 252 | 06_安全与合规 | 漏洞扫描与 Inspector | BD | BD | 正确 |  | 是 |  |  |  |  |  |
+| 294 | 425 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 295 | 314 | 05_事件响应 | AWS Health 事件集成 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 296 | 138 | 06_安全与合规 | KMS 与 ACM 加密管理 | AD | BD | 错误 |  | 是 | 是 | 新增(104) | A 与 KMS 实际行为相反（AWS 托管密钥的密钥策略不可修改）；E 会导致功能不可用。 | 已选对 D　这些选项可以保留。<br>错选 A　默认 aws/secretsmanager 密钥由 AWS 管理，其密钥策略不可编辑，无法用它限制为仅 Lambda 解密。 | 漏选 B　新建 CMK 信任 Secrets Manager 并仅允许 Lambda 执行角色解密，Secret 改用该 CMK。 |
+| 297 | 136 | 01_SDLC自动化 | 流水线自动化测试分层 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 中的“Update requires: Replacement property”只是 CloudFormation 文档的标注，并非可编写的配置属性；D 的 failover 只切换可用性，不会撤销已执行的数据库变更。 | 错选 D　Multi-AZ 集群本身就存在，先部署更新、失败再 failover 无法回退数据变更，也不是部署前测试。 | 应选 A　CodeBuild buildspec 从生产快照恢复 DB cluster，跑集成测试后删除，属于部署前的隔离测试。 |
+| 298 | 347 | 02_配置管理与IaC | 配置漂移检测与治理 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 299 | 176 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 300 | 2 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 301 | 179 | 01_SDLC自动化 | Elastic Beanstalk 部署策略 | BCF | BCE | 错误 |  | 是 | 是 | 新增(104) | 无（F 的 rolling 是真实策略，只是 EB 的 rolling 部署不支持回滚，需重新部署）。 | 已选对 B、C　这些选项可以保留。<br>错选 F　滚动更新会逐批替换旧版本，中途失败时部分实例已更新，可能留下混合版本，无法靠丢弃一组新实例就撤销此次发布。 | 漏选 E　不可变部署保留原实例，先在独立的新实例组验证新版本。健康检查失败时可以直接终止新实例，旧版本继续服务。 |
+| 302 | 9 | 06_安全与合规 | 策略即代码与持续合规 | B | C | 错误 | 是 | 是 | 是 | 新增(104) | A、D 的“KMS/Security Hub 在密钥超过 90 天时发布到 SNS”均无此功能；B 的 Trusted Advisor 无此检查项。 | 错选 B　Trusted Advisor 不提供题目所需的 90 天轮换检查结果。即使 Lambda 定时读取检查结果，也拿不到判定所需的密钥轮换记录。 | 应选 C　开发 AWS Config 自定义规则（Lambda 评估密钥的创建/轮换时间），超过 90 天时发布到 SNS。 |
+| 303 | 197 | 06_安全与合规 | IAM Identity Center 与身份联合 | ACE | BDE | 错误 |  | 是 | 是 | 新增(104) | A 与 Identity Center 实际行为相反（不支持 OIDC-only IdP）；C 的 `sts.amazonaws.com:aud` 条件键不存在；F 的 GetFederationToken 不适用于 OIDC 联合。 | 已选对 E　这些选项可以保留。<br>错选 A　IAM Identity Center 的外部 IdP 只支持 SAML 2.0，无法接入仅支持 OIDC 的 auth.company.com。<br>错选 C　选项用了 sts.amazon.com:aud。题目的 OIDC 提供商是 auth.company.com，信任条件应检查 auth.company.com:aud，否则匹配不到令牌的受众。 | 漏选 B　用 provider URL、audience 创建 IAM OIDC identity provider。<br>漏选 D　信任策略按 auth.company.com:aud 条件允许 OIDC IdP 代入角色。 |
+| 304 | 60 | 06_安全与合规 | 审计与取证 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 305 | 361 | 01_SDLC自动化 | CodeArtifact 制品仓库 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 用 appspec.yaml 配置 CodeBuild 构建属概念错误；C/D 把 CodeCommit 当作 NPM 私有仓库源（CodeCommit 非 npm registry，不支持 npm registry 协议）。 | 错选 D　逐库维护 CodeCommit 仓库需要自己处理 npm 包分发。失败后回退 Git 提交也无法撤回已经被下游拉取的包版本。 | 应选 A　CodeArtifact 建仓库并配置上游 npm-store 代理公共 npm，构建改用 CodeArtifact 作为 npm 源。CodePipeline 检查新版本，失败则把包版本状态设为 unlisted。 |
+| 306 | 75 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 307 | 261 | 06_安全与合规 | IAM 最小权限与角色设计 | D | D | 正确 | 是 | 是 |  |  |  |  |  |
+| 308 | 420 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 309 | 379 | 01_SDLC自动化 | 流水线自动化测试分层 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 310 | 458 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | C | D | 错误 |  | 是 | 是 | 新增(104) | A 的 resource type `applications` 不存在（应为 `instance`）；C 的“CodeDeploy deployment group tag specification”不存在；B 误以为 AMI 标签会传给实例。 | 错选 C　CodeDeploy deployment group 没有“tag specification”配置项，不能给实例打标签。deployment group 的 tag/tag filter 只是用于匹配目标实例。 | 应选 D　在 launch template 的 tag specification 中把 resource type 设为 instances 并配置该标签，更新模板版本后做 instance refresh，所有新实例自动带标签。 |
+| 311 | 407 | 04_监控与日志 | CloudTrail 与组织跟踪 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 312 | 189 | 05_事件响应 | Config 规则自动修复 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 313 | 167 | 05_事件响应 | EventBridge 事件驱动响应 | A | A | 正确 | 是 | 是 |  |  |  |  |  |
+| 314 | 180 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | CE | 错误 |  | 是 | 是 | 新增(104) | A、B 描述的“CodePipeline 将 action 写入 CloudWatch Logs / 每阶段末写入 S3”配置项均不存在。 | 已选对 E　这些选项可以保留。<br>错选 A　CodePipeline 没有“把 action 写入 CloudWatch Logs”的配置功能。 | 漏选 C　审批是一次 API 操作。让 CloudTrail 把审计记录写入 S3，才能追查谁在什么时间提交了审批结果。 |
+| 315 | 72 | 01_SDLC自动化 | CodePipeline 流水线编排 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 316 | 88 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | D 用 UserData 实现“持续监听新增实例并更新所有节点”，与 UserData 只在首次启动运行的实际行为相反；B、C 依赖人工编辑提交。 | 错选 B　每次加节点要手工改文件、commit 再部署，不是自动化。CodeDeploy 部署组也不会随实例加入自动重生成配置。 | 应选 A　旧题使用 OpsWorks Stacks 的 Configure 事件，节点变化后由 Chef 重建配置并重启服务。该服务已停用，只记住由成员变化自动触发配置更新这一点。 |
+| 317 | 328 | 03_弹性云方案 | 缓存与 CDN 加速 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 318 | 477 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 的 Fargate 无法选择操作系统/AMI；D 误以为 connection draining 能让任务优雅停止并阻止调度（它只管 LB 连接）；ASG 更新模板应使用 instance refresh 而非 blue/green。 | 错选 D　ELB connection draining/deregistration delay 只排空负载均衡连接，ECS 不会因此停止在已标记实例上调度新任务。ASG 也没有“launch template 的 blue/green”原生更新策略（AMI 更新用 instance refresh）。 | 应选 A　ECS managed instance draining 在实例被标记终止时将其置 DRAINING、停止调度新任务并优雅迁移/停止任务。用指定 OS 的 AMI，更新 launch template 后做滚动刷新。 |
+| 319 | 335 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 320 | 360 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | D | 正确 | 是 | 是 |  |  |  |  |  |
+| 321 | 311 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 322 | 227 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 323 | 117 | 04_监控与日志 | 日志保留导出与成本优化 | BCE | BCE | 正确 |  | 是 |  |  |  |  |  |
+| 324 | 417 | 04_监控与日志 | 集中日志与跨账户归档 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 误以为中央账户订阅可收集其他账户日志（subscription filter 作用于本账户 log group），且 ARN 存 Parameter Store 没有投递作用；C 的复杂自建链路不满足最小运营开销。 | 错选 D　需在每个账户创建 Firehose 并为每个 log group 建订阅筛选器，逐账户配置量大，非最低开销，也未体现 CMK 加密。 | 应选 A　中央日志账户启用 CloudWatch 跨账户集中化（logs 作为数据源），加入 organization ID，用 CloudWatch 提供的模板创建 StackSet 在各账户启用。日志可用中央账户 customer managed KMS key 加密。 |
+| 325 | 371 | 04_监控与日志 | 日志保留导出与成本优化 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 把 Logs Insights 当作成本/数据量分析工具（不返回摄取字节数和费用）；C 误以为 Cost Explorer 能按 log group 细分成本；D 的 CloudTrail 事件不含数据量信息。 | 错选 B　查询匹配到多少条日志，不能直接衡量摄取了多少字节。两组日志即使条数一样，单条大小不同，摄取费用也会不同。 | 应选 A　CloudWatch 为每个 log group 内置 AWS/Logs 指标（如 IncomingBytes、IncomingLogEvents），用指标数学/SEARCH 表达式排序筛选即可，无需额外埋点。 |
+| 326 | 461 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | AD | AB | 错误 |  | 是 | 是 | 新增(104) | C 误把 reserved concurrency 当预热（provisioned concurrency 才是）；D 的 VPC 部署只会增加冷启动/网络开销；E 的 Lambda layer 不改善延迟。 | 已选对 A　这些选项可以保留。<br>错选 D　私有子网和私有端点改变网络访问路径，但不会减少新执行环境中初始化代码的耗时。题干要压低启动延迟，这些网络设置没有直接作用。 | 漏选 B　在受支持的运行时用 SnapStart 恢复已初始化的环境，减少冷启动时间。把每次交易的唯一值放到处理函数内生成，避免不同实例复用快照中的同一个值。 |
+| 327 | 51 | 02_配置管理与IaC | 变更集与嵌套栈 | B | C | 错误 |  | 是 | 是 | 新增(104) | A 的 StackSets “Count 参数”不存在；B、D 的“Fn::ImportValue 用于 Parameters 段”不符合 CloudFormation 语法。 | 错选 B　参数区不能用 Fn::ImportValue 读取其他栈的导出值。嵌套栈的 TemplateURL 需要的是模板地址，填入这个字段也不会把导出值传给资源。 | 应选 C　嵌套栈封装公共组件，用 Fn::ImportValue 引入 VPC/subnet 导出值，用 CreateChangeSet/ExecuteChangeSet 更新已有环境。 |
+| 328 | 57 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 329 | 402 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 |  | 是 | 是 | 新增(104) | B 误解 SCP Allow 的作用并写错条件键名（`lambd:Vpclds` → `lambda:VpcIds`）；A 假设 Control Tower 存在可定制的 Lambda VPC proactive control；C 把事后检测当作“确保只能部署”的预防手段。 | 错选 B　如果上级仍允许全部操作，另加一条范围较小的 Allow 不会收回原来的授权。选项的条件键也拼错了，应核对 lambda:VpcIds。 | 应选 D　SCP 用 Null 操作符检查 lambda:VpcIds 是否缺失，缺失时 Deny lambda:CreateFunction 与 lambda:UpdateFunctionConfiguration，预防性强、零额外运维。 |
+| 330 | 134 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 331 | 324 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 332 | 422 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 333 | 59 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 334 | 201 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | BE | BCE | 错误 |  | 是 | 是 | 新增(104) | D 与 Lambda 实际行为相反（handler 外的 init 阶段才可跨调用复用连接/包）。 | 已选对 B、E　本题没有错选，只漏选了一项。 | 漏选 C　B 已减少初始请求等待，E 已通过连接池减少反复建连。题目要求选三项，题库另计 C，用就近的区域只读副本分担读查询。它只有在存在跨区域读需求时才有额外收益。 |
+| 335 | 245 | 06_安全与合规 | 跨账户访问与信任策略 | AD | BD | 错误 |  | 是 | 是 | 新增(104) | E 与 EFS 实际行为相反（TLS 需 amazon-efs-utils）；A 的 AmazonElasticFileSystemFullAccess 违反最小权限，且每设备 IAM 用户+AK 不是推荐的最小权限方案。 | 已选对 D　这些选项可以保留。<br>错选 A　给每设备建 IAM 用户并附 AmazonElasticFileSystemFullAccess，权限过宽违反最小权限。 | 漏选 B　Private CA 发设备证书 → IAM Roles Anywhere trust anchor/role/profile → 角色附 AmazonElasticFileSystemClientReadWriteAccess → aws_signing_helper 取凭证。 |
+| 336 | 295 | 05_事件响应 | Config 规则自动修复 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 337 | 105 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | C | B | 错误 |  | 是 | 是 | 新增(104) | C 把根因归到并不必需的 UpdateStack 权限；A 误以为代码退出即等于自定义资源完成。 | 错选 C　自定义资源要向响应 URL 返回执行结果。给 Lambda 增加 UpdateStack 权限不会发送这个响应，栈仍会等到超时。 | 应选 B　自定义资源 Lambda 必须向 CloudFormation 提供的 pre-signed URL（ResponseURL）返回响应（Status SUCCESS/FAILED、PhysicalResourceId 等），否则 CFN 等到超时。 |
+| 338 | 185 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 339 | 56 | 01_SDLC自动化 | 跨账户流水线与审批门禁 | AE | AE | 正确 |  | 是 |  |  |  |  |  |
+| 340 | 183 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 341 | 85 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 342 | 127 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | BE | CD | 错误 |  | 是 | 是 | 新增(104) | B 声称用 drift detection“自动恢复资源”，不存在这种修复能力；E 与 CloudFormation 实际行为相反（该状态禁止普通更新）。 | 错选 B　drift detection 只做差异检测，不会自动修复/恢复资源，也不能推进回滚。<br>错选 E　UPDATE_ROLLBACK_FAILED 状态下不能直接 UpdateStack，必须先完成回滚。 | 漏选 C　执行 ContinueUpdateRollback（可跳过无法回滚的资源）是恢复该状态的标准操作。<br>漏选 D　先把阻碍回滚的资源恢复到栈预期的状态，否则重试时仍会碰到同一处差异，回滚无法完成。 |
+| 343 | 354 | 04_监控与日志 | CloudTrail 与组织跟踪 | D | A | 错误 |  | 是 | 是 | 新增(104) | D 误以为默认 trail 就能记录 S3 对象级调用（对象级需显式开启 data events）；B 的 S3 访问日志不是 API 审计日志。 | 错选 D　默认跟踪关注管理事件。对象的读取和写入属于 S3 数据事件，只建跟踪和存储桶而不选中数据事件，审计记录里就找不到这些请求。 | 应选 A　CloudTrail trail 开启 S3 data events 记录 GetObject/PutObject 等对象级调用（含因凭证无效被拒的调用），并把日志投递到 CloudWatch Logs。 |
+| 344 | 193 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 345 | 28 | 03_弹性云方案 | EC2 Auto Scaling | C | D | 错误 |  | 是 | 是 | 新增(104) | C 的“用 CloudWatch subscription filter 匹配 EC2 事件”“事件触发 CloudWatch agent”均不存在；B 的 Config 规则名不存在；A 状态用错。 | 错选 C　CloudWatch Logs subscription filter 只能匹配日志事件，不能匹配 EC2 生命周期事件。CloudWatch agent 也不能作为事件目标执行脚本。 | 应选 D　Terminating:Wait 生命周期钩子 + EventBridge 规则匹配 EC2 Instance-terminate Lifecycle Action 事件 → Lambda → SSM Run Command 收集日志上传 S3 → CompleteLifecycleAction。 |
+| 346 | 415 | 06_安全与合规 | 补丁基线与 Patch Manager | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 347 | 431 | 05_事件响应 | ECS 与 EKS 故障排查 | A | C | 错误 |  | 是 | 是 | 新增(104) | A 把“ECS infrastructure IAM role”当作 awslogs 权限来源（EC2 启动类型用的是 container instance role）；B 的 non-blocking 模式与权限无关；D 方向相反（false 要求日志组已存在）。 | 错选 A　awslogs 写日志的权限来自容器实例 IAM 角色（ecsInstanceRole）。“ECS infrastructure IAM role”用于 ECS 服务管理的资源操作，不负责日志驱动。 | 应选 C　给容器实例 IAM 角色补 logs:CreateLogStream、logs:PutLogEvents（配合 awslogs-create-group=true 还需 logs:CreateLogGroup），ECS agent 才能建日志组并写入。 |
+| 348 | 161 | 05_事件响应 | 安全事件响应 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 349 | 337 | 05_事件响应 | Lambda 与 Step Functions 修复编排 | D | AD | 错误 |  | 是 | 是 | 新增(104) | B 的 Synchronous Express 工作流不能被 S3/EventBridge 事件异步触发；Map 状态不适用于“同时执行多个不同任务”（应用 Parallel）。 | 已选对 D　本题没有错选，只漏选了一项。 | 漏选 A　你选的 D 已解决由谁启动工作流。还缺少流程内部的并发步骤，在 Parallel 状态中把同一个新对象交给多个分支同时处理。A 的两种工作流表述并列，关键是 Parallel，无须同时建两套。 |
+| 350 | 267 | 03_弹性云方案 | EC2 Auto Scaling | CD | BD | 错误 |  | 是 | 是 | 新增(104) | E 的“预定义内存利用率指标类型”不存在（EC2 默认不提供内存指标）；A 用 Spot 承载不可中断负载违背要求。 | 已选对 D　这些选项可以保留。<br>错选 C　lifecycle hook 用来等 bootstrap/应用就绪，会拉长实例注册可用时间，反而增加扩容延迟，且未用 warm pool。 | 漏选 B　关键数据用 On-Demand + stopped 状态的 warm pool + 新 launch template 版本（detailed monitoring），缩短扩容延迟且不中断。 |
+| 351 | 462 | 03_弹性云方案 | 缓存与 CDN 加速 | A | D | 错误 |  | 是 | 是 | 新增(104) | C 编造了“CloudFront 分发的 identity-based policy”（CloudFront 无此请求访问控制机制）；A 的 VPC Flow Logs 不能拦截，也不覆盖 API Gateway 公网端点；B 的 WAF 无法阻止绕过 CloudFront 的直连。 | 错选 A　VPC Flow Logs 只记录/检测 VPC 内流量，不能阻止直连。HTTP API 公网端点也不在客户 VPC 的流日志中。 | 应选 D　CloudFront 配置自定义源标头（secret header），HTTP API 上用 Lambda authorizer 校验该标头，只有带正确标头的 CloudFront 请求能通过。 |
+| 352 | 55 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 353 | 280 | 06_安全与合规 | IAM 最小权限与角色设计 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 354 | 380 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 355 | 394 | 05_事件响应 | 根因分析与故障定位 | AC | AB | 错误 |  | 是 | 是 | 新增(104) | E 的“Configure Amazon Athena to send … when anomalies are identified”不成立（Athena 不做异常检测、不会自动发 SNS）；C/D 的 Athena/QuickSight 不提供异常检测和推荐修复操作。 | 已选对 A　这些选项可以保留。<br>错选 C　S3+Athena+QuickSight 自建分析链路没有异常检测和修复建议，搭建与运维开销大。 | 漏选 B　DevOps Guru 配置 SNS 主题，识别到异常时实时通知公司。 |
+| 356 | 423 | 05_事件响应 | 安全事件响应 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 357 | 32 | 04_监控与日志 | 实时日志处理管道 | BDF | BDF | 正确 |  | 是 |  |  |  |  |  |
+| 358 | 140 | 01_SDLC自动化 | CodePipeline 流水线编排 | C | A | 错误 |  | 是 | 是 | 新增(104) | C 中“为 pipeline stage 配置 CloudWatch alarm action”这一配置不存在；D 中 CloudWatch agent 向 Route 53 health check 上报状态、CloudWatch alarm action 直接使 pipeline 出错退出均不存在。 | 错选 C　CloudWatchAlarm 可以作为阶段条件规则。C 把它当作可添加的流水线动作，未配置按告警状态让阶段检查失败的实际机制。 | 应选 A　在相邻区域的部署阶段之间调用 Step Functions 检查告警。若状态为 ALARM，工作流返回失败，流水线就不会继续向下一区域发布。 |
+| 359 | 426 | 04_监控与日志 | CloudWatch 代理与自定义指标 | D | A | 错误 |  | 是 | 是 | 新增(104) | D 把 Logs Insights 当作指标提取/发布服务（它只做查询，不生成指标）；B 的“用 CloudWatch agent 转发 Prometheus 指标”不是 CloudWatch agent 的能力；C 的轮询无法测量真实响应时间/查询延迟。 | 错选 D　Logs Insights 能从日志中查出延迟，但查询结果不会自动变成持续发布的自定义指标。D 还需要在应用中写日志并补上指标发布步骤。 | 应选 A　实例安装 CloudWatch agent 并配置采集自定义指标，应用把指标值发给 agent（如 StatsD/collectd），由 agent 统一发布到 CloudWatch。 |
+| 360 | 455 | 01_SDLC自动化 | ECS 部署控制器与断路器 | D | C | 错误 |  | 是 | 是 | 新增(104) | D 误认为可直接对 rolling update（ECS deployment controller）服务套用 CodeDeploy；A 的运行时指标告警不能检测任务启动失败；B 需自研回滚 Lambda。 | 错选 D　CodeDeploy 只适用于 deployment controller 为 CODE_DEPLOY 的 ECS 服务。该服务是 ECS 原生 rolling update，改用 CodeDeploy 需改控制器并建应用/部署组，开销大。 | 应选 C　ECS 原生 deployment circuit breaker 的失败检测 + 启用 rollback，专为 rolling update 设计，任务无法稳定时自动回滚到最近 COMPLETED 部署。 |
+| 361 | 91 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 362 | 259 | 06_安全与合规 | IAM 最小权限与角色设计 | ACE | ADF | 错误 |  | 是 | 是 | 新增(104) | E/B 与“只有 CloudFormation 能使用角色”相反；另注意不存在 `iam:AssumeRole` 这个 IAM 动作，信任策略应写 `sts:AssumeRole`（D 的含义即 sts:AssumeRole）。 | 已选对 A　这些选项可以保留。<br>错选 C　把 iam:PassRole 限定给 CloudFormation 这部分是合理的，但仅授予部署角色 cloudformation:* 并没有允许它操作栈中的实际资源，也没有在信任策略中禁止开发者直接代入。<br>错选 E　让开发者直接 assume 该角色部署，开发者就拥有该角色的写权限，可绕过 CloudFormation 手工改资源。 | 漏选 D　题库意图是让部署角色只信任 cloudformation.amazonaws.com。原选项把代入动作写成 iam:AssumeRole，实际信任策略应写 sts:AssumeRole。<br>漏选 F　题库强调传递角色时限定目标服务。要注意，iam:PassRole 应授予传递角色的调用方，部署角色还需要操作栈内资源的权限。把这些权限都放到部署角色上并不完整。 |
+| 363 | 428 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | A | 错误 |  | 是 | 是 | 新增(104) | B 误以为 EKS Auto Mode 自动升级集群版本（Auto Mode 负责节点/计算自动化，不负责控制面版本自动升级）；C 的 eksctl 不是 AWS 官方 CLI 命令；D 的 IaC 不会自动触发升级。 | 错选 D　重构为 IaC 工程量大，且 IaC 本身不会自动完成版本升级。 | 应选 A　用 aws eks update-cluster-version 指定集群名和目标版本升级控制面，沿用现有 AWS CLI 操作模式，开销最小（节点组再按需 update-nodegroup-version）。 |
+| 364 | 30 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 365 | 299 | 01_SDLC自动化 | 流水线自动化测试分层 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 用 Inspector 扫源码（服务用途不符）；C/D 中“把 DevOps Guru / CodeGuru Security 作为 CodePipeline action provider”不存在。 | 题库未计分 B　旧题把 Inspector 限定在工作负载扫描，因而没有给 B 分。现在 Inspector Code Security 支持源码扫描，不能只凭服务名排除 B。还要确认项目实际扫描了本次源制品并在发现漏洞时失败。 | 题库选项 A　题库采用当时的 CodeGuru Security，在部署前由 CodeBuild 扫描源码，发现漏洞就让构建失败。该服务已终止支持，复习重点是部署前要有能阻断发布的检查。 |
+| 366 | 418 | 02_配置管理与IaC | Parameter Store 与 Secrets Manager | ABE | AEF | 错误 |  | 是 | 是 | 新增(104) | C 的 standard tier 参数不可共享（只有 advanced 支持 RAM）；D 的 AWS managed key 无法跨账户授权解密；B 仅靠 IAM policy 引用他账户参数的 ARN 不足（缺 RAM share，资源访问需资源所在账户授权）。 | 已选对 A、E　这些选项可以保留。<br>错选 B　仅在 CI/CD 账户 IAM 角色的策略里写参数 ARN 不能跨账户访问。必须由中央账户通过 AWS RAM 共享。 | 漏选 F　在中央账户创建 AWS RAM resource share，将参数共享给 CI/CD 账户。 |
+| 367 | 34 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 368 | 445 | 04_监控与日志 | 集中日志与跨账户归档 | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“Set the Kinesis data stream as the source for the S3 bucket”不是真实配置（S3 不能以 Kinesis 流为 source，Firehose 才是向 S3 投递的组件）；A 的 export task 非实时；account-level subscription filter 是真实功能。 | 错选 C　要在每个 log group 上分别创建 subscription filter，log group 数量多时工作量远大于账户级筛选器。 | 应选 D　account-level CloudWatch Logs subscription filter 一次覆盖账户内所有 log group，指向 Firehose 再写入 S3，实施量最小。 |
+| 369 | 95 | 01_SDLC自动化 | 基础设施变更流水线与回滚 | D | B | 错误 |  | 是 | 是 | 新增(104) | D 的 rollback-stack CLI 命令不存在；C 的 cancel-update-stack 适用状态与题目相反。 | 错选 D　rollback-stack 命令存在，但只适用于 CREATE_FAILED 或 UPDATE_FAILED。题中已经进入 UPDATE_ROLLBACK_FAILED，手动删掉伸缩组也没有修复角色缺失的权限。 | 应选 B　先补回角色管理伸缩组所需的权限，再执行 continue-update-rollback，让 CloudFormation 从中断处继续回滚。 |
+| 370 | 241 | 06_安全与合规 | Macie 敏感数据发现 | BE | AD | 错误 |  | 是 | 是 | 新增(104) | B 中“S3 replication 复制过程中由 Macie 脱敏”不成立（replication 不改对象内容）；C 中 Object Lambda 不修改存储数据；E 引用了未定义的 S3 Batch Operations 作业。 | 错选 B　S3 replication 直接复制原对象，无法在复制过程中脱敏，PII 会未匿名化就进入开发环境。Macie 也只发现不自动脱敏。<br>错选 E　依赖 EC2 cron 去启动未创建的 S3 Batch Operations 作业，且该路径没有脱敏流程。 | 漏选 A　生产桶启用 Macie，Step Functions 调 discovery job 脱敏后再复制到开发桶。对生产 key 解密、开发 key 加密。<br>漏选 D　用 CloudFormation 在开发账户建环境，EventBridge 定时规则每周启动 Step Functions。 |
+| 371 | 378 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | B | 错误 |  | 是 | 是 | 新增(104) | D 把 SSM 当作 Lambda/ECS 部署服务（无此原生部署控制器能力）；C 把 Step Functions 当作内置金丝雀/蓝绿工具；A 的 resource replacement 会造成中断。 | 错选 A　CloudFormation 的 resource replacement 是有中断的替换更新，不是蓝绿/金丝雀，无法保证最小停机，还需自己设计部署流程。 | 应选 B　CodeDeploy 原生支持 Lambda 金丝雀/线性部署和 ECS 蓝绿部署，统一自动化。SSM Parameter Store 管理配置。 |
+| 372 | 326 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 | 是 | 是 |  |  |  |  |  |
+| 373 | 45 | 05_事件响应 | 自愈与故障转移 | D | C | 错误 |  | 是 | 是 | 新增(104) | B 的“生命周期钩子 detach EBS 卷”不存在；D 把 Instance 状态检查/reboot 用于主机级 system 故障，与 CloudWatch/EC2 实际行为不符。 | 错选 D　主机掉电或物理网络故障会触发系统状态检查失败。D 监控的是实例内部故障，重启也不会迁移到健康的宿主机。 | 应选 C　对 StatusCheckFailed_System 建 alarm，选 EC2 recover 动作，实例在新主机恢复，保留 instance ID、EBS 卷和 IP。 |
+| 374 | 403 | 02_配置管理与IaC | AWS CDK 与 CDK Pipelines | C | B | 错误 |  | 是 | 是 | 新增(104) | A/C 的 `TagManager` 并非 CDK 公开的标签管理 API（正确为 `Tags` 类）；C/D 把 AWS Service Catalog product 当作 CDK construct 使用（Service Catalog 是产品治理/预配服务，product 不能直接在 CDK 代码中组合）。 | 错选 C　TagManager 是公开类，负责构造内部的标签管理。用它代替 Tags.of(app) 没有实现应用级标签传播，把 Service Catalog 产品组合在一个栈里也没有提供题目要求的可复用 CDK 构造库。 | 应选 B　自定义 CDK construct library 承载可复用模式。用 Tags 类在 app 级加成本分配标签并传播到所有可标记资源。每个微服务独立 stack。 |
+| 375 | 473 | 05_事件响应 | ECS 与 EKS 故障排查 | CD | CE | 错误 |  | 是 | 是 | 新增(104) | A 误认为 ELB 健康检查失败会让 ECS 停任务（不会）；D 把 task role 当作启动任务所需角色（启动/拉镜像/日志用 execution role 或 instance role）；B 的权限问题不会表现为任务已启动后停止。 | 已选对 C　这些选项可以保留。<br>错选 D　任务角色供应用在容器内调用 AWS API。启动阶段拉镜像和配置日志使用的是执行角色或实例角色，给任务角色补权限无法解决启动环节的问题。 | 漏选 E　essential container 退出会导致 ECS 停止整个任务，新任务随即 STOPPED。 |
+| 376 | 466 | 05_事件响应 | Run Command 与 Session Manager | C | D | 错误 |  | 是 | 是 | 新增(104) | B 的“把命令结果拷到 S3 每实例一个文件”不是补丁合规报告；A 的 SSM/EC2 VPC 端点不能满足 Patch Manager 访问 yum/Windows Update 补丁源（仍需经 NAT 出网）；D 的 DHMC 确实要求 IMDSv2。 | 错选 C　instance profile + NAT 路由 + Patch Manager 可行，但要给数十个实例逐个附加 instance profile，不是最高效。 | 应选 D　启用 Default Host Management Configuration（前提是 IMDSv2，题设已满足）自动管理符合条件的实例，无需逐个附加实例配置文件。私有子网经 NAT 出网下载补丁，用 Patch Manager 打补丁并报告合规。 |
+| 377 | 296 | 06_安全与合规 | IAM Identity Center 与身份联合 | BCF | ADF | 错误 |  | 是 | 是 | 新增(104) | C 的“将管理账户移入 OU 并靠 SCP 拒绝”与 Organizations 实际行为相反（管理账户不能移入 OU，SCP 不限制管理账户）。 | 已选对 F　这些选项可以保留。<br>题库未计分 B　这项与题库给分不同，但路径有依据。组织实例在管理账户启用，再把日常管理委派给成员账户，并不会因此授予团队登录管理账户的权限。<br>错选 C　把管理账户放进新 OU 并挂 SCP 不能生效。管理账户留在组织根下，且管理账户内主体也不受 SCP 限制。 | 题库选项 A　题库想让团队只使用新账户。但在成员账户单独启用的账户实例不能管理组织内各账户的访问权限。这里要区分组织实例的位置和日常管理的账户。<br>漏选 D　将面向成员账户管理的 AWSSSOMemberAccountAdministrator 放入权限集后分配给团队组，按职责限制管理范围。 |
+| 378 | 385 | 03_弹性云方案 | 数据库故障转移与切换演练 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 379 | 53 | 06_安全与合规 | 漏洞扫描与 Inspector | ACD | ABE | 错误 |  | 是 | 是 | 新增(104) | C 的 assessment run 是 Inspector Classic 概念，Inspector v2 无此流程；F 把 EC2 当本地服务器用 activation 注册，实际应通过 instance profile。 | 已选对 A　这些选项可以保留。<br>错选 C　inspector:StartAssessmentRun 属 Inspector Classic 的 assessment run 模型，新版 Inspector 是持续扫描。且这是调用者权限，与实例未被扫描无关。<br>错选 D　EC2 Instance Connect 用于 SSH 登录，与 Inspector 扫描无关。 | 漏选 B　安全组允许出站 443 到 AWS Systems Manager 服务端点。<br>漏选 E　给实例关联的 instance profile 授予与 SSM 通信的权限（如 AmazonSSMManagedInstanceCore）。 |
+| 380 | 188 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 381 | 82 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | BCF | BCF | 正确 |  | 是 |  |  |  |  |  |
+| 382 | 297 | 03_弹性云方案 | 数据库故障转移与切换演练 | D | C | 错误 |  | 是 | 是 | 新增(104) | D 的“为 global database 配置 synchronous replication”不存在——Aurora 全球数据库跨 Region 复制本质为异步，没有同步复制开关，RPO 由参数控制。 | 错选 D　Aurora global database 的跨区域复制是异步的，不存在“改为同步复制”的配置项。 | 应选 C　移除一个 secondary 集群，减少需要跟进的副本与复制延迟，从而降低主集群写入被阻塞频率。 |
+| 383 | 459 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | D | B | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API；错误在指标与策略不匹配：A 用内存、D 用 CPU 预测，均不反映 SQS 积压；C 定时扩展应对不了突发积压。 | 错选 D　CPU 预测描述过去的负载规律。队列突然积压时 CPU 可能还很低，按峰值消息数设任务上限也没有用到每个任务的处理速度和十分钟时限。 | 应选 B　按“每任务积压量 = ApproximateNumberOfMessagesVisible / RunningTaskCount”做 target tracking，积压升高自动扩容、降低自动缩容。 |
+| 384 | 124 | 05_事件响应 | 告警到工单与聊天自动化 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 385 | 100 | 05_事件响应 | Kinesis 事件流处理 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 386 | 412 | 04_监控与日志 | 容器可观测性与托管 Prometheus | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 387 | 226 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | B | C | 错误 |  | 是 | 是 | 新增(104) | B 的 BeforeBlockTraffic 钩子执行时机错误（应为 BeforeAllowTraffic）；minimum healthy hosts 是 in-place 部署配置参数，不用于蓝绿。 | 错选 B　最少健康主机比例约束部署期间的可用主机数，不能指定新环境接收流量的比例。BeforeBlockTraffic 发生在旧环境撤流前，也不等于新环境收流前的验证。 | 应选 C　蓝绿部署 + HalfAtAtime 部署配置（至少一半成功即成功）+ Automatically copy ASG + BeforeAllowTraffic 钩子删临时文件 + 终止原实例。 |
+| 388 | 97 | 06_安全与合规 | 漏洞扫描与 Inspector | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 389 | 116 | 01_SDLC自动化 | 蓝绿金丝雀滚动与全量部署 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 390 | 318 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | CDF | CDE | 错误 |  | 是 | 是 | 新增(104) | F 的“subscription filter 以 EventBridge 为目标”不存在；统计次数应使用 metric filter（E）。 | 已选对 C、D　这些选项可以保留。<br>错选 F　订阅筛选器负责转发日志，不能直接把 EventBridge 设为订阅目标。即便先转发，也缺少统计匹配事件次数的指标。 | 漏选 E　日志组上的 metric filter 按 3389 等模式匹配并生成指标，得到每天 RDP 会话计数。 |
+| 391 | 177 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | A | 正确 | 是 | 是 |  |  |  |  |  |
+| 392 | 149 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 393 | 363 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 394 | 249 | 05_事件响应 | EventBridge 事件驱动响应 | D | A | 错误 |  | 是 | 是 | 新增(104) | C 中“EventBridge 规则变更 CloudWatch alarm 状态”不存在该能力；D 的 CloudTrail data events 范围不包含 RDS 存储自动扩缩事件。 | 错选 D　CloudTrail data events 只覆盖 S3 对象级、Lambda 调用等数据事件，不含 RDS 存储自动扩缩。 | 应选 A　EventBridge rule 响应 RDS storage autoscaling 事件 → Lambda 发布 CloudWatch 自定义指标 → dashboard 展示。 |
+| 395 | 50 | 03_弹性云方案 | Route 53 路由策略与区域切换 | A | B | 错误 |  | 是 | 是 | 新增(104) | A 误以为每 Region 独立表即可满足全球可靠（无复制）；D 的“单区域 Lambda 在离用户最近的 Region 执行”与 Lambda 实际行为相反。 | 错选 A　Lambda 读写同 Region 的普通 DynamoDB 表，两个 Region 数据不复制、不一致。也没有 latency-based routing。 | 应选 B　Route 53 latency-based routing + health checks → 各区域 API Gateway → 区域 Lambda → DynamoDB global table（跨区复制）。 |
+| 396 | 139 | 03_弹性云方案 | SQS 与 SNS 队列背压 | CD | CD | 正确 |  | 是 |  |  |  |  |  |
+| 397 | 54 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | C | 错误 |  | 是 | 是 | 新增(104) | D、A 把 pullRequestStatusChanged 当作“PR 创建/有新代码”的触发器，与 CodeCommit 事件语义不符；CodeCommit 对应的是 pullRequestCreated / pullRequestSourceBranchUpdated。 | 错选 D　pullRequestStatusChanged 关注 PR 状态变化。新建 PR 或追加提交时状态可能一直是打开，测试便没有机会启动，后续的评论也就不会产生。 | 应选 C　EventBridge 匹配 pullRequestCreated 与 pullRequestSourceBranchUpdated → Lambda 触发 CodePipeline（CodeBuild 跑测试）→ 把 CodeBuild badge 作为 PR 评论发布。 |
+| 398 | 21 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 399 | 389 | 02_配置管理与IaC | CloudFormation StackSets | D | A | 错误 |  | 是 | 是 | 新增(104) | C 误解 macro 可跨账户整体部署，并误称 Organizations 负责维护 StackSet 的目标列表（应为 StackSets 对 Organizations 的自动部署功能）；D 误以为 Control Tower landing zone 可直接引用 CDK construct 并自动应用其变更。 | 错选 D　Control Tower 定制 landing zone 不能直接嵌入 CDK construct 的配置。landing zone 变更不会自动同步到所有已有账户的控件。 | 应选 A　CDK StackSets construct 以 security controls construct 为模板，指定目标账户/Region，更新 CDK app 即自动推到所有目标。 |
+| 400 | 130 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 401 | 181 | 02_配置管理与IaC | Service Catalog 自助交付 | A | C | 错误 |  | 是 | 是 | 新增(104) | D 中 EventBridge 不具备漂移检测能力；A 中 CloudFormation drift detection 不是自动持续监控。 | 错选 A　用 service role 部署不限定模板范围，drift detection 是手动/按需检测，不是自动监控。 | 应选 C　仅通过 Service Catalog（用 launch constraint 以产品角色启动），并用 AWS Config rules 检测漂移。 |
+| 402 | 137 | 06_安全与合规 | WAF、Shield 与 Network Firewall | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 403 | 22 | 02_配置管理与IaC | CloudFormation 自定义资源、宏与模块 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 404 | 366 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | ABD | ACE | 错误 |  | 是 | 是 | 新增(104) | B 的“CodePipeline source action 用于报告测试结果”不存在；F 把 CodeDeploy 的 appspec.yml 用于 CodeBuild 上传 S3；D 的 reports 段用途不是上传任意输出数据文件到 S3（应使用 artifacts 段）。 | 已选对 A　这些选项可以保留。<br>错选 B　CodePipeline 没有“报告测试结果到 PR”的 source action，也不能通过 source action 回写 PR 状态。PR 状态汇报是 CodeBuild 的 build status reporting 能力。<br>错选 D　buildspec 的 reports 段用于导出测试报告（JUnit 等）到 CodeBuild 报告组，不是把测试输出的数据文件上传到指定 S3 桶。 | 漏选 C　CodeBuild 项目启用 webhook 在 PR 创建/更新时触发，并启用 build status reporting 把测试结果反馈到 PR。<br>漏选 E　buildspec 的 artifacts 段按项目 artifact 配置把文件打包上传到 S3 桶。 |
+| 405 | 339 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 406 | 128 | 01_SDLC自动化 | CodeDeploy 部署与生命周期钩子 | BDE | BDE | 正确 |  | 是 |  |  |  |  |  |
+| 407 | 48 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | D | 错误 |  | 是 | 是 | 新增(104) | C 的“EventBridge 以 Service Catalog 为目标自动部署资源”不存在；B 的“StackSet 部署到组织管理账户”不成立；A 中 Service Catalog 不负责 SCP 部署。 | 错选 A　Service Catalog 只提供可供申请的产品。新账户加入时，这个方案没有自动部署的触发条件，还要手工执行 CLI 步骤。 | 应选 D　部署 Customizations for AWS Control Tower（CfCT），CodeCommit 仓库放 CloudFormation 模板与 SCP JSON，新账户/新 OU 自动应用。 |
+| 408 | 92 | 05_事件响应 | EventBridge 事件驱动响应 | C | A | 错误 |  | 是 | 是 | 新增(104) | C 的“对 SNS topic 调用 SSM Run Command”不存在；B 的“Config 直接推评估结果到 SNS”与“SNS filter policy 按正文文本过滤”不符合实际。 | 错选 C　Run Command 面向受管节点执行命令，不能在 SNS 主题上运行格式化脚本。即使命中违规事件，也没有生成指定格式的通知。 | 应选 A　EventBridge 规则匹配 restricted-ssh 的 NON_COMPLIANT 评估结果，用 input transformer 定制消息后发布到 SNS。 |
+| 409 | 93 | 03_弹性云方案 | 多可用区与多区域架构 | BD | BD | 正确 |  | 是 |  |  |  |  |  |
+| 410 | 44 | 03_弹性云方案 | 数据库故障转移与切换演练 | B | D | 错误 |  | 是 | 是 | 新增(104) | A、B 的“CloudTrail 触发 Lambda/promote”不符合实际（CloudTrail 只记录日志）；C 的“CloudWatch alarm 直接调用 Lambda”不是 alarm 的直接动作；B 把 custom endpoint 误当自动切换端点。 | 错选 B　自定义端点只决定连接发往哪些实例，不能提升跨区域副本。CloudTrail 记录操作，选项也没有把数据库故障事件交给 Lambda 的触发规则。 | 应选 D　EventBridge 把故障事件交给 Lambda，函数提升副本并把新端点写到 Parameter Store。应用连接失败后重新读取端点，才能切到可写实例。 |
+| 411 | 395 | 01_SDLC自动化 | CodeArtifact 制品仓库 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 412 | 278 | 06_安全与合规 | IAM 最小权限与角色设计 | B | D | 错误 |  | 是 | 是 | 新增(104) | A 的“把管理账户移入新 OU”与 Organizations 行为相反（管理账户不能放入 OU，且 SCP 从不限制管理账户）；B 误以为 SCP 能约束管理账户。 | 错选 B　即使把通配符换成确切账户 ID，SCP 的作用范围也不会改变。管理账户中的主体不受 SCP 限制，所以仍能访问 Identity Center。 | 题库选项 D　题库意图是改在权限集内拒绝访问。注意 aws:SourceAccount 主要用于 AWS 服务主体代为调用的请求，普通角色会话不能依赖该键。实操可给管理账户单独分配受限权限集。 |
+| 413 | 70 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | D | 错误 |  | 是 | 是 | 新增(104) | A 的“配置 SNS 直接调用 runbook”不存在；C 的“Lambda 作为 SNS event destination”概念错误（是 SNS 订阅 Lambda，不是 event destination）。 | 错选 A　SNS topic 不能直接调用 SSM Automation runbook，SNS 订阅端点里没有 Automation/runbook。 | 应选 D　Automation runbook 执行重启应用脚本。EventBridge 规则响应 CloudWatch alarm 进入 ALARM 状态（CloudWatch Alarm State Change 事件），以 runbook 为 target。 |
+| 414 | 286 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | C | A | 错误 |  | 是 | 是 | 新增(104) | B 的“用 S3 跨构建主机缓存 Docker 层”不存在（CodeBuild 的 Docker layer cache 仅支持 local）；C 的“始终用最新镜像版本”不缓存层，无法提速。 | 错选 C　指定运行时拉取最新镜像只影响运行哪个版本。慢的是每次构建都重新生成依赖层，这项设置不会让下一次构建复用已有镜像层。 | 应选 A　镜像存 ECR，在 CodeBuild 启用 local Docker layer cache，复用中间层，减少重复构建、提速降本。 |
+| 415 | 231 | 06_安全与合规 | IAM Identity Center 与身份联合 | BE | BE | 正确 | 是 | 是 |  |  |  |  |  |
+| 416 | 7 | 01_SDLC自动化 | CodeDeploy 与 Auto Scaling 组集成 | BD | AD | 错误 |  | 是 | 是 | 新增(104) | B 的“AppSpec file grants access to CodeDeploy”不存在；C 的“CodeDeploy 部署新建 AMI”不存在；E 的“以具体 EC2 实例列表为部署目标”不是 CodeDeploy 的支持方式。 | 已选对 D　这些选项可以保留。<br>错选 B　AppSpec 告诉部署代理复制哪些文件、何时运行脚本。它既不安装代理，也不授予实例访问 CodeDeploy 的 IAM 权限。 | 漏选 A　新建含 CodeDeploy agent 的 AMI 版本，并给 EC2 实例的 IAM role 授予访问 CodeDeploy 的权限。 |
+| 417 | 439 | 01_SDLC自动化 | ECS 部署控制器与断路器 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 418 | 362 | 03_弹性云方案 | CloudFront 源组故障转移 | B | A | 错误 |  | 是 | 是 | 新增(104) | B/C 的“在某个 Region 创建 CloudFront distribution”不存在（CloudFront 为全球服务）；“OpenSearch Multi-AZ with Standby 的 standby 放另一个 Region”不存在（standby 在同 Region 不同 AZ，跨 Region 用 cross-cluster replication）。 | 错选 B　CloudFront 是全局服务，无需在灾备区域重建。更关键的是 OpenSearch 的 Multi-AZ with Standby 在同一区域跨可用区工作，不能把备用节点放到另一个区域。 | 应选 A　把 DR ALB 加为 CloudFront 源并配 origin failover。AMI 复制到 DR。DR ASG desired 0。DR 区域新建 OpenSearch 集群并配 cross-cluster replication 保持数据同步（pilot light）。 |
+| 419 | 392 | 01_SDLC自动化 | Amazon ECR 容器镜像仓库 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 420 | 109 | 05_事件响应 | EventBridge 事件驱动响应 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 把周期性 Config 评估当作实时检测；本题要求最少停机，轮询类方案（B/C/D）都产生明显延迟窗口。 | 错选 B　cloudtrail-enabled 按周期检查。若日志恰好在检查后被关闭，要等下一轮才发现，无法把停记时间压到最短。 | 应选 A　EventBridge 规则匹配 CloudTrail StopLogging 事件 → Lambda 调 StartLogging（ARN 取事件中的 resource），近实时恢复。 |
+| 421 | 287 | 06_安全与合规 | IAM 最小权限与角色设计 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 422 | 173 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | A | B | 错误 |  | 是 | 是 | 新增(104) | A 的 launch template 不存在 SSMAssociation 属性；C 的 runbook 名称不存在且 Association 不能以 ASG 为目标；D 的 SecretsManagerReadWrite 权限过宽。 | 错选 A　CloudFormation launch template 没有 SSMAssociation 属性，且单独创建 SSM document 不会自动关联到实例。 | 应选 B　launch template 打标签。AWS::SSM::Association 按标签把 AWS-JoinDirectoryServiceDomain runbook 关联到实例。附加 AmazonSSMManagedInstanceCore 与 AmazonSSMDirectoryServiceAccess。 |
+| 423 | 5 | 03_弹性云方案 | Aurora 与 DynamoDB 数据层弹性 | A | A | 正确 | 是 | 是 |  |  |  |  |  |
+| 424 | 119 | 03_弹性云方案 | 缓存与 CDN 加速 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 425 | 449 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 426 | 187 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 427 | 467 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 428 | 334 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | BDF | CDE | 错误 |  | 是 | 是 | 新增(104) | 无（均为真实服务/机制，差异在触发事件与跨账户代入方案是否正确）。 | 已选对 D　这些选项可以保留。<br>错选 B　Lambda 放在 Config delegated administrator 账户且只改该 delegated administrator 账户本身的 recorder，覆盖不到其他账户。<br>错选 F　选项监听账户或着陆区事件，却让操作员重新注册 OU。触发条件和批量处理动作没有对齐，不能假设每次 OU 重新注册都会产生这些账户事件。 | 漏选 C　题库用 OU 的注册事件批量触发定制。实际还要覆盖单个账户加入的生命周期事件，不能假设每个新账户都会触发整个 OU 的重新注册。<br>漏选 E　在 Control Tower 管理账户建一个 Lambda 可代入的角色，并授权它代入组织内任意账户的 AWSControlTowerExecution 角色。 |
+| 429 | 398 | 03_弹性云方案 | AWS Backup 跨区域跨账户备份 | B | A | 错误 |  | 是 | 是 | 新增(104) | C/D 的 AWS managed key 无法修改 key policy、不支持跨账户共享；B 的“用源账户 KMS key 加密中央 vault”依赖跨账户密钥共享（备份复制应使用目标账户自己的 CMK 重新加密），违背最安全要求。 | 错选 B　用源账户的 KMS key 加密中央账户 vault 需跨账户共享密钥，扩大密钥暴露面，不符合账户隔离与最小权限，不是最安全。 | 应选 A　两个账户各自使用 customer managed KMS key 加密 vault。EC2 全量备份以 AMI 形式包含全部 EBS 卷。复制到中央 vault。 |
+| 430 | 110 | 01_SDLC自动化 | CodeArtifact 制品仓库 | BD | AD | 错误 |  | 是 | 是 | 新增(104) | C 的“用 AWS RAM 共享 CodeArtifact 仓库”不是支持的共享方式；B 忽视已有组织条件策略，改 Principal 不能解决根因（缺少 S3 连通性和角色权限）。 | 已选对 D　这些选项可以保留。<br>错选 B　现有桶策略已经通过 aws:PrincipalOrgID 限定组织，组织内的 CodeBuild 角色也在范围内。换成单一角色 ARN 不能解决缺失的另一侧授权。 | 漏选 A　CodeArtifact 的包数据存放在 S3，无互联网 VPC 需创建 Amazon S3 gateway endpoint 并更新子网路由表。 |
+| 431 | 200 | 01_SDLC自动化 | SAM 与 Lambda 别名渐进部署 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 432 | 196 | 02_配置管理与IaC | cfn-init 与 cfn-signal 实例引导 | CE | BE | 错误 |  | 是 | 是 | 新增(104) | C 中 AutoScalingScheduledAction update policy 不用于更新元数据；D 中 user data 不能对已运行实例重新执行。 | 已选对 E　这些选项可以保留。<br>错选 C　新建 Auto Scaling group 不会影响现有实例。AutoScalingScheduledAction 策略只用于计划扩缩容，与元数据更新无关。 | 漏选 B　改为 cfn-init，并安装 cfn-hup 监听元数据变化来重新应用。 |
+| 433 | 164 | 05_事件响应 | Config 规则自动修复 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 434 | 336 | 02_配置管理与IaC | CloudFormation StackSets | C | A | 错误 |  | 是 | 是 | 新增(104) | C/D 的“self-managed permissions + 以 root OU 为部署目标”不成立——OU 目标仅支持 service-managed 权限。 | 错选 C　self-managed 权限的 StackSet 不支持以 OU 为部署目标（只能按账户 ID），且需在各账户手工创建 IAM 执行角色，开销大。 | 应选 A　service-managed permissions 的 StackSet，目标设为根 OU（含管理账户），CloudFormation 自动在组织内各账户创建所需角色并部署，无需手工建角色。 |
+| 435 | 71 | 05_事件响应 | EventBridge 事件驱动响应 | BCE | ACE | 错误 |  | 是 | 是 | 新增(104) | B 的 GetLoginProfile 不会在新建用户时发生；F 的“把邮箱订阅到 SQS 队列”不存在。 | 已选对 C、E　这些选项可以保留。<br>错选 B　GetLoginProfile 是查询登录配置的读取操作。创建 IAM 用户产生的是 CreateUser 事件，监听 B 会漏掉新用户。 | 漏选 A　EventBridge 规则匹配 CloudTrail 中的 IAM CreateUser API 调用。 |
+| 436 | 476 | 03_弹性云方案 | Application Auto Scaling 与 Lambda 并发 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 437 | 321 | 02_配置管理与IaC | CloudFormation Hooks 与主动控制 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 438 | 264 | 01_SDLC自动化 | CodeArtifact 制品仓库 | AE | CD | 错误 |  | 是 | 是 | 新增(104) | A 把 unlisted 当成“不可下载”，与 CodeArtifact 实际行为相反（unlisted 仍可按版本号下载）；E 的 origin control 配置方向与要求相反。 | 错选 A　unlisted 只是不再出现在版本列表中，指定版本仍可下载安装，挡不住漏洞版本。<br>错选 E　block direct publishing 让安全团队无法发布补丁。allow upstream 又会让漏洞版本继续从上游同步，两个方向都反了。 | 漏选 C　archived 的包版本无法下载，可阻止漏洞版本。必要时还能恢复。<br>漏选 D　origin control 设 allow direct publishing（安全团队能发布补丁版本），并 block upstream（不再从公共上游拉取同名漏洞版本）。 |
+| 439 | 369 | 02_配置管理与IaC | 变更集与嵌套栈 | A | B | 错误 |  | 是 | 是 | 新增(104) | D 编造了“模板可配置 CloudFormation 把日志发到 CloudWatch”的功能；A 的 detect root cause capability 不是 CloudFormation 的标准 API 能力；C 的 runbook 用途错误（Custom Resource，不是 nested stack），且 SSM 不需要激活。 | 错选 A　CloudFormation 确实有 Detect root cause 功能，但嵌套栈不支持它。题干明确是子栈部署失败，所以这个快捷定位方法不适用。 | 应选 B　根据父子栈关系找到失败的子栈，先看 StackStatusReason，再读子栈中失败资源的事件。ParentId 表示父子关系，不应把它当成 DescribeStacks 的请求参数。 |
+| 440 | 41 | 05_事件响应 | 告警到工单与聊天自动化 | D | C | 错误 |  | 是 | 是 | 新增(104) | A 把 EventBridge 事件当成 CloudWatch Logs 日志，且 subscription filter 不能直接订阅 SNS；B 把 CodePipeline 状态变化当作 CloudTrail 事件；D 的方式不满足“审批请求/状态变化自动通知”。 | 错选 D　在 pipeline 阶段代码里直接调 webhook，覆盖不了审批请求等事件，也不是状态变化驱动的。 | 应选 C　EventBridge 规则匹配 CodePipeline Pipeline Execution State Change → SNS → 订阅的 Lambda 把事件详情发到 webhook。 |
+| 441 | 294 | 03_弹性云方案 | EC2 Auto Scaling | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 442 | 208 | 04_监控与日志 | 容器可观测性与托管 Prometheus | BCE | BCD | 错误 |  | 是 | 是 | 新增(104) | E 与 AMP 实际行为相反（AMP alert manager 通过 SNS 主题策略向 aps.amazonaws.com 授权，不使用客户 IAM role）；A 把 remote write 当作告警通道。 | 已选对 B、C　这些选项可以保留。<br>错选 E　AMP 不通过用户侧 IAM role 发布 SNS，改角色权限无法授权 AMP 发消息。 | 漏选 D　修改 SNS access policy，授予服务主体 aps.amazonaws.com sns:Publish 与 sns:GetTopicAttributes。 |
+| 443 | 370 | 03_弹性云方案 | Route 53 路由策略与区域切换 | C | A | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API；C/D 错在 ALB 是负载均衡器（与该服务约束冲突）且非最小改动，另外 simple routing 记录不能附健康检查，必须先改加权。 | 错选 C　引入 ALB 与双目标组，ALB 本质是负载均衡器，与服务不支持多节点负载均衡的约束不符，且增加额外基础设施和成本，非最简方案。 | 应选 A　改为加权记录，主 100、备 0，并各自关联健康检查。主健康时全部流量到主，主不健康被剔除后 Route 53 会返回权重 0 的健康备用记录。 |
+| 444 | 346 | 04_监控与日志 | CloudWatch 告警与复合告警 | AD | AD | 正确 |  | 是 |  |  |  |  |  |
+| 445 | 301 | 05_事件响应 | Run Command 与 Session Manager | B | A | 错误 |  | 是 | 是 | 新增(104) | C 把 patch baseline 当作能安装 SSM Agent（Patch Manager 只装补丁）；B 针对的是“Agent 缺失”，与题干 Agent 已装不符。 | 错选 B　Agent 已安装，问题不是缺 Agent。AWS Config + 自动补救是事后发现再处理，还要先配置 Config，开销更高。 | 应选 A　创建角色附加 AmazonSSMManagedEC2InstanceDefaultPolicy，并把 SSM 服务设置 default-ec2-instance-management-role 指向该角色，新实例创建时自动挂上该实例配置文件，零人工干预。 |
+| 446 | 216 | 03_弹性云方案 | 无服务器弹性与异步调用 | B | D | 错误 |  | 是 | 是 | 新增(104) | A 中“把现有标准队列改为 FIFO 队列”不成立（SQS 不支持原地转换队列类型，需新建队列）；C 的 S3 Transfer Acceleration 与该问题无关。 | 错选 B　减小 batch size、提高队列吞吐配额、加并发都不处理无效消息，无法避免重试拖累有效数据。 | 应选 D　保持 batch size，用 ReportBatchItemFailures 只上报失败项，并把无效消息送入 DLQ，避免阻塞有效消息。 |
+| 447 | 373 | 05_事件响应 | EventBridge 事件驱动响应 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 448 | 178 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 449 | 304 | 03_弹性云方案 | 负载均衡跨区与后端故障恢复 | A | A | 正确 | 是 | 是 |  |  |  |  |  |
+| 450 | 368 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | ACF | ADE | 错误 |  | 是 | 是 | 新增(104) | B 把 SCP 的 Allow 当作“允许列表”（SCP 只是权限上限，不能授权也不能限制已 Allow * 的权限）；C 误认为连接可跨 Region 复用（连接是 Regional 资源）；F 中 “CodePipefine” 为拼写错误，且 CodePipeline 流水线不是 CloudFormation Git sync 方案。 | 已选对 A　这些选项可以保留。<br>错选 C　CodeConnections 连接是 Regional 资源，一个连接无法覆盖多个 Region。<br>错选 F　用 CodePipeline 另建流水线只是另一套部署编排，未把 CodeConnections 集成进 CloudFormation 堆栈，也无跨 Region 高可用。 | 漏选 D　在部署涉及的每个 Region 各建到各仓库的连接，满足跨 Region 高可用。<br>漏选 E　用 CodeConnections repository link + CloudFormation Git sync，让各堆栈直接从 Git 同步模板。 |
+| 451 | 175 | 02_配置管理与IaC | Golden AMI 与 EC2 Image Builder | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 452 | 224 | 05_事件响应 | ECS 与 EKS 故障排查 | B | A | 错误 |  | 是 | 是 | 新增(104) | B 的 ContainerInstanceCount 指标不能记录 stopped task；D 中 EC2_INSTANCE_TERMINATING lifecycle hook 与 ECS 任务停止无关，“SystemEventLog”并非 ECS 停止任务日志文件。 | 错选 B　EMF 用于输出自定义指标。ContainerInstanceCount 只反映容器实例数，不记录停止任务日志。 | 应选 A　EventBridge rule 捕获 ECS task state change 事件写入 CloudWatch Logs，用 Logs Insights 分析。 |
+| 453 | 135 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 454 | 86 | 06_安全与合规 | 安全组与网络 ACL 设计 | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 455 | 242 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | C | C | 正确 | 是 | 是 |  |  |  |  |  |
+| 456 | 11 | 06_安全与合规 | IAM Identity Center 与身份联合 | ADE | BCF | 错误 |  | 是 | 是 | 新增(104) | D 的“assign to OUs and IAM policies”不存在（OU 是 Organizations 概念，Permission Set 绑定 account）；E 的“在 Identity Center 给用户打标签并映射”不是受支持做法。 | 错选 A　单独写 IAM 策略没有完成授权。Identity Center 需要通过权限集把这条标签条件应用到用户登录目标账户时使用的角色。<br>错选 D　选项把组直接分配给 OU 和 IAM 策略。账户访问分配需要指定目标 AWS 账户、用户或组，以及权限集。<br>错选 E　直接给用户打标签不会把外部身份源的属性送入角色会话。题目要求使用 IdP 维护的属性，还需要配置访问控制属性映射。 | 漏选 B　创建 permission set，内联策略用 aws:PrincipalTag 条件限定权限范围。<br>漏选 C　在 IdP 建组，把组分配给 account 和 permission set。<br>漏选 F　启用 attributes for access control，把 IdP 属性映射为 key-value 键值对。 |
+| 457 | 40 | 03_弹性云方案 | 多可用区与多区域架构 | BE | BD | 错误 |  | 是 | 是 | 新增(104) | E 的跨 AZ NAT gateway 不存在；A 把 NAT instance 放进 ASG 不可行；C 的单实例 recover 不满足多 AZ 高可用。 | 已选对 B　这些选项可以保留。<br>题库未计分 E　按单可用区 NAT 网关的设计，一个网关所在的可用区故障时会断开所有依赖它的出站流量。若采用区域型 NAT 网关，E 描述的跨区能力已经存在，不能据此排除 E。 | 漏选 D　题库按分区型 NAT 网关出题。每个可用区各建一个网关，私有子网指向本区网关，单区故障就不会切断其他区的公网出口。 |
+| 458 | 129 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | ABC | BCE | 错误 |  | 是 | 是 | 新增(104) | A 的“临时容器会被其他 CodeBuild 用户看到”不成立；F 把混淆当加密不符合安全实践；D 在 S3 中存明文变量不安全。 | 已选对 B、C　这些选项可以保留。<br>错选 A　构建结束时删除文件只能清理工作目录。明文凭证仍留在源代码或构建配置中，能读取它们的人仍能看到凭证。 | 漏选 E　用 SSM Run Command 代替 scp/ssh，避免密钥文件和开放 SSH。 |
+| 459 | 215 | 06_安全与合规 | IAM 最小权限与角色设计 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 460 | 107 | 03_弹性云方案 | 数据库故障转移与切换演练 | D | D | 正确 |  | 是 |  |  |  |  |  |
+| 461 | 269 | 05_事件响应 | 安全事件响应 | C | B | 错误 |  | 是 | 是 | 新增(104) | 无（各错误项都是真实服务，问题在于缺少 Detective 式摘要视图/网络流量分析或开销过大）。 | 错选 C　Container Insights 只有指标/日志，不能做登录尝试、API 调用、网络流量的安全摘要与调查。同样依赖自建 Athena/QuickSight，开销大。 | 应选 B　GuardDuty EKS Audit Log Monitoring 检测威胁 + Detective 行为图（含 EKS audit logs 可选数据源）摘要呈现登录尝试、API 调用、网络流量并支持快速调查。 |
+| 462 | 381 | 01_SDLC自动化 | 流水线自动化测试分层 | AC | BD | 错误 |  | 是 | 是 | 新增(104) | A 的“configure the deployment stage for automatic rollback”不是 CodePipeline 的原生配置（自动回滚需由 CodeDeploy 部署组等实现）；C 把 Inspector 当作构建期源码扫描器；E 检查时机错误。 | 题库未计分 A　自动回滚在 CodePipeline 中确实可用，但先要让失败的冒烟测试使阶段失败，还需要可回退的成功执行。如果脚本退出码已经传递给阶段，A 也可能成立。<br>题库未计分 C　旧题按构建产物和已部署 Lambda 的扫描范围区分工具。现在 Inspector 已能扫描源码，需要核对该动作接受的输入及失败阈值，不能再凭 Inspector 这个名称判错。 | 漏选 B　在部署阶段部署后运行冒烟测试，返回错误码即让阶段失败，阻止后续环节并暴露问题。<br>题库选项 D　题库选择在构建时运行 CodeGuru 扫描并把安全发现转成构建失败，避免有漏洞的代码进入部署。复习要点是检查发生的时机和能否阻止后续步骤。 |
+| 463 | 377 | 03_弹性云方案 | 多可用区与多区域架构 | B | B | 正确 |  | 是 |  |  |  |  |  |
+| 464 | 1 | 04_监控与日志 | CloudWatch Logs 与 Logs Insights | B | A | 错误 |  | 是 | 是 | 新增(104) | B 的“用 Logs Insights query 自动 populate CloudWatch metrics”不是原生功能；C 的“Lambda 响应元数据写入 ALB access logs”不存在；D 的 X-Ray insights 不会生成带自定义维度的 CloudWatch 指标。 | 错选 B　Logs Insights 能查出各版本的响应码分布，但运行查询不会持续向 CloudWatch 发布按操作、版本和响应码分组的计数指标。 | 应选 A　Lambda 把三个字段写入日志。按操作匹配的指标筛选器每命中一次就计数，并把响应码、应用版本作为维度。 |
+| 465 | 344 | 02_配置管理与IaC | Systems Manager Automation 与 State Manager | C | A | 错误 |  | 是 | 是 | 新增(104) | 无（均为真实服务；错误项的问题是开发量更大/需额外封装，而非不存在）。 | 错选 C　用 Lambda 执行删除脚本，Lambda 不能直接在 EC2 上运行已有脚本，需改走 SSM 并处理权限/VPC 等，属额外开发，工作量最大。 | 应选 A　State Manager 定时触发 Automation 文档，用 Run Command 顺序执行两个脚本。EventBridge 规则捕获失败并通过 SNS 发邮件。 |
+| 466 | 303 | 02_配置管理与IaC | Organizations 与 Control Tower 账户工厂 | AC | DE | 错误 |  | 是 | 是 | 新增(104) | A/B 的“Create an EventBridge event”不存在——EventBridge 不能用来创建托管账户；C 手动创建 AWSControlTowerExecution 角色不等于注册账户。 | 错选 A　CreateManagedAccount 是账户处理结果事件。向事件总线发送相似的消息只会通知订阅者，并不会调用 Control Tower 注册账户。<br>错选 C　AWSControlTowerExecution 让 Control Tower 有权进入账户。若先由 Organizations 创建账户，它可能是注册前提，但单独建角色不会发起注册。 | 漏选 D　Account Factory 通过 Service Catalog 的 ProvisionProduct 接受账户信息并发起预置。把该调用放进工作流，才能由 Control Tower 处理账户。<br>题库选项 E　题库想表达开启组织可信访问。EnableAWSServiceAccess 只接收服务主体参数，不接收新账户详情，不能按 E 的写法逐个注册账户。 |
+| 467 | 409 | 01_SDLC自动化 | 源码仓库与 CodeConnections 集成 | D | A | 错误 |  | 是 | 是 | 新增(104) | 无明显不存在的服务/API（CodeConnections source action、CodePipeline manual approval、CloudFormation Git sync 都是真实功能）；D 的问题是引入持续的部署内人工审批且未使用 Git sync/PR 评审，不是最低开销。 | 错选 D　CodeConnections source action + 流水线 manual approval 虽有人工确认，但没有 PR 评审工作流和 Git sync，每次部署都要人工动作，开销大于 A。 | 应选 A　CodeConnections 连接 Git 仓库，模板入 Git，用 PR 工作流评审。CloudFormation Git sync 让堆栈与仓库同步，回滚可通过 revert 提交完成，最省事。 |
+| 468 | 42 | 06_安全与合规 | 策略即代码与持续合规 | C | C | 正确 |  | 是 |  |  |  |  |  |
+| 469 | 113 | 05_事件响应 | Run Command 与 Session Manager | A | C | 错误 |  | 是 | 是 | 新增(104) | A 的“EventBridge 监听 EC2 登录事件”不存在；D 的“AWS Config 附加 SCP”与“SCP 用于允许连接 SSM”均不存在且与 SCP 行为相反；B 与无互联网前提冲突。 | 错选 A　EventBridge 没有“用户登录 EC2 实例”这类 EC2 事件。EC2 Instance Connect 依赖网络且不提供 Session Manager 式会话审计。cfn-init 也不解决访问模式。 | 应选 C　Image Builder 重建 AMI 内置最新 SSM Agent。ASG 实例挂 AmazonSSMManagedInstanceCore 角色。Session Manager 登录（走已建 VPC endpoint）。会话日志写 S3。S3 事件通知经 SNS 通知安全团队。 |
+| 470 | 456 | 03_弹性云方案 | 无服务器弹性与异步调用 | B | B | 正确 | 是 | 是 |  |  |  |  |  |
+| 471 | 435 | 04_监控与日志 | CloudWatch 代理与自定义指标 | A | A | 正确 |  | 是 |  |  |  |  |  |
+| 472 | 290 | 03_弹性云方案 | ECS 与 EKS 容器弹性 | D | D | 正确 | 是 | 是 |  |  |  |  |  |
+| 473 | 313 | 05_事件响应 | EventBridge 事件驱动响应 | ADE | BDE | 错误 |  | 是 | 是 | 新增(104) | F 把调用权限归到被调用的状态机自身（实际是 EventBridge 规则目标角色的权限，E 已覆盖）；A 把 schema discovery 当作 pattern 匹配调试工具，不符合其用途。 | 已选对 D、E　这些选项可以保留。<br>错选 A　EventBridge schema discovery 是发现/管理事件 schema（生成代码绑定），不能用来判断规则 pattern 是否匹配。 | 漏选 B　用 CloudWatch 监控 EventBridge（FailedInvocations、TriggeredRules）与 Step Functions（ExecutionsStarted/Failed）指标并对异常告警。 |
+| 474 | 351 | 06_安全与合规 | IAM 最小权限与角色设计 | AC | CE | 错误 |  | 是 | 是 | 新增(104) | B 的“用 SCP 授予权限”与 SCP 实际行为相反（SCP 从不授予权限）；A 的“把 CreateAndManageUsers 角色附加给开发者”概念错误。 | 已选对 C　这些选项可以保留。<br>错选 A　在组织根无条件拒绝创建和修改用户，会让受 SCP 约束的开发人员角色也无法按要求创建用户。给开发者再授权也不能覆盖显式拒绝。 | 漏选 E　创建 DeveloperBoundary 策略，允许开发者创建用户并挂策略，但仅当把 PermissionBoundaries 设为该新用户的 permissions boundary 时才允许，并附加到 CreateAndManageUsers 角色。 |
+| 475 | 171 | 01_SDLC自动化 | CodeBuild 构建与测试自动化 | D | B | 错误 |  | 是 | 是 | 新增(104) | D 中“在 buildspec 将 report group 配置为 artifact”不存在（report group 与 artifacts 是不同的输出类型）；C 中“report expiration time”配置项不存在。 | 错选 D　report group 不能作为 artifact 配置，CodeBuild 没有“把 report group 设为 artifact 并设对象过期”的机制。 | 应选 B　buildspec 中配置 report group。EventBridge 在构建完成时触发 Lambda 把报告复制到 S3。S3 Lifecycle 90 天过期。 |
+| 476 | 229 | 06_安全与合规 | IAM 最小权限与角色设计 | A | D | 错误 |  | 是 | 是 | 新增(104) | B 与 PowerUserAccess 实际权限相反（其不授予 IAM 操作）；C 的 Deny iam:* 会阻断 SLR 创建；A 的管理账户 IAM 用户不是推荐做法。 | 错选 A　在管理账户创建 IAM 用户扩大了身份管理范围。把跨账户角色限制为常用服务，仍然无法精确限定开发者只能管理指定服务的服务关联角色。 | 应选 D　题库用权限边界限制开发角色的最大权限。边界本身必须把操作、服务名和角色范围限制到所需的服务关联角色，单纯允许创建任意策略和角色仍然过宽。 |
+| 477 | 64 | 01_SDLC自动化 | CodePipeline 流水线编排 | D | D | 正确 |  | 是 |  |  |  |  |  |
