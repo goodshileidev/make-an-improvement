@@ -4,7 +4,14 @@
 
 > **使用说明**：本手册是 DOP-C02 复习材料的整合版。全部 477 题已完成，最新统计以本章为准；旧的历史进度快照与已合并的分册保留在 `archive/` 目录中。交互脑图见 `DOP-C02_交互复习脑图.html`。
 
-### 一、总体完成情况
+
+
+---
+
+## 一、总体完成情况
+
+
+
 
 | 指标 | 数值 | 说明 |
 |---|---:|---|
@@ -16,7 +23,14 @@
 | 标记题 | **84** | 其中答错 22 道、答对 62 道 |
 | 知识点覆盖 | 91/91 | 91 个有题目的知识点全部覆盖；另有 5 个知识点题库无题 |
 
-### 二、分领域完成情况
+
+
+---
+
+## 二、分领域完成情况
+
+
+
 
 | 领域 | 总题数 | 答对 | 答错 | 正确率 | 标记 |
 |---|---:|---:|---:|---:|---:|
@@ -27,7 +41,14 @@
 | 05_事件响应 | 67 | 30 | 37 | 44.8% | 12 |
 | 06_安全与合规 | 99 | 47 | 52 | 47.5% | 26 |
 
-### 三、本次新增完成情况（第 273–477 题，205 题）
+
+
+---
+
+## 三、本次新增完成情况（第 273–477 题，205 题）
+
+
+
 
 - 正确 **101** 题，错误 **104** 题；新增错误题号：
   - Q1、Q6、Q7、Q9、Q11、Q24、Q28、Q40、Q41、Q44、Q45、Q48、Q50、Q51、Q53、Q54、Q70、Q71、Q88、Q92、Q95、Q102、Q105、Q109、Q110、Q113、Q127、Q129、Q136、Q138、Q140、Q153、Q165、Q171、Q173、Q179、Q180、Q181、Q196、Q197、Q201、Q206、Q208、Q216、Q222、Q223、Q224、Q226、Q229、Q241、Q245、Q249、Q251、Q259、Q264、Q267、Q268、Q269、Q278、Q286、Q296、Q297、Q299、Q301、Q303、Q310、Q313、Q318、Q334、Q336、Q337、Q344、Q351、Q354、Q361、Q362、Q365、Q366、Q368、Q369、Q370、Q371、Q378、Q381、Q389、Q394、Q398、Q402、Q403、Q409、Q417、Q418、Q426、Q428、Q431、Q445、Q455、Q458、Q459、Q461、Q462、Q466、Q473、Q477
@@ -38,207 +59,36 @@
 
 ---
 
-## 总目标与验收线
+## 剩余三天冲刺计划（2027-01-01 至 2027-01-04）
 
 
 
 
-| 时间点 | 目标 | 验收标准 |
-|---|---|---|
-| Day 1 结束 | 知识点覆盖 91/91 | 完成第 241–254 的 14 道种子题；能说出 4 个服务边界 |
-| Day 2 结束 | S3/CI-CD 高频错题清零 | 能默写 S3 复制/RTC/MRAP/Batch 的决策链；CI/CD 各服务分工口述 |
-| Day 3 结束 | 第一次 75 题限时模考 | 知道自己的领域正确率、标记题正确率、每题耗时 |
-| Day 4 结束 | 114 错题 + 64 标记题二刷 | 每个错题能说出你选错的选项为什么不满足题干 |
-| Day 5 结束 | 第二次 75 题限时模考 | 总分较模考 1 提高 ≥8 分；安全与合规 ≥75% |
-| Day 6 结束 | 只做回忆与放松 | 不碰新题；考前记忆清单能闭卷复述 |
+> 本计划按 2027-01-01 全部完成后的最新状态重写；原始 2026-12-29 六天计划保留在 `archive/Part 2（冲刺计划）`。
 
-### 每天固定动作（约 30 分钟）
+### 当前状态
+- 477/477 题全部完成：答对 241、答错 236，正确率 50.5%，标记 84。
+- 新增错题 104 道（2026-12-29 之后新完成的 205 题中 101 对 / 104 错）；旧错题 132 道仍在错题集中。
+- 领域正确率：事件响应 44.8%、配置管理与 IaC 45.6%、安全与合规 47.5% 是三个最薄弱领域；SDLC 52.5%、弹性云 55.6%、监控 56.4%。
 
-- **开始前 5 分钟**：合上资料，默写/口述“SCP / Config / SSM / CloudFormation 各解决什么问题”。
-- **每做完一组题**：错题立刻看 `06_错题选项逐项解析`，在错题上标错因 A/B/C/D/E；不要只抄正确答案。
-- **结束时 10 分钟**：写下今天 3 个“最容易再错”的规则 + 明天第一件事。
-- **错误次数**：同一题错 2 次以上，写进 `13_错题清单` 的个人“顽固”标记；错 3 次必须回 `07_AWS设计背景` 看设计动机。
+### Day 1（1 月 1 日）：消灭新增 104 错题
+- 逐题遮住解析重做本手册 Part 4.2 的 104 道新增错题；每题口述正确项为什么对、你的错项为什么不满足题干。
+- 重点记忆 Part 4 的“违背基本事实点”：不存在的服务/API/配置项/条件键，以及 AWS 实际行为相反的说法。
+- 晚上把仍答错 2 次以上的题列入“顽固题”。
 
----
+### Day 2（1 月 2 日）：旧 132 错题与 84 标记题
+- 重做 Part 4.3 的旧 132 错题，重点看 IAM 最小权限、S3 复制、CodePipeline/CodeDeploy、Config/SSM/CloudFormation。
+- 回看 84 道标记题（22 道答错、62 道答对），对答对但不确定的题按错题标准复核理由。
+- 用 30 秒决策树复述：SCP / Config / SSM / CloudFormation 各解决什么问题。
 
-### Day 1（12 月 29 日，周二）：补齐覆盖 + 权限治理攻坚
+### Day 3（1 月 3 日）：限时模考 / 回忆 / 早睡
+- 选 75 题限时 180 分钟做最后一次模考（优先覆盖安全与合规、事件响应、配置/IaC）；不查资料。
+- 只复盘模考错题和顽固题，不再开新题；看 Part 6 脑图与 Part 1 最新统计。
+- 22:00 前睡觉，准备证件、网络、电源与考试环境。
 
-#### 上午（约 2 小时）：14 个新考点种子题 ★必做
-- 从首页“继续作答”，当前应从 **第 241 题 Q156** 开始；连续完成第 241–254 题：
-  - Q156 Git 分支、Q112 UpdatePolicy、Q80 cfn-init/cfn-signal、Q375 FIS、Q341 指标流、Q416 Synthetics、Q355 Logs 数据保护、Q243 跨账户可观测性、Q73 ASG warm pool、Q265 Step Functions、Q182 Trusted Advisor、Q433 Secrets Manager 轮换、Q15 SG/NACL 与 S3 endpoint、Q320 审计与取证。
-- 每做完 1 题：看主工作簿 `15_新考点专项题` / `03_未作答新考点评估与学习材料.md` 对应速学卡；把“为什么选它、为什么不选另一个”写成一句话。
-- 完成标志：91/91 知识点全覆盖（至少每个考点见过 1 题）。
-
-#### 下午（约 2.5 小时）：权限治理错题 ★必做
-- 重做 15 道 IAM 错题 + 4 道跨账户 + 2 道策略即代码错题，配合：
-  - `02_易混服务对比_SSM_Config_SCP_CloudFormation.md` 的 0、1、2.5、4 节
-  - `06_错题选项逐项解析.md` 对应题
-- 重点攻克：SCP 每层交集/不授权/管理账户不受限/不能挂 IAM 主体；权限边界 vs 资源策略 vs 信任策略；`iam:PassRole`；API Gateway 资源策略与 SigV4。
-- 产出一张 A4 纸（手写/打印）：**SCP 五条铁律 + 权限边界/资源策略/信任策略区别**。
-
-#### 晚上（约 1 小时）：回忆 + 错题整理 ＋选做
-- 做 `01_高频错题复盘.md` 的 30 条口诀 1–18 条自测。
-- 如果还有时间：做 15–20 道未作答的 SDLC/安全题（只标记不深究，留到后面复盘）。
-
-**Day 1 验收**：91/91 覆盖；能闭卷说出 SCP 为什么“只限权不授权”。
-
----
-
-### Day 2（12 月 30 日，周三）：S3 容灾 + CI/CD 制品
-
-#### 上午（约 2.5 小时）：S3 与容灾错题 ★必做
-- 重做：S3 跨区域复制 6 题 + S3 数据保护 3 题 + Backup 2 题 + 负载均衡 3 题。
-- 配合 `07_AWS设计背景与文档索引.md` 第 6 节 + `06` 逐项解析。
-- 必会链：CRR 默认只复制新对象 → 存量用 S3 Batch Operations → 15 分钟用 RTC → 全局故障切换用 MRAP + `SubmitMultiRegionAccessPointRoutes`；File Gateway → RefreshCache；Object Lambda 读取时转换；`authenticated-read` 不是 public 但仍过宽。
-
-#### 下午（约 2 小时）：CI/CD 与制品错题 ★必做
-- 重做：CodePipeline 5 + CodeDeploy 5 + CodeBuild 2 + 跨账户流水线 3 + CodeArtifact 4 + ECR 3 = 22 题。
-- 口述链路：CodeCommit 分支/PR → CodePipeline 编排（PARALLEL/QUEUED）→ CodeBuild 构建/测试 → CodeArtifact 管包 / ECR 管镜像 / S3 管通用制品 → CodeDeploy 生命周期钩子/标签组（组内 OR、组间 AND）/回滚。
-- 默写：跨账户流水线三件套（目标账户角色、制品桶策略、customer managed KMS key policy）。
-
-#### 晚上（约 1 小时）：回忆 + 新题抽样
-- 合上资料口述 S3 与 CI/CD 两条链路。
-- ＋选做：未作答 SDLC/配置管理 15–20 题，做完只标记，不展开。
-
-**Day 2 验收**：能不看资料画出 S3 容灾与 CI/CD 制品决策链；上述 28 道错题全部二刷。
-
----
-
-### Day 3（12 月 31 日，周四）：Config / SSM / CFN + 第一次 75 题限时模考
-
-#### 上午（约 2 小时）：检测/修复/IaC 错题 ★必做
-- 重做：Config 3 + Patch Manager 3 + SSM Automation 1 + CloudFormation 相关 5 + Organizations/ControlTower 2 + Service Catalog 1 + Golden AMI 1 + CFN Hooks 1。
-- 对照 `02` 的决策树：先问“预防 / 检测 / 修复 / 操作 / 部署”哪一层。
-- 重点纠偏：Config 只检测、修复靠 SSM Automation；自定义规则 Lambda 需 resource policy；CloudFormation 看不到实例内 UserData，需 cfn-signal + WaitOnResourceSignals；Hooks 只拦 CFN 路径。
-
-#### 下午（约 3.5 小时）：第一次全真模考 ★必做
-- **75 题 / 180 分钟**，闭卷、不查资料、不暂停；按领域近似配比抽题：SDLC 16、Config/IaC 13、弹性 11、监控 11、事件响应 11、安全 13（若用现有题库随机抽 75 题也可以，保持混合）。
-- 考试策略预演：第一遍做会的、标记不确定；第二遍处理标记/长题；全部作答不留空。
-- 交卷后 45 分钟只做诊断，不逐题抄：记录总分、各领域正确率、标记题正确率、每题平均耗时、错因 A/B/C/D/E 数量。
-
-#### 晚上（约 1 小时）：轻复盘
-- 把模考错题加入错题清单（标错因），挑 3 个最不该错的题看 `06/07`；其余留 Day 4 上午。
-- 早睡。
-
-**Day 3 验收**：完成模考 1；能说出模考中失分最多的 2 个领域和主要错因。
-
----
-
-### Day 4（1 月 1 日，周五）：模考复盘 + 错题/标记题二刷
-
-#### 上午（约 3 小时）：模考 1 深度复盘 ★必做
-- 逐题复盘模考 1 的错题和标记题：
-  - 先遮解析自述“正确项为什么对、我选的错项为什么错”；
-  - 按 A/B/C/D/E 错因归类；
-  - 对 B 类（机制细节）回 `07` 找设计动机，对 A 类（服务分工）回 `02` 决策表。
-- 整理“个人最后 20 条易错规则”（只写自己会再错的）。
-
-#### 下午（约 2.5 小时）：重做 64 道已答标记题 ★必做
-- 标记题里有 43 题“蒙对”，21 题实际答错；按错题标准重做：遮答案 → 选 → 对照 `06`。
-- 如果某题连续两次仍错，标“顽固”；晚上看对应 `07` 设计背景。
-- ＋选做：做 20 道未作答的薄弱领域题（安全/Config 优先），限时 2 分钟/题。
-
-#### 晚上（约 1 小时）：新考点与口诀
-- 重做 `15_新考点专项题` 19 题（先遮答案，口述理由）。
-- 过一遍 30 条口诀 19–30 条 + 05 脑图。
-
-**Day 4 验收**：所有标记题都能说出正确理由；顽固题 ≤10 道并列出名字。
-
----
-
-### Day 5（1 月 2 日，周六）：第二次全真模考 + 弱项补漏
-
-#### 上午（约 3.5 小时）：第二次 75 题模考 ★必做
-- 再抽一套不同的 75 题，180 分钟严格计时；目标：
-  - 总分比模考 1 提高 ≥8 分；
-  - 安全与合规 ≥75%，SDLC ≥70%；
-  - 标记题数量比模考 1 减少。
-- 交卷后立即看领域得分和耗时，找出仍低于 70% 的领域。
-
-#### 下午（约 2.5 小时）：弱项补漏 + 错题三刷 ★必做
-- 只看模考 2 的错题 + 模考 1 复错题 + 顽固题；
-- 对每个高频错题写“题干关键词 → 正确服务 → 排他理由”三列；
-- 重点回看：IAM 15 错、S3 复制 6 错、CodeDeploy/CodePipeline 10 错、CodeArtifact/跨账户 8 错、Config/SSM/CFN 9 错；
-- 错因分类统计：若 B 仍多，口述 `07` 的设计动机；若 A 仍多，默写 4 件套决策树。
-
-#### 晚上（约 1 小时）：收尾
-- 做一次 15 分钟轻量自测：30 条口诀 + 四件套对比；
-- 不再做新题；列出考试当天要带的物品/环境。
-
-**Day 5 验收**：两次模考对比有提升；能说出最后 10 个仍不稳的点。
-
----
-
-### Day 6（1 月 3 日，周日）：考前巩固，不做新题
-
-#### 上午（约 1.5 小时）：只读高频材料
-- `DOP-C02_交互复习脑图.html` + `04_脑图与决策树.md` 快速过一遍；
-- `07_AWS设计背景与文档索引.md` 只看设计动机摘要；
-- `06` 只看自己标出的顽固题和“你为什么错”；
-- `03` 的 14 个新考点速学卡再看一遍。
-
-#### 中午（约 1 小时）：考前最后 15 条清单
-- 手写/默背：
-  1. SCP 只限权不授权、每层 Allow、管理账户不受限、不挂 IAM 主体；
-  2. Config 只检测，修复找 SSM Automation；自定义规则 Lambda 看 resource policy；
-  3. SSM Agent 出站 + Hybrid Activation；补丁基线 + 维护窗口；
-  4. CloudFormation cfn-signal + WaitOnResourceSignals；Hooks 只拦 CFN；
-  5. S3 存量 Batch Operations、15 分钟 RTC、切换 MRAP API、File Gateway RefreshCache；
-  6. CodePipeline PARALLEL/QUEUED；CodeDeploy 标签组内 OR 组间 AND；
-  7. CodeArtifact domain/repo/upstream；ECR pull-through cache；跨账户 KMS policy；
-  8. EKS Pod Identity 需 Agent + EKS Auth API；EKS 子网避 172.17.0.0/16；
-  9. Lambda SQS ReportBatchItemFailures；RDS Proxy；S3 多前缀；
-  10. GuardDuty 检测威胁，Security Hub 聚合，Firewall Manager 管组织 WAF；
-  11. Secrets Manager 轮换 + Parameter Store 引用路径；
-  12. PrivateLink 解决重叠 CIDR；S3 gateway endpoint 无公网；
-  13. CloudTrail 记 API 调用，Config 记配置历史；
-  14. Step Functions Standard vs Express；EventBridge DLQ 用 SQS standard；
-  15. 考试：75 题 / 180 分钟，先易后难，标记回看，全部作答。
-
-#### 下午/晚上：恢复与准备
-- 下午散步/轻度活动，不熬夜刷题；
-- 晚上准备考试环境：证件、网络、电源、安静房间/考场路线、时区时间；
-- 22:00 前睡觉（考前睡眠比多看 20 题更值钱）。
-
----
-
-### 考试当天（1 月 4 日）策略
-
-1. **入场前 15 分钟**：只看 05 脑图或上面 15 条清单，不开新题。
-2. **时间分配（180 分钟 / 75 题）**：
-   - 第一遍 95–105 分钟：做有把握的题，长题/不确定题先标记并跳过；
-   - 第二遍 55–60 分钟：集中处理标记题，单题最多 2.5 分钟；
-   - 最后 15–20 分钟：检查是否有空白、multi-select 是否选够数量、是否看漏 NOT/EXCEPT/LEAST/MOST。
-3. **选项判断**：
-   - 排除含“all/always/never/绝对化/要求长期 access key”的选项；
-   - 优先 AWS 原生托管服务；注意“最省运维/最安全/最少改动/最高可用”的优化词；
-   - 多选题只能选题目要求的数量，逐项验证每个选项是否满足全部条件。
-4. **心态**：每题等权；卡住就标记继续，不要在一题上耗 5 分钟；相信第一直觉，除非发现明确反证。
-
----
-
-### 如果每天只有 2–3 小时：最小满分路线
-
-1. Day 1：只做 241–254 的 14 道新考点题 + IAM 前 8 道错题。
-2. Day 2：只做 S3 复制 6 题 + CodeDeploy/CodePipeline 高频 10 题。
-3. Day 3：做 40 题/90 分钟小模考 + 复盘。
-4. Day 4：只重做 64 道标记题里的 21 道错题 + 15 道高频错题。
-5. Day 5：做 75 题/180 分钟模考 + 只复盘错题和标记题。
-6. Day 6：只看 05/07/06 顽固题，不做新题。
-
----
-
-### 不要做的事
-
-- ❌ 不要为了“刷完 477 题”连续开新题不复盘：114 错题 + 64 标记题才是你的提分池。
-- ❌ 不要背低置信/题干缺漏题（如 Q79、Q190、Q74、Q233）的选项；理解服务原则即可。
-- ❌ 不要花时间重新抄笔记：直接在 `06_错题选项逐项解析` 和 `13_错题清单` 上标错因/划线。
-- ❌ 1 月 3 日下午以后不要做新题、不熬夜；睡眠对第二天准确率和速度影响最大。
-- ❌ 不要只练正确率高的领域：安全与合规（当前最低 39.7%）和 SDLC（错题最多）是主战场。
-
----
-
-*配套：`index.html`、`01_高频错题复盘.md`、`02_易混服务对比_SSM_Config_SCP_CloudFormation.md`、`03_未作答新考点评估与学习材料.md`、`04_脑图与决策树.md`、`DOP-C02_交互复习脑图.html`、`06_错题选项逐项解析.md`、`07_AWS设计背景与文档索引.md`、独立复盘工作簿与主工作簿 `11–18` 表。*
+### 考试当天（1 月 4 日）
+- 先做有把握的题；不确定的题标记后跳，第二遍集中处理；全部作答不留空。
+- 多选题核对选择数量；看到 NOT / EXCEPT / LEAST / MOST 先圈出；排除“all/always/never/绝对化”选项。
 
 # Part 3 · 核心知识与设计背景
 
@@ -503,7 +353,7 @@
 
 ---
 
-*配套：`01_高频错题复盘.md`（读懂版）、`07_AWS设计背景与文档索引.md`、`10_AWS服务关联关系与常见配置图谱.md`、`12_IAM策略_权限边界_资源策略_信任策略速查.md`、`06_错题选项逐项解析.md`。*
+*配套：`Part 4.1（高频错误复盘）`（读懂版）、`Part 3.7（AWS 设计背景与文档索引）`、`Part 3.3（服务关联图谱）`、`Part 3.2（IAM 策略速查）`、`Part 4.3（旧 132 错题逐题解析）`。*
 
 
 
@@ -643,7 +493,7 @@ Organizations 的 `CreateAccount` 权限在**管理账户**。所以：
 - **权限边界**：挂在单个 IAM 用户/角色上，**限制该实体身份策略的最大权限**，不授予权限；它**不能阻止别人修改该角色**（Q26 的坑）。
 - **SCP**：挂在 Organizations root/OU/账户，只限制成员账户 IAM 主体，不授予权限；**管理账户不受限**；不能挂 IAM 用户/组/角色。
 
-完整对比见 `12_IAM策略_权限边界_资源策略_信任策略速查.md`。
+完整对比见 `Part 3.2（IAM 策略速查）`。
 
 ---
 
@@ -701,7 +551,7 @@ Organizations 的 `CreateAccount` 权限在**管理账户**。所以：
 - [CloudFormation service role](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html)
 - [EKS access entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)
 
-*配套：`12_IAM策略_权限边界_资源策略_信任策略速查.md`、`10_AWS服务关联关系与常见配置图谱.md`、`06_错题选项逐项解析.md`。*
+*配套：`Part 3.2（IAM 策略速查）`、`Part 3.3（服务关联图谱）`、`Part 4.3（旧 132 错题逐题解析）`。*
 
 ---
 
@@ -849,7 +699,7 @@ flowchart TD
 
 ---
 
-*配套：`02_易混服务对比_SSM_Config_SCP_CloudFormation.md`、`09_管理账户_服务账户_应用账户与AssumeRole.md`、`10_AWS服务关联关系与常见配置图谱.md`、`06_错题选项逐项解析.md`。*
+*配套：`Part 3.1（四件套对比）`、`Part 3.2（多账户与 AssumeRole）`、`Part 3.3（服务关联图谱）`、`Part 4.3（旧 132 错题逐题解析）`。*
 
 
 
@@ -947,7 +797,7 @@ flowchart LR
 - 跨账户 EKS：应用账户角色信任集中 DevOps 账户角色，并在应用账户配置 EKS access entry/aws-auth（Q125）；
 - 第三方访问：角色 + ExternalId 防 confused deputy。
 
-更多细节见 `09_管理账户_服务账户_应用账户与AssumeRole.md`。
+更多细节见 `Part 3.2（多账户与 AssumeRole）`。
 
 ---
 
@@ -1216,7 +1066,7 @@ flowchart LR
 
 ---
 
-*配套：`09_管理账户_服务账户_应用账户与AssumeRole.md`、`02_易混服务对比_SSM_Config_SCP_CloudFormation.md`、`07_AWS设计背景与文档索引.md`、`13_DOP概念答疑速查.md`。*
+*配套：`Part 3.2（多账户与 AssumeRole）`、`Part 3.1（四件套对比）`、`Part 3.7（AWS 设计背景与文档索引）`、`Part 3.4（概念答疑）`。*
 
 
 
@@ -1639,7 +1489,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 > - 🟡 **部分说明**：只在错题解析、速查表、脑图或某个子点中出现，核心知识点未系统展开；
 > - ❌ **未说明**：几乎没有解释（仅出现名称或只在题目选项里出现）。
 
-> **补充说明**：10 个未说明和 38 个部分说明的知识点，已按“问题→机制→判断→易错”的脉络完整补充到 `15_知识库缺口补全精讲.md` / `.html`。
+> **补充说明**：10 个未说明和 38 个部分说明的知识点，已按“问题→机制→判断→易错”的脉络完整补充到 `Part 3.5（缺口补全精讲）` / `.html`。
 
 
 
@@ -1886,13 +1736,13 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ### 知识库缺口补全精讲：把 10 个未说明 + 38 个部分说明的考点接回主脉络
 
-> 来源：`14_知识库96考点覆盖全检.md` 发现 96 个知识点中 10 个未说明、38 个仅部分说明。这份文档不再堆名词，而是按“**这个知识点为什么存在 → 它在解决什么矛盾 → 怎么运作 → 考试怎么判断 → 和什么容易混**”逐个串起来。
+> 来源：`Part 3.5（96 考点覆盖全检）` 发现 96 个知识点中 10 个未说明、38 个仅部分说明。这份文档不再堆名词，而是按“**这个知识点为什么存在 → 它在解决什么矛盾 → 怎么运作 → 考试怎么判断 → 和什么容易混**”逐个串起来。
 >
 > 阅读建议：每篇先读粗体的“问题/矛盾”，再读机制和选择；遇到错题时把具体题号套回这篇的逻辑，而不是背选项。
 
 ---
 
-### 一、Domain 1：SDLC 自动化
+#### 一、Domain 1：SDLC 自动化
 
 **先看这个领域的脉络**：代码从提交到上线要经过“源码/分支 → 编排 → 构建测试 → 制品 → 部署 → 回滚/变更管理”。每个知识点都在这条链上回答一个矛盾：**怎么让发布更快、更安全、可回滚，同时不把状态和风险绑死在机器上**。
 
@@ -1992,7 +1842,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-### 二、Domain 2：配置管理与 IaC
+#### 二、Domain 2：配置管理与 IaC
 
 **脉络**：IaC 的目标是“可重复、可审查、可治理”，不只是写模板。CloudFormation 管声明式执行，CDK 提升开发效率，AppConfig 管运行时配置发布，测试工具和 Hooks 管“变更前把风险拦住”。
 
@@ -2043,7 +1893,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-### 三、Domain 3：弹性云方案
+#### 三、Domain 3：弹性云方案
 
 **脉络**：稳定性问题分四个层次：**AZ 内故障（多 AZ）、区域级故障（多 Region/DR）、实例/服务扩缩（ASG/ECS/EKS/Serverless）、依赖故障（缓存/队列/数据库/限流熔断）**。先用隔离和冗余把爆炸半径缩小，再用扩缩与背压应对容量波动。
 
@@ -2195,7 +2045,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-### 四、Domain 4：监控与日志
+#### 四、Domain 4：监控与日志
 
 **脉络**：两条数据流：**Metrics（数值指标）→ 告警/仪表盘/自动扩缩**，**Logs（事件记录）→ 查询/转发/归档**；再叠加 **Traces（X-Ray/OTel）** 定位调用链，**Synthetic** 做主动检查，**CloudTrail** 单独做 API 审计。先把“数据从哪来、去哪、怎么用”分清。
 
@@ -2281,7 +2131,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-### 五、Domain 5：事件响应
+#### 五、Domain 5：事件响应
 
 **脉络**：先“发现异常”（监控/告警）→ 判断并分级（Incident/OpsCenter）→ 编排响应（Runbook/Automation/Step Functions）→ 修复/回滚/自愈 → 根因与复盘/演练。事件响应题的核心是**在压力下按流程、最小权限、可审计地恢复服务**。
 
@@ -2375,7 +2225,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-### 六、Domain 6：安全与合规
+#### 六、Domain 6：安全与合规
 
 **脉络**：安全题围绕五个问题：**身份是谁（IAM/Identity Center/联邦）→ 能做什么（策略/SCP/边界）→ 资源怎么保护（KMS/SG/WAF/Macie）→ 怎么持续发现与响应（Inspector/GuardDuty/Config/Security Hub）→ 怎么审计与取证（CloudTrail/日志/Object Lock）**。供应链安全是“代码进入生产前”的信任链。
 
@@ -2464,19 +2314,204 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 #### 结语：怎么用这份补全材料
 
-1. 先看 `14_知识库96考点覆盖全检.md` 找到自己最陌生的知识点；
+1. 先看 `Part 3.5（96 考点覆盖全检）` 找到自己最陌生的知识点；
 2. 在本文按领域读到对应小节，先理解“矛盾/机制”，再看考试判断；
 3. 回到 `06_错题选项逐项解析` 或 `11_新增错题补充` 做对应题，用“为什么这个选项不满足机制/约束”解释；
-4. 仍不清楚的缩写回到 `13_DOP概念答疑速查.md` 查术语；
+4. 仍不清楚的缩写回到 `Part 3.4（概念答疑）` 查术语；
 5. 考前只保留 `05_复习脑图`、`08_六天冲刺计划` 和每篇的“易错/对比”句。
 
-*配套：`14_知识库96考点覆盖全检.md`、`13_DOP概念答疑速查.md`、`06_错题选项逐项解析.md`、`07_AWS设计背景与文档索引.md`。*
+*配套：`Part 3.5（96 考点覆盖全检）`、`Part 3.4（概念答疑）`、`Part 4.3（旧 132 错题逐题解析）`、`Part 3.7（AWS 设计背景与文档索引）`。*
 
 
 
 ---
 
-## 3.6 AWS 设计背景与官方文档索引
+## 3.6 新考点评估与学习材料（2026-12-29 快照）
+
+
+
+
+### 未覆盖新考点评估与学习材料（读懂版）
+
+> 2026-12-29 更新：14 个原“仅在未作答题目出现”的新考点种子题已全部完成，知识点覆盖达到 **91/91**。种子题结果：**5 对**（Q156、Q416、Q355、Q243、Q15）/ **9 错**（Q112、Q80、Q375、Q341、Q73、Q265、Q182、Q433、Q320）。新增错题讲解见 `archive/11_新增错题补充_2026-12-29.md（历史快照）`；累计 132 道错题逐项解析见 `Part 4.3（旧 132 错题逐题解析）`。
+>
+> 本文档按“先讲场景和原理，再给选择规则”重写，避免只背结论。
+
+#### 一、结论：为什么要先补这 14 个考点
+
+- 477 题题库对应 91 个有题目的知识点；初始复盘时已作答 239 题只覆盖了 77 个，有 **14 个知识点只在未作答题里出现**（共 19 题）。
+- 也就是说，如果只做已做过的题，这 14 个点永远不会被检验；它们会在考试中以“完全没见过的题”出现。
+- 现在 14 个点各做了 1 道种子题，覆盖达到 91/91；但种子题本身 5 对 / 9 错，说明“见过”不等于“会做”，错题要回到 06/11 按选项复盘。
+- 另有 5 道同考点备选题在 2026-12-29 时仍未作答：**Q196、Q165、Q337、Q86、Q60**；2027-01-01 已全部完成，可作为二刷验证题。
+- 知识库还有 5 个没有任何题目的考点（只能看知识库）：可变与不可变部署模式、AppConfig 配置与功能开关、Elastic Disaster Recovery 灾备复制、事故分级与运行手册、灾难恢复演练与事后复盘。
+
+#### 二、14 个新考点：按领域读懂
+
+#### 01_SDLC自动化
+
+#### 1. Git 分支策略与 Trunk-based 开发（Q156）
+**场景**：团队从一个人写代码变成多人协作，要用测试分支和生产分支自动部署。
+**原理**：Git 模型本身支持分支和合并；GitHub/CodeCommit 用 `main` 分支放生产代码、`testing` 分支放测试代码、`feature` 分支开发新功能，通过 Pull Request 合并；S3 版本控制不是 Git 分支模型，也没有 PR。
+**选择规则**：看到“多人协作 + 分支 + PR + 测试/生产环境”→ CodeCommit/Git 分支策略；PR 流水线用 PARALLEL，主分支用 QUEUED（Q410）。
+**易错点**：不要用“多个 S3 桶 + Lambda 推进版本”冒充分支策略。
+
+#### 02_配置管理与IaC
+
+#### 2. UpdatePolicy 与 Auto Scaling 组更新（Q112）
+**场景**：CloudFormation 改了 UserData，但实例里的 Apache 启动失败，栈却显示 `UPDATE_COMPLETE`，ALB 标记全部 unhealthy。
+**原理**：CloudFormation 控制面只看到“EC2/ASG 资源更新 API 成功”，看不到实例内脚本是否成功。所以要让实例执行 `cfn-signal` 回传 SUCCESS/FAILURE，并在 ASG 资源加 `UpdatePolicy: AutoScalingRollingUpdate + WaitOnResourceSignals`，CloudFormation 才会等信号；脚本失败则栈更新失败/回滚。
+**选择规则**：题干出现“UserData 失败但栈成功/ALB unhealthy，要让栈失败或等待”→ cfn-signal + WaitOnResourceSignals；CloudWatch alarm 或 ASG lifecycle hook 不会让 CloudFormation 栈等待。
+
+#### 3. cfn-init 与 cfn-signal 实例引导（Q80、Q196）
+**场景**：配置文件和基础设施代码一起放在源码控制里；模板改了配置后，要尽快同步到所有实例；或者改了 UserData 但已运行的实例没更新。
+**原理**：
+- `AWS::CloudFormation::Init` metadata 里放配置文件/安装步骤；
+- `cfn-init` 在实例启动时按 metadata 执行；
+- `cfn-hup` 常驻实例，监听 metadata 变化并重放；
+- `cfn-signal` 回传成功/失败给 CloudFormation；
+- UserData 只在首次启动执行，改模板不会让运行中实例重跑。
+**选择规则**：配置随源码走 + 启动时应用 → CloudFormation Init metadata + cfn-init；模板更新后同步运行中实例 → cfn-hup 或 SSM State Manager Association（Q196 的另一个正确动作）。
+**易错点**：launch template 里放配置但不配 cfn-init/cfn-hup 不会自动更新旧实例；SSM Resource Data Sync 是同步清单数据，不是下发配置。
+
+#### 03_弹性云方案
+
+#### 4. 故障隔离与混沌工程 / AWS FIS（Q375）
+**场景**：在 CodePipeline 里集成故障注入实验（FIS experiment template）。
+**原理**：AWS Fault Injection Service（FIS）是故障注入服务，实验模板描述要注入的故障；CodePipeline 没有原生 `AWS FIS` action 类型，所以用 **Lambda action** 调用 `fis:StartExperiment`，给 Lambda 最小启动权限，作为流水线的一个阶段。
+**选择规则**：pipeline 集成 Lambda 调用 FIS；EventBridge Scheduler 是异步的、CodeBuild 太重、导出模板到 S3 没意义。
+
+#### 04_监控与日志
+
+#### 5. CloudWatch 指标流 / Metric Streams（Q341）
+**场景**：把多个应用的性能和自定义指标转换后存到 S3，并自动包含以后新增的指标。
+**原理**：CloudWatch **metric stream** 是**指标**的持续推送通道，目标可以是 Firehose/S3/第三方；可按 namespace/metric 过滤并自动包含新指标；Firehose 挂 Lambda 做转换，再送 S3。
+**选择规则**：指标 → Metric Stream → Firehose → Lambda → S3；**Metric Filter** 是日志生成指标；**Subscription Filter** 是转发日志。
+**易错点**：不要选 Logs subscription filter（处理日志）；也不要只做 metric filter（只是生成指标，不是导出指标流）。
+
+#### 6. 健康检查与合成监控 / CloudWatch Synthetics（Q416）
+**场景**：每次部署后，要把流量切到新版本之前验证关键用户旅程和 API 端点，失败自动回滚。
+**原理**：CloudWatch **Synthetics Canary** 是按计划运行的 Node.js/Python 脚本，模拟浏览器操作、API 调用和断言；失败可触发 CloudWatch alarm；ECS/CodeDeploy 部署可用 alarm 做回滚。
+**选择规则**：主动模拟完整用户旅程/API → Canary；ALB health check 只探单个 target 的 HTTP/TCP，覆盖不了多步业务；X-Ray 是追踪分析，不是主动探测。
+
+#### 7. 日志加密与敏感数据保护（Q355）
+**场景**：日志里有员工号 `Emp-XXXXXX`，工程师有日志读取权限但不能看到员工号，要尽量少运维。
+**原理**：CloudWatch Logs **data protection policy** 支持自定义 data identifier（正则 `Emp-\d{6}`）自动 mask 新写入日志；授权人员需要 `logs:Unmask` 才能解掩码，因此给工程师 IAM Deny `logs:Unmask`。
+**选择规则**：CloudWatch Logs data protection policy + 自定义 data identifier + Deny `logs:Unmask`；不要写 Lambda 重写/转存 S3+Macie（运维高）；KMS 加密不等于内容脱敏；已有日志不追溯。
+
+#### 8. 跨账户可观测性与仪表盘（Q243）
+**场景**：应用有 API 可拉 workload metrics，要审计、分析、可视化。
+**原理**：EventBridge 定时 → Lambda 调 API → 存 S3；Glue crawler 编目 S3 数据；Athena 建视图查询；QuickSight datasets/analysis 做仪表盘。S3 便宜可长期留原始 metrics；Athena 无服务器 SQL；QuickSight 做 BI。
+**选择规则**：ACE（定时 Lambda→S3；Glue crawler→Athena views；QuickSight dashboard）；不要 DynamoDB stream 或 CloudWatch custom widget 调 Lambda 查 Athena。
+
+#### 05_事件响应
+
+#### 9. Auto Scaling 活动与生命周期排查（Q73、Q165）
+**场景**：新实例启动前要从 S3 下载处理大量数据，启动慢，想省成本并缩短就绪时间（Q73）；ASG 用的自定义 AMI 被删，扩容失败（Q165）。
+**原理**：
+- Warm Pool 可预先准备实例；**Stopped** 状态实例比 Running 便宜；
+- `autoscaling:EC2_INSTANCE_LAUNCHING` lifecycle hook 让实例在完成应用准备前保持 pending，应用就绪后再 CompleteLifecycleAction。
+- AMI 被删：从仍在运行的实例创建新 AMI → 新 launch template 使用新 AMI → 更新 ASG launch template。
+**选择规则**：Q73 选“Stopped warm pool + launching lifecycle hook”；不要 Running（成本高）、不要只增大 max、不要 Standby。Q165 不要从公共 AMI 重建（丢应用），也不需要先把 desired=0。
+
+#### 10. Lambda 与 Step Functions 修复编排（Q265、Q337）
+**场景**：每条记录是多步顺序处理，每步 ≤5 分钟，一步失败不想从头重跑（Q265）；S3 写对象要并行执行多个处理任务（Q337）。
+**原理**：Step Functions 用状态机把步骤拆成 state；每个 state 有 retry/catch 和持久化状态，失败只需重试失败 state；`Parallel` state 并行分支；Standard 工作流长时/恰好一次（最长 1 年），Express 高吞吐短时（≤5 分钟、至少一次）。EventBridge 规则可**直接**启动 Step Functions，不需要中间 Lambda。
+**选择规则**：Q265 选 Step Functions tasks + Lambda；不要 Kinesis 解耦、单体容器；Q337 选 EventBridge 直接启动状态机 + Parallel（A/D）。
+
+#### 11. Trusted Advisor 与服务配额监控（Q182）
+**场景**：多个团队共享账户，资源接近服务配额时要通过第三方 API 告警，开发量最少。
+**原理**：Trusted Advisor 提供服务配额/最佳实践检查；定期 Lambda 调用 `RefreshTrustedAdvisorCheck` 刷新检查；EventBridge 规则匹配 Trusted Advisor 事件 → Lambda 通知第三方 API。
+**选择规则**：Trusted Advisor + RefreshTrustedAdvisorCheck + EventBridge；不是 AWS Health Dashboard（服务事件/维护通知）、不是 Config 自定义规则、不是自己遍历资源。
+
+#### 06_安全与合规
+
+#### 12. Secrets Manager 凭证轮换（Q433）
+**场景**：所有员工通过 Parameter Store 读取密钥/参数；密钥每 60 天自动轮换；应用需要 ElastiCache Redis 口令。
+**原理**：Parameter Store 没有内置自动轮换；Secrets Manager 有 rotation Lambda 模板（ElastiCache Redis 有专用模板）或托管轮换；应用可继续通过 Parameter Store 保留路径 `/aws/reference/secretsmanager/<secret-name>` 引用 Secrets Manager 中的密钥。
+**选择规则**：密钥存 Secrets Manager + rotation Lambda 模板 + 60 天 + rotation window；不要把密钥创建在 Parameter Store，不要自己写 Lambda 轮换（除非题目要求自定义）。
+
+#### 13. 安全组与网络 ACL 设计（Q15、Q86）
+**场景**：
+- Q15：实例不能访问互联网，但启动时要下载应用制品；
+- Q86：20 个团队、各自账户、VPC 都是同一个 CIDR `192.168.0.0/22`，微服务之间必须 HTTPS 私网互通。
+**原理**：
+- 安全组是实例/ENI 级、**有状态**、只 Allow；NACL 是子网级、**无状态**、支持 Allow/Deny、按编号匹配，返回流量需放行临时端口；
+- 无公网访问 S3：把制品放 S3，建 **S3 gateway VPC endpoint** + 路由表 prefix list，实例用 IAM instance profile 读 S3；NAT/IGW 都会给公网路径，不合规；
+- CIDR 重叠导致 VPC peering/Transit Gateway 路由冲突：用 **AWS PrivateLink**（每个 VPC 建 NLB + VPC endpoint service，其他账户建 endpoint 并订阅，用 endpoint DNS 通信）。
+**选择规则**：Q15 选 C（S3 gateway endpoint + instance profile）；Q86 选 B（NLB + PrivateLink endpoints）。
+
+#### 14. 审计与取证（Q60、Q320）
+**场景**：分析 S3 视频访问模式（Q60）；组织内所有账户找 top 使用用户和角色（Q320）。
+**原理**：
+- S3 server access logging 记录对象访问明细，日志落 S3，Athena 建外部表用 SQL 分析（Q60）；不需要 Aurora/Lambda 每个事件处理。
+- CloudTrail organization trail 由管理账户创建，投递到 S3；Athena 建带 partition projection 的表查询 `userIdentity` 等字段 → 全组织 top users/roles（Q320）。
+**选择规则**：S3 访问模式 → server access logs + Athena；全组织 API 使用排行 → CloudTrail org trail + Athena；不是 Access Analyzer unused access（分析权限使用，不是活跃排行）、不是 Organizations service access report。
+
+---
+
+#### 三、19 道专项题答案与理由（完整题干见主工作簿 `15_新考点专项题`）
+
+| 题号 | 考点 | 答案 | 一句话理由 |
+|---|---|---|---|
+| Q156 | Git 分支策略 | A | CodeCommit main 生产、testing 测试、feature+PR；S3 不是 Git |
+| Q112 | UpdatePolicy | A | cfn-signal + WaitOnResourceSignals 让栈等 UserData 结果 |
+| Q80 | cfn-init/hup | D | CloudFormation Init metadata + cfn-init 启动 + cfn-hup 轮询 |
+| Q196 | cfn-init/SSM State Manager | BE | 运行中实例不重跑 UserData：用 cfn-init/hup 或 State Manager |
+| Q375 | FIS 混沌 | C | CodePipeline 无原生 FIS action，用 Lambda action 调 StartExperiment |
+| Q341 | Metric Streams | A | 指标流→Firehose→Lambda 转换→S3，自动包含新指标 |
+| Q416 | Synthetics | D | Canary 模拟用户旅程，失败 alarm 触发 ECS 回滚 |
+| Q355 | Logs 数据保护 | A | data protection policy 正则 mask + Deny logs:Unmask |
+| Q243 | 跨账户可观测性 | ACE | 定时 Lambda→S3；Glue crawler→Athena；QuickSight dashboard |
+| Q73 | ASG warm pool | A | Stopped 预热池 + launching lifecycle hook，应用就绪再放行 |
+| Q165 | ASG 故障排查 | ABE | 从运行实例建新 AMI → 新 launch template → 更新 ASG |
+| Q265 | Step Functions | D | 多步骤拆 state，失败只重跑失败步骤 |
+| Q337 | Step Functions/EventBridge | AD | EventBridge 直接触发状态机；Standard/异步 Express + Parallel |
+| Q182 | Trusted Advisor 配额 | B | 定时 RefreshTrustedAdvisorCheck + EventBridge 事件 → Lambda 通知第三方 |
+| Q433 | Secrets Manager 轮换 | D | Secrets Manager rotation Lambda 模板 + 60 天；Parameter Store 保留路径引用 |
+| Q15 | VPC 端点/私有访问 | C | S3 gateway endpoint + instance profile，无公网 |
+| Q86 | PrivateLink | B | 重叠 CIDR 用 NLB + PrivateLink endpoint |
+| Q60 | S3 access logs | B | S3 server access logging + Athena 外部表分析访问模式 |
+| Q320 | CloudTrail 审计 | C | 组织跟踪 + Athena partition projection 查 top users/roles |
+
+**种子题实测**（2026-12-29）：Q156、Q416、Q355、Q243、Q15 正确；Q112、Q80、Q375、Q341、Q73、Q265、Q182、Q433、Q320 错误 → 错题优先看 `archive/11_新增错题补充_2026-12-29.md（历史快照）`。
+
+---
+
+#### 四、低覆盖预警（已做但题量少/正确率低）
+
+这些不是“完全没考到”，但已答题少、未答多，还需要补：
+
+| 领域 | 考点 | 总题 | 已答 | 未答 | 备注 |
+|---|---|---:|---:|---:|---|
+| 01 | 源码仓库与 CodeConnections 集成 | 10 | 1→3 | 7 | Q16/Q69 新错题；Q106 旧错 |
+| 03 | Application Auto Scaling 与 Lambda 并发 | 7 | 1 | 6 | Q211 错；RDS Proxy/并发 |
+| 03 | ECS 与 EKS 容器弹性 | 7 | 2 | 5 | Q282/Q162 错；HPA/VPA/指标采集 |
+| 03 | 数据库故障转移与切换演练 | 6 | 1 | 5 | Q255 错；Aurora Global Database vs 多区 |
+| 01 | CodeDeploy 与 Auto Scaling 组集成 | 4 | 1 | 3 | Q152 错 |
+| 04 | CloudWatch 代理与自定义指标 | 4 | 1 | 3 | Q300 新错；内存需 agent，NetworkIn 默认指标 |
+| 05 | EventBridge 事件驱动响应 | 14 | 5 | 9 | 新错 Q305；跨账户事件总线方向 |
+| 05 | Lambda 与 Step Functions 修复编排 | 2 | 0→2 | 0 | Q265 错、Q337 对；步骤级重试 |
+| 02 | CloudFormation Hooks 与主动控制 | 3 | 1 | 2 | Q447 错 |
+| 06 | IAM 最小权限与角色设计 | 37 | 23 | 14 | 错 15 题，仍需重点 |
+| 03 | S3 跨区域复制与多区域接入点 | 7 | 7 | 0 | 错 6 题，已全做完需重学 |
+| 01 | CodeArtifact 制品仓库 | 10 | 5 | 5 | 错 4 题 |
+| 06 | 跨账户访问与信任策略 | 7 | 5 | 2 | 错 4 题 |
+| 01 | 跨账户流水线与审批门禁 | 6 | 4 | 2 | 错 3 题 |
+| 06 | 补丁基线与 Patch Manager | 5 | 4 | 1 | 错 3 题 |
+| 03 | 负载均衡跨区与后端故障恢复 | 5 | 4 | 1 | 错 3 题 |
+| 06 | S3 数据保护与公开访问控制 | 4 | 4 | 0 | 错 3 题 |
+
+**学习顺序**：先把种子题 9 道错题（见 11）和二刷题 Q196、Q165、Q337、Q86、Q60 复盘一遍；再按低覆盖表刷剩余题；最后看 `08_六天冲刺计划` 执行模考与错题复盘。
+
+---
+
+*配套：`Part 3.4（概念答疑）`、`Part 3.7（AWS 设计背景与文档索引）`、`archive/11_新增错题补充_2026-12-29.md（历史快照）`、`Part 4.3（旧 132 错题逐题解析）`、主工作簿 `14_未覆盖新考点`、`15_新考点专项题`。*
+
+
+
+---
+
+## 3.7 AWS 设计背景与官方文档索引
 
 
 
@@ -2694,7 +2729,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 ---
 
-*配套：`02_易混服务对比_SSM_Config_SCP_CloudFormation.md`、`10_AWS服务关联关系与常见配置图谱.md`、`13_DOP概念答疑速查.md`。*
+*配套：`Part 3.1（四件套对比）`、`Part 3.3（服务关联图谱）`、`Part 3.4（概念答疑）`。*
 
 # Part 4 · 高频错题与全部 236 道错题解析
 
@@ -2711,7 +2746,7 @@ HPA 默认目标通常是“平均 CPU 利用率 80%”，注意**分母是 Pod 
 
 > 这一版按“人能顺着读懂”的方式重写：先讲各个服务为什么存在、题目在考什么因果，再对应到本次错题；不把速记口诀放在正文前面。
 >
-> 数据截至 2026-12-29：477 题中已作答 **272**、未作答 **205**；答对 **140**、答错 **132**；正确率 **51.5%**；标记 **66**；知识点覆盖 **91/91**。初始复盘（2026-12-28，239 作答）时是 125 对 / 114 错，后来新增 33 题（15 对 / 18 错）。新增 18 道错题逐项解析见 `11_新增错题补充_2026-12-29.md`；累计 132 道错题逐项解析见 `06_错题选项逐项解析.md`。
+> 数据截至 2027-01-01：477 题全部完成，答对 **241**、答错 **236**，正确率 **50.5%**，标记 **84**，知识点覆盖 **91/91**；其中 2026-12-29 时为 272 作答 / 140 对 / 132 错。新增 104 道错题逐项事实核查见本手册 Part 4.2 / 4.3。
 
 ---
 
@@ -2816,7 +2851,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 > 记住因果关系而不是背题：**SCP 是组织级“能不能做”的上限，不是授权书；权限边界是单个角色/用户的“上限”；资源策略是资源自己的门禁；信任策略是角色“允许谁扮演我”。**
 
-更多 IAM 策略层的区别见 `12_IAM策略_权限边界_资源策略_信任策略速查.md`。
+更多 IAM 策略层的区别见 `Part 3.2（IAM 策略速查）`。
 
 ---
 
@@ -2922,7 +2957,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **API Gateway 限制 VPC 来源**用资源策略（Q331）；**认证调用者**用 IAM 授权 + SigV4（Q233）；Lambda 被 S3/Config 调用要在 Lambda resource policy 授权（Q302/Q228）。
 - **CloudFormation 服务角色的权限不是调用者本身的权限**；`iam:PassRole` 和 `sts:AssumeRole` 是两种不同动作。
 
-跨账户角色和账户结构的更多内容见 `09_管理账户_服务账户_应用账户与AssumeRole.md`。
+跨账户角色和账户结构的更多内容见 `Part 3.2（多账户与 AssumeRole）`。
 
 ---
 
@@ -2969,7 +3004,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### 三、2026-12-29 新增的 18 道错题：分别提醒了什么
 
-新增错题已全部写入 `11_新增错题补充_2026-12-29.md` 和 `06_错题选项逐项解析.md`。这里用一句话串起来：
+新增错题已全部写入 `archive/11_新增错题补充_2026-12-29.md（历史快照）` 和 `Part 4.3（旧 132 错题逐题解析）`。这里用一句话串起来：
 
 - **Q112 UpdatePolicy + Q80 cfn-init/cfn-signal**：CloudFormation 看不到实例内部脚本结果 → 必须让实例用 `cfn-signal` 回传，并配 `WaitOnResourceSignals`；只改 UserData 不会更新运行中实例。
 - **Q375 FIS**：CodePipeline 没有原生 FIS action → Lambda action 调 `StartExperiment`。
@@ -2999,11 +3034,11 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 3. **如果换一个约束词，答案会怎么变？**（例如把“阻止上传”改成“检测并通知”，答案就从 SCP 变成 Config conformance pack）
 
 配合工具：
-- **`06_错题选项逐项解析.md` / `.html`**：遮住解析，先自己说 A/B/C/D 为什么错/对；
-- **`07_AWS设计背景与文档索引.md`**：对反复错的机制看设计动机和官方文档；
-- **`10_AWS服务关联关系与常见配置图谱.md`**：看服务之间如何协作的流程图；
-- **`12_IAM策略_权限边界_资源策略_信任策略速查.md`**：权限类题查这张表；
-- **`08_六天冲刺计划_2026-12-29至2026-01-03.md`**：按日期执行，不再刷无意义的重复题。
+- **`Part 4.3（旧 132 错题逐题解析）` / `.html`**：遮住解析，先自己说 A/B/C/D 为什么错/对；
+- **`Part 3.7（AWS 设计背景与文档索引）`**：对反复错的机制看设计动机和官方文档；
+- **`Part 3.3（服务关联图谱）`**：看服务之间如何协作的流程图；
+- **`Part 3.2（IAM 策略速查）`**：权限类题查这张表；
+- **`Part 2（冲刺计划）`**：按日期执行，不再刷无意义的重复题。
 
 ---
 
@@ -3024,7 +3059,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 ---
 
-*配套：`index.html`（HTML 总导航）、`06_错题选项逐项解析.md`（132 题逐项解析）、`07_AWS设计背景与文档索引.md`、`10_AWS服务关联关系与常见配置图谱.md`、`11_新增错题补充_2026-12-29.md`、`12_IAM策略_权限边界_资源策略_信任策略速查.md`、`13_DOP概念答疑速查.md`、`08_六天冲刺计划_2026-12-29至2026-01-03.md`。*
+*配套：`index.html`（HTML 总导航）、`Part 4.3（旧 132 错题逐题解析）`（132 题逐项解析）、`Part 3.7（AWS 设计背景与文档索引）`、`Part 3.3（服务关联图谱）`、`archive/11_新增错题补充_2026-12-29.md（历史快照）`、`Part 3.2（IAM 策略速查）`、`Part 3.4（概念答疑）`、`Part 2（冲刺计划）`。*
 
 
 
@@ -3037,7 +3072,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### 四、违背基本事实点汇总（新增 104 错题）
 
-> 本节把每题解析中的“违背基本事实点”抽取成清单；详细逐项内容见下一节。旧 132 道错题的逐项解析见 `06_错题选项逐项解析.md`。
+> 本节把每题解析中的“违背基本事实点”抽取成清单；详细逐项内容见下一节。旧 132 道错题的逐项解析见 `Part 4.3（旧 132 错题逐题解析）`。
 
 | 题号 | 违背基本事实的具体点 |
 |---|---|
@@ -4256,13 +4291,13 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 ### DOP-C02 本次练习累计 132 道错题：逐选项解析（为什么错、为什么对）
 
-> **更新（2027-01-01）**：本次练习已全部完成（477/477，241 对 / 236 错）。本文件保留 2026-12-29 的 132 道错题逐项解析；新增完成的 205 题中再错 104 道，逐题逐选项事实核查见 `16_477题完整完成情况与新增104错题_2027-01-01.md` / `.html`。
+> **更新（2027-01-01）**：本次练习已全部完成（477/477，241 对 / 236 错）。本文件保留 2026-12-29 的 132 道错题逐项解析；新增完成的 205 题中再错 104 道，逐题逐选项事实核查见 `Part 4.2 / Part 5` / `.html`。
 >
-> 覆盖本次练习截至 2026-12-29 的全部 **132 道答错题**（初始 239 题中的 114 道 + 后续 33 题新增的 18 道；新增明细另见 `11_新增错题补充_2026-12-29.md`）。
+> 覆盖本次练习截至 2026-12-29 的全部 **132 道答错题**（初始 239 题中的 114 道 + 后续 33 题新增的 18 道；新增明细另见 `archive/11_新增错题补充_2026-12-29.md（历史快照）`）。
 >
 > 每题列出正确思路与 A/B/C… 每个选项的对错原因，单独点出**你当时选错的选项为什么不符合题干**，并标注一个“建议错因分类（主因）”。
 >
-> 正确答案以题库答案键为准；题干缺少题内代码/规则片段时按服务原则解释，不死记选项文本。设计原理见 `07_AWS设计背景与文档索引.md`。
+> 正确答案以题库答案键为准；题干缺少题内代码/规则片段时按服务原则解释，不死记选项文本。设计原理见 `Part 3.7（AWS 设计背景与文档索引）`。
 
 #### 错因分类统计（累计 132 道）
 | 错因分类 | 题数 | 占比 | 含义与对策 |
@@ -8034,7 +8069,7 @@ Which solution will meet these requirements with the MOST operational efficiency
 
 ---
 
-*配套：`01_高频错题复盘.md`、`07_AWS设计背景与文档索引.md`、`08_六天冲刺计划_2026-12-29至2026-01-03.md`、`11_新增错题补充_2026-12-29.md`、主工作簿 `13_错题清单`。*
+*配套：`Part 4.1（高频错误复盘）`、`Part 3.7（AWS 设计背景与文档索引）`、`Part 2（冲刺计划）`、`archive/11_新增错题补充_2026-12-29.md（历史快照）`、主工作簿 `13_错题清单`。*
 
 # Part 5 · 477 题完整状态与题库数据质量
 
@@ -8527,7 +8562,14 @@ Which solution will meet these requirements with the MOST operational efficiency
 | 476 | Q229 | 06_安全与合规 | IAM 最小权限与角色设计 | A | D | ❌ 错误 |  |
 | 477 | Q64 | 01_SDLC自动化 | CodePipeline 流水线编排 | D | D | ✅ 正确 |  |
 
-### 七、题库数据质量与基本事实缺陷（2027-01-01 核查）
+
+
+---
+
+## 七、题库数据质量与基本事实缺陷（2027-01-01 核查）
+
+
+
 
 本次对 477 题题干/选项结构及源 PDF 做了核查，修复和记录了以下问题：
 
@@ -8554,11 +8596,11 @@ Which solution will meet these requirements with the MOST operational efficiency
 mindmap
   root((DOP 练习复盘))
     结果
-      已答 239
-      答对 125
-      答错 114
-      正确率 52.3%
-      标记 65
+      已答 477
+      答对 241
+      答错 236
+      正确率 50.5%
+      标记 84
     权限治理
       IAM 最小权限 15 错
       SCP 继承与边界
@@ -8968,7 +9010,7 @@ mindmap
       SQS部分批失败重试
 ```
 
-> 详细说明和官方文档链接见 `07_AWS设计背景与文档索引.md`。
+> 详细说明和官方文档链接见 `Part 3.7（AWS 设计背景与文档索引）`。
 
 ---
 

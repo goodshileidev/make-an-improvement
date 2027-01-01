@@ -42,14 +42,14 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 </style></head>
 <body id="top">
 <div class="topbar"><div class="wrap"><h1>知识库缺口补全精讲</h1><p>DOP-C02 练习复盘强化包 · 生成于 2026-12-28 · 所有链接与设计背景均依据 AWS 官方文档</p></div></div>
-<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="05_复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a><a href="14_知识库96考点覆盖全检.html">14 覆盖全检</a><a href="15_知识库缺口补全精讲.html" class="active">15 缺口精讲</a></div></nav>
-<main><article class="card md-body"><h1 id="10-38">知识库缺口补全精讲：把 10 个未说明 + 38 个部分说明的考点接回主脉络</h1>
+<nav class="topnav"><div class="wrap"><a href="index.html">主页</a><a href="01_高频错题复盘.html">01 高频错题</a><a href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html">02 四件套对比</a><a href="03_未作答新考点评估与学习材料.html">03 新考点</a><a href="04_脑图与决策树.html">04 脑图</a><a href="../DOP-C02_交互复习脑图.html">05 交互脑图</a><a href="06_错题选项逐项解析.html">06 错题逐项</a><a href="07_AWS设计背景与文档索引.html">07 设计背景</a><a href="08_六天冲刺计划_2026-12-29至2026-01-03.html">08 六天冲刺</a><a href="09_管理账户_服务账户_应用账户与AssumeRole.html">09 账户与AssumeRole</a><a href="10_AWS服务关联关系与常见配置图谱.html">10 服务关联图谱</a><a href="11_新增错题补充_2026-12-29.html">11 新增错题</a><a href="12_IAM策略_权限边界_资源策略_信任策略速查.html">12 IAM权限</a><a href="13_DOP概念答疑速查.html">13 概念答疑</a><a href="14_知识库96考点覆盖全检.html">14 覆盖全检</a><a href="15_知识库缺口补全精讲.html" class="active">15 缺口精讲</a></div></nav>
+<main><article class="card md-body"><h2 id="10-38">知识库缺口补全精讲：把 10 个未说明 + 38 个部分说明的考点接回主脉络</h2>
 <blockquote>
 <p>来源：<code>14_知识库96考点覆盖全检.md</code> 发现 96 个知识点中 10 个未说明、38 个仅部分说明。这份文档不再堆名词，而是按“<strong>这个知识点为什么存在 → 它在解决什么矛盾 → 怎么运作 → 考试怎么判断 → 和什么容易混</strong>”逐个串起来。</p>
 <p>阅读建议：每篇先读粗体的“问题/矛盾”，再读机制和选择；遇到错题时把具体题号套回这篇的逻辑，而不是背选项。</p>
 </blockquote>
 <hr />
-<h1 id="domain-1sdlc">一、Domain 1：SDLC 自动化</h1>
+<h2 id="domain-1sdlc">一、Domain 1：SDLC 自动化</h2>
 <p><strong>先看这个领域的脉络</strong>：代码从提交到上线要经过“源码/分支 → 编排 → 构建测试 → 制品 → 部署 → 回滚/变更管理”。每个知识点都在这条链上回答一个矛盾：<strong>怎么让发布更快、更安全、可回滚，同时不把状态和风险绑死在机器上</strong>。</p>
 <h2 id="1-vs">1. 可变 vs 不可变部署：为什么要替换实例而不是改实例？</h2>
 <p><strong>矛盾</strong>：直接登录旧机器改代码/配置（可变/就地更新）很快，但会形成“每台机器配置都不一样”的雪花服务器，出问题不知道回滚到哪，还容易漂移。完全替换机器/镜像（不可变）可重复、可回滚，但必须先把状态移出机器。</p>
@@ -168,7 +168,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 - <strong>失败回滚</strong>：栈默认更新失败回滚到上一稳定状态；如果状态是 <code>UPDATE_ROLLBACK_FAILED</code>，可排查后 <code>ContinueUpdateRollback</code>，跳过无法恢复的资源（<code>ResourcesToSkip</code>），修复后再继续；模板/制品版本保存在源码库/S3，确保可重复。
 - <strong>易错</strong>：Change Set 只是预览，不执行就无效；审批要在 ExecuteChangeSet 之前；不要用直接 UpdateStack 绕过审批。</p>
 <hr />
-<h1 id="domain-2-iac">二、Domain 2：配置管理与 IaC</h1>
+<h2 id="domain-2-iac">二、Domain 2：配置管理与 IaC</h2>
 <p><strong>脉络</strong>：IaC 的目标是“可重复、可审查、可治理”，不只是写模板。CloudFormation 管声明式执行，CDK 提升开发效率，AppConfig 管运行时配置发布，测试工具和 Hooks 管“变更前把风险拦住”。</p>
 <h2 id="9">9. 变更集与嵌套栈：大模板怎么拆、跨栈怎么引用？</h2>
 <ul>
@@ -243,7 +243,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 </table>
 <p><strong>组织方式</strong>：流水线顺序一般 <code>cfn-lint / cdk-nag</code>（快速语法）→ <code>Checkov / cfn-nag</code>（安全）→ <code>cfn-guard</code>（组织策略断言）→ 部署到测试环境 → <code>taskcat</code>/集成测试 → 生产审批。<strong>易错</strong>：cfn-lint 通过不代表安全合规；cfn-guard 不是运行时 Config 规则。</p>
 <hr />
-<h1 id="domain-3">三、Domain 3：弹性云方案</h1>
+<h2 id="domain-3">三、Domain 3：弹性云方案</h2>
 <p><strong>脉络</strong>：稳定性问题分四个层次：<strong>AZ 内故障（多 AZ）、区域级故障（多 Region/DR）、实例/服务扩缩（ASG/ECS/EKS/Serverless）、依赖故障（缓存/队列/数据库/限流熔断）</strong>。先用隔离和冗余把爆炸半径缩小，再用扩缩与背压应对容量波动。</p>
 <h2 id="13-az-region">13. 多可用区与多区域架构：多 AZ 和多 Region 分别在防什么？</h2>
 <ul>
@@ -425,7 +425,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <li><strong>易错</strong>：FIS 是注入故障验证韧性，不是常规部署工具；没有 stop condition 的混沌实验很危险；重试不能替代超时/熔断。</li>
 </ul>
 <hr />
-<h1 id="domain-4">四、Domain 4：监控与日志</h1>
+<h2 id="domain-4">四、Domain 4：监控与日志</h2>
 <p><strong>脉络</strong>：两条数据流：<strong>Metrics（数值指标）→ 告警/仪表盘/自动扩缩</strong>，<strong>Logs（事件记录）→ 查询/转发/归档</strong>；再叠加 <strong>Traces（X-Ray/OTel）</strong> 定位调用链，<strong>Synthetic</strong> 做主动检查，<strong>CloudTrail</strong> 单独做 API 审计。先把“数据从哪来、去哪、怎么用”分清。</p>
 <h2 id="26-cloudwatch">26. CloudWatch 指标与维度：一个指标到底怎么被唯一确定？</h2>
 <ul>
@@ -501,7 +501,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <li><strong>易错</strong>：ALB health check 不模拟多步业务；Route 53 Health Check 不替代 LB；Canary 不等于负载测试（负载测试看容量极限，Canary 看功能可用性）。</li>
 </ul>
 <hr />
-<h1 id="domain-5">五、Domain 5：事件响应</h1>
+<h2 id="domain-5">五、Domain 5：事件响应</h2>
 <p><strong>脉络</strong>：先“发现异常”（监控/告警）→ 判断并分级（Incident/OpsCenter）→ 编排响应（Runbook/Automation/Step Functions）→ 修复/回滚/自愈 → 根因与复盘/演练。事件响应题的核心是<strong>在压力下按流程、最小权限、可审计地恢复服务</strong>。</p>
 <h2 id="34-run-command-session-manager-ssh-key">34. Run Command 与 Session Manager：远程运维为什么不再需要堡垒机和 SSH key？</h2>
 <p><strong>矛盾</strong>：SSH 到机器需要开放入站端口、管理密钥、开公网/堡垒机；机器可能在私网/本地机房，且需要批量操作。</p>
@@ -582,7 +582,7 @@ main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
 <li><strong>易错</strong>：有备份不等于可恢复（要恢复演练）；RTO/RPO 是业务指标，不是技术指标；DR 演练不应影响真实用户，要有停止条件。</li>
 </ul>
 <hr />
-<h1 id="domain-6">六、Domain 6：安全与合规</h1>
+<h2 id="domain-6">六、Domain 6：安全与合规</h2>
 <p><strong>脉络</strong>：安全题围绕五个问题：<strong>身份是谁（IAM/Identity Center/联邦）→ 能做什么（策略/SCP/边界）→ 资源怎么保护（KMS/SG/WAF/Macie）→ 怎么持续发现与响应（Inspector/GuardDuty/Config/Security Hub）→ 怎么审计与取证（CloudTrail/日志/Object Lock）</strong>。供应链安全是“代码进入生产前”的信任链。</p>
 <h2 id="42-iam-identity-center-iam">42. IAM Identity Center 与身份联合：为什么不让每个人在每个账户建 IAM 用户？</h2>
 <p><strong>矛盾</strong>：100 个 AWS 账户、几百员工，逐账户建 IAM 用户/密钥不可管理，离职删账号也容易漏，跨账户权限组合复杂。</p>
