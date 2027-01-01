@@ -980,7 +980,7 @@
  {
   "number": 74,
   "tag": "",
-  "question": "A company is using an AWS CodeBuild project to build and package an application. The packages are copied to a shared Amazon S3 bucket before being deployed across multiple AWS accounts.\nThe buildspec.yml file contains the following:\nThe DevOps engineer has noticed that anybody with an AWS account is able to download the artifacts.\nWhat steps should the DevOps engineer take to stop this?",
+  "question": "A company is using an AWS CodeBuild project to build and package an application. The packages are copied to a shared Amazon S3 bucket before being deployed across multiple AWS accounts.\nThe buildspec.yml file contains the following:\nversion: 0.2\nphases:\n  build:\n    commands:\n      - go build -o myapp\n  post_build:\n    commands:\n      - aws s3 cp --acl authenticated-read myapp s3://artifacts/\nThe DevOps engineer has noticed that anybody with an AWS account is able to download the artifacts.\nWhat steps should the DevOps engineer take to stop this?",
   "options": [
    "A. Modify the post_build command to use --acl public-read and configure a bucket policy that grants read access to the relevant AWS accounts only.",
    "B. Configure a default ACL for the S3 bucket that defines the set of authenticated users as the relevant AWS accounts only and grants read-only access.",
@@ -1045,7 +1045,7 @@
  {
   "number": 79,
   "tag": "",
-  "question": "A company is implementing AWS CodePipeline to automate its testing process. The company wants to be notified when the execution state fails and used the following custom event pattern in Amazon EventBridge:\nWhich type of events will match this event pattern?",
+  "question": "A company is implementing AWS CodePipeline to automate its testing process. The company wants to be notified when the execution state fails and used the following custom event pattern in Amazon EventBridge:\n{\n  \"source\": [\n    \"aws.codepipeline\"\n  ],\n  \"detail-type\": [\n    \"CodePipeline Action Execution State Change\"\n  ],\n  \"detail\": {\n    \"state\": [\n      \"FAILED\"\n    ],\n    \"type\": {\n      \"category\": [\"Approval\"]\n    }\n  }\n}\nWhich type of events will match this event pattern?",
   "options": [
    "A. Failed deploy and build actions across all the pipelines",
    "B. All rejected or failed approval actions across all the pipelines",
@@ -1457,7 +1457,7 @@
  {
   "number": 110,
   "tag": "",
-  "question": "A company uses AWS CodeArtifact to centrally store Python packages. The CodeArtifact repository is configured with the following repository policy:\nA development team is building a new project in an account that is in an organization in AWS Organizations. The development team wants to use a Python library that has already been stored in the CodeArtifact repository in the organization. The development team uses AWS CodePipeline and AWS CodeBuild to build the new application. The CodeBuild job that the development team uses to build the application is configured to run in a VPC. Because of compliance requirements, the VPC has no internet connectivity.\nThe development team creates the VPC endpoints for CodeArtifact and updates the CodeBuild buildspec.yaml file. However, the development team cannot download the Python library from the repository.\nWhich combination of steps should a DevOps engineer take so that the development team can use CodeArtifact? (Choose two.)",
+  "question": "A company uses AWS CodeArtifact to centrally store Python packages. The CodeArtifact repository is configured with the following repository policy:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Action\": [\n        \"codeartifact:DescribePackageVersion\",\n        \"codeartifact:DescribeRepository\",\n        \"codeartifact:GetPackageVersionReadme\",\n        \"codeartifact:GetRepositoryEndpoint\",\n        \"codeartifact:ListPackageVersionAssets\",\n        \"codeartifact:ListPackageVersionDependencies\",\n        \"codeartifact:ListPackageVersions\",\n        \"codeartifact:ListPackages\",\n        \"codeartifact:ReadFromRepository\"\n      ],\n      \"Effect\": \"Allow\",\n      \"Resource\": \"*\",\n      \"Principal\": \"*\",\n      \"Condition\": {\n        \"StringEquals\": {\n          \"aws:PrincipalOrgID\": [\n            \"o-xxxxxxxxxx\"\n          ]\n        }\n      }\n    }\n  ]\n}\nA development team is building a new project in an account that is in an organization in AWS Organizations. The development team wants to use a Python library that has already been stored in the CodeArtifact repository in the organization. The development team uses AWS CodePipeline and AWS CodeBuild to build the new application. The CodeBuild job that the development team uses to build the application is configured to run in a VPC. Because of compliance requirements, the VPC has no internet connectivity.\nThe development team creates the VPC endpoints for CodeArtifact and updates the CodeBuild buildspec.yaml file. However, the development team cannot download the Python library from the repository.\nWhich combination of steps should a DevOps engineer take so that the development team can use CodeArtifact? (Choose two.)",
   "options": [
    "A. Create an Amazon S3 gateway endpoint. Update the route tables for the subnets that are running the CodeBuild job.",
    "B. Update the repository policy’s Principal statement to include the ARN of the role that the CodeBuild project uses.",
@@ -1715,7 +1715,7 @@
  {
   "number": 129,
   "tag": "",
-  "question": "A DevOps engineer is working on a project that is hosted on Amazon Linux and has failed a security review. The DevOps manager has been asked to review the company buildspec.yaml file for an AWS CodeBuild project and provide recommendations. The buildspec.yaml file is configured as follows:\nWhat changes should be recommended to comply with AWS security best practices? (Choose three.)",
+  "question": "A DevOps engineer is working on a project that is hosted on Amazon Linux and has failed a security review. The DevOps manager has been asked to review the company buildspec.yaml file for an AWS CodeBuild project and provide recommendations. The buildspec.yaml file is configured as follows:\nenv:\n  variables:\n    AWS_ACCESS_KEY_ID: AKIAJF7BRFWJBA4GHXNA\n    AWS_SECRET_ACCESS_KEY: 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\n    AWS_DEFAULT_REGION: us-east-1\n    DB_PASSWORD: cuj5RptFa3va\nphases:\n  build:\n    commands:\n      - aws s3 cp s3://db-deploy-bucket/my.cnf.template /tmp/my.cnf\n      - sed -i '' s/DB_PW/${DB_PASSWORD}/ /tmp/my.cnf\n      - aws s3 cp s3://db-deploy-bucket/instance.key /tmp/instance.key\n      - chmod 600 /tmp/instance.key\n      - scp -i /tmp/instance.key /tmp/my.cnf root@10.25.15.23:/etc/my.cnf\n      - ssh -i /tmp/instance.key root@10.25.15.23 /etc/init.d/mysqld restart\nWhat changes should be recommended to comply with AWS security best practices? (Choose three.)",
   "options": [
    "A. Add a post-build command to remove the temporary files from the container before termination to ensure they cannot be seen by other CodeBuild users.",
    "B. Update the CodeBuild project role with the necessary permissions and then remove the AWS credentials from the environment variable.",
@@ -1901,7 +1901,7 @@
  {
   "number": 143,
   "tag": "",
-  "question": "A company's production environment uses an AWS CodeDeploy blue/green deployment to deploy an application. The deployment incudes Amazon EC2 Auto Scaling groups that launch instances that run Amazon Linux 2.\nA working appspec.yml file exists in the code repository and contains the following text:\nA DevOps engineer needs to ensure that a script downloads and installs a license file onto the instances before the replacement instances start to handle request traffic. The DevOps engineer adds a hooks section to the appspec.yml file.\nWhich hook should the DevOps engineer use to run the script that downloads and installs the license file?",
+  "question": "A company's production environment uses an AWS CodeDeploy blue/green deployment to deploy an application. The deployment incudes Amazon EC2 Auto Scaling groups that launch instances that run Amazon Linux 2.\nA working appspec.yml file exists in the code repository and contains the following text:\nversion: 0.0\nos: linux\nfiles:\n  - source: /\n    destination: /var/www/html/application\nA DevOps engineer needs to ensure that a script downloads and installs a license file onto the instances before the replacement instances start to handle request traffic. The DevOps engineer adds a hooks section to the appspec.yml file.\nWhich hook should the DevOps engineer use to run the script that downloads and installs the license file?",
   "options": [
    "A. AfterBlockTraffic",
    "B. BeforeBlockTraffic",
@@ -2532,8 +2532,8 @@
    "B. Create an approval rule template for each team in the Organizations management account. Associate the template with all the repositories. Add the developer role ARN as an approver.",
    "C. Create an approval rule template for each account. Associate the template with all repositories. Add the \"aws:ResourceTag/access-team\": \"$ ;{aws:PrincipalTag/access-team}\" condition to the approval rule template.",
    "D. For each CodeCommit repository, add an access-team tag that has the value set to the name of the associated team.",
-   "E. Attach an SCP to the accounts. Include the following statement:",
-   "F. Create an IAM permissions boundary in each account. Include the following statement:"
+   "E. Attach an SCP to the accounts. Include the following statement:\n{\n  \"Effect\": \"Deny\",\n  \"Action\": [\n    \"codecommit:GitPush\",\n    \"codecommit:PutFile\",\n    \"codecommit:Merge*\"\n  ],\n  \"Resource\": \"*\",\n  \"Condition\": {\n    \"StringEqualsIfExists\": {\n      \"codecommit:References\": [\"refs/heads/main\"]\n    },\n    \"StringNotEquals\": {\n      \"aws:ResourceTag/access-team\": \"${aws:PrincipalTag/access-team}\"\n    },\n    \"Null\": {\n      \"codecommit:References\": \"false\"\n    }\n  }\n}",
+   "F. Create an IAM permissions boundary in each account. Include the following statement:\n{\n  \"Effect\": \"Allow\",\n  \"Action\": [\n    \"codecommit:GitPush\",\n    \"codecommit:PutFile\",\n    \"codecommit:Merge*\"\n  ],\n  \"Resource\": \"*\",\n  \"Condition\": {\n    \"StringEqualsIfExists\": {\n      \"codecommit:References\": [\"refs/heads/main\"]\n    },\n    \"StringNotEquals\": {\n      \"aws:ResourceTag/access-team\": \"${aws:PrincipalTag/access-team}\"\n    },\n    \"Null\": {\n      \"codecommit:References\": \"false\"\n    }\n  }\n}"
   ],
   "answer": "ADE",
   "explanation": ""
@@ -2580,14 +2580,14 @@
  {
   "number": 194,
   "tag": "",
-  "question": "A company is reviewing its IAM policies. One policy written by the DevOps engineer has been flagged as too permissive. The policy is used by an AWS Lambda function that issues a stop command to Amazon EC2 instances tagged with Environment: NonProduction over the weekend. The current policy is:\nWhat changes should the engineer make to achieve a policy of least permission? (Choose three.)",
+  "question": "A company is reviewing its IAM policies. One policy written by the DevOps engineer has been flagged as too permissive. The policy is used by an AWS Lambda function that issues a stop command to Amazon EC2 instances tagged with Environment: NonProduction over the weekend. The current policy is:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}\nWhat changes should the engineer make to achieve a policy of least permission? (Choose three.)",
   "options": [
-   "A. Add the following conditional expression:",
+   "A. Add the following conditional expression:\n\"Condition\": {\n  \"StringEquals\": {\n    \"aws:principaltype\": \"lambda.amazonaws.com\"\n  }\n}",
    "B. Change \"Resource\": \"*\"to \"Resource\": \"arn:aws:ec2:*:*:instance/*\"",
-   "C. Add the following conditional expression:",
-   "D. Add the following conditional expression:",
+   "C. Add the following conditional expression:\n\"Condition\": {\n  \"StringNotEquals\": {\n    \"ec2:ResourceTag/Environment\": \"Production\"\n  }\n}",
+   "D. Add the following conditional expression:\n\"Condition\": {\n  \"StringEquals\": {\n    \"ec2:ResourceTag/Environment\": \"NonProduction\"\n  }\n}",
    "E. Change \"Action\": \"ec2:*\"to \"Action\": \"ec2:StopInstances\"",
-   "F. Add the following conditional expression:"
+   "F. Add the following conditional expression:\n\"Condition\": {\n  \"DateGreaterThan\": {\n    \"aws:CurrentTime\": \"${aws:DateTime:Friday}\"\n  },\n  \"DateLessThan\": {\n    \"aws:CurrentTime\": \"${aws:DateTime:Monday}\"\n  }\n}"
   ],
   "answer": "B",
   "explanation": ""
@@ -3111,11 +3111,11 @@
  {
   "number": 233,
   "tag": "",
-  "question": "A company groups its AWS accounts in OUs in an organization in AWS Organizations. The company has deployed a set of Amazon API Gateway APIs in one of the Organizations accounts. The APIs are bound to the account's VPC and have no existing authentication mechanism. Only principals in a specific OU can have permissions to invoke the APIs.\nThe company applies the following policy to the API Gateway interface VPC endpoint:\nThe company also updates the API Gateway resource policies to deny invocations that do not come through the interface VPC endpoint. After the updates, the following error message appears during attempts to use the interface VPC endpoint URL to invoke an API: \"User: anonymous is not authorized.\" Which combination of steps will solve this problem? (Choose two.)",
+  "question": "A company groups its AWS accounts in OUs in an organization in AWS Organizations. The company has deployed a set of Amazon API Gateway APIs in one of the Organizations accounts. The APIs are bound to the account's VPC and have no existing authentication mechanism. Only principals in a specific OU can have permissions to invoke the APIs.\nThe company applies the following policy to the API Gateway interface VPC endpoint:\n{\n  \"Statement\": [\n    {\n      \"Action\": \"*\",\n      \"Condition\": {\n        \"ForAnyValue:StringLike\": {\n          \"aws:PrincipalOrgPaths\": \"o-company-org/r-company-root/ou-company-ou\"\n        }\n      },\n      \"Effect\": \"Allow\",\n      \"Principal\": {\n        \"AWS\": \"*\"\n      },\n      \"Resource\": \"*\",\n      \"Sid\": \"RestrictToOU\"\n    }\n  ],\n  \"Version\": \"2012-10-17\"\n}\nThe company also updates the API Gateway resource policies to deny invocations that do not come through the interface VPC endpoint. After the updates, the following error message appears during attempts to use the interface VPC endpoint URL to invoke an API: \"User: anonymous is not authorized.\" Which combination of steps will solve this problem? (Choose two.)",
   "options": [
-   "A. Enable IAM authentication on all API methods by setting AWS JAM as the authorization method.",
+   "A. Enable IAM authentication on all API methods by setting AWS IAM as the authorization method.",
    "B. Create a token-based AWS Lambda authorizer that passes the caller's identity in a bearer token.",
-   "C. Create a request parameter-based AWS Lambda authorizer that passes the caller's identity in a combination of headers, query string parameters, stage variables, and $cortext variables.",
+   "C. Create a request parameter-based AWS Lambda authorizer that passes the caller's identity in a combination of headers, query string parameters, stage variables, and $context variables.",
    "D. Use Amazon Cognito user pools as the authorizer to control access to the API.",
    "E. Verify the identity of the requester by using Signature Version 4 to sign client requests by using AWS credentials."
   ],
@@ -3462,14 +3462,14 @@
  {
   "number": 259,
   "tag": "",
-  "question": "A company's development team uses AWS CloudFormation to deploy its application resources. The team must use CloudFormation for all changes to the environment. The team cannot use the AWS Management Console or the AWS CLI to make manual changes directly.\nThe team uses a developer IAM role to access the environment. The role is configured with the AdministratorAccess managed IAM policy. The company has created a new CloudFormationDeployment IAM role that has the following policy attached:\nThe company wants to ensure that only CloudFormation can use the new role. The development team cannot make any manual changes to the deployed resources.\nWhich combination of steps will meet these requirements? (Choose three.)",
+  "question": "A company's development team uses AWS CloudFormation to deploy its application resources. The team must use CloudFormation for all changes to the environment. The team cannot use the AWS Management Console or the AWS CLI to make manual changes directly.\nThe team uses a developer IAM role to access the environment. The role is configured with the AdministratorAccess managed IAM policy. The company has created a new CloudFormationDeployment IAM role that has the following policy attached:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"elasticloadbalancing:*\",\n        \"lambda:*\",\n        \"dynamodb:*\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}\nThe company wants to ensure that only CloudFormation can use the new role. The development team cannot make any manual changes to the deployed resources.\nWhich combination of steps will meet these requirements? (Choose three.)",
   "options": [
    "A. Remove the AdministratorAccess policy. Assign the ReadOnlyAccess managed IAM policy to the developer role. Instruct the developers to use the CloudFormationDeployment role as a CloudFormation service role when the developers deploy new stacks.",
    "B. Update the trust policy of the CloudFormationDeployment role to allow the developer IAM role to assume the CloudFormationDeployment role.",
    "C. Configure the developer IAM role to be able to get and pass the CloudFormationDeployment role if iam:PassedToService equals cloudformation.amazonaws.com. Configure the CloudFormationDeployment role to allow all cloudformation actions for all resources.",
    "D. Update the trust policy of the CloudFormationDeployment role to allow the cloudformation.amazonaws.com AWS principal to perform the iam:AssumeRole action.",
    "E. Remove the AdministratorAccess policy. Assign the ReadOnlyAccess managed IAM policy to the developer role. Instruct the developers to assume the CloudFormationDeployment role when the developers deploy new stacks.",
-   "F. Add an IAM policy to the CloudFormationDeployment role to allow cloudformation:* on all resources.\nAdd a policy that allows the iam:PassRole action for the ARN of the CloudFormationDeployment role if iam:PassedToService equals cloudformation.amazonaws.com."
+   "F. Add an IAM policy to the CloudFormationDeployment role to allow cloudformation:* on all resources. Add a policy that allows the iam:PassRole action for the ARN of the CloudFormationDeployment role if iam:PassedToService equals cloudformation.amazonaws.com."
   ],
   "answer": "ADF",
   "explanation": ""
@@ -3490,10 +3490,10 @@
  {
   "number": 261,
   "tag": "",
-  "question": "A company has an organization in AWS Organizations. A DevOps engineer needs to maintain multiple AWS accounts that belong to different OUs in the organization. All resources, including IAM policies and Amazon S3 policies within an account, are deployed through AWS CloudFormation. All templates and code are maintained in an AWS CodeCommit repository. Recently, some developers have not been able to access an S3 bucket from some accounts in the organization.\nThe following policy is attached to the S3 bucket:\nWhat should the DevOps engineer do to resolve this access issue?",
+  "question": "A company has an organization in AWS Organizations. A DevOps engineer needs to maintain multiple AWS accounts that belong to different OUs in the organization. All resources, including IAM policies and Amazon S3 policies within an account, are deployed through AWS CloudFormation. All templates and code are maintained in an AWS CodeCommit repository. Recently, some developers have not been able to access an S3 bucket from some accounts in the organization.\nThe following policy is attached to the S3 bucket:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject*\",\n        \"s3:PutObject*\"\n      ],\n      \"Principal\": { \"AWS\": \"arn:aws:sts::*:assumed-role/developer-role/access-session\" },\n      \"Resource\": [\n        \"arn:aws:s3:::DOC-EXAMPLE-BUCKET\",\n        \"arn:aws:s3:::DOC-EXAMPLE-BUCKET/*\"\n      ]\n    }\n  ]\n}\nWhat should the DevOps engineer do to resolve this access issue?",
   "options": [
    "A. Modify the S3 bucket policy. Turn off the S3 Block Public Access setting on the S3 bucket. In the S3 policy, add the aws:SourceAccount condition. Add the AWS account IDs of all developers who are experiencing the issue.",
-   "B. Verify that no IAM permissions boundaries are denying developers access to the S3 bucket. Make the necessary changes to IAM permissions boundaries. Use an AWS Config recorder in the individual developer accounts that are experiencing the issue to revert any changes that are blocking access.\nCommit the fix back into the CodeCommit repository. Invoke deployment through CloudFormation to apply the changes.",
+   "B. Verify that no IAM permissions boundaries are denying developers access to the S3 bucket. Make the necessary changes to IAM permissions boundaries. Use an AWS Config recorder in the individual developer accounts that are experiencing the issue to revert any changes that are blocking access. Commit the fix back into the CodeCommit repository. Invoke deployment through CloudFormation to apply the changes.",
    "C. Configure an SCP that stops anyone from modifying IAM resources in developer OUs. In the S3 policy, add the aws:SourceAccount condition. Add the AWS account IDs of all developers who are experiencing the issue. Commit the fix back into the CodeCommit repository. Invoke deployment through CloudFormation to apply the changes.",
    "D. Ensure that no SCP is blocking access for developers to the S3 bucket. Ensure that no IAM policy permissions boundaries are denying access to developer IAM users. Make the necessary changes to the SCP and IAM policy permissions boundaries in the CodeCommit repository. Invoke deployment through CloudFormation to apply the changes."
   ],
@@ -3518,7 +3518,7 @@
  {
   "number": 263,
   "tag": "",
-  "question": "A company deploys an application to Amazon EC2 instances. The application runs Amazon Linux 2 and uses AWS CodeDeploy. The application has the following file structure for its code repository:\nThe appspec.yml file has the following contents in the files section:\nWhat will the result be for the deployment of the config.txt file?",
+  "question": "A company deploys an application to Amazon EC2 instances. The application runs Amazon Linux 2 and uses AWS CodeDeploy. The application has the following file structure for its code repository:\nappspec.yml\nconfig/config.txt\napplication/web\nThe appspec.yml file has the following contents in the files section:\nfiles:\n  - source: config/config.txt\n    destination: /usr/local/src/config.txt\n  - source: /\n    destination: /var/www/html\nWhat will the result be for the deployment of the config.txt file?",
   "options": [
    "A. The config.txt file will be deployed to only /var/www/html/config/config.txt.",
    "B. The config.txt file will be deployed to /usr/local/src/config.txt and to /var/www/html/config/config.txt.",
@@ -3727,12 +3727,12 @@
  {
   "number": 278,
   "tag": "",
-  "question": "A company uses an organization in AWS Organizations that a security team and a DevOps team manage.\nBoth teams access the accounts by using AWS IAM Identity Center.\nA dedicated group has been created for each team. The DevOps team's group has been assigned a permission set named DevOps. The permission set has the AdministratorAccess managed IAM policy attached. The permission set has been applied to all accounts in the organization.\nThe security team wants to ensure that the DevOps team does not have access to IAM Identity Center in the organization's management account. The security team has attached the following SCP to the organization root:\nAfter implementing the policy, the security team discovers that the DevOps team can still access IAM Identity Center.\nWhich solution will fix the problem?",
+  "question": "A company uses an organization in AWS Organizations that a security team and a DevOps team manage.\nBoth teams access the accounts by using AWS IAM Identity Center.\nA dedicated group has been created for each team. The DevOps team's group has been assigned a permission set named DevOps. The permission set has the AdministratorAccess managed IAM policy attached. The permission set has been applied to all accounts in the organization.\nThe security team wants to ensure that the DevOps team does not have access to IAM Identity Center in the organization's management account. The security team has attached the following SCP to the organization root:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyIAMIdentityCenter\",\n      \"Effect\": \"Deny\",\n      \"Action\": [\n        \"sso:*\",\n        \"sso-directory:*\"\n      ],\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"ArnLike\": {\n          \"aws:PrincipalARN\": [\n            \"arn:aws:iam::*:role/AWSReservedSSO_DevOps_*\"\n          ]\n        }\n      }\n    }\n  ]\n}\nAfter implementing the policy, the security team discovers that the DevOps team can still access IAM Identity Center.\nWhich solution will fix the problem?",
   "options": [
    "A. In the organization's management account, create a new OU. Move the organization's management account to the new OU. Detach the SCP from the organization root. Attach the SCP to the new OU.",
    "B. In the organization's management account, update the SCP condition reference to the ARN of the DevOps team's group role to include the AWS account ID of the organization's management account.",
    "C. In IAM Identity Center, create a new permission set. Ensure that the assigned policy has full access but explicitly denies permission for the sso:* action and the sso-directory:* action. Update the assigned permission set for the DevOps team's group role in the organization's management account. Delete the SCP.",
-   "D. In IAM Identity Center, update the DevOps permission set. Ensure that the assigned policy has full access but explicitly denies permission for the sso:* action and the sso-directory:* action. In the Deny statement, add a StringEquals condition that compares the aws:SourceAccount global condition context key with the organization's management account ID. Delete the SCP.\nB"
+   "D. In IAM Identity Center, update the DevOps permission set. Ensure that the assigned policy has full access but explicitly denies permission for the sso:* action and the sso-directory:* action. In the Deny statement, add a StringEquals condition that compares the aws:SourceAccount global condition context key with the organization's management account ID. Delete the SCP. B"
   ],
   "answer": "D",
   "explanation": ""
@@ -5755,7 +5755,7 @@
  {
   "number": 431,
   "tag": "",
-  "question": "A company is migrating an application to Amazon Elastic Container Service (Amazon ECS). The company wants to consolidate log data in Amazon CloudWatch in the us-west-2 Region. No CloudWatch log groups currently exist for Amazon ECS.\nThe company receives the following error code when an ECS task attempts to launch: \"service my-service- name was unable to place a task because no container instance met all of its requirements.\" The ECS task definition includes the following container log configuration:\nThe ECS cluster uses an Amazon EC2 Auto Scaling group to provide capacity for tasks. EC2 instances launch an Amazon ECS-optimized AMI.\nWhich solution will fix the problem?",
+  "question": "A company is migrating an application to Amazon Elastic Container Service (Amazon ECS). The company wants to consolidate log data in Amazon CloudWatch in the us-west-2 Region. No CloudWatch log groups currently exist for Amazon ECS.\nThe company receives the following error code when an ECS task attempts to launch: \"service my-service- name was unable to place a task because no container instance met all of its requirements.\" The ECS task definition includes the following container log configuration:\n\"logConfiguration\": {\n  \"logDriver\": \"awslogs\",\n  \"options\": {\n    \"awslogs-create-group\": \"true\",\n    \"awslogs-group\": \"awslogs-mytask\",\n    \"awslogs-region\": \"us-west-2\",\n    \"awslogs-stream-prefix\": \"awslogs-mytask\",\n    \"mode\": \"non-blocking\",\n    \"max-buffer-size\": \"25m\"\n  }\n}\nThe ECS cluster uses an Amazon EC2 Auto Scaling group to provide capacity for tasks. EC2 instances launch an Amazon ECS-optimized AMI.\nWhich solution will fix the problem?",
   "options": [
    "A. Modify the ECS infrastructure IAM role to add the logs:CreateLogStream and logs:PutLogEvents permissions.",
    "B. Modify the ECS log configuration to use blocking mode.",

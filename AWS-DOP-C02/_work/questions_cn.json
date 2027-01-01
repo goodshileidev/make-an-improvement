@@ -975,7 +975,7 @@
  {
   "number": 74,
   "tag": "",
-  "question": "一家公司正在使用 AWS CodeBuild 项目来构建和打包应用程序。这些包在部署到多个 AWS 账户之前会被复制到一个共享的 Amazon S3 存储桶中。\nbuildspec.yml 文件包含以下内容：\nDevOps 工程师注意到，任何拥有 AWS 账户的人都能够下载这些工件。\nDevOps 工程师应该采取哪些措施来阻止这种情况？",
+  "question": "一家公司正在使用 AWS CodeBuild 项目来构建和打包应用程序。这些包在部署到多个 AWS 账户之前会被复制到一个共享的 Amazon S3 存储桶中。\nbuildspec.yml 文件包含以下内容：\nversion: 0.2\nphases:\n  build:\n    commands:\n      - go build -o myapp\n  post_build:\n    commands:\n      - aws s3 cp --acl authenticated-read myapp s3://artifacts/\nDevOps 工程师注意到，任何拥有 AWS 账户的人都能够下载这些工件。\nDevOps 工程师应该采取哪些措施来阻止这种情况？",
   "options": [
    "A. 修改 post_build 命令以使用 --acl public-read，并配置一个仅授予相关 AWS 账户读取权限的存储桶策略。",
    "B. 为 S3 存储桶配置默认访问控制列表（ACL），将经过身份验证的用户定义为仅相关 AWS 账户，并授予只读访问权限。",
@@ -1040,7 +1040,7 @@
  {
   "number": 79,
   "tag": "",
-  "question": "一家公司正在实施 AWS CodePipeline 来自动化其测试流程。该公司希望在执行状态失败时收到通知，并在Amazon EventBridge 中使用了以下自定义事件模式：\n哪种类型的事件会匹配此事件模式？",
+  "question": "一家公司正在实施 AWS CodePipeline 来自动化其测试流程。该公司希望在执行状态失败时收到通知，并在Amazon EventBridge 中使用了以下自定义事件模式：\n{\n  \"source\": [\n    \"aws.codepipeline\"\n  ],\n  \"detail-type\": [\n    \"CodePipeline Action Execution State Change\"\n  ],\n  \"detail\": {\n    \"state\": [\n      \"FAILED\"\n    ],\n    \"type\": {\n      \"category\": [\"Approval\"]\n    }\n  }\n}\n哪种类型的事件会匹配此事件模式？",
   "options": [
    "A. 所有管道中的部署和构建操作均失败",
    "B. 所有流水线中所有被拒绝或审批未通过的操作",
@@ -1452,7 +1452,7 @@
  {
   "number": 110,
   "tag": "",
-  "question": "一家公司使用 AWS CodeArtifact 来集中存储 Python 包。CodeArtifact 存储库配置了以下存储库策略：\n一个开发团队正在 AWS 组织中的一个账户内构建一个新项目。该开发团队希望使用已存储在组织的 CodeArtifact 存储库中的 Python 库。开发团队使用 AWS CodePipeline 和 AWS CodeBuild 来构建新应用程序。开发团队用于构建应用程序的 CodeBuild 作业配置为在 VPC中运行。由于合规性要求，该 VPC 没有互联网连接。\n开发团队为 CodeArtifact 创建了 VPC 端点，并更新了 CodeBuild 的 buildspec.yaml 文件。然而，开发团队无法从存储库下载 Python 库。\nDevOps 工程师应采取哪些步骤的组合，才能让开发团队使用 CodeArtifact？（选择两项。）",
+  "question": "一家公司使用 AWS CodeArtifact 来集中存储 Python 包。CodeArtifact 存储库配置了以下存储库策略：\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Action\": [\n        \"codeartifact:DescribePackageVersion\",\n        \"codeartifact:DescribeRepository\",\n        \"codeartifact:GetPackageVersionReadme\",\n        \"codeartifact:GetRepositoryEndpoint\",\n        \"codeartifact:ListPackageVersionAssets\",\n        \"codeartifact:ListPackageVersionDependencies\",\n        \"codeartifact:ListPackageVersions\",\n        \"codeartifact:ListPackages\",\n        \"codeartifact:ReadFromRepository\"\n      ],\n      \"Effect\": \"Allow\",\n      \"Resource\": \"*\",\n      \"Principal\": \"*\",\n      \"Condition\": {\n        \"StringEquals\": {\n          \"aws:PrincipalOrgID\": [\n            \"o-xxxxxxxxxx\"\n          ]\n        }\n      }\n    }\n  ]\n}\n一个开发团队正在 AWS 组织中的一个账户内构建一个新项目。该开发团队希望使用已存储在组织的 CodeArtifact 存储库中的 Python 库。开发团队使用 AWS CodePipeline 和 AWS CodeBuild 来构建新应用程序。开发团队用于构建应用程序的 CodeBuild 作业配置为在 VPC中运行。由于合规性要求，该 VPC 没有互联网连接。\n开发团队为 CodeArtifact 创建了 VPC 端点，并更新了 CodeBuild 的 buildspec.yaml 文件。然而，开发团队无法从存储库下载 Python 库。\nDevOps 工程师应采取哪些步骤的组合，才能让开发团队使用 CodeArtifact？（选择两项。）",
   "options": [
    "A. 创建一个 Amazon S3 网关端点。更新运行 CodeBuild 作业的子网的路由表。",
    "B. 将存储库策略的 Principal 语句更新为包含 CodeBuild 项目所使用角色的 ARN。",
@@ -1708,7 +1708,7 @@
  {
   "number": 129,
   "tag": "",
-  "question": "一位 DevOps 工程师正在处理一个托管在亚马逊 Linux 上的项目，该项目未能通过安全审查。DevOps经理被要求审查公司 AWS CodeBuild 项目的 buildspec.yaml 文件，并提出建议。该 buildspec.yaml 文件的配置如下：\n为了符合 AWS 安全最佳实践，应推荐哪些变更？（选择三项。）",
+  "question": "一位 DevOps 工程师正在处理一个托管在亚马逊 Linux 上的项目，该项目未能通过安全审查。DevOps经理被要求审查公司 AWS CodeBuild 项目的 buildspec.yaml 文件，并提出建议。该 buildspec.yaml 文件的配置如下：\nenv:\n  variables:\n    AWS_ACCESS_KEY_ID: AKIAJF7BRFWJBA4GHXNA\n    AWS_SECRET_ACCESS_KEY: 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\n    AWS_DEFAULT_REGION: us-east-1\n    DB_PASSWORD: cuj5RptFa3va\nphases:\n  build:\n    commands:\n      - aws s3 cp s3://db-deploy-bucket/my.cnf.template /tmp/my.cnf\n      - sed -i '' s/DB_PW/${DB_PASSWORD}/ /tmp/my.cnf\n      - aws s3 cp s3://db-deploy-bucket/instance.key /tmp/instance.key\n      - chmod 600 /tmp/instance.key\n      - scp -i /tmp/instance.key /tmp/my.cnf root@10.25.15.23:/etc/my.cnf\n      - ssh -i /tmp/instance.key root@10.25.15.23 /etc/init.d/mysqld restart\n为了符合 AWS 安全最佳实践，应推荐哪些变更？（选择三项。）",
   "options": [
    "A. 添加一个构建后命令，在容器终止前删除临时文件，以确保其他 CodeBuild 用户无法看到这些文件。",
    "B. 使用必要的权限更新 CodeBuild 项目角色，然后从环境变量中移除 AWS 凭证。",
@@ -1894,7 +1894,7 @@
  {
   "number": 143,
   "tag": "",
-  "question": "一家公司的生产环境使用 AWS CodeDeploy 蓝/绿部署来部署应用程序。该部署包括使用 Amazon EC2自动扩展组启动运行 Amazon Linux 2 的实例。\n代码库中存在一个有效的 appspec.yml 文件，其中包含以下内容：\nDevOps 工程师需要确保在替换实例开始处理请求流量之前，脚本能够将许可证文件下载并安装到实例上。\n为此，DevOps 工程师在 appspec.yml 文件中添加了一个 hooks 部分。\nDevOps 工程师应该使用哪个钩子来运行下载并安装许可证文件的脚本？",
+  "question": "一家公司的生产环境使用 AWS CodeDeploy 蓝/绿部署来部署应用程序。该部署包括使用 Amazon EC2自动扩展组启动运行 Amazon Linux 2 的实例。\n代码库中存在一个有效的 appspec.yml 文件，其中包含以下内容：\nversion: 0.0\nos: linux\nfiles:\n  - source: /\n    destination: /var/www/html/application\nDevOps 工程师需要确保在替换实例开始处理请求流量之前，脚本能够将许可证文件下载并安装到实例上。\n为此，DevOps 工程师在 appspec.yml 文件中添加了一个 hooks 部分。\nDevOps 工程师应该使用哪个钩子来运行下载并安装许可证文件的脚本？",
   "options": [
    "A. 堵车之后",
    "B. 阻止区块传播前",
@@ -2513,10 +2513,10 @@
   "options": [
    "A. 更新 SAML 断言以传递用户的团队名称。更新 IAM 角色的信任策略，添加一个具有团队名称的访问团队会话标签。",
    "B. 在“组织管理”账户中为每个团队创建一个审批规则模板。将该模板与所有代码库相关联。添加开发人员角色的 ARN 作为审批人。",
-   "C. 为每个账户创建一个审批规则模板。将该模板与所有存储库相关联。在审批规则模板中添加“aws:\nResourceTag/access-team”： “$ ;{aws:PrincipalTag/access-team}”条件。",
+   "C. 为每个账户创建一个审批规则模板。将该模板与所有存储库相关联。在审批规则模板中添加“aws: ResourceTag/access-team”： “$ ;{aws:PrincipalTag/access-team}”条件。",
    "D. 对于每个 CodeCommit 代码库，添加一个 access-team 标签，将其值设置为相关团队的名称。",
-   "E. 将 SCP 附加到账户上。包含以下声明：",
-   "F. 在每个账户中创建一个 IAM 权限边界。包含以下语句："
+   "E. 将 SCP 附加到账户上。包含以下声明：\n{\n  \"Effect\": \"Deny\",\n  \"Action\": [\n    \"codecommit:GitPush\",\n    \"codecommit:PutFile\",\n    \"codecommit:Merge*\"\n  ],\n  \"Resource\": \"*\",\n  \"Condition\": {\n    \"StringEqualsIfExists\": {\n      \"codecommit:References\": [\"refs/heads/main\"]\n    },\n    \"StringNotEquals\": {\n      \"aws:ResourceTag/access-team\": \"${aws:PrincipalTag/access-team}\"\n    },\n    \"Null\": {\n      \"codecommit:References\": \"false\"\n    }\n  }\n}",
+   "F. 在每个账户中创建一个 IAM 权限边界。包含以下语句：\n{\n  \"Effect\": \"Allow\",\n  \"Action\": [\n    \"codecommit:GitPush\",\n    \"codecommit:PutFile\",\n    \"codecommit:Merge*\"\n  ],\n  \"Resource\": \"*\",\n  \"Condition\": {\n    \"StringEqualsIfExists\": {\n      \"codecommit:References\": [\"refs/heads/main\"]\n    },\n    \"StringNotEquals\": {\n      \"aws:ResourceTag/access-team\": \"${aws:PrincipalTag/access-team}\"\n    },\n    \"Null\": {\n      \"codecommit:References\": \"false\"\n    }\n  }\n}"
   ],
   "answer": "ADE",
   "explanation": ""
@@ -3087,11 +3087,11 @@
  {
   "number": 233,
   "tag": "",
-  "question": "一家公司在 AWS 组织中的组织单元（OU）里对其 AWS 账户进行了分组。该公司在其中一个组织账户中部署了一组 Amazon API Gateway API。这些 API 绑定到该账户的虚拟私有云（VPC），并且没有现有的身份验证机制。只有特定 OU 中的主体才能获得调用这些 API 的权限。\n该公司对 API 网关接口 VPC 终端节点采用以下策略：\n该公司还更新了 API 网关资源策略，以拒绝未通过接口 VPC 端点的调用。更新后，在尝试使用接口VPC 端点 URL 调用 API 时，会出现以下错误消息：“用户：匿名用户未获授权。”哪两个步骤的组合能解决这个问题？（选择两项。）",
+  "question": "一家公司在 AWS 组织中的组织单元（OU）里对其 AWS 账户进行了分组。该公司在其中一个组织账户中部署了一组 Amazon API Gateway API。这些 API 绑定到该账户的虚拟私有云（VPC），并且没有现有的身份验证机制。只有特定 OU 中的主体才能获得调用这些 API 的权限。\n该公司对 API 网关接口 VPC 终端节点采用以下策略：\n{\n  \"Statement\": [\n    {\n      \"Action\": \"*\",\n      \"Condition\": {\n        \"ForAnyValue:StringLike\": {\n          \"aws:PrincipalOrgPaths\": \"o-company-org/r-company-root/ou-company-ou\"\n        }\n      },\n      \"Effect\": \"Allow\",\n      \"Principal\": {\n        \"AWS\": \"*\"\n      },\n      \"Resource\": \"*\",\n      \"Sid\": \"RestrictToOU\"\n    }\n  ],\n  \"Version\": \"2012-10-17\"\n}\n该公司还更新了 API 网关资源策略，以拒绝未通过接口 VPC 端点的调用。更新后，在尝试使用接口VPC 端点 URL 调用 API 时，会出现以下错误消息：“用户：匿名用户未获授权。”哪两个步骤的组合能解决这个问题？（选择两项。）",
   "options": [
    "A. 通过将 AWS JAM 设置为授权方法，在所有 API 方法上启用 IAM 身份验证。",
    "B. 创建一个基于令牌的 AWS Lambda 授权程序，通过承载令牌传递调用方的身份。",
-   "C. 创建一个基于请求参数的 AWS Lambda 授权器，该授权器通过组合使用标头、查询字符串参数、阶段变量和 $cortext 变量来传递调用者的身份。",
+   "C. 创建一个基于请求参数的 AWS Lambda 授权器，该授权器通过组合使用标头、查询字符串参数、阶段变量和 $context 变量来传递调用者的身份。",
    "D. 使用 Amazon Cognito 用户池作为授权方来控制对 API 的访问。",
    "E. 使用 AWS 凭证通过 Signature Version 4 对客户端请求进行签名，以验证请求者的身份。"
   ],
@@ -3428,14 +3428,14 @@
  {
   "number": 259,
   "tag": "",
-  "question": "该公司的发展团队使用 AWS CloudFormation 部署其应用程序资源。团队必须对环境的所有变更都使用CloudFormation，不能直接使用 AWS 管理控制台或 AWS CLI 进行手动更改。\n该团队使用开发人员 IAM 角色来访问环境。该角色配置了“管理员访问”托管 IAM 策略。该公司创建了一个新的 CloudFormationDeployment IAM 角色，并为其附加了以下策略：\n该公司希望确保只有 CloudFormation 能够使用新角色。开发团队不得对已部署的资源进行任何手动更改。\n哪些步骤组合能满足这些要求？（选择三项。）",
+  "question": "该公司的发展团队使用 AWS CloudFormation 部署其应用程序资源。团队必须对环境的所有变更都使用CloudFormation，不能直接使用 AWS 管理控制台或 AWS CLI 进行手动更改。\n该团队使用开发人员 IAM 角色来访问环境。该角色配置了“管理员访问”托管 IAM 策略。该公司创建了一个新的 CloudFormationDeployment IAM 角色，并为其附加了以下策略：\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"elasticloadbalancing:*\",\n        \"lambda:*\",\n        \"dynamodb:*\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}\n该公司希望确保只有 CloudFormation 能够使用新角色。开发团队不得对已部署的资源进行任何手动更改。\n哪些步骤组合能满足这些要求？（选择三项。）",
   "options": [
    "A. 移除“管理员访问”策略。将“只读访问”托管 IAM 策略分配给开发人员角色。指示开发人员在部署新堆栈时使用“CloudFormation 部署”角色作为 CloudFormation 服务角色。",
    "B. 更新 CloudFormationDeployment 角色的信任策略，允许开发人员 IAM 角色承担CloudFormationDeployment 角色。",
    "C. 配置开发人员 IAM 角色，使其能够在 iam:PassedToService 等于 cloudformation.amazonaws.com 时获取并传递 CloudFormationDeployment 角色。配置 CloudFormationDeployment 角色，使其允许对所有资源执行所有 CloudFormation 操作。",
    "D. 更新 CloudFormationDeployment 角色的信任策略，允许 cloudformation.amazonaws.com AWS 主体执行 iam:AssumeRole 操作。",
    "E. 移除“管理员访问”策略。将“只读访问”托管 IAM 策略分配给开发人员角色。指示开发人员在部署新堆栈时承担“CloudFormation 部署”角色。",
-   "F. 向 CloudFormationDeployment 角色添加一个 IAM 策略，以允许对所有资源执行 cloudformation:* 操作。\n添加一个策略，如果 iam:PassedToService 等于 cloudformation.amazonaws.com，则允许对CloudFormationDeployment 角色的 ARN 执行 iam:PassRole 操作。"
+   "F. 向 CloudFormationDeployment 角色添加一个 IAM 策略，以允许对所有资源执行 cloudformation:* 操作。 添加一个策略，如果 iam:PassedToService 等于 cloudformation.amazonaws.com，则允许对CloudFormationDeployment 角色的 ARN 执行 iam:PassRole 操作。"
   ],
   "answer": "ADF",
   "explanation": ""
@@ -3456,11 +3456,11 @@
  {
   "number": 261,
   "tag": "",
-  "question": "一家公司在 AWS 组织中拥有一个组织架构。一位 DevOps 工程师需要维护该组织中不同组织单位（OU）所属的多个 AWS 账户。所有资源，包括账户内的 IAM 策略和 Amazon S3 策略，均通过AWS CloudFormation 进行部署。所有模板和代码都保存在 AWS CodeCommit 代码库中。最近，一些开发人员无法从组织中的某些账户访问 S3 存储桶。\n以下策略已附加到 S3 存储桶：\n开发运维工程师应该采取什么措施来解决这个访问问题？",
+  "question": "一家公司在 AWS 组织中拥有一个组织架构。一位 DevOps 工程师需要维护该组织中不同组织单位（OU）所属的多个 AWS 账户。所有资源，包括账户内的 IAM 策略和 Amazon S3 策略，均通过AWS CloudFormation 进行部署。所有模板和代码都保存在 AWS CodeCommit 代码库中。最近，一些开发人员无法从组织中的某些账户访问 S3 存储桶。\n以下策略已附加到 S3 存储桶：\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject*\",\n        \"s3:PutObject*\"\n      ],\n      \"Principal\": { \"AWS\": \"arn:aws:sts::*:assumed-role/developer-role/access-session\" },\n      \"Resource\": [\n        \"arn:aws:s3:::DOC-EXAMPLE-BUCKET\",\n        \"arn:aws:s3:::DOC-EXAMPLE-BUCKET/*\"\n      ]\n    }\n  ]\n}\n开发运维工程师应该采取什么措施来解决这个访问问题？",
   "options": [
-   "A. 修改 S3 存储桶策略。关闭 S3 存储桶上的“阻止公共访问”设置。在 S3 策略中添加 aws:\nSourceAccount 条件。添加所有遇到此问题的开发人员的 AWS 账户 ID。",
+   "A. 修改 S3 存储桶策略。关闭 S3 存储桶上的“阻止公共访问”设置。在 S3 策略中添加 aws: SourceAccount 条件。添加所有遇到此问题的开发人员的 AWS 账户 ID。",
    "B. 确认没有 IAM 权限边界阻止开发人员访问 S3 存储桶。对 IAM 权限边界进行必要的更改。在遇到问题的各个开发人员账户中使用 AWS Config 记录器撤销任何阻止访问的更改。将修复内容提交回 CodeCommit 存储库。通过 CloudFormation 调用部署以应用更改。",
-   "C. 配置一个安全策略（SCP），禁止任何人修改开发人员组织单位（OU）中的 IAM 资源。在 S3 策略中添加 aws:SourceAccount 条件。添加所有开发人员的 AWS 账户 ID。\n遇到此问题。将修复内容提交回 CodeCommit 代码库。通过 CloudFormation 调用部署以应用更改。",
+   "C. 配置一个安全策略（SCP），禁止任何人修改开发人员组织单位（OU）中的 IAM 资源。在 S3 策略中添加 aws:SourceAccount 条件。添加所有开发人员的 AWS 账户 ID。 遇到此问题。将修复内容提交回 CodeCommit 代码库。通过 CloudFormation 调用部署以应用更改。",
    "D. 确保没有 SCP 阻止开发人员访问 S3 存储桶。确保没有 IAM 策略权限边界拒绝开发人员 IAM 用户的访问权限。在 CodeCommit 存储库中对 SCP 和 IAM 策略权限边界进行必要的更改。通过CloudFormation 调用部署以应用这些更改。"
   ],
   "answer": "D",
@@ -3484,7 +3484,7 @@
  {
   "number": 263,
   "tag": "",
-  "question": "一家公司将一个应用程序部署到 Amazon EC2 实例上。该应用程序运行 Amazon Linux 2 操作系统，并使用 AWS CodeDeploy。该应用程序的代码库具有以下文件结构：\nappspec.yml 文件在 files 部分包含以下内容：\n部署 config.txt 文件的结果会怎样？",
+  "question": "一家公司将一个应用程序部署到 Amazon EC2 实例上。该应用程序运行 Amazon Linux 2 操作系统，并使用 AWS CodeDeploy。该应用程序的代码库具有以下文件结构：\nappspec.yml\nconfig/config.txt\napplication/web\nappspec.yml 文件在 files 部分包含以下内容：\nfiles:\n  - source: config/config.txt\n    destination: /usr/local/src/config.txt\n  - source: /\n    destination: /var/www/html\n部署 config.txt 文件的结果会怎样？",
   "options": [
    "A. config.txt 文件将仅部署到 /var/www/html/config/config.txt 这个位置。",
    "B. config.txt 文件将被部署到 /usr/local/src/config.txt 以及 /var/www/html/config/config.txt 。",
@@ -3693,12 +3693,12 @@
  {
   "number": 278,
   "tag": "",
-  "question": "一家公司使用由安全团队和 DevOps 团队管理的 AWS 组织。两个团队均通过 AWS IAM 身份中心访问账户。\n为每个团队都创建了一个专用组。DevOps 团队的组已分配了一个名为 DevOps 的权限集。该权限集附加了 AdministratorAccess 管理的 IAM 策略。该权限集已应用于组织中的所有账户。\n安全团队希望确保 DevOps 团队无法访问组织管理账户中的 IAM 身份中心。安全团队已在组织根目录附加了以下服务控制策略（SCP）：\n在实施该政策后，安全团队发现 DevOps 团队仍能访问 IAM 身份中心。\n哪种解决方案能解决问题？",
+  "question": "一家公司使用由安全团队和 DevOps 团队管理的 AWS 组织。两个团队均通过 AWS IAM 身份中心访问账户。\n为每个团队都创建了一个专用组。DevOps 团队的组已分配了一个名为 DevOps 的权限集。该权限集附加了 AdministratorAccess 管理的 IAM 策略。该权限集已应用于组织中的所有账户。\n安全团队希望确保 DevOps 团队无法访问组织管理账户中的 IAM 身份中心。安全团队已在组织根目录附加了以下服务控制策略（SCP）：\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyIAMIdentityCenter\",\n      \"Effect\": \"Deny\",\n      \"Action\": [\n        \"sso:*\",\n        \"sso-directory:*\"\n      ],\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"ArnLike\": {\n          \"aws:PrincipalARN\": [\n            \"arn:aws:iam::*:role/AWSReservedSSO_DevOps_*\"\n          ]\n        }\n      }\n    }\n  ]\n}\n在实施该政策后，安全团队发现 DevOps 团队仍能访问 IAM 身份中心。\n哪种解决方案能解决问题？",
   "options": [
-   "A. 在组织的管理账户中，创建一个新的组织单位（OU）。将组织的管理账户移动到新的 OU 中。\n从组织根目录分离安全策略配置文件（SCP）。将 SCP 附加到新的 OU。",
+   "A. 在组织的管理账户中，创建一个新的组织单位（OU）。将组织的管理账户移动到新的 OU 中。 从组织根目录分离安全策略配置文件（SCP）。将 SCP 附加到新的 OU。",
    "B. 在组织的管理账户中，将 SCP 条件引用更新为 DevOps 团队组角色的 ARN，以包含组织管理账户的 AWS 账户 ID。",
    "C. 在 IAM 身份中心，创建一个新的权限集。确保所分配的策略具有完全访问权限，但明确拒绝 sso:*操作和 sso-directory:* 操作的权限。更新组织管理账户中 DevOps 团队组角色所分配的权限集。删除SCP.",
-   "D. 在 IAM 身份中心，更新 DevOps 权限集。确保分配的策略具有完全访问权限，但明确拒绝 sso:* 操作和 sso-directory:* 操作的权限。在拒绝语句中，添加一个 StringEquals 条件，将 aws:\nSourceAccount 全局条件上下文键与组织的管理账户 ID 进行比较。删除 SCP。"
+   "D. 在 IAM 身份中心，更新 DevOps 权限集。确保分配的策略具有完全访问权限，但明确拒绝 sso:* 操作和 sso-directory:* 操作的权限。在拒绝语句中，添加一个 StringEquals 条件，将 aws: SourceAccount 全局条件上下文键与组织的管理账户 ID 进行比较。删除 SCP。"
   ],
   "answer": "D",
   "explanation": ""
@@ -5716,7 +5716,7 @@
  {
   "number": 431,
   "tag": "",
-  "question": "一家公司正在将应用程序迁移到 Amazon 弹性容器服务（Amazon ECS）。该公司希望在 us-west-2 区域的 Amazon CloudWatch 中集中存储日志数据。目前，Amazon ECS 尚未创建任何 CloudWatch 日志组。\n当ECS任务尝试启动时，公司收到以下错误代码：“服务 my-servicename 无法启动任务，因为没有容器实例满足其所有要求。”该ECS任务定义包含以下容器日志配置：\nECS 集群使用 Amazon EC2 自动扩展组来为任务提供容量。EC2 实例会启动一个经过 Amazon ECS 优化的 AMI。\n哪种解决方案能解决这个问题？",
+  "question": "一家公司正在将应用程序迁移到 Amazon 弹性容器服务（Amazon ECS）。该公司希望在 us-west-2 区域的 Amazon CloudWatch 中集中存储日志数据。目前，Amazon ECS 尚未创建任何 CloudWatch 日志组。\n当ECS任务尝试启动时，公司收到以下错误代码：“服务 my-servicename 无法启动任务，因为没有容器实例满足其所有要求。”该ECS任务定义包含以下容器日志配置：\n\"logConfiguration\": {\n  \"logDriver\": \"awslogs\",\n  \"options\": {\n    \"awslogs-create-group\": \"true\",\n    \"awslogs-group\": \"awslogs-mytask\",\n    \"awslogs-region\": \"us-west-2\",\n    \"awslogs-stream-prefix\": \"awslogs-mytask\",\n    \"mode\": \"non-blocking\",\n    \"max-buffer-size\": \"25m\"\n  }\n}\nECS 集群使用 Amazon EC2 自动扩展组来为任务提供容量。EC2 实例会启动一个经过 Amazon ECS 优化的 AMI。\n哪种解决方案能解决这个问题？",
   "options": [
    "A. 修改ECS基础设施的IAM角色，添加logs:CreateLogStream和logs:PutLogEvents权限。",
    "B. 修改ECS日志配置以使用阻塞模式。",
