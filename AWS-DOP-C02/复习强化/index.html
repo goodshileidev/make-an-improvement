@@ -1,44 +1,60 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOP-C02 练习复盘强化包</title><style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
-.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:22px 24px 16px}
-.topbar .wrap{max-width:1180px;margin:0 auto}.topbar h1{margin:0 0 4px;font-size:24px}.topbar p{margin:0;opacity:.85;font-size:13px}
-.topnav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
-.topnav .wrap{max-width:1180px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px}
-.topnav a{font-size:12.5px;color:#344054;text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
-.topnav a:hover{background:#eef3ff;color:var(--blue)}.topnav a.active{background:#1d4ed8;color:#fff}
-main{max-width:1120px;margin:22px auto 60px;padding:0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 36px;box-shadow:0 3px 14px rgba(16,24,40,.05)}
-.md-body h1,.md-body h2,.md-body h3,.md-body h4{line-height:1.35;scroll-margin-top:56px}
-.md-body h1{font-size:27px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
-.md-body h2{font-size:21px;margin:30px 0 12px;padding-left:10px;border-left:5px solid var(--blue)}
-.md-body h3{font-size:17px;margin:22px 0 8px;color:#1f3864}
-.md-body h4{font-size:15px;margin:16px 0 6px}
-.md-body p{margin:9px 0}.md-body ul,.md-body ol{padding-left:24px}.md-body li{margin:4px 0}
-.md-body blockquote{margin:12px 0;padding:10px 16px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#344054}
-.md-body blockquote p{margin:4px 0}
-.md-body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
-.md-body pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto}
-.md-body pre code{background:transparent;color:inherit;padding:0}
-.md-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;white-space:normal}
-.md-body th,.md-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.md-body th{background:#eef3fb;color:#1f3864;font-weight:700}
-.md-body tr:nth-child(even) td{background:#fafcff}
-.md-body a{color:#1d4ed8;text-decoration:none}.md-body a:hover{text-decoration:underline}
-.md-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
-.md-body strong{color:#101828}
-.mermaid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto;text-align:center}
-.badge{display:inline-block;font-size:11px;background:#eef3ff;color:#1d4ed8;border-radius:99px;padding:2px 9px;margin-left:6px}
-.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
-.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
-.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
-.idx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
-.idx-card h2{margin:0 0 6px;font-size:16px;color:#172033}.idx-card p{margin:0;font-size:13px;color:#475467}
-.idx-card .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:7px}
-@media(max-width:720px){.card{padding:18px 16px}.topbar{padding:16px 14px 12px}}
-@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.md-body table{display:table} .md-body h2{break-after:avoid}}
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOP-C02 复习强化 · 主页</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:26px 24px 22px}
+.wrap{max-width:1080px;margin:0 auto}.topbar h1{margin:0 0 6px;font-size:26px}.topbar p{margin:0;opacity:.88;font-size:13.5px}
+main{max-width:1080px;margin:24px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:0 3px 14px rgba(16,24,40,.05);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+a.item{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:18px 20px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
+a.item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
+a.item h2{margin:0 0 6px;font-size:17px}a.item p{margin:0;font-size:13.5px;color:#475467}
+.k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:8px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stat{background:#eef4ff;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{color:#1d4ed8}
+.small{font-size:12.5px;color:var(--muted)}
 </style></head>
-<body id="top"><div class="topbar"><div class="wrap"><h1>DOP-C02 练习复盘强化包</h1><p>当前练习（截至 2027-01-01）：477 题全部完成 · 已作答 477 / 477 · 答对 241 / 答错 236 · 正确率 50.5% · 标记 84 · 知识点覆盖 91/91 · 新增 104 错题（累计 236 错） · 考试日 2027-01-04</p></div></div>
-<main><div class="card" style="padding:18px 22px"><p style="margin:0;font-size:14px">所有复习材料均已提供 HTML 版本；点击卡片进入。本次 DOP-C02 练习已于 2027-01-01 全部完成 477/477（241 对 / 236 错）；新增 205 题的完成情况与新增 104 道错题解析见新增卡片「16 全部完成」。</p></div>
-<div class="idx-grid"><a class="idx-card" href="01_高频错题复盘.html"><span class="k">系统复盘</span><h2>01 高频错题复盘</h2><p>总览、Top 20 错误考点、八大错误模式、纠偏口诀 + AWS 设计背景</p></a><a class="idx-card" href="02_易混服务对比_SSM_Config_SCP_CloudFormation.html"><span class="k">分清防/查/修/操作/部署</span><h2>02 四件套对比</h2><p>SSM / Config / SCP / CloudFormation 深度对比、决策表、设计动机</p></a><a class="idx-card" href="03_未作答新考点评估与学习材料.html"><span class="k">补盲区</span><h2>03 未作答新考点</h2><p>14 个原零覆盖考点已全部覆盖（91/91）；速学卡、专项题与设计动机</p></a><a class="idx-card" href="04_脑图与决策树.html"><span class="k">建立框架</span><h2>04 脑图与决策树</h2><p>9 张 Mermaid 脑图/决策树（本地库离线渲染）</p></a><a class="idx-card" href="05_复习脑图.html"><span class="k">考前速览</span><h2>05 交互式复习脑图</h2><p>自包含 HTML 脑图，可打印/导出 PDF</p></a><a class="idx-card" href="06_错题选项逐项解析.html"><span class="k">消灭错题</span><h2>06 错题选项逐项解析</h2><p>2026-12-29 时 132 道错题逐题逐选项解析（新增 104 道见 16）</p></a><a class="idx-card" href="07_AWS设计背景与文档索引.html"><span class="k">知其所以然</span><h2>07 AWS 设计背景与文档索引</h2><p>依据 AWS 官方文档解释为什么这样设计 + 文档链接索引</p></a><a class="idx-card" href="08_六天冲刺计划_2026-12-29至2026-01-03.html"><span class="k">现在开始照做</span><h2>08 六天冲刺计划</h2><p>针对 1 月 4 日考试：6 天逐日计划、两次 75 题模考、错因诊断、考试策略</p></a><a class="idx-card" href="09_管理账户_服务账户_应用账户与AssumeRole.html"><span class="k">多账户题</span><h2>09 账户与 AssumeRole</h2><p>管理/服务/应用账户关系、信任策略与 AssumeRole、跨账户流水线、K8s ServiceAccount、Control Tower</p></a><a class="idx-card" href="10_AWS服务关联关系与常见配置图谱.html"><span class="k">建立全局关系</span><h2>10 服务关联关系与配置图谱</h2><p>8 条服务协作流程图、Image Builder（AMI vs Docker）、Control Tower 关联、常见配置与陷阱</p></a><a class="idx-card" href="11_新增错题补充_2026-12-29.html"><span class="k">增量复盘</span><h2>11 新增错题补充</h2><p>完成 14 个新考点后新增的 18 道错题逐项解析、最新统计与错因分类</p></a><a class="idx-card" href="12_IAM策略_权限边界_资源策略_信任策略速查.html"><span class="k">权限题</span><h2>12 IAM 权限速查</h2><p>Identity policy / Resource policy / Trust policy / Permissions boundary / SCP / Session policy 与求值逻辑</p></a><a class="idx-card" href="13_DOP概念答疑速查.html"><span class="k">概念查漏</span><h2>13 概念答疑速查</h2><p>Cognito、CloudWatch/CloudTrail/EventBridge、ADOT/IRSA、SQS/Kinesis、Backup/FSx、CI/CD、EKS 默认配置</p></a><a class="idx-card" href="14_知识库96考点覆盖全检.html"><span class="k">查漏补缺</span><h2>14 知识库 96 考点全检</h2><p>逐个核对 96 个知识点：48 已说明 / 38 部分 / 10 未说明 + 缺口补学卡</p></a><a class="idx-card" href="15_知识库缺口补全精讲.html"><span class="k">理解缺口</span><h2>15 缺口补全精讲</h2><p>10 个未说明 + 38 个部分说明知识点，按“问题→机制→判断→易错”的领域脉络精讲</p></a><a class="idx-card" href="16_477题完整完成情况与新增104错题_2027-01-01.html"><span class="k">全部完成</span><h2>16 全部完成与新增 104 错题</h2><p>477/477 完成统计、分领域正确率、205 道新完成题明细、104 道新增错题逐选项事实核查（含不存在概念/配置）与完整状态表</p></a><a class="idx-card" href="README.html"><span class="k">说明</span><h2>README 说明</h2><p>复习强化包说明与文件导航</p></a></div></main><a class="backtop" href="#top" title="回到顶部">↑</a></body></html>
+<body>
+<div class="topbar"><div class="wrap"><h1>DOP-C02 复习强化</h1><p>截至 2027-01-01 · 已全部完成 477/477 题 · 241 对 / 236 错 · 正确率 50.5% · 标记 84 · 已整合为总手册</p></div></div>
+<main>
+  <div class="card">
+    <p style="margin:0;font-size:14px">原先 16 份分散的复习文档已整合为一份《DOP-C02 复习强化总手册》，旧分册已移入 <code>archive/</code> 归档，日常只需要打开总手册即可。交互脑图仍保留为独立文件方便考前速览。</p>
+    <div class="stats">
+      <span class="stat"><b>477 / 477</b> 已作答</span>
+      <span class="stat"><b>241</b> 对 / <b>236</b> 错</span>
+      <span class="stat"><b>50.5%</b> 正确率</span>
+      <span class="stat"><b>84</b> 标记</span>
+      <span class="stat"><b>91 / 91</b> 知识点覆盖</span>
+    </div>
+  </div>
+  <div class="grid">
+    <a class="item" href="DOP-C02_复习强化总手册.html">
+      <span class="k">主文档 · 推荐</span>
+      <h2>DOP-C02 复习强化总手册</h2>
+      <p>全部内容合并：冲刺计划、高频错题、四件套与服务对比、AWS 设计背景、新考点、96 考点缺口、多账户/AssumeRole/IAM 速查、概念答疑、全部 236 道错题逐项解析（含 104 道新增错题事实核查）、脑图与决策树、完整 477 题状态表。</p>
+    </a>
+    <a class="item" href="DOP-C02_交互复习脑图.html">
+      <span class="k">考前速览</span>
+      <h2>DOP-C02 交互复习脑图</h2>
+      <p>自包含 HTML 交互脑图，可折叠/打印/导出 PDF，离线可用。</p>
+    </a>
+    <a class="item" href="DOP-C02%20练习复盘与题型强化.xlsx">
+      <span class="k">工作簿</span>
+      <h2>DOP-C02 练习复盘与题型强化.xlsx</h2>
+      <p>含旧 132 错逐项解析 + 最新完成的全部 477 题状态表、全部 236 错题清单和统计。</p>
+    </a>
+    <a class="item" href="archive/index.html">
+      <span class="k">归档</span>
+      <h2>历史分册归档</h2>
+      <p>原来的 01–16 分册、README、旧版 index 等保留备查；内容均已并入总手册。</p>
+    </a>
+    <a class="item" href="../AWS_DOP-C02_五层知识体系与备考知识库.xlsx">
+      <span class="k">主知识库</span>
+      <h2>AWS_DOP-C02_五层知识体系与备考知识库.xlsx</h2>
+      <p>DOP-C02 五层知识体系主工作簿（含最新完成复盘表）。</p>
+    </a>
+  </div>
+  <p class="small" style="margin-top:18px">提示：如果浏览器缓存了旧页面，按 Ctrl+F5 / Cmd+Shift+R 强制刷新。</p>
+</main></body></html>
