@@ -4705,8 +4705,8 @@
    "C. 为账户配置启用 S3 保护功能的 Amazon GuardDuty。创建一个与 S3 存储桶相关联的发现相匹配的Amazon EventBridge 规则。将规则配置为使用 Amazon Simple Queue Service（Amazon SQS）队列作为目标。",
    "D. 在账户中创建一个 AWS CloudTrail 跟踪和一个新的 S3 存储桶。将跟踪配置为记录到新的 S3 存储桶。"
   ],
-  "answer": "A",
-  "explanation": "解释：\nAWS CloudTrail 可以让客户了解 AWS 账户中的 API 活动，包括 S3 对象级别的 API 操作。要捕获Amazon S3 中的对象级别 API 调用，必须启用 CloudTrail 的 S3 数据事件日志记录。这会记录诸如PutObject、GetObject 和 DeleteObject 等操作。此外，CloudTrail 还可以捕获由于凭证无效而被拒绝的API 调用事件，因此非常适合用于跟踪访问尝试。\n将日志记录到 Amazon CloudWatch 可以实现实时监控、警报和运营洞察，从而通过检测未经授权的访问尝试来增强安全性。"
+  "answer": "B",
+  "explanation": "解释：\nAmazon S3 服务器访问日志会记录对存储桶的请求，包括因凭证无效而被拒绝的请求。在应用程序存储桶上启用服务器访问日志并投递到新的 S3 存储桶，可以捕获对象级访问尝试，包括认证失败的调用。\nCloudTrail 不会记录认证失败的请求（提供的凭证无效），即使启用了 S3 data events 也是如此；它只记录认证通过但授权失败（AccessDenied）的请求和匿名请求。因此 A 不能满足“包括无效凭证调用”的要求。\nC 只提供 GuardDuty findings，不是 API 调用日志；D 依赖 CloudTrail 且未启用 S3 data events，同样记录不到认证失败请求。"
  },
  {
   "number": 355,

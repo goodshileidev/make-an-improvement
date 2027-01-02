@@ -4744,8 +4744,8 @@
    "C. Configure Amazon GuardDuty with S3 protection enabled for the account. Create an Amazon EventBridge rule that matches findings that are associated with the S3 bucket. Configure the rule to use an Amazon Simple Queue Service (Amazon SQS) queue as the target.",
    "D. Create an AWS CloudTrail trail and a new S3 bucket in the account. Configure the trail to log to the S3 new bucket."
   ],
-  "answer": "A",
-  "explanation": "Explanation:\nAWS CloudTrail provides visibility into API activity in an AWS account, including S3 object-level API operations. To capture object-level API calls in Amazon S3, CloudTrail S3 data events logging must be enabled. This logs actions such as PutObject, GetObject, and DeleteObject. Additionally, CloudTrail can capture events where API calls are rejected due to invalid credentials, making it suitable for tracking access attempts.\nLogging to Amazon CloudWatch allows real-time monitoring, alerts, and operational insights, which enhances security by detecting unauthorized access attempts."
+  "answer": "B",
+  "explanation": "Explanation:\nAmazon S3 server access logs record requests made to the bucket, including requests rejected because the credentials are invalid. Configuring server access logging on the application bucket and delivering logs to a new S3 bucket captures object-level access attempts, including authentication failures.\nCloudTrail does not deliver logs for requests that fail authentication (the provided credentials are not valid), even when S3 data events are enabled; it only logs requests that authenticate but fail authorization (AccessDenied) and anonymous requests. Therefore A cannot meet the requirement to include invalid-credential calls.\nC only provides GuardDuty findings, not API call logs. D relies on CloudTrail without S3 data events and still cannot log authentication failures."
  },
  {
   "number": 355,
