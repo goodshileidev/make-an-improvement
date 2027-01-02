@@ -4442,8 +4442,8 @@
    "E. 在 AWS 控制塔管理账户中创建一个 AWS Lambda 函数可以承担的 IAM 角色。授予该 IAM 角色在组织内任何账户中承担 AWSControlTowerExecution IAM 角色的权限。配置 Lambda 函数使用新创建的 IAM 角色。",
    "F. 在 AWS 控制塔管理账户中配置 Amazon EventBridge 规则，以便在 AWS 账户更新或注册到 AWS 控制塔时，或者在着陆区更新时调用 AWS Lambda 函数。重新注册组织中的每个 Organizations 组织单元。"
   ],
-  "answer": "CDE",
-  "explanation": "解释：\nC 和 F：在 AWS 控制塔管理账户中使用 Amazon EventBridge 规则有助于确保在组织单位（OU）注册、重新注册或账户更新/注册事件发生时自动触发 Lambda 函数。这种设置使得自定义设置能够自动应用于现有和新的 AWS 账户。\n在 AWS 控制塔管理账户中创建一个 Lambda 函数可以承担的 IAM 角色，使其能够管理组织内所有账户的AWS Config。此角色需要有权承担 AWS Control Tower 在每个账户中已建立的 AWSControlTowerExecution IAM 角色。\n此步骤组合确保对 AWS Config 配置记录器所做的自定义设置能够自动应用于 AWS Control Tower 中当前和未来的账户，且只需极少的人工干预。"
+  "answer": "DEF",
+  "explanation": "解释：\nF 正确：AWS Control Tower 会对账户注册/更新和着陆区更新发出生命周期事件，管理账户中的 EventBridge 规则可据此调用 Lambda；重新注册每个已注册 OU 可把自定义应用到现有账户，未来账户注册也会触发该规则。\nD 和 E：Lambda 先承担管理账户中的 IAM 角色（E），该角色再被授权承担 Control Tower 在每个成员账户中创建的 AWSControlTowerExecution 角色（D），从而修改所有账户的 AWS Config 配置记录器。\nC 不正确：根 OU 不是可直接重新注册的治理目标，Control Tower 要求逐个重新注册已注册的 OU；并且只监听 OU 注册事件的规则覆盖不了未来新账户注册事件。\nB 不正确：Config 委托管理员账户中的 Lambda 只能修改委托管理员账户自己的配置记录器，不能修改所有成员账户。"
  },
  {
   "number": 335,

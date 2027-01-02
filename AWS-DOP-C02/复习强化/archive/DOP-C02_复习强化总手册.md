@@ -3144,7 +3144,7 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 | Q310 | D 误把 S3 CRR 当成 CodePipeline 跨区域工件机制（CodePipeline 需要目标区域的 artifact store 桶，CRR 不是）；A 默认“跨区域 S3 地址可直接部署”不成立。 |
 | Q313 | F 把调用权限归到被调用的状态机自身（实际是 EventBridge 规则目标角色的权限，E 已覆盖）；A 把 schema discovery 当作 pattern 匹配调试工具，不符合其用途。 |
 | Q318 | F 的“subscription filter 以 EventBridge 为目标”不存在；统计次数应使用 metric filter（E）。 |
-| Q334 | 无（均为真实服务/机制，差异在触发事件与跨账户代入方案是否正确）。 |
+| Q334 | C 的“重新注册根 OU”配置不成立（根 OU 不是可重新注册的治理目标）；B 的 Config 委托管理员 Lambda 只覆盖委托管理员账户自身，不能覆盖所有成员账户。 |
 | Q336 | C/D 的“self-managed permissions + 以 root OU 为部署目标”不成立——OU 目标仅支持 service-managed 权限。 |
 | Q337 | B 的 Synchronous Express 工作流不能被 S3/EventBridge 事件异步触发；Map 状态不适用于“同时执行多个不同任务”（应用 Parallel）。 |
 | Q344 | 无（均为真实服务；错误项的问题是开发量更大/需额外封装，而非不存在）。 |
@@ -3187,12 +3187,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q1｜正确答案 A｜你的答案 B｜CloudWatch Logs 与 Logs Insights
 
-> **作答复盘**
-> - **错选 B**　Logs Insights 能查出各版本的响应码分布，但运行查询不会持续向 CloudWatch 发布按操作、版本和响应码分组的计数指标。
-> - **应选 A**　Lambda 把三个字段写入日志。按操作匹配的指标筛选器每命中一次就计数，并把响应码、应用版本作为维度。
->
-> AWS 文档　[日志指标筛选器](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
-
 - **题干要点**：需按 API operation、response code 和 user-agent 中的 application version 统计指标；Lambda 已能提取这三个字段。
 - **逐项事实核查**：
   - A ✅：Lambda 写 CloudWatch Logs，用 metric filter 对每种操作增量计数，并把 response code、application version 设为 metric dimensions。
@@ -3202,13 +3196,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 的“用 Logs Insights query 自动 populate CloudWatch metrics”不是原生功能；C 的“Lambda 响应元数据写入 ALB access logs”不存在；D 的 X-Ray insights 不会生成带自定义维度的 CloudWatch 指标。
 
 #### Q6｜正确答案 A、D、F｜你的答案 A、C、F｜KMS 与 ACM 加密管理
-
-> **作答复盘**
-> - **已选对 A、F**　这些选项可以保留。
-> - **错选 C**　选项只在源账户直接建 grant，跳过了题库采用的跨账户授权步骤。共享 AMI 不会随之授予目标账户 Auto Scaling 使用加密密钥的权限。
-> - **漏选 D**　源账户先在密钥策略中允许目标账户创建授权，再由目标账户为自己的 Auto Scaling 服务关联角色创建 grant，使它能使用加密快照。
->
-> AWS 文档　[跨账户密钥授权](https://docs.aws.amazon.com/autoscaling/ec2/userguide/key-policy-requirements-EBS-encryption.html)
 
 - **题干要点**：源账户有未加密 AMI 和公司创建的 KMS key，目标账户 ASG 要从共享 AMI 启动；要求所有共享的 AMI 必须加密（选三）。
 - **逐项事实核查**：
@@ -3222,11 +3209,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q7｜正确答案 A、D｜你的答案 B、D｜CodeDeploy 与 Auto Scaling 组集成
 
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 B**　AppSpec 告诉部署代理复制哪些文件、何时运行脚本。它既不安装代理，也不授予实例访问 CodeDeploy 的 IAM 权限。
-> - **漏选 A**　新建含 CodeDeploy agent 的 AMI 版本，并给 EC2 实例的 IAM role 授予访问 CodeDeploy 的权限。
-
 - **题干要点**：用 CodeDeploy 承担部署阶段，目标为 ASG 中的 EC2 实例（来自公共 AMI），应用打包为 RPM（选两）。
 - **逐项事实核查**：
   - A ✅：新建含 CodeDeploy agent 的 AMI 版本，并给 EC2 实例的 IAM role 授予访问 CodeDeploy 的权限。
@@ -3238,10 +3220,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q9｜正确答案 C｜你的答案 B｜策略即代码与持续合规
 
-> **作答复盘**
-> - **错选 B**　Trusted Advisor 不提供题目所需的 90 天轮换检查结果。即使 Lambda 定时读取检查结果，也拿不到判定所需的密钥轮换记录。
-> - **应选 C**　开发 AWS Config 自定义规则（Lambda 评估密钥的创建/轮换时间），超过 90 天时发布到 SNS。
-
 - **题干要点**：KMS 密钥采用手动轮换，需在密钥超过 90 天未轮换时通知安全团队。
 - **逐项事实核查**：
   - A ❌：KMS 没有“密钥超过 90 天自动发布到 SNS”的配置或事件。
@@ -3251,14 +3229,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A、D 的“KMS/Security Hub 在密钥超过 90 天时发布到 SNS”均无此功能；B 的 Trusted Advisor 无此检查项。
 
 #### Q11｜正确答案 B、C、F｜你的答案 A、D、E｜IAM Identity Center 与身份联合
-
-> **作答复盘**
-> - **错选 A**　单独写 IAM 策略没有完成授权。Identity Center 需要通过权限集把这条标签条件应用到用户登录目标账户时使用的角色。
-> - **错选 D**　选项把组直接分配给 OU 和 IAM 策略。账户访问分配需要指定目标 AWS 账户、用户或组，以及权限集。
-> - **错选 E**　直接给用户打标签不会把外部身份源的属性送入角色会话。题目要求使用 IdP 维护的属性，还需要配置访问控制属性映射。
-> - **漏选 B**　创建 permission set，内联策略用 aws:PrincipalTag 条件限定权限范围。
-> - **漏选 C**　在 IdP 建组，把组分配给 account 和 permission set。
-> - **漏选 F**　启用 attributes for access control，把 IdP 属性映射为 key-value 键值对。
 
 - **题干要点**：Control Tower landing zone，IAM Identity Center 使用外部 IdP（SAML 2.0）；需最小权限、团队只管理自己的资源（选三）。
 - **逐项事实核查**：
@@ -3272,10 +3242,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q24｜正确答案 B｜你的答案 D｜自愈与故障转移
 
-> **作答复盘**
-> - **错选 D**　用户数据默认在首次启动时运行。仅把脚本放进去，没有持续探测实例是否失去响应，也没有触发重启的机制。
-> - **应选 B**　用 OpsWorks auto healing 在实例无响应时 stop/start，并通过生命周期事件从 S3 拉取元数据。
-
 - **题干要点**：单台 EC2 运行应用，元数据在 S3，实例重启后须重新获取；实例无响应时须自动重启或重新拉起。
 - **逐项事实核查**：
   - A ❌：CloudWatch alarm 的 recover action 只针对 StatusCheckFailed_System，不是任意 stop/start；且 S3 event notification 不能直接“push 到实例”。
@@ -3286,10 +3252,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q28｜正确答案 D｜你的答案 C｜EC2 Auto Scaling
 
-> **作答复盘**
-> - **错选 C**　CloudWatch Logs subscription filter 只能匹配日志事件，不能匹配 EC2 生命周期事件。CloudWatch agent 也不能作为事件目标执行脚本。
-> - **应选 D**　Terminating:Wait 生命周期钩子 + EventBridge 规则匹配 EC2 Instance-terminate Lifecycle Action 事件 → Lambda → SSM Run Command 收集日志上传 S3 → CompleteLifecycleAction。
-
 - **题干要点**：实例因 ELB 健康检查失败被终止，需在终止前自动收集应用日志。
 - **逐项事实核查**：
   - A ❌：Pending:Wait 是启动阶段的生命周期状态，不是终止阶段。
@@ -3299,13 +3261,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 的“用 CloudWatch subscription filter 匹配 EC2 事件”“事件触发 CloudWatch agent”均不存在；B 的 Config 规则名不存在；A 状态用错。
 
 #### Q40｜正确答案 B、D｜你的答案 B、E｜多可用区与多区域架构
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 B**　这些选项可以保留。
-> - **题库未计分 E**　按单可用区 NAT 网关的设计，一个网关所在的可用区故障时会断开所有依赖它的出站流量。若采用区域型 NAT 网关，E 描述的跨区能力已经存在，不能据此排除 E。
-> - **漏选 D**　题库按分区型 NAT 网关出题。每个可用区各建一个网关，私有子网指向本区网关，单区故障就不会切断其他区的公网出口。
->
-> AWS 文档　[区域型 NAT 网关](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html)
 
 - **题干要点**：单台 EC2 Web 服务器 + 单台 NAT instance，需整体高可用（选两）。
 - **逐项事实核查**：
@@ -3318,10 +3273,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q41｜正确答案 C｜你的答案 D｜告警到工单与聊天自动化
 
-> **作答复盘**
-> - **错选 D**　在 pipeline 阶段代码里直接调 webhook，覆盖不了审批请求等事件，也不是状态变化驱动的。
-> - **应选 C**　EventBridge 规则匹配 CodePipeline Pipeline Execution State Change → SNS → 订阅的 Lambda 把事件详情发到 webhook。
-
 - **题干要点**：CodePipeline 多阶段流水线，test 与 deploy 之间有 manual approval；需把流水线状态和审批请求近实时发到 chat webhook。
 - **逐项事实核查**：
   - A ❌：CodePipeline 的 Execution State Change 是 EventBridge 事件，不写 CloudWatch Logs；CloudWatch Logs subscription filter 的目标也不包括 SNS。
@@ -3331,12 +3282,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 把 EventBridge 事件当成 CloudWatch Logs 日志，且 subscription filter 不能直接订阅 SNS；B 把 CodePipeline 状态变化当作 CloudTrail 事件；D 的方式不满足“审批请求/状态变化自动通知”。
 
 #### Q44｜正确答案 D｜你的答案 B｜数据库故障转移与切换演练
-
-> **作答复盘**
-> - **错选 B**　自定义端点只决定连接发往哪些实例，不能提升跨区域副本。CloudTrail 记录操作，选项也没有把数据库故障事件交给 Lambda 的触发规则。
-> - **应选 D**　EventBridge 把故障事件交给 Lambda，函数提升副本并把新端点写到 Parameter Store。应用连接失败后重新读取端点，才能切到可写实例。
->
-> AWS 文档　[告警调用 Lambda](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-actions-Lambda.html) · [提升副本](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Replication.CrossRegion.Promote.html)
 
 - **题干要点**：Aurora MySQL 兼容多 AZ 集群 + 跨 Region 只读副本做 DR，需在故障时自动把副本 promote 为主库。
 - **逐项事实核查**：
@@ -3348,10 +3293,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q45｜正确答案 C｜你的答案 D｜自愈与故障转移
 
-> **作答复盘**
-> - **错选 D**　主机掉电或物理网络故障会触发系统状态检查失败。D 监控的是实例内部故障，重启也不会迁移到健康的宿主机。
-> - **应选 C**　对 StatusCheckFailed_System 建 alarm，选 EC2 recover 动作，实例在新主机恢复，保留 instance ID、EBS 卷和 IP。
-
 - **题干要点**：单台 EC2 + EBS 的 staging 网站，要求在网络连接问题或供电故障时快速恢复且尽量少丢数据。
 - **逐项事实核查**：
   - A ❌：ASG desired=1 会终止并替换实例，原 EBS 数据随实例删除（默认 DeleteOnTermination），不是少丢数据的恢复。
@@ -3361,10 +3302,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 的“生命周期钩子 detach EBS 卷”不存在；D 把 Instance 状态检查/reboot 用于主机级 system 故障，与 CloudWatch/EC2 实际行为不符。
 
 #### Q48｜正确答案 D｜你的答案 A｜Organizations 与 Control Tower 账户工厂
-
-> **作答复盘**
-> - **错选 A**　Service Catalog 只提供可供申请的产品。新账户加入时，这个方案没有自动部署的触发条件，还要手工执行 CLI 步骤。
-> - **应选 D**　部署 Customizations for AWS Control Tower（CfCT），CodeCommit 仓库放 CloudFormation 模板与 SCP JSON，新账户/新 OU 自动应用。
 
 - **题干要点**：通过 Control Tower Account Factory 新建账户时，自动部署按 OU/账户定制的 CloudFormation 模板与 SCP，要求最自动化。
 - **逐项事实核查**：
@@ -3376,10 +3313,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q50｜正确答案 B｜你的答案 A｜Route 53 路由策略与区域切换
 
-> **作答复盘**
-> - **错选 A**　Lambda 读写同 Region 的普通 DynamoDB 表，两个 Region 数据不复制、不一致。也没有 latency-based routing。
-> - **应选 B**　Route 53 latency-based routing + health checks → 各区域 API Gateway → 区域 Lambda → DynamoDB global table（跨区复制）。
-
 - **题干要点**：API Gateway + Lambda + DynamoDB 三层，服务北美和欧洲用户，要求高可靠且低延迟。
 - **逐项事实核查**：
   - A ❌：Lambda 读写同 Region 的普通 DynamoDB 表，两个 Region 数据不复制、不一致；也没有 latency-based routing（你选的）。
@@ -3390,10 +3323,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q51｜正确答案 C｜你的答案 B｜变更集与嵌套栈
 
-> **作答复盘**
-> - **错选 B**　参数区不能用 Fn::ImportValue 读取其他栈的导出值。嵌套栈的 TemplateURL 需要的是模板地址，填入这个字段也不会把导出值传给资源。
-> - **应选 C**　嵌套栈封装公共组件，用 Fn::ImportValue 引入 VPC/subnet 导出值，用 CreateChangeSet/ExecuteChangeSet 更新已有环境。
-
 - **题干要点**：网络团队用 CloudFormation 导出 VPC/subnet 值；开发环境含 ALB、ASG、SG、DynamoDB 等公共组件，需自动创建并便于更新。
 - **逐项事实核查**：
   - A ❌：CloudFormation StackSets 没有“Count 输入参数”这种按数量创建多环境的机制；UpdateStackSet 也不适用于此。
@@ -3403,13 +3332,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 的 StackSets “Count 参数”不存在；B、D 的“Fn::ImportValue 用于 Parameters 段”不符合 CloudFormation 语法。
 
 #### Q53｜正确答案 A、B、E｜你的答案 A、C、D｜漏洞扫描与 Inspector
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 C**　inspector:StartAssessmentRun 属 Inspector Classic 的 assessment run 模型，新版 Inspector 是持续扫描。且这是调用者权限，与实例未被扫描无关。
-> - **错选 D**　EC2 Instance Connect 用于 SSH 登录，与 Inspector 扫描无关。
-> - **漏选 B**　安全组允许出站 443 到 AWS Systems Manager 服务端点。
-> - **漏选 E**　给实例关联的 instance profile 授予与 SSM 通信的权限（如 AmazonSSMManagedInstanceCore）。
 
 - **题干要点**：已启用 Inspector（delegated administrator + 全部成员账户扫描），部分 EC2 出现在 “not scanning”，需排查原因（选三）。
 - **逐项事实核查**：
@@ -3423,10 +3345,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q54｜正确答案 C｜你的答案 D｜源码仓库与 CodeConnections 集成
 
-> **作答复盘**
-> - **错选 D**　pullRequestStatusChanged 关注 PR 状态变化。新建 PR 或追加提交时状态可能一直是打开，测试便没有机会启动，后续的评论也就不会产生。
-> - **应选 C**　EventBridge 匹配 pullRequestCreated 与 pullRequestSourceBranchUpdated → Lambda 触发 CodePipeline（CodeBuild 跑测试）→ 把 CodeBuild badge 作为 PR 评论发布。
-
 - **题干要点**：CodeCommit PR 需自动跑长时间测试，并让 reviewer 在 PR review 中直接看到测试结果。
 - **逐项事实核查**：
   - A ❌：pullRequestStatusChanged 在 PR 状态变化时触发（如关闭/合并），不是创建或新提交时；无法保证每个 PR 都被测试。
@@ -3437,10 +3355,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q70｜正确答案 D｜你的答案 A｜Systems Manager Automation 与 State Manager
 
-> **作答复盘**
-> - **错选 A**　SNS topic 不能直接调用 SSM Automation runbook，SNS 订阅端点里没有 Automation/runbook。
-> - **应选 D**　Automation runbook 执行重启应用脚本。EventBridge 规则响应 CloudWatch alarm 进入 ALARM 状态（CloudWatch Alarm State Change 事件），以 runbook 为 target。
-
 - **题干要点**：CloudWatch Logs 告警经 SNS 通知工程师手工重启应用；需自动重启应用（非重启实例），且运维最省。
 - **逐项事实核查**：
   - A ❌：SNS topic 不能直接调用 SSM Automation runbook，SNS 订阅端点里没有 Automation/runbook（你选的）。
@@ -3450,11 +3364,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 的“配置 SNS 直接调用 runbook”不存在；C 的“Lambda 作为 SNS event destination”概念错误（是 SNS 订阅 Lambda，不是 event destination）。
 
 #### Q71｜正确答案 A、C、E｜你的答案 B、C、E｜EventBridge 事件驱动响应
-
-> **作答复盘**
-> - **已选对 C、E**　这些选项可以保留。
-> - **错选 B**　GetLoginProfile 是查询登录配置的读取操作。创建 IAM 用户产生的是 CreateUser 事件，监听 B 会漏掉新用户。
-> - **漏选 A**　EventBridge 规则匹配 CloudTrail 中的 IAM CreateUser API 调用。
 
 - **题干要点**：新出现 IAM user 时立即禁用其凭证，并通知安全团队（选三）。
 - **逐项事实核查**：
@@ -3468,12 +3377,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q88｜正确答案 A｜你的答案 B｜Systems Manager Automation 与 State Manager
 
-> **作答复盘　·　注意题库前提**
-> - **错选 B**　每次加节点要手工改文件、commit 再部署，不是自动化。CodeDeploy 部署组也不会随实例加入自动重生成配置。
-> - **应选 A**　旧题使用 OpsWorks Stacks 的 Configure 事件，节点变化后由 Chef 重建配置并重启服务。该服务已停用，只记住由成员变化自动触发配置更新这一点。
->
-> AWS 文档　[OpsWorks 服务说明](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/aws-opsworks.html)
-
 - **题干要点**：集群增删节点时必须更新 /etc/cluster/nodes.config（列出当前节点 IP）并重启服务，要求自动化。
 - **逐项事实核查**：
   - A ✅：用 OpsWorks Stacks 分层，Chef recipe 生成 nodes.config 并重启服务，绑定到 Configure 生命周期事件，节点变化时自动执行。
@@ -3483,12 +3386,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 用 UserData 实现“持续监听新增实例并更新所有节点”，与 UserData 只在首次启动运行的实际行为相反；B、C 依赖人工编辑提交。
 
 #### Q92｜正确答案 A｜你的答案 C｜EventBridge 事件驱动响应
-
-> **作答复盘**
-> - **错选 C**　Run Command 面向受管节点执行命令，不能在 SNS 主题上运行格式化脚本。即使命中违规事件，也没有生成指定格式的通知。
-> - **应选 A**　EventBridge 规则匹配 restricted-ssh 的 NON_COMPLIANT 评估结果，用 input transformer 定制消息后发布到 SNS。
->
-> AWS 文档　[Config 通知](https://docs.aws.amazon.com/config/latest/developerguide/notifications-for-AWS-Config.html) · [SNS 消息过滤](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html)
 
 - **题干要点**：Config 的 restricted-ssh 规则，需在安全组 NON_COMPLIANT 时实时发送含安全组名称和 ID 的定制通知。
 - **逐项事实核查**：
@@ -3500,12 +3397,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q95｜正确答案 B｜你的答案 D｜基础设施变更流水线与回滚
 
-> **作答复盘**
-> - **错选 D**　rollback-stack 命令存在，但只适用于 CREATE_FAILED 或 UPDATE_FAILED。题中已经进入 UPDATE_ROLLBACK_FAILED，手动删掉伸缩组也没有修复角色缺失的权限。
-> - **应选 B**　先补回角色管理伸缩组所需的权限，再执行 continue-update-rollback，让 CloudFormation 从中断处继续回滚。
->
-> AWS 文档　[rollback-stack](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/rollback-stack.html) · [continue-update-rollback](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/continue-update-rollback.html)
-
 - **题干要点**：栈更新失败且回滚失败，状态为 UPDATE_ROLLBACK_FAILED（ASG 资源失败）；不允许绕过 CloudFormation 修改资源。
 - **逐项事实核查**：
   - A ❌：update-stack-set 只用于 StackSet，不能解决单个栈的 UPDATE_ROLLBACK_FAILED。
@@ -3515,12 +3406,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 的 rollback-stack CLI 命令不存在；C 的 cancel-update-stack 适用状态与题目相反。
 
 #### Q102｜正确答案 A｜你的答案 D｜安全事件响应
-
-> **作答复盘**
-> - **错选 D**　CloudTrail 可以委派管理员，但跟踪记录本身不能识别受侵实例。SCP 也无法主动打开流日志，这条路径缺少产生威胁发现的检测服务。
-> - **应选 A**　在管理账户指定 GuardDuty administrator account。把现有账户加为成员（新账户可组织级自动启用）。在管理员账户建 EventBridge 规则匹配 GuardDuty 事件并转发到 SNS。
->
-> AWS 文档　[CloudTrail 委派管理](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-add-delegated-administrator.html)
 
 - **题干要点**：Organizations 多账户（EC2+S3），需检测被入侵 EC2、可疑网络活动、异常 API 调用，覆盖现有与未来账户，并通过现有 SNS 通知。
 - **逐项事实核查**：
@@ -3532,10 +3417,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q105｜正确答案 B｜你的答案 C｜CloudFormation 自定义资源、宏与模块
 
-> **作答复盘**
-> - **错选 C**　自定义资源要向响应 URL 返回执行结果。给 Lambda 增加 UpdateStack 权限不会发送这个响应，栈仍会等到超时。
-> - **应选 B**　自定义资源 Lambda 必须向 CloudFormation 提供的 pre-signed URL（ResponseURL）返回响应（Status SUCCESS/FAILED、PhysicalResourceId 等），否则 CFN 等到超时。
-
 - **题干要点**：自定义资源 Lambda 已成功创建 AD Connector，但 CloudFormation 一直停在 CREATE_IN_PROGRESS。
 - **逐项事实核查**：
   - A ❌：Lambda 代码成功退出不等于 CloudFormation 收到完成信号。
@@ -3546,10 +3427,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q109｜正确答案 A｜你的答案 B｜EventBridge 事件驱动响应
 
-> **作答复盘**
-> - **错选 B**　cloudtrail-enabled 按周期检查。若日志恰好在检查后被关闭，要等下一轮才发现，无法把停记时间压到最短。
-> - **应选 A**　EventBridge 规则匹配 CloudTrail StopLogging 事件 → Lambda 调 StartLogging（ARN 取事件中的 resource），近实时恢复。
-
 - **题干要点**：CloudTrail 被关闭时自动重新开启，要求日志投递停机时间最少。
 - **逐项事实核查**：
   - A ✅：EventBridge 规则匹配 CloudTrail StopLogging 事件 → Lambda 调 StartLogging（ARN 取事件中的 resource），近实时恢复。
@@ -3559,11 +3436,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 把周期性 Config 评估当作实时检测；本题要求最少停机，轮询类方案（B/C/D）都产生明显延迟窗口。
 
 #### Q110｜正确答案 A、D｜你的答案 B、D｜CodeArtifact 制品仓库
-
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 B**　现有桶策略已经通过 aws:PrincipalOrgID 限定组织，组织内的 CodeBuild 角色也在范围内。换成单一角色 ARN 不能解决缺失的另一侧授权。
-> - **漏选 A**　CodeArtifact 的包数据存放在 S3，无互联网 VPC 需创建 Amazon S3 gateway endpoint 并更新子网路由表。
 
 - **题干要点**：仓库策略已允许 Principal "*" 且 aws:PrincipalOrgID 为组织 ID；CodeBuild 在无互联网的 VPC 中，已建 CodeArtifact VPC endpoint 仍下载失败（选两）。
 - **逐项事实核查**：
@@ -3576,10 +3448,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q113｜正确答案 C｜你的答案 A｜Run Command 与 Session Manager
 
-> **作答复盘**
-> - **错选 A**　EventBridge 没有“用户登录 EC2 实例”这类 EC2 事件。EC2 Instance Connect 依赖网络且不提供 Session Manager 式会话审计。cfn-init 也不解决访问模式。
-> - **应选 C**　Image Builder 重建 AMI 内置最新 SSM Agent。ASG 实例挂 AmazonSSMManagedInstanceCore 角色。Session Manager 登录（走已建 VPC endpoint）。会话日志写 S3。S3 事件通知经 SNS 通知安全团队。
-
 - **题干要点**：多账户、无互联网（已建 VPC endpoints）的定制 AMI EC2，需集中可控的登录访问，并在每次访问时通知安全团队。
 - **逐项事实核查**：
   - A ❌：EventBridge 没有“用户登录 EC2 实例”这类 EC2 事件；EC2 Instance Connect 依赖网络且不提供 Session Manager 式会话审计；cfn-init 也不解决访问模式（你选的）。
@@ -3589,12 +3457,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 的“EventBridge 监听 EC2 登录事件”不存在；D 的“AWS Config 附加 SCP”与“SCP 用于允许连接 SSM”均不存在且与 SCP 行为相反；B 与无互联网前提冲突。
 
 #### Q127｜正确答案 C、D｜你的答案 B、E｜基础设施变更流水线与回滚
-
-> **作答复盘**
-> - **错选 B**　drift detection 只做差异检测，不会自动修复/恢复资源，也不能推进回滚。
-> - **错选 E**　UPDATE_ROLLBACK_FAILED 状态下不能直接 UpdateStack，必须先完成回滚。
-> - **漏选 C**　执行 ContinueUpdateRollback（可跳过无法回滚的资源）是恢复该状态的标准操作。
-> - **漏选 D**　先把阻碍回滚的资源恢复到栈预期的状态，否则重试时仍会碰到同一处差异，回滚无法完成。
 
 - **题干要点**：CloudFormation 模板更新失败后自动回滚，堆栈卡在 UPDATE_ROLLBACK_FAILED，需两步让回滚完成。
 - **逐项事实核查**：
@@ -3606,11 +3468,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 声称用 drift detection“自动恢复资源”，不存在这种修复能力；E 与 CloudFormation 实际行为相反（该状态禁止普通更新）。
 
 #### Q129｜正确答案 B、C、E｜你的答案 A、B、C｜CodeBuild 构建与测试自动化
-
-> **作答复盘**
-> - **已选对 B、C**　这些选项可以保留。
-> - **错选 A**　构建结束时删除文件只能清理工作目录。明文凭证仍留在源代码或构建配置中，能读取它们的人仍能看到凭证。
-> - **漏选 E**　用 SSM Run Command 代替 scp/ssh，避免密钥文件和开放 SSH。
 
 - **题干要点**：buildspec.yaml 把 AK/SK 和 DB 密码明文写入 env，通过 scp/ssh 直连实例；要求按安全最佳实践整改（选三）。
 - **逐项事实核查**：
@@ -3624,10 +3481,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q136｜正确答案 A｜你的答案 D｜流水线自动化测试分层
 
-> **作答复盘**
-> - **错选 D**　Multi-AZ 集群本身就存在，先部署更新、失败再 failover 无法回退数据变更，也不是部署前测试。
-> - **应选 A**　CodeBuild buildspec 从生产快照恢复 DB cluster，跑集成测试后删除，属于部署前的隔离测试。
-
 - **题干要点**：生产为 RDS Multi-AZ DB cluster，CI 需在部署到生产库之前测试变更。
 - **逐项事实核查**：
   - A ✅：CodeBuild buildspec 从生产快照恢复 DB cluster，跑集成测试后删除，属于部署前的隔离测试。
@@ -3637,11 +3490,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 中的“Update requires: Replacement property”只是 CloudFormation 文档的标注，并非可编写的配置属性；D 的 failover 只切换可用性，不会撤销已执行的数据库变更。
 
 #### Q138｜正确答案 B、D｜你的答案 A、D｜KMS 与 ACM 加密管理
-
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 A**　默认 aws/secretsmanager 密钥由 AWS 管理，其密钥策略不可编辑，无法用它限制为仅 Lambda 解密。
-> - **漏选 B**　新建 CMK 信任 Secrets Manager 并仅允许 Lambda 执行角色解密，Secret 改用该 CMK。
 
 - **题干要点**：Secrets Manager 用默认 KMS 密钥加密，需确保只有 Lambda 执行角色能读取，且遵循最小权限（选两）。
 - **逐项事实核查**：
@@ -3654,12 +3502,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q140｜正确答案 A｜你的答案 C｜CodePipeline 流水线编排
 
-> **作答复盘**
-> - **错选 C**　CloudWatchAlarm 可以作为阶段条件规则。C 把它当作可添加的流水线动作，未配置按告警状态让阶段检查失败的实际机制。
-> - **应选 A**　在相邻区域的部署阶段之间调用 Step Functions 检查告警。若状态为 ALARM，工作流返回失败，流水线就不会继续向下一区域发布。
->
-> AWS 文档　[阶段条件](https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference-CloudWatchAlarm.html)
-
 - **题干要点**：多 Region 流水线每个 Region 一阶段，需在进入下一 Region 前确认 CloudWatch alarm 未处于 ALARM。
 - **逐项事实核查**：
   - A ✅：级间新阶段调用 Step Functions 检查 alarm，ALARM 时以错误退出，从而阻断流水线。
@@ -3670,10 +3512,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q153｜正确答案 B｜你的答案 C｜策略即代码与持续合规
 
-> **作答复盘**
-> - **错选 C**　“确保各 IAM 组没有 associate-address 权限”只是移除允许、不是显式 Deny，若用户通过其他策略获得权限仍可附着。定时 Lambda 也非持续检测。
-> - **应选 B**　IAM 组附加 Deny associate-address 策略进行预防。自定义 AWS Config rule 持续检查带 production 标签的实例是否绑定 EIP 并告警。
-
 - **题干要点**：禁止开发者把 EIP 附着到实例，并且生产实例在任何时刻挂有 EIP 时都要通知安全团队。
 - **逐项事实核查**：
   - A ❌：Athena 查 CloudTrail 只能事后审计，Lambda 解除是事后补救，不满足“任何时刻”的持续检测。
@@ -3683,11 +3521,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 中“给 EC2 实例的 IAM role 加 deny associate-address 权限即可阻止开发者操作”不成立（实例角色只限制实例上的 API 调用）；C 的“没有权限”不能替代 Deny 策略。
 
 #### Q165｜正确答案 A、B、E｜你的答案 B、D、E｜Auto Scaling 活动与生命周期排查
-
-> **作答复盘**
-> - **已选对 B、E**　这些选项可以保留。
-> - **错选 D**　仅把 desired capacity 加 1 仍引用已删除的 AMI，扩容继续失败。
-> - **漏选 A**　原启动模板引用的 AMI 已删除。用可用的新 AMI 建模板并让伸缩组引用它，扩容时才有可启动的镜像。
 
 - **题干要点**：ASG 使用的 AMI 被删除，扩容因 AMI ID 不存在失败；实例无引导脚本，需三步恢复（选三）。
 - **逐项事实核查**：
@@ -3701,10 +3534,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q171｜正确答案 B｜你的答案 D｜CodeBuild 构建与测试自动化
 
-> **作答复盘**
-> - **错选 D**　report group 不能作为 artifact 配置，CodeBuild 没有“把 report group 设为 artifact 并设对象过期”的机制。
-> - **应选 B**　buildspec 中配置 report group。EventBridge 在构建完成时触发 Lambda 把报告复制到 S3。S3 Lifecycle 90 天过期。
-
 - **题干要点**：CodeBuild 输出测试报告，需保留 90 天。
 - **逐项事实核查**：
   - A ❌：S3 deploy action 是部署制品到 S3 的动作，不处理测试报告。
@@ -3715,10 +3544,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q173｜正确答案 B｜你的答案 A｜Systems Manager Automation 与 State Manager
 
-> **作答复盘**
-> - **错选 A**　CloudFormation launch template 没有 SSMAssociation 属性，且单独创建 SSM document 不会自动关联到实例。
-> - **应选 B**　launch template 打标签。AWS::SSM::Association 按标签把 AWS-JoinDirectoryServiceDomain runbook 关联到实例。附加 AmazonSSMManagedInstanceCore 与 AmazonSSMDirectoryServiceAccess。
-
 - **题干要点**：Windows EC2 加入 AWS Managed Microsoft AD，全部由 CloudFormation 定义，要求最高运维效率。
 - **逐项事实核查**：
   - A ❌：CloudFormation launch template 没有 SSMAssociation 属性，且单独创建 SSM document 不会自动关联到实例（你选的）。
@@ -3728,11 +3553,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 的 launch template 不存在 SSMAssociation 属性；C 的 runbook 名称不存在且 Association 不能以 ASG 为目标；D 的 SecretsManagerReadWrite 权限过宽。
 
 #### Q179｜正确答案 B、C、E｜你的答案 B、C、F｜Elastic Beanstalk 部署策略
-
-> **作答复盘**
-> - **已选对 B、C**　这些选项可以保留。
-> - **错选 F**　滚动更新会逐批替换旧版本，中途失败时部分实例已更新，可能留下混合版本，无法靠丢弃一组新实例就撤销此次发布。
-> - **漏选 E**　不可变部署保留原实例，先在独立的新实例组验证新版本。健康检查失败时可以直接终止新实例，旧版本继续服务。
 
 - **题干要点**：Ruby 应用部署到 EB，需 RDS 数据独立留存、自动扩缩与高可用、自动回滚、失败告警（选三）。
 - **逐项事实核查**：
@@ -3746,11 +3566,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q180｜正确答案 C、E｜你的答案 A、E｜跨账户流水线与审批门禁
 
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 A**　CodePipeline 没有“把 action 写入 CloudWatch Logs”的配置功能。
-> - **漏选 C**　审批是一次 API 操作。让 CloudTrail 把审计记录写入 S3，才能追查谁在什么时间提交了审批结果。
-
 - **题干要点**：安全团队成员须在部署生产前审批，且审批需被记录并长期保存（选两）。
 - **逐项事实核查**：
   - A ❌：CodePipeline 没有“把 action 写入 CloudWatch Logs”的配置功能（你选的）。
@@ -3762,10 +3577,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q181｜正确答案 C｜你的答案 A｜Service Catalog 自助交付
 
-> **作答复盘**
-> - **错选 A**　用 service role 部署不限定模板范围，drift detection 是手动/按需检测，不是自动监控。
-> - **应选 C**　仅通过 Service Catalog（用 launch constraint 以产品角色启动），并用 AWS Config rules 检测漂移。
-
 - **题干要点**：业务团队只能通过预批准的 CloudFormation 模板部署，并需自动监控资源漂移。
 - **逐项事实核查**：
   - A ❌：用 service role 部署不限定模板范围，drift detection 是手动/按需检测，不是自动监控（你选的）。
@@ -3775,11 +3586,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 中 EventBridge 不具备漂移检测能力；A 中 CloudFormation drift detection 不是自动持续监控。
 
 #### Q196｜正确答案 B、E｜你的答案 C、E｜cfn-init 与 cfn-signal 实例引导
-
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 C**　新建 Auto Scaling group 不会影响现有实例。AutoScalingScheduledAction 策略只用于计划扩缩容，与元数据更新无关。
-> - **漏选 B**　改为 cfn-init，并安装 cfn-hup 监听元数据变化来重新应用。
 
 - **题干要点**：修改模板 user data 并更新堆栈后，运行中的 EC2 未更新应用；实例已有 AmazonSSMManagedInstanceCore，需两步。
 - **逐项事实核查**：
@@ -3791,13 +3597,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 中 AutoScalingScheduledAction update policy 不用于更新元数据；D 中 user data 不能对已运行实例重新执行。
 
 #### Q197｜正确答案 B、D、E｜你的答案 A、C、E｜IAM Identity Center 与身份联合
-
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 A**　IAM Identity Center 的外部 IdP 只支持 SAML 2.0，无法接入仅支持 OIDC 的 auth.company.com。
-> - **错选 C**　选项用了 sts.amazon.com:aud。题目的 OIDC 提供商是 auth.company.com，信任条件应检查 auth.company.com:aud，否则匹配不到令牌的受众。
-> - **漏选 B**　用 provider URL、audience 创建 IAM OIDC identity provider。
-> - **漏选 D**　信任策略按 auth.company.com:aud 条件允许 OIDC IdP 代入角色。
 
 - **题干要点**：现有 IdP 仅支持 OIDC，应用需安全调用指定账户 S3 API（选三）。
 - **逐项事实核查**：
@@ -3811,12 +3610,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q201｜正确答案 B、C、E｜你的答案 B、E｜Application Auto Scaling 与 Lambda 并发
 
-> **作答复盘　·　注意题库前提**
-> - **已选对 B、E**　本题没有错选，只漏选了一项。
-> - **漏选 C**　B 已减少初始请求等待，E 已通过连接池减少反复建连。题目要求选三项，题库另计 C，用就近的区域只读副本分担读查询。它只有在存在跨区域读需求时才有额外收益。
->
-> AWS 文档　[Aurora 全球数据库](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html)
-
 - **题干要点**：Lambda 能扛峰值但初始突发有延迟，主因是频繁建立数据库连接；需三步提升弹性（选三）。
 - **逐项事实核查**：
   - A ❌：reserved concurrency 只保留/限制并发上限，不能消除初始突发冷启动。
@@ -3828,10 +3621,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q206｜正确答案 B｜你的答案 A｜CloudFormation Hooks 与主动控制
 
-> **作答复盘**
-> - **错选 A**　这个条件只在对象上传时检查加密请求头。即使桶在 CloudFormation 创建时没有配置 SSE-KMS，也不会触发 PutObject 的拒绝条件。
-> - **应选 B**　Control Tower proactive controls + CloudFormation hooks，在创建前主动阻断不合规资源。
-
 - **题干要点**：Control Tower + CloudFormation 创建 S3 桶时，要求强制使用 KMS 加密。
 - **逐项事实核查**：
   - A ❌：SCP 只对 s3:PutObject 请求头做限制，约束的是对象写入而非建桶时强制 KMS 加密，且不覆盖 CloudFormation 建桶路径（你选的）。
@@ -3841,11 +3630,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 的 SCP 条件针对 PutObject 加密头，不会强制桶创建时使用 KMS；C 的 detective controls 不具备创建时阻断能力。
 
 #### Q208｜正确答案 B、C、D｜你的答案 B、C、E｜容器可观测性与托管 Prometheus
-
-> **作答复盘**
-> - **已选对 B、C**　这些选项可以保留。
-> - **错选 E**　AMP 不通过用户侧 IAM role 发布 SNS，改角色权限无法授权 AMP 发消息。
-> - **漏选 D**　修改 SNS access policy，授予服务主体 aps.amazonaws.com sns:Publish 与 sns:GetTopicAttributes。
 
 - **题干要点**：EKS 工作负载用 Amazon Managed Service for Prometheus，需把告警发到同账户 SNS（选三）。
 - **逐项事实核查**：
@@ -3859,10 +3643,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q216｜正确答案 D｜你的答案 B｜无服务器弹性与异步调用
 
-> **作答复盘**
-> - **错选 B**　减小 batch size、提高队列吞吐配额、加并发都不处理无效消息，无法避免重试拖累有效数据。
-> - **应选 D**　保持 batch size，用 ReportBatchItemFailures 只上报失败项，并把无效消息送入 DLQ，避免阻塞有效消息。
-
 - **题干要点**：Lambda 处理 SQS 标准队列，存在无效数据消息导致有效消息错过处理时限，需保证有效消息按时完成。
 - **逐项事实核查**：
   - A ❌：增大 batch size 不解决无效数据；SQS 队列类型创建后不能原地从标准改为 FIFO。
@@ -3872,10 +3652,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 中“把现有标准队列改为 FIFO 队列”不成立（SQS 不支持原地转换队列类型，需新建队列）；C 的 S3 Transfer Acceleration 与该问题无关。
 
 #### Q222｜正确答案 B｜你的答案 C｜Organizations 与 Control Tower 账户工厂
-
-> **作答复盘**
-> - **错选 C**　StackSets 部署 AWS Config rules 只是检测控制，缺预防控制。
-> - **应选 B**　Control Tower landing zone + OUs + controls + trusted access，既有账号注册到对应 OU，新账号用 Account Factory 开通。
 
 - **题干要点**：Organizations 多账户、各团队安全配置不同，需预防性与检测性控制并覆盖未来新账户。
 - **逐项事实核查**：
@@ -3887,10 +3663,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q223｜正确答案 A｜你的答案 D｜源码仓库与 CodeConnections 集成
 
-> **作答复盘**
-> - **错选 D**　复制源码不会保留 Git 提交历史。AWS CLI 的仓库资源标签也不会给测试通过的那个提交添加 Git 标签。
-> - **应选 A**　用 native Git clone CodeCommit，测试通过后用 native Git 创建并推送 Git tag。
-
 - **题干要点**：CodeBuild 运行单测，通过后为最近一次 commit 打 tag。
 - **逐项事实核查**：
   - A ✅：用 native Git clone CodeCommit，测试通过后用 native Git 创建并推送 Git tag。
@@ -3900,10 +3672,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：CodeCommit 的 tag-resource 只是资源标签而非 Git tag，不存在通过 AWS CLI 创建 Git tag 的 API；AWS CLI 也不能直接复制仓库代码，需 git clone。
 
 #### Q224｜正确答案 A｜你的答案 B｜ECS 与 EKS 故障排查
-
-> **作答复盘**
-> - **错选 B**　EMF 用于输出自定义指标。ContainerInstanceCount 只反映容器实例数，不记录停止任务日志。
-> - **应选 A**　EventBridge rule 捕获 ECS task state change 事件写入 CloudWatch Logs，用 Logs Insights 分析。
 
 - **题干要点**：需记录并审查所有 stopped task 的错误。
 - **逐项事实核查**：
@@ -3915,10 +3683,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q226｜正确答案 C｜你的答案 B｜CodeDeploy 与 Auto Scaling 组集成
 
-> **作答复盘**
-> - **错选 B**　最少健康主机比例约束部署期间的可用主机数，不能指定新环境接收流量的比例。BeforeBlockTraffic 发生在旧环境撤流前，也不等于新环境收流前的验证。
-> - **应选 C**　蓝绿部署 + HalfAtAtime 部署配置（至少一半成功即成功）+ Automatically copy ASG + BeforeAllowTraffic 钩子删临时文件 + 终止原实例。
-
 - **题干要点**：需蓝绿式新实例群、逐半切换流量（≥50% 成功即通过）、切换前删临时文件、成功后删旧实例。
 - **逐项事实核查**：
   - A ❌：in-place 部署不会启动新实例群，OneAtATime 也不是蓝绿；AllowTraffic 钩子时机不对。
@@ -3929,12 +3693,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q229｜正确答案 D｜你的答案 A｜IAM 最小权限与角色设计
 
-> **作答复盘　·　注意题库前提**
-> - **错选 A**　在管理账户创建 IAM 用户扩大了身份管理范围。把跨账户角色限制为常用服务，仍然无法精确限定开发者只能管理指定服务的服务关联角色。
-> - **应选 D**　题库用权限边界限制开发角色的最大权限。边界本身必须把操作、服务名和角色范围限制到所需的服务关联角色，单纯允许创建任意策略和角色仍然过宽。
->
-> AWS 文档　[服务关联角色](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html)
-
 - **题干要点**：共享开发账户中的开发者只能创建和配置 service-linked IAM roles。
 - **逐项事实核查**：
   - A ❌：在管理账户创建 IAM 用户不符合最佳实践，跨账户角色“限定到 common services”也不是仅 SLR 能力（你选的）。
@@ -3944,12 +3702,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 与 PowerUserAccess 实际权限相反（其不授予 IAM 操作）；C 的 Deny iam:* 会阻断 SLR 创建；A 的管理账户 IAM 用户不是推荐做法。
 
 #### Q241｜正确答案 A、D｜你的答案 B、E｜Macie 敏感数据发现
-
-> **作答复盘**
-> - **错选 B**　S3 replication 直接复制原对象，无法在复制过程中脱敏，PII 会未匿名化就进入开发环境。Macie 也只发现不自动脱敏。
-> - **错选 E**　依赖 EC2 cron 去启动未创建的 S3 Batch Operations 作业，且该路径没有脱敏流程。
-> - **漏选 A**　生产桶启用 Macie，Step Functions 调 discovery job 脱敏后再复制到开发桶。对生产 key 解密、开发 key 加密。
-> - **漏选 D**　用 CloudFormation 在开发账户建环境，EventBridge 定时规则每周启动 Step Functions。
 
 - **题干要点**：跨账户每周从生产 S3 同步到开发，PII 必须先匿名化再移动，两环境不同 KMS key（选两）。
 - **逐项事实核查**：
@@ -3962,11 +3714,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q245｜正确答案 B、D｜你的答案 A、D｜跨账户访问与信任策略
 
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 A**　给每设备建 IAM 用户并附 AmazonElasticFileSystemFullAccess，权限过宽违反最小权限。
-> - **漏选 B**　Private CA 发设备证书 → IAM Roles Anywhere trust anchor/role/profile → 角色附 AmazonElasticFileSystemClientReadWriteAccess → aws_signing_helper 取凭证。
-
 - **题干要点**：本地设备经 Direct Connect 访问 EFS 配置，流量私密加密、最小权限、可按单设备吊销（选两）。
 - **逐项事实核查**：
   - A ❌：给每设备建 IAM 用户并附 AmazonElasticFileSystemFullAccess，权限过宽违反最小权限（你选的）。
@@ -3978,10 +3725,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q249｜正确答案 A｜你的答案 D｜EventBridge 事件驱动响应
 
-> **作答复盘**
-> - **错选 D**　CloudTrail data events 只覆盖 S3 对象级、Lambda 调用等数据事件，不含 RDS 存储自动扩缩。
-> - **应选 A**　EventBridge rule 响应 RDS storage autoscaling 事件 → Lambda 发布 CloudWatch 自定义指标 → dashboard 展示。
-
 - **题干要点**：需把 RDS 存储自动扩缩事件可视化到 CloudWatch dashboard。
 - **逐项事实核查**：
   - A ✅：EventBridge rule 响应 RDS storage autoscaling 事件 → Lambda 发布 CloudWatch 自定义指标 → dashboard 展示。
@@ -3992,10 +3735,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q251｜正确答案 A｜你的答案 B｜Systems Manager Automation 与 State Manager
 
-> **作答复盘**
-> - **错选 B**　AWS Config 自定义规则（用 Lambda 判定软件是否安装）+ 自动补救虽可调用 SSM document，但依赖 Config 录制与事后评估，还要开发自定义规则 Lambda，不是“检测所有实例并主动安装”的最直接方案。
-> - **应选 A**　State Manager association 指向全部 managed nodes 并引用 SSM document，持续按状态执行，新加入的受管节点也会被覆盖，符合“检测 + 缺失即装”。
-
 - **题干要点**：需在所有 EC2（Amazon Linux）上安装防病毒软件；要能发现全部实例，并在软件缺失时用 SSM document 安装。
 - **逐项事实核查**：
   - A ✅：State Manager association 指向全部 managed nodes 并引用 SSM document，持续按状态执行，新加入的受管节点也会被覆盖，符合“检测 + 缺失即装”。
@@ -4005,15 +3744,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 中“把 Inspector findings 关联到 Systems Manager document”不是 Inspector 的用法；D 中“把 Systems Manager Inventory 与 document 关联自动安装”不存在。Inspector/Inventory 都不是软件安装机制。
 
 #### Q259｜正确答案 A、D、F｜你的答案 A、C、E｜IAM 最小权限与角色设计
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 C**　把 iam:PassRole 限定给 CloudFormation 这部分是合理的，但仅授予部署角色 cloudformation:* 并没有允许它操作栈中的实际资源，也没有在信任策略中禁止开发者直接代入。
-> - **错选 E**　让开发者直接 assume 该角色部署，开发者就拥有该角色的写权限，可绕过 CloudFormation 手工改资源。
-> - **漏选 D**　题库意图是让部署角色只信任 cloudformation.amazonaws.com。原选项把代入动作写成 iam:AssumeRole，实际信任策略应写 sts:AssumeRole。
-> - **漏选 F**　题库强调传递角色时限定目标服务。要注意，iam:PassRole 应授予传递角色的调用方，部署角色还需要操作栈内资源的权限。把这些权限都放到部署角色上并不完整。
->
-> AWS 文档　[CloudFormation 服务角色](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html) · [传递角色](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
 
 - **题干要点**：只能用 CloudFormation 做变更；新角色 CloudFormationDeployment 只能被 CloudFormation 使用；开发者角色不能保留 AdministratorAccess，也不能直接代入它做手工变更。
 - **逐项事实核查**：
@@ -4027,12 +3757,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q264｜正确答案 C、D｜你的答案 A、E｜CodeArtifact 制品仓库
 
-> **作答复盘**
-> - **错选 A**　unlisted 只是不再出现在版本列表中，指定版本仍可下载安装，挡不住漏洞版本。
-> - **错选 E**　block direct publishing 让安全团队无法发布补丁。allow upstream 又会让漏洞版本继续从上游同步，两个方向都反了。
-> - **漏选 C**　archived 的包版本无法下载，可阻止漏洞版本。必要时还能恢复。
-> - **漏选 D**　origin control 设 allow direct publishing（安全团队能发布补丁版本），并 block upstream（不再从公共上游拉取同名漏洞版本）。
-
 - **题干要点**：内部用 CodeArtifact + 公共上游；最新版有严重漏洞需禁止下载，同时允许安全团队发布修复版本。
 - **逐项事实核查**：
   - A ❌：unlisted 只是不再出现在版本列表中，指定版本仍可下载安装，挡不住漏洞版本。
@@ -4044,11 +3768,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q267｜正确答案 B、D｜你的答案 C、D｜EC2 Auto Scaling
 
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 C**　lifecycle hook 用来等 bootstrap/应用就绪，会拉长实例注册可用时间，反而增加扩容延迟，且未用 warm pool。
-> - **漏选 B**　关键数据用 On-Demand + stopped 状态的 warm pool + 新 launch template 版本（detailed monitoring），缩短扩容延迟且不中断。
-
 - **题干要点**：关键数据不可中断、需低扩容延迟；非关键数据可中断且受内存驱动；要同时满足两者。
 - **逐项事实核查**：
   - A ❌：关键数据用 Spot 可能被回收，与“不可中断”冲突。
@@ -4059,11 +3778,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：E 的“预定义内存利用率指标类型”不存在（EC2 默认不提供内存指标）；A 用 Spot 承载不可中断负载违背要求。
 
 #### Q268｜正确答案 A、C、E｜你的答案 A、C、F｜容器可观测性与托管 Prometheus
-
-> **作答复盘**
-> - **已选对 A、C**　这些选项可以保留。
-> - **错选 F**　node_memory_utilization 是节点级指标，按 ClusterName 维度只是节点/集群汇总，无法定位到具体应用的内存问题。
-> - **漏选 E**　Service 维度的 pod_memory_utilization 是应用（Pod/Service）级内存利用率，可分析应用内存随时间的变化。
 
 - **题干要点**：EKS（EC2 节点）应用按 CPU 自动扩缩，高负载内存报错且扩不够，需长期收集分析“应用级”内存指标。
 - **逐项事实核查**：
@@ -4077,10 +3791,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q269｜正确答案 B｜你的答案 C｜安全事件响应
 
-> **作答复盘**
-> - **错选 C**　Container Insights 只有指标/日志，不能做登录尝试、API 调用、网络流量的安全摘要与调查。同样依赖自建 Athena/QuickSight，开销大。
-> - **应选 B**　GuardDuty EKS Audit Log Monitoring 检测威胁 + Detective 行为图（含 EKS audit logs 可选数据源）摘要呈现登录尝试、API 调用、网络流量并支持快速调查。
-
 - **题干要点**：EKS 大规模平台出现未授权登录/中断；需要覆盖登录尝试、API 调用、网络流量的整体摘要视图，快速调查 EKS 相关恶意行为，并减少日志管理开销。
 - **逐项事实核查**：
   - A ❌：自建 S3+Athena+QuickSight 仪表板只覆盖 EKS audit log 与 CloudTrail，没有网络流量分析，也不是“资源行为与交互的摘要视图”，日志管理开销高。
@@ -4090,12 +3800,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：无（各错误项都是真实服务，问题在于缺少 Detective 式摘要视图/网络流量分析或开销过大）。
 
 #### Q278｜正确答案 D｜你的答案 B｜IAM Identity Center 与身份联合
-
-> **作答复盘　·　注意题库前提**
-> - **错选 B**　即使把通配符换成确切账户 ID，SCP 的作用范围也不会改变。管理账户中的主体不受 SCP 限制，所以仍能访问 Identity Center。
-> - **题库选项 D**　题库意图是改在权限集内拒绝访问。注意 aws:SourceAccount 主要用于 AWS 服务主体代为调用的请求，普通角色会话不能依赖该键。实操可给管理账户单独分配受限权限集。
->
-> AWS 文档　[全局条件键](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceaccount)
 
 - **题干要点**：根上的 SCP 用 aws:PrincipalARN 匹配 AWSReservedSSO_DevOps_* 拒绝 sso:*、sso-directory:*，但管理账户中的 DevOps 组仍能访问 Identity Center；要真正阻止其访问管理账户的 Identity Center。
 - **逐项事实核查**：
@@ -4107,10 +3811,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q286｜正确答案 A｜你的答案 C｜CodeBuild 构建与测试自动化
 
-> **作答复盘**
-> - **错选 C**　指定运行时拉取最新镜像只影响运行哪个版本。慢的是每次构建都重新生成依赖层，这项设置不会让下一次构建复用已有镜像层。
-> - **应选 A**　镜像存 ECR，在 CodeBuild 启用 local Docker layer cache，复用中间层，减少重复构建、提速降本。
-
 - **题干要点**：CodeBuild 频繁构建大型 Docker 镜像并跨多次构建复用，要提升构建性能并降低费用。
 - **逐项事实核查**：
   - A ✅：镜像存 ECR，在 CodeBuild 启用 local Docker layer cache，复用中间层，减少重复构建、提速降本。
@@ -4120,15 +3820,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 的“用 S3 跨构建主机缓存 Docker 层”不存在（CodeBuild 的 Docker layer cache 仅支持 local）；C 的“始终用最新镜像版本”不缓存层，无法提速。
 
 #### Q296｜正确答案 A、D、F｜你的答案 B、C、F｜IAM Identity Center 与身份联合
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 F**　这些选项可以保留。
-> - **题库未计分 B**　这项与题库给分不同，但路径有依据。组织实例在管理账户启用，再把日常管理委派给成员账户，并不会因此授予团队登录管理账户的权限。
-> - **错选 C**　把管理账户放进新 OU 并挂 SCP 不能生效。管理账户留在组织根下，且管理账户内主体也不受 SCP 限制。
-> - **题库选项 A**　题库想让团队只使用新账户。但在成员账户单独启用的账户实例不能管理组织内各账户的访问权限。这里要区分组织实例的位置和日常管理的账户。
-> - **漏选 D**　将面向成员账户管理的 AWSSSOMemberAccountAdministrator 放入权限集后分配给团队组，按职责限制管理范围。
->
-> AWS 文档　[组织实例](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html) · [委派管理](https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.html)
 
 - **题干要点**：IAM 团队只需管理 IAM Identity Center 的最小权限，不能获得访问 Organizations 管理账户的不必要权限，但能为新旧成员账户配置 permission set 和分配。
 - **逐项事实核查**：
@@ -4142,10 +3833,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q297｜正确答案 C｜你的答案 D｜数据库故障转移与切换演练
 
-> **作答复盘**
-> - **错选 D**　Aurora global database 的跨区域复制是异步的，不存在“改为同步复制”的配置项。
-> - **应选 C**　移除一个 secondary 集群，减少需要跟进的副本与复制延迟，从而降低主集群写入被阻塞频率。
-
 - **题干要点**：Aurora PostgreSQL global database 有两个 secondary Region，参数组设 60 秒 RPO，主集群写入偶尔被阻塞，要减少阻塞频率。
 - **逐项事实核查**：
   - A ❌：再加一个 secondary 集群会增加复制链路/延迟，写入阻塞更频繁。
@@ -4155,12 +3842,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 的“为 global database 配置 synchronous replication”不存在——Aurora 全球数据库跨 Region 复制本质为异步，没有同步复制开关，RPO 由参数控制。
 
 #### Q299｜正确答案 A｜你的答案 B｜流水线自动化测试分层
-
-> **作答复盘　·　注意题库前提**
-> - **题库未计分 B**　旧题把 Inspector 限定在工作负载扫描，因而没有给 B 分。现在 Inspector Code Security 支持源码扫描，不能只凭服务名排除 B。还要确认项目实际扫描了本次源制品并在发现漏洞时失败。
-> - **题库选项 A**　题库采用当时的 CodeGuru Security，在部署前由 CodeBuild 扫描源码，发现漏洞就让构建失败。该服务已终止支持，复习重点是部署前要有能阻断发布的检查。
->
-> AWS 文档　[Inspector 代码扫描](https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments.html) · [CodeGuru Security 停用说明](https://docs.aws.amazon.com/inspector/latest/user/slr-permissions.html)
 
 - **题干要点**：Python 代码在 CodeCommit，CodePipeline 部署到生产前必须做漏洞扫描，发现漏洞则停止部署。
 - **逐项事实核查**：
@@ -4172,10 +3853,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q301｜正确答案 A｜你的答案 B｜Run Command 与 Session Manager
 
-> **作答复盘**
-> - **错选 B**　Agent 已安装，问题不是缺 Agent。AWS Config + 自动补救是事后发现再处理，还要先配置 Config，开销更高。
-> - **应选 A**　创建角色附加 AmazonSSMManagedEC2InstanceDefaultPolicy，并把 SSM 服务设置 default-ec2-instance-management-role 指向该角色，新实例创建时自动挂上该实例配置文件，零人工干预。
-
 - **题干要点**：Amazon Linux EC2 已装 SSM Agent，同账户同 Region，要求新实例创建后自动由 Systems Manager 管理，运维效率最高。
 - **逐项事实核查**：
   - A ✅：创建角色附加 AmazonSSMManagedEC2InstanceDefaultPolicy，并把 SSM 服务设置 default-ec2-instance-management-role 指向该角色，新实例创建时自动挂上该实例配置文件，零人工干预。
@@ -4185,14 +3862,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 把 patch baseline 当作能安装 SSM Agent（Patch Manager 只装补丁）；B 针对的是“Agent 缺失”，与题干 Agent 已装不符。
 
 #### Q303｜正确答案 D、E｜你的答案 A、C｜Organizations 与 Control Tower 账户工厂
-
-> **作答复盘　·　注意题库前提**
-> - **错选 A**　CreateManagedAccount 是账户处理结果事件。向事件总线发送相似的消息只会通知订阅者，并不会调用 Control Tower 注册账户。
-> - **错选 C**　AWSControlTowerExecution 让 Control Tower 有权进入账户。若先由 Organizations 创建账户，它可能是注册前提，但单独建角色不会发起注册。
-> - **漏选 D**　Account Factory 通过 Service Catalog 的 ProvisionProduct 接受账户信息并发起预置。把该调用放进工作流，才能由 Control Tower 处理账户。
-> - **题库选项 E**　题库想表达开启组织可信访问。EnableAWSServiceAccess 只接收服务主体参数，不接收新账户详情，不能按 E 的写法逐个注册账户。
->
-> AWS 文档　[可信访问参数](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnableAWSServiceAccess.html) · [注册现有账户](https://docs.aws.amazon.com/controltower/latest/userguide/quick-account-provisioning.html)
 
 - **题干要点**：Control Tower 已启用并注册所有账户；Step Functions 工作流负责创建新账户，需让其同时自动把新账户纳入 Control Tower。
 - **逐项事实核查**：
@@ -4205,11 +3874,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q310｜正确答案 C、E｜你的答案 D、E｜CodePipeline 流水线编排
 
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 D**　用 S3 CRR 把对象异步复制到 us-east-1，CRR 有延迟且不是 CodePipeline 的 artifact store，pipeline 不会把它当作该区域工件存储。
-> - **漏选 C**　在 us-east-1 新建 S3 桶，并在桶策略中允许 CodePipeline 读写（作为该区域 artifact store 的前提）。
-
 - **题干要点**：eu-west-1 的 CodePipeline 用 S3 工件通过 CloudFormation 部署 Lambda，要增加部署到 us-east-1；已额外生成一份 us-east-1 的 artifact。
 - **逐项事实核查**：
   - A ❌：只改模板用参数传 .zip 位置，artifact 仍在 eu-west-1 的 S3 桶；us-east-1 的 Lambda/CloudFormation 不能使用其他区域的 S3 对象，也没建 us-east-1 的 artifact store。
@@ -4220,11 +3884,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 误把 S3 CRR 当成 CodePipeline 跨区域工件机制（CodePipeline 需要目标区域的 artifact store 桶，CRR 不是）；A 默认“跨区域 S3 地址可直接部署”不成立。
 
 #### Q313｜正确答案 B、D、E｜你的答案 A、D、E｜EventBridge 事件驱动响应
-
-> **作答复盘**
-> - **已选对 D、E**　这些选项可以保留。
-> - **错选 A**　EventBridge schema discovery 是发现/管理事件 schema（生成代码绑定），不能用来判断规则 pattern 是否匹配。
-> - **漏选 B**　用 CloudWatch 监控 EventBridge（FailedInvocations、TriggeredRules）与 Step Functions（ExecutionsStarted/Failed）指标并对异常告警。
 
 - **题干要点**：EventBridge 匹配事件后调用 Step Functions，部分事件未触发且 CloudTrail 无直接报错，要找出未触发调用的根因。
 - **逐项事实核查**：
@@ -4238,11 +3897,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q318｜正确答案 C、D、E｜你的答案 C、D、F｜CloudWatch Logs 与 Logs Insights
 
-> **作答复盘**
-> - **已选对 C、D**　这些选项可以保留。
-> - **错选 F**　订阅筛选器负责转发日志，不能直接把 EventBridge 设为订阅目标。即便先转发，也缺少统计匹配事件次数的指标。
-> - **漏选 E**　日志组上的 metric filter 按 3389 等模式匹配并生成指标，得到每天 RDP 会话计数。
-
 - **题干要点**：VPC 内 EC2 由员工用 RDP 访问，要统计每天发起的 RDP 会话数。
 - **逐项事实核查**：
   - A ❌：EC2 Instance State-change Notification 只反映实例开机/关机等状态变化，与 RDP 会话无关。
@@ -4253,32 +3907,19 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
   - F ❌：log group subscription filter 没有 EventBridge 这个目标（合法目标为 Lambda、Kinesis Data Streams、Firehose、OpenSearch 等），且它用于实时转发日志而非计数。
 - **违背基本事实点**：F 的“subscription filter 以 EventBridge 为目标”不存在；统计次数应使用 metric filter（E）。
 
-#### Q334｜正确答案 C、D、E｜你的答案 B、D、F｜Organizations 与 Control Tower 账户工厂
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 B**　Lambda 放在 Config delegated administrator 账户且只改该 delegated administrator 账户本身的 recorder，覆盖不到其他账户。
-> - **错选 F**　选项监听账户或着陆区事件，却让操作员重新注册 OU。触发条件和批量处理动作没有对齐，不能假设每次 OU 重新注册都会产生这些账户事件。
-> - **漏选 C**　题库用 OU 的注册事件批量触发定制。实际还要覆盖单个账户加入的生命周期事件，不能假设每个新账户都会触发整个 OU 的重新注册。
-> - **漏选 E**　在 Control Tower 管理账户建一个 Lambda 可代入的角色，并授权它代入组织内任意账户的 AWSControlTowerExecution 角色。
->
-> AWS 文档　[账户与 OU 生命周期](https://docs.aws.amazon.com/controltower/latest/userguide/lifecycle-events.html)
+#### Q334｜正确答案 D、E、F｜你的答案 B、D、F｜Organizations 与 Control Tower 账户工厂
 
 - **题干要点**：Control Tower 已注册全部 OU 和账户，要自定义每个账户中 Control Tower 托管的 AWS Config configuration recorder，且未来新注册账户也自动生效。
 - **逐项事实核查**：
   - A ❌：新账户里的 Lambda 没有跨账户代入机制，触达不到每个账户的 Config recorder，也没有事件触发。
   - B ❌：Lambda 放在 Config delegated administrator 账户且只改该 delegated administrator 账户本身的 recorder，覆盖不到其他账户。
-  - C ✅：在 Control Tower 管理账户配 EventBridge 规则，在 OU 被 register/reregister 时调用 Lambda，并重新注册根 OU，使现有与后续账户都被处理。
+  - C ❌：根 OU 不是可以重新注册的治理目标，Control Tower 要求逐个重新注册已注册的 OU；且只监听 OU 注册/重新注册的规则覆盖不了未来新账户注册事件。
   - D ✅：让每个账户的 AWSControlTowerExecution 角色可被 Lambda 代入，Lambda 代入后修改该账户的 Config recorder。
   - E ✅：在 Control Tower 管理账户建一个 Lambda 可代入的角色，并授权它代入组织内任意账户的 AWSControlTowerExecution 角色。
-  - F ❌：触发条件写成“账户更新/注册或 landing zone 更新”并重新注册每个 OU，不是正确的生命周期事件与做法（应按 OU 注册/重新注册触发并重新注册根 OU）。
-- **违背基本事实点**：无（均为真实服务/机制，差异在触发事件与跨账户代入方案是否正确）。
+  - F ✅：在管理账户配置 EventBridge 规则，监听账户更新/注册或 landing zone 更新时调用 Lambda；重新注册每个已注册 OU 使现有账户生效，未来账户注册触发规则。
+- **违背基本事实点**：C 的“重新注册根 OU”配置不成立（根 OU 不是可重新注册的治理目标）；B 的 Config 委托管理员 Lambda 只覆盖委托管理员账户自身，不能覆盖所有成员账户。
 
 #### Q336｜正确答案 A｜你的答案 C｜CloudFormation StackSets
-
-> **作答复盘**
-> - **错选 C**　self-managed 权限的 StackSet 不支持以 OU 为部署目标（只能按账户 ID），且需在各账户手工创建 IAM 执行角色，开销大。
-> - **应选 A**　service-managed permissions 的 StackSet，目标设为根 OU（含管理账户），CloudFormation 自动在组织内各账户创建所需角色并部署，无需手工建角色。
 
 - **题干要点**：Organizations 共 10 个账户，已启用所有功能与 CloudFormation trusted access；要把 IAM 角色部署到管理账户和所有成员账户，运维开销最小。
 - **逐项事实核查**：
@@ -4290,12 +3931,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q337｜正确答案 A、D｜你的答案 D｜Lambda 与 Step Functions 修复编排
 
-> **作答复盘　·　注意题库前提**
-> - **已选对 D**　本题没有错选，只漏选了一项。
-> - **漏选 A**　你选的 D 已解决由谁启动工作流。还缺少流程内部的并发步骤，在 Parallel 状态中把同一个新对象交给多个分支同时处理。A 的两种工作流表述并列，关键是 Parallel，无须同时建两套。
->
-> AWS 文档　[Parallel 状态](https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html)
-
 - **题干要点**：S3 写入大量对象，每次写入需同时执行多个处理任务，用 Step Functions 编排，运维开销最小。
 - **逐项事实核查**：
   - A ✅：使用含 Parallel 状态的 Standard 工作流或 Asynchronous Express 工作流，多个处理任务并发执行。
@@ -4306,10 +3941,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q344｜正确答案 A｜你的答案 C｜Systems Manager Automation 与 State Manager
 
-> **作答复盘**
-> - **错选 C**　用 Lambda 执行删除脚本，Lambda 不能直接在 EC2 上运行已有脚本，需改走 SSM 并处理权限/VPC 等，属额外开发，工作量最大。
-> - **应选 A**　State Manager 定时触发 Automation 文档，用 Run Command 顺序执行两个脚本。EventBridge 规则捕获失败并通过 SNS 发邮件。
-
 - **题干要点**：EC2 上的数据库应用；每天定时删 EC2 文件，再删超过 60 天的数据库记录（顺序固定）；删除脚本已有，失败要邮件通知；开发工作量最小。
 - **逐项事实核查**：
   - A ✅：State Manager 定时触发 Automation 文档，用 Run Command 顺序执行两个脚本；EventBridge 规则捕获失败并通过 SNS 发邮件。
@@ -4319,11 +3950,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：无（均为真实服务；错误项的问题是开发量更大/需额外封装，而非不存在）。
 
 #### Q351｜正确答案 C、E｜你的答案 A、C｜IAM 最小权限与角色设计
-
-> **作答复盘**
-> - **已选对 C**　这些选项可以保留。
-> - **错选 A**　在组织根无条件拒绝创建和修改用户，会让受 SCP 约束的开发人员角色也无法按要求创建用户。给开发者再授权也不能覆盖显式拒绝。
-> - **漏选 E**　创建 DeveloperBoundary 策略，允许开发者创建用户并挂策略，但仅当把 PermissionBoundaries 设为该新用户的 permissions boundary 时才允许，并附加到 CreateAndManageUsers 角色。
 
 - **题干要点**：根上的 SCP 允许创建 IAM 用户；DevOps 团队可创建任意权限的 IAM 用户并要能阻止他人创建；开发者能创建 IAM 用户但不得授予过度权限，他们有 CreateAndManageUsers 角色。
 - **逐项事实核查**：
@@ -4336,10 +3962,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q354｜正确答案 A｜你的答案 D｜CloudTrail 与组织跟踪
 
-> **作答复盘**
-> - **错选 D**　默认跟踪关注管理事件。对象的读取和写入属于 S3 数据事件，只建跟踪和存储桶而不选中数据事件，审计记录里就找不到这些请求。
-> - **应选 A**　CloudTrail trail 开启 S3 data events 记录 GetObject/PutObject 等对象级调用（含因凭证无效被拒的调用），并把日志投递到 CloudWatch Logs。
-
 - **题干要点**：S3 存敏感对象，要捕获对象级 S3 API 调用，且包括使用无效凭证被拒绝的调用。
 - **逐项事实核查**：
   - A ✅：CloudTrail trail 开启 S3 data events 记录 GetObject/PutObject 等对象级调用（含因凭证无效被拒的调用），并把日志投递到 CloudWatch Logs。
@@ -4349,10 +3971,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 误以为默认 trail 就能记录 S3 对象级调用（对象级需显式开启 data events）；B 的 S3 访问日志不是 API 审计日志。
 
 #### Q361｜正确答案 A｜你的答案 D｜CodeArtifact 制品仓库
-
-> **作答复盘**
-> - **错选 D**　逐库维护 CodeCommit 仓库需要自己处理 npm 包分发。失败后回退 Git 提交也无法撤回已经被下游拉取的包版本。
-> - **应选 A**　CodeArtifact 建仓库并配置上游 npm-store 代理公共 npm，构建改用 CodeArtifact 作为 npm 源。CodePipeline 检查新版本，失败则把包版本状态设为 unlisted。
 
 - **题干要点**：CodeBuild 从公共 NPM 拉库；要改为托管在私有 NPM 仓库，且新版本在使用前能被检查，运维工作量最小。
 - **逐项事实核查**：
@@ -4364,10 +3982,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q362｜正确答案 A｜你的答案 B｜CloudFront 源组故障转移
 
-> **作答复盘**
-> - **错选 B**　CloudFront 是全局服务，无需在灾备区域重建。更关键的是 OpenSearch 的 Multi-AZ with Standby 在同一区域跨可用区工作，不能把备用节点放到另一个区域。
-> - **应选 A**　把 DR ALB 加为 CloudFront 源并配 origin failover。AMI 复制到 DR。DR ASG desired 0。DR 区域新建 OpenSearch 集群并配 cross-cluster replication 保持数据同步（pilot light）。
-
 - **题干要点**：CloudFront + ALB + ASG（desired 3）的搜索应用，需跨 Region DR，持续成本最低，RTO/RPO < 30 分钟，DR 区域已建 ALB。
 - **逐项事实核查**：
   - A ✅：把 DR ALB 加为 CloudFront 源并配 origin failover；AMI 复制到 DR；DR ASG desired 0；DR 区域新建 OpenSearch 集群并配 cross-cluster replication 保持数据同步（pilot light）。
@@ -4378,10 +3992,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q365｜正确答案 D｜你的答案 C｜数据库故障转移与切换演练
 
-> **作答复盘**
-> - **错选 C**　RDS read replica 只用于读扩展，不提供对主库的自动故障转移。ALB 也不能把 RDS 实例当目标做高可用分发。
-> - **应选 D**　把 RDS 改为 Multi-AZ deployment，跨 AZ 同步 standby，主实例不可用时自动 failover。
-
 - **题干要点**：订单应用需有状态数据库，现为单节点 RDS，要将其变为高可用。
 - **逐项事实核查**：
   - A ❌：迁到 DynamoDB global tables 要改数据模型/应用，不是让现有 RDS 高可用；DynamoDB 的跨区域复制也不靠 Route 53 health checks 做故障转移。
@@ -4391,13 +4001,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 的“用 EBS Multi-Attach 让多个 AZ 的 EC2 共用同一 EBS 卷”不存在（仅 io1/io2 且同 AZ）；C 的“read replica 做自动故障转移、ALB 分发到 read replica”不符合 RDS 实际行为；A 用 Route 53 health checks 为 DynamoDB global tables 做自动故障转移也不成立。
 
 #### Q366｜正确答案 A、C、E｜你的答案 A、B、D｜源码仓库与 CodeConnections 集成
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 B**　CodePipeline 没有“报告测试结果到 PR”的 source action，也不能通过 source action 回写 PR 状态。PR 状态汇报是 CodeBuild 的 build status reporting 能力。
-> - **错选 D**　buildspec 的 reports 段用于导出测试报告（JUnit 等）到 CodeBuild 报告组，不是把测试输出的数据文件上传到指定 S3 桶。
-> - **漏选 C**　CodeBuild 项目启用 webhook 在 PR 创建/更新时触发，并启用 build status reporting 把测试结果反馈到 PR。
-> - **漏选 E**　buildspec 的 artifacts 段按项目 artifact 配置把文件打包上传到 S3 桶。
 
 - **题干要点**：代码在 CodeConnections 兼容的 Git 仓库；PR 打开时跑单元测试、测试完成后状态要显示在 PR 上，测试生成的输出数据文件要存到 S3。
 - **逐项事实核查**：
@@ -4411,13 +4014,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q368｜正确答案 A、D、E｜你的答案 A、C、F｜源码仓库与 CodeConnections 集成
 
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 C**　CodeConnections 连接是 Regional 资源，一个连接无法覆盖多个 Region。
-> - **错选 F**　用 CodePipeline 另建流水线只是另一套部署编排，未把 CodeConnections 集成进 CloudFormation 堆栈，也无跨 Region 高可用。
-> - **漏选 D**　在部署涉及的每个 Region 各建到各仓库的连接，满足跨 Region 高可用。
-> - **漏选 E**　用 CodeConnections repository link + CloudFormation Git sync，让各堆栈直接从 Git 同步模板。
-
 - **题干要点**：OU 已附 Allow all 的 SCP；要求员工只能集成到指定 Git provider，并把 CodeConnections 集成进跨 Region 部署的 CloudFormation 堆栈，部署跨 Region 高可用。
 - **逐项事实核查**：
   - A ✅：在 SCP 中用 Deny + 条件（provider type 不是指定 Git provider 时）拒绝 `CreateConnection`，Deny 才能真正限制。
@@ -4430,12 +4026,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q369｜正确答案 B｜你的答案 A｜变更集与嵌套栈
 
-> **作答复盘**
-> - **错选 A**　CloudFormation 确实有 Detect root cause 功能，但嵌套栈不支持它。题干明确是子栈部署失败，所以这个快捷定位方法不适用。
-> - **应选 B**　根据父子栈关系找到失败的子栈，先看 StackStatusReason，再读子栈中失败资源的事件。ParentId 表示父子关系，不应把它当成 DescribeStacks 的请求参数。
->
-> AWS 文档　[嵌套栈的诊断限制](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/determine-root-cause-for-stack-failures.html)
-
 - **题干要点**：根堆栈新增的嵌套堆栈部署失败，需确定失败原因。
 - **逐项事实核查**：
   - A ❌：CloudFormation 没有可通过 API 调用、返回“最可能原因事件”的 detect root cause capability；属干扰项，精确原因应看失败嵌套堆栈的 StackStatusReason。
@@ -4445,10 +4035,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 编造了“模板可配置 CloudFormation 把日志发到 CloudWatch”的功能；A 的 detect root cause capability 不是 CloudFormation 的标准 API 能力；C 的 runbook 用途错误（Custom Resource，不是 nested stack），且 SSM 不需要激活。
 
 #### Q370｜正确答案 A｜你的答案 C｜Route 53 路由策略与区域切换
-
-> **作答复盘**
-> - **错选 C**　引入 ALB 与双目标组，ALB 本质是负载均衡器，与服务不支持多节点负载均衡的约束不符，且增加额外基础设施和成本，非最简方案。
-> - **应选 A**　改为加权记录，主 100、备 0，并各自关联健康检查。主健康时全部流量到主，主不健康被剔除后 Route 53 会返回权重 0 的健康备用记录。
 
 - **题干要点**：有状态单机服务、不支持多节点负载均衡，现用 Route 53 simple 记录；已部署 warm standby，要求自动故障转移。
 - **逐项事实核查**：
@@ -4460,10 +4046,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q371｜正确答案 A｜你的答案 B｜日志保留导出与成本优化
 
-> **作答复盘**
-> - **错选 B**　查询匹配到多少条日志，不能直接衡量摄取了多少字节。两组日志即使条数一样，单条大小不同，摄取费用也会不同。
-> - **应选 A**　CloudWatch 为每个 log group 内置 AWS/Logs 指标（如 IncomingBytes、IncomingLogEvents），用指标数学/SEARCH 表达式排序筛选即可，无需额外埋点。
-
 - **题干要点**：各应用各自一个 CloudWatch log group，摄取成本上涨，需以最高效方式找出数据量最大的应用。
 - **逐项事实核查**：
   - A ✅：CloudWatch 为每个 log group 内置 AWS/Logs 指标（如 IncomingBytes、IncomingLogEvents），用指标数学/SEARCH 表达式排序筛选即可，无需额外埋点。
@@ -4474,10 +4056,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q378｜正确答案 B｜你的答案 A｜蓝绿金丝雀滚动与全量部署
 
-> **作答复盘**
-> - **错选 A**　CloudFormation 的 resource replacement 是有中断的替换更新，不是蓝绿/金丝雀，无法保证最小停机，还需自己设计部署流程。
-> - **应选 B**　CodeDeploy 原生支持 Lambda 金丝雀/线性部署和 ECS 蓝绿部署，统一自动化。SSM Parameter Store 管理配置。
-
 - **题干要点**：Lambda + ECS 频繁部署，要求统一的部署方案、自动化、最小停机并管理配置数据，开发工作量最少。
 - **逐项事实核查**：
   - A ❌：CloudFormation 的 resource replacement 是有中断的替换更新，不是蓝绿/金丝雀，无法保证最小停机，还需自己设计部署流程。
@@ -4487,14 +4065,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 把 SSM 当作 Lambda/ECS 部署服务（无此原生部署控制器能力）；C 把 Step Functions 当作内置金丝雀/蓝绿工具；A 的 resource replacement 会造成中断。
 
 #### Q381｜正确答案 B、D｜你的答案 A、C｜流水线自动化测试分层
-
-> **作答复盘　·　注意题库前提**
-> - **题库未计分 A**　自动回滚在 CodePipeline 中确实可用，但先要让失败的冒烟测试使阶段失败，还需要可回退的成功执行。如果脚本退出码已经传递给阶段，A 也可能成立。
-> - **题库未计分 C**　旧题按构建产物和已部署 Lambda 的扫描范围区分工具。现在 Inspector 已能扫描源码，需要核对该动作接受的输入及失败阈值，不能再凭 Inspector 这个名称判错。
-> - **漏选 B**　在部署阶段部署后运行冒烟测试，返回错误码即让阶段失败，阻止后续环节并暴露问题。
-> - **题库选项 D**　题库选择在构建时运行 CodeGuru 扫描并把安全发现转成构建失败，避免有漏洞的代码进入部署。复习要点是检查发生的时机和能否阻止后续步骤。
->
-> AWS 文档　[阶段回滚](https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-rollback-auto.html) · [InspectorScan](https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-InspectorScan.html)
 
 - **题干要点**：API Gateway+Lambda 流水线未做冒烟测试、生产代码有安全漏洞；需防止再次发生（选两项）。
 - **逐项事实核查**：
@@ -4507,10 +4077,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q389｜正确答案 A｜你的答案 D｜CloudFormation StackSets
 
-> **作答复盘**
-> - **错选 D**　Control Tower 定制 landing zone 不能直接嵌入 CDK construct 的配置。landing zone 变更不会自动同步到所有已有账户的控件。
-> - **应选 A**　CDK StackSets construct 以 security controls construct 为模板，指定目标账户/Region，更新 CDK app 即自动推到所有目标。
-
 - **题干要点**：Organizations + Control Tower 多账户多 Region，安全控件/合规策略已写成 CDK construct，变更需自动同时应用到所有账户，运营开销最小。
 - **逐项事实核查**：
   - A ✅：CDK StackSets construct 以 security controls construct 为模板，指定目标账户/Region，更新 CDK app 即自动推到所有目标。
@@ -4520,11 +4086,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 误解 macro 可跨账户整体部署，并误称 Organizations 负责维护 StackSet 的目标列表（应为 StackSets 对 Organizations 的自动部署功能）；D 误以为 Control Tower landing zone 可直接引用 CDK construct 并自动应用其变更。
 
 #### Q394｜正确答案 A、B｜你的答案 A、C｜根因分析与故障定位
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 C**　S3+Athena+QuickSight 自建分析链路没有异常检测和修复建议，搭建与运维开销大。
-> - **漏选 B**　DevOps Guru 配置 SNS 主题，识别到异常时实时通知公司。
 
 - **题干要点**：促销期高流量，需洞察异常行为、获得建议措施并收到通知，运营开销最小（选两项）。
 - **逐项事实核查**：
@@ -4537,10 +4098,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q398｜正确答案 A｜你的答案 B｜AWS Backup 跨区域跨账户备份
 
-> **作答复盘**
-> - **错选 B**　用源账户的 KMS key 加密中央账户 vault 需跨账户共享密钥，扩大密钥暴露面，不符合账户隔离与最小权限，不是最安全。
-> - **应选 A**　两个账户各自使用 customer managed KMS key 加密 vault。EC2 全量备份以 AMI 形式包含全部 EBS 卷。复制到中央 vault。
-
 - **题干要点**：EC2 关键应用（RPO 24h、RTO 10min，每实例 4 个 EBS 卷），用 AWS Backup 把备份集中到新建中央账户，要求 MOST securely。
 - **逐项事实核查**：
   - A ✅：两个账户各自使用 customer managed KMS key 加密 vault；EC2 全量备份以 AMI 形式包含全部 EBS 卷；复制到中央 vault。
@@ -4550,10 +4107,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C/D 的 AWS managed key 无法修改 key policy、不支持跨账户共享；B 的“用源账户 KMS key 加密中央 vault”依赖跨账户密钥共享（备份复制应使用目标账户自己的 CMK 重新加密），违背最安全要求。
 
 #### Q402｜正确答案 D｜你的答案 B｜IAM 最小权限与角色设计
-
-> **作答复盘**
-> - **错选 B**　如果上级仍允许全部操作，另加一条范围较小的 Allow 不会收回原来的授权。选项的条件键也拼错了，应核对 lambda:VpcIds。
-> - **应选 D**　SCP 用 Null 操作符检查 lambda:VpcIds 是否缺失，缺失时 Deny lambda:CreateFunction 与 lambda:UpdateFunctionConfiguration，预防性强、零额外运维。
 
 - **题干要点**：用 Organizations/Control Tower/Config/Terraform 管理；要求成员账户只能部署接入 VPC 的 Lambda，运营开销最小。
 - **逐项事实核查**：
@@ -4565,12 +4118,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q403｜正确答案 B｜你的答案 C｜AWS CDK 与 CDK Pipelines
 
-> **作答复盘**
-> - **错选 C**　TagManager 是公开类，负责构造内部的标签管理。用它代替 Tags.of(app) 没有实现应用级标签传播，把 Service Catalog 产品组合在一个栈里也没有提供题目要求的可复用 CDK 构造库。
-> - **应选 B**　自定义 CDK construct library 承载可复用模式。用 Tags 类在 app 级加成本分配标签并传播到所有可标记资源。每个微服务独立 stack。
->
-> AWS 文档　[TagManager](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.TagManager.html) · [Tags](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Tags.html)
-
 - **题干要点**：用 CDK 管理微服务 IaC，需可复用组件，并对不同微服务统一应用成本分配标签。
 - **逐项事实核查**：
   - A ❌：CDK 公开的打标签 API 是 `Tags` 类（如 `Tags.of(app).add(...)`），不是 `TagManager`；且所有微服务放一个 stack，不利于独立部署。
@@ -4580,10 +4127,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A/C 的 `TagManager` 并非 CDK 公开的标签管理 API（正确为 `Tags` 类）；C/D 把 AWS Service Catalog product 当作 CDK construct 使用（Service Catalog 是产品治理/预配服务，product 不能直接在 CDK 代码中组合）。
 
 #### Q409｜正确答案 A｜你的答案 D｜源码仓库与 CodeConnections 集成
-
-> **作答复盘**
-> - **错选 D**　CodeConnections source action + 流水线 manual approval 虽有人工确认，但没有 PR 评审工作流和 Git sync，每次部署都要人工动作，开销大于 A。
-> - **应选 A**　CodeConnections 连接 Git 仓库，模板入 Git，用 PR 工作流评审。CloudFormation Git sync 让堆栈与仓库同步，回滚可通过 revert 提交完成，最省事。
 
 - **题干要点**：CodePipeline 从 S3 取 CFN 模板部署堆栈，回退模板困难；需在部署到生产前评审模板修改，运营开销最小。
 - **逐项事实核查**：
@@ -4595,10 +4138,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q417｜正确答案 A｜你的答案 D｜集中日志与跨账户归档
 
-> **作答复盘**
-> - **错选 D**　需在每个账户创建 Firehose 并为每个 log group 建订阅筛选器，逐账户配置量大，非最低开销，也未体现 CMK 加密。
-> - **应选 A**　中央日志账户启用 CloudWatch 跨账户集中化（logs 作为数据源），加入 organization ID，用 CloudWatch 提供的模板创建 StackSet 在各账户启用。日志可用中央账户 customer managed KMS key 加密。
-
 - **题干要点**：多账户 EC2（已装 CloudWatch agent）与 Lambda 日志须集中到中央日志账户，并用公司管理的密钥加密，运营开销最小。
 - **逐项事实核查**：
   - A ✅：中央日志账户启用 CloudWatch 跨账户集中化（logs 作为数据源），加入 organization ID，用 CloudWatch 提供的模板创建 StackSet 在各账户启用；日志可用中央账户 customer managed KMS key 加密。
@@ -4608,11 +4147,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：B 误以为中央账户订阅可收集其他账户日志（subscription filter 作用于本账户 log group），且 ARN 存 Parameter Store 没有投递作用；C 的复杂自建链路不满足最小运营开销。
 
 #### Q418｜正确答案 A、E、F｜你的答案 A、B、E｜Parameter Store 与 Secrets Manager
-
-> **作答复盘**
-> - **已选对 A、E**　这些选项可以保留。
-> - **错选 B**　仅在 CI/CD 账户 IAM 角色的策略里写参数 ARN 不能跨账户访问。必须由中央账户通过 AWS RAM 共享。
-> - **漏选 F**　在中央账户创建 AWS RAM resource share，将参数共享给 CI/CD 账户。
 
 - **题干要点**：CI/CD 账户需使用中央账户 Parameter Store 中的敏感数据库凭据，需创建并集成该参数（选三项）。
 - **逐项事实核查**：
@@ -4626,12 +4160,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q426｜正确答案 A｜你的答案 D｜CloudWatch 代理与自定义指标
 
-> **作答复盘**
-> - **错选 D**　Logs Insights 能从日志中查出延迟，但查询结果不会自动变成持续发布的自定义指标。D 还需要在应用中写日志并补上指标发布步骤。
-> - **应选 A**　实例安装 CloudWatch agent 并配置采集自定义指标，应用把指标值发给 agent（如 StatsD/collectd），由 agent 统一发布到 CloudWatch。
->
-> AWS 文档　[代理采集指标](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-PrometheusEC2.html)
-
 - **题干要点**：EC2 Linux 应用需跨多实例采集 API 响应时间、数据库查询延迟等自定义指标，运营开销最小。
 - **逐项事实核查**：
   - A ✅：实例安装 CloudWatch agent 并配置采集自定义指标，应用把指标值发给 agent（如 StatsD/collectd），由 agent 统一发布到 CloudWatch。
@@ -4641,10 +4169,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 把 Logs Insights 当作指标提取/发布服务（它只做查询，不生成指标）；B 的“用 CloudWatch agent 转发 Prometheus 指标”不是 CloudWatch agent 的能力；C 的轮询无法测量真实响应时间/查询延迟。
 
 #### Q428｜正确答案 A｜你的答案 D｜ECS 与 EKS 容器弹性
-
-> **作答复盘**
-> - **错选 D**　重构为 IaC 工程量大，且 IaC 本身不会自动完成版本升级。
-> - **应选 A**　用 aws eks update-cluster-version 指定集群名和目标版本升级控制面，沿用现有 AWS CLI 操作模式，开销最小（节点组再按需 update-nodegroup-version）。
 
 - **题干要点**：EKS 集群用 AWS CLI `create-cluster`/`create-addon` 创建，仅用 managed node groups，需在标准支持期内持续升级版本，运营开销最小。
 - **逐项事实核查**：
@@ -4656,10 +4180,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q431｜正确答案 C｜你的答案 A｜ECS 与 EKS 故障排查
 
-> **作答复盘**
-> - **错选 A**　awslogs 写日志的权限来自容器实例 IAM 角色（ecsInstanceRole）。“ECS infrastructure IAM role”用于 ECS 服务管理的资源操作，不负责日志驱动。
-> - **应选 C**　给容器实例 IAM 角色补 logs:CreateLogStream、logs:PutLogEvents（配合 awslogs-create-group=true 还需 logs:CreateLogGroup），ECS agent 才能建日志组并写入。
-
 - **题干要点**：ECS on EC2，awslogs 驱动且 `awslogs-create-group=true`、`awslogs-group` 不存在，任务因“无容器实例满足所有要求”无法放置。
 - **逐项事实核查**：
   - A ❌：awslogs 写日志的权限来自容器实例 IAM 角色（ecsInstanceRole）；“ECS infrastructure IAM role”用于 ECS 服务管理的资源操作，不负责日志驱动。
@@ -4669,10 +4189,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 把“ECS infrastructure IAM role”当作 awslogs 权限来源（EC2 启动类型用的是 container instance role）；B 的 non-blocking 模式与权限无关；D 方向相反（false 要求日志组已存在）。
 
 #### Q445｜正确答案 D｜你的答案 C｜集中日志与跨账户归档
-
-> **作答复盘**
-> - **错选 C**　要在每个 log group 上分别创建 subscription filter，log group 数量多时工作量远大于账户级筛选器。
-> - **应选 D**　account-level CloudWatch Logs subscription filter 一次覆盖账户内所有 log group，指向 Firehose 再写入 S3，实施量最小。
 
 - **题干要点**：多账户 CloudWatch 日志需集中采集、实时处理并存储到 S3，实施工作量最小。
 - **逐项事实核查**：
@@ -4684,10 +4200,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q455｜正确答案 C｜你的答案 D｜ECS 部署控制器与断路器
 
-> **作答复盘**
-> - **错选 D**　CodeDeploy 只适用于 deployment controller 为 CODE_DEPLOY 的 ECS 服务。该服务是 ECS 原生 rolling update，改用 CodeDeploy 需改控制器并建应用/部署组，开销大。
-> - **应选 C**　ECS 原生 deployment circuit breaker 的失败检测 + 启用 rollback，专为 rolling update 设计，任务无法稳定时自动回滚到最近 COMPLETED 部署。
-
 - **题干要点**：ECS 服务用 rolling update，经 CloudFormation 部署；任务启动失败导致部署失败时需自动回滚到最近一次完成的部署，运营开销最小。
 - **逐项事实核查**：
   - A ❌：基于运行时指标的 CloudWatch 告警检测不到“新任务启动失败”；仍需自己设计指标和告警。
@@ -4697,10 +4209,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：D 误认为可直接对 rolling update（ECS deployment controller）服务套用 CodeDeploy；A 的运行时指标告警不能检测任务启动失败；B 需自研回滚 Lambda。
 
 #### Q458｜正确答案 D｜你的答案 C｜CodeDeploy 与 Auto Scaling 组集成
-
-> **作答复盘**
-> - **错选 C**　CodeDeploy deployment group 没有“tag specification”配置项，不能给实例打标签。deployment group 的 tag/tag filter 只是用于匹配目标实例。
-> - **应选 D**　在 launch template 的 tag specification 中把 resource type 设为 instances 并配置该标签，更新模板版本后做 instance refresh，所有新实例自动带标签。
 
 - **题干要点**：CodeDeploy 部署到 Auto Scaling 组，实例每周由新 AMI 替换，需保证每个实例自动带上应用标签。
 - **逐项事实核查**：
@@ -4712,10 +4220,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q459｜正确答案 B｜你的答案 D｜Application Auto Scaling 与 Lambda 并发
 
-> **作答复盘**
-> - **错选 D**　CPU 预测描述过去的负载规律。队列突然积压时 CPU 可能还很低，按峰值消息数设任务上限也没有用到每个任务的处理速度和十分钟时限。
-> - **应选 B**　按“每任务积压量 = ApproximateNumberOfMessagesVisible / RunningTaskCount”做 target tracking，积压升高自动扩容、降低自动缩容。
-
 - **题干要点**：ECS 任务处理 SQS，突发大流量导致积压处理数小时；SLO 要求消息送达后 10 分钟内处理完，并尽量减少空闲资源。
 - **逐项事实核查**：
   - A ❌：用 ECSServiceAverageMemoryUtilization 做 step scaling 与队列积压无关，还需先建告警、人工调阈值。
@@ -4725,13 +4229,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：无明显不存在的服务/API；错误在指标与策略不匹配：A 用内存、D 用 CPU 预测，均不反映 SQS 积压；C 定时扩展应对不了突发积压。
 
 #### Q461｜正确答案 A、B｜你的答案 A、D｜Application Auto Scaling 与 Lambda 并发
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 D**　私有子网和私有端点改变网络访问路径，但不会减少新执行环境中初始化代码的耗时。题干要压低启动延迟，这些网络设置没有直接作用。
-> - **漏选 B**　在受支持的运行时用 SnapStart 恢复已初始化的环境，减少冷启动时间。把每次交易的唯一值放到处理函数内生成，避免不同实例复用快照中的同一个值。
->
-> AWS 文档　[SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html)
 
 - **题干要点**：高并发金融交易应用，Lambda（最新 Python，含 PostgreSQL 库）需生成加密码，要求最小延迟（选两项）。
 - **逐项事实核查**：
@@ -4744,10 +4241,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q462｜正确答案 D｜你的答案 A｜缓存与 CDN 加速
 
-> **作答复盘**
-> - **错选 A**　VPC Flow Logs 只记录/检测 VPC 内流量，不能阻止直连。HTTP API 公网端点也不在客户 VPC 的流日志中。
-> - **应选 D**　CloudFront 配置自定义源标头（secret header），HTTP API 上用 Lambda authorizer 校验该标头，只有带正确标头的 CloudFront 请求能通过。
-
 - **题干要点**：CloudFront 后面是 API Gateway HTTP API，发现可绕过 CloudFront 直连，需强制连接都经过 CloudFront。
 - **逐项事实核查**：
   - A ❌：VPC Flow Logs 只记录/检测 VPC 内流量，不能阻止直连；HTTP API 公网端点也不在客户 VPC 的流日志中。
@@ -4757,10 +4250,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：C 编造了“CloudFront 分发的 identity-based policy”（CloudFront 无此请求访问控制机制）；A 的 VPC Flow Logs 不能拦截，也不覆盖 API Gateway 公网端点；B 的 WAF 无法阻止绕过 CloudFront 的直连。
 
 #### Q466｜正确答案 D｜你的答案 C｜Run Command 与 Session Manager
-
-> **作答复盘**
-> - **错选 C**　instance profile + NAT 路由 + Patch Manager 可行，但要给数十个实例逐个附加 instance profile，不是最高效。
-> - **应选 D**　启用 Default Host Management Configuration（前提是 IMDSv2，题设已满足）自动管理符合条件的实例，无需逐个附加实例配置文件。私有子网经 NAT 出网下载补丁，用 Patch Manager 打补丁并报告合规。
 
 - **题干要点**：Amazon Linux/Windows 实例已启 IMDSv2，私有子网无直接互联网但已有 NAT 网关；需对所有实例打补丁并报告，运营效率最高。
 - **逐项事实核查**：
@@ -4772,11 +4261,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q473｜正确答案 C、E｜你的答案 C、D｜ECS 与 EKS 故障排查
 
-> **作答复盘**
-> - **已选对 C**　这些选项可以保留。
-> - **错选 D**　任务角色供应用在容器内调用 AWS API。启动阶段拉镜像和配置日志使用的是执行角色或实例角色，给任务角色补权限无法解决启动环节的问题。
-> - **漏选 E**　essential container 退出会导致 ECS 停止整个任务，新任务随即 STOPPED。
-
 - **题干要点**：ECS 服务更新任务定义后新任务启动不久即 STOPPED，部署不完成；任务定义引用了 CloudWatch Logs 日志组。最可能的两个原因。
 - **逐项事实核查**：
   - A ❌：ELB 目标组健康检查失败只影响负载均衡是否转发流量，ECS 不会因此停止正在运行的任务。
@@ -4787,10 +4271,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 - **违背基本事实点**：A 误认为 ELB 健康检查失败会让 ECS 停任务（不会）；D 把 task role 当作启动任务所需角色（启动/拉镜像/日志用 execution role 或 instance role）；B 的权限问题不会表现为任务已启动后停止。
 
 #### Q477｜正确答案 A｜你的答案 D｜ECS 与 EKS 容器弹性
-
-> **作答复盘**
-> - **错选 D**　ELB connection draining/deregistration delay 只排空负载均衡连接，ECS 不会因此停止在已标记实例上调度新任务。ASG 也没有“launch template 的 blue/green”原生更新策略（AMI 更新用 instance refresh）。
-> - **应选 A**　ECS managed instance draining 在实例被标记终止时将其置 DRAINING、停止调度新任务并优雅迁移/停止任务。用指定 OS 的 AMI，更新 launch template 后做滚动刷新。
 
 - **题干要点**：ECS on EC2 集群缩容时实例上的任务被终止导致停机；需在实例被标记终止时优雅停止任务、不再向该实例调度新任务、使用指定 OS，并能平滑更新 AMI。
 - **逐项事实核查**：
@@ -4863,12 +4343,6 @@ SCP 是 AWS Organizations 给**成员账户里的 IAM 主体**设置的最高权
 
 #### Q26｜正确答案 A｜你的答案 D｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　给审计角色加权限边界，只限制这个角色能调用哪些 API。其他人删除或修改它时，用的是他们自己的权限，边界拦不住这次调用。
-> - **应选 A**　在组织根挂 SCP，拒绝受约束的成员账户主体修改审计角色，用条件排除受信任管理员。管理账户和服务关联角色不受 SCP 限制。
->
-> AWS 文档　[SCP 作用范围](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)
-
 **题干**
 A company hosts a security auditing application in an AWS account. The auditing application uses an IAM role to access other AWS accounts. All the accounts are in the same organization in AWS Organizations.
 A recent security audit revealed that users in the audited AWS accounts could modify or delete the auditing application's IAM role. The company needs to prevent any modification to the auditing application's IAM role by any entity other than a trusted administrator IAM role.
@@ -4895,12 +4369,6 @@ Which solution will meet these requirements?
 
 #### Q61｜正确答案 D｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　cloudformation:* 开放了不必要的栈操作，又没有授权开发者把指定的服务角色传给 CloudFormation，资源权限仍无法生效。
-> - **应选 D**　让服务角色持有所需的资源权限。开发者保留必要的栈操作权限，另授予只针对该角色的 iam:PassRole，部署时即可使用它。
->
-> AWS 文档　[服务角色](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html)
-
 **题干**
 A development team wants to use AWS CloudFormation stacks to deploy an application. However, the developer IAM role does not have the required permissions to provision the resources that are specified in the AWS CloudFormation template. A DevOps engineer needs to implement a solution that allows the developers to deploy the stacks. The solution must follow the principle of least privilege.
 Which solution will meet these requirements?
@@ -4926,10 +4394,6 @@ Which solution will meet these requirements?
 
 #### Q66｜正确答案 D｜你的答案 B｜已标记｜错因：D 场景目标/优化词误判
 
-> **作答复盘**
-> - **错选 B**　给管理员访问权限没有限制他们修改或删除基线资源。即使基线已经部署，账户管理员仍可以破坏它。
-> - **应选 D**　StackSets 统一部署基线，SCP 仅保护基线资源防止账户管理员改删，且保留其管理自有资源的能力。
-
 **题干**
 A DevOps engineer needs to apply a core set of security controls to an existing set of AWS accounts. The accounts are in an organization in AWS Organizations. Individual teams will administer individual accounts by using the AdministratorAccess AWS managed policy. For all accounts. AWS CloudTrail and AWS Config must be turned on in all available AWS Regions. Individual account administrators must not be able to edit or delete any of the baseline resources. However, individual account administrators must be able to edit or delete their own CloudTrail trails and AWS Config rules.
 Which solution will meet these requirements in the MOST operationally efficient way?
@@ -4954,10 +4418,6 @@ Which solution will meet these requirements in the MOST operationally efficient 
 **错因分类（主因）**：D 场景目标/优化词误判
 
 #### Q174｜正确答案 C｜你的答案 A｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　AdministratorAccess 已含 EC2 权限，再加 AmazonEC2FullAccess 也无法突破 SCP 拒绝边界。
-> - **应选 C**　修改子 OU SCP 允许 EC2 动作，使该 OU 下账户的 IAM 权限得以生效。
 
 **题干**
 A company uses AWS Organizations to manage its AWS accounts. The company has a root OU that has a child OU. The root OU has an SCP that allows all actions on all resources. The child OU has an SCP that allows all actions for Amazon DynamoDB and AWS Lambda, and denies all other actions.
@@ -4985,11 +4445,6 @@ Which change should the DevOps engineer make to launch the EC2 instance in the v
 
 #### Q184｜正确答案 A、B｜你的答案 B、C｜错因：C 审题/多选条件漏判
 
-> **作答复盘**
-> - **已选对 B**　这些选项可以保留。
-> - **错选 C**　每小时轮询告警不及时，且需逐区域部署，新区域出现时不会自动启用。
-> - **漏选 A**　根级 SCP 限制非全球服务仅限美国区域，自动覆盖现有与未来新区域，满足治理限制。
-
 **题干**
 A DevOps engineer is implementing governance controls for a company that requires its infrastructure to be housed within the United States. The engineer must restrict which AWS Regions can be used, and ensure an alert is sent as soon as possible if any activity outside the governance policy takes place. The controls should be automatically enabled on any new Region outside the United States (US).
 Which combination of actions will meet these requirements? (Choose two.)
@@ -5016,12 +4471,6 @@ Which combination of actions will meet these requirements? (Choose two.)
 **错因分类（主因）**：C 审题/多选条件漏判
 
 #### Q190｜正确答案 A、D、E｜你的答案 C、D｜已标记｜错因：E 题干缺漏/低置信题
-
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 C**　审批模板约束拉取请求合入前需要哪些审批。直接推送或写入 main 不经过这套审批，模板也不能用 IAM 的团队标签条件统一拒绝这些写入。
-> - **漏选 A**　把团队名随 SAML 断言传入，角色信任策略允许传递会话标签，访问仓库时才能取到调用方的 access-team 值。
-> - **漏选 E**　SCP 同时检查 main 分支引用和团队标签。当调用者与仓库的 access-team 不匹配时，直接拒绝推送、写文件或合并，补上审批模板覆盖不到的路径。
 
 **题干**
 A company's application teams use AWS CodeCommit repositories for their applications. The application teams have repositories in multiple AWS accounts. All accounts are in an organization in AWS Organizations.
@@ -5054,10 +4503,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q221｜正确答案 C｜你的答案 D｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　权限边界附加到 OrganizationAccountAccessRole 只影响该角色，OU 内其他用户/角色仍可访问，作用范围过窄。
-> - **应选 C**　更新桶策略允许新 IP 段，并把拒绝 S3 访问的 SCP 附加到两个 OU，同时满足改 IP 与撤销两个 OU 权限。
-
 **题干**
 A company manages multiple AWS accounts by using AWS Organizations with OUs for the different business divisions. The company is updating their corporate network to use new IP address ranges. The company has 10 Amazon S3 buckets in different AWS accounts. The S3 buckets store reports for the different divisions. The S3 bucket configurations allow only private corporate network IP addresses to access the S3 buckets.
 A DevOps engineer needs to change the range of IP addresses that have permission to access the contents of the S3 buckets. The DevOps engineer also needs to revoke the permissions of two OUs in the company.
@@ -5083,12 +4528,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q225｜正确答案 A、B｜你的答案 C、E｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 C**　IAM 用户长期密钥不会自动轮换，不是临时凭证，多实例共享风险高。
-> - **错选 E**　将密钥写入用户数据会把长期密钥暴露在启动模板中，不安全。
-> - **漏选 A**　IAM 角色放入实例配置，供 EC2 获取临时凭证，符合最小权限。
-> - **漏选 B**　启动模板指定实例配置，使 ASG 启动的所有实例都自动绑定该角色。
 
 **题干**
 A company wants to deploy a workload on several hundred Amazon EC2 instances. The company will provision the EC2 instances in an Auto Scaling group by using a launch template.
@@ -5119,13 +4558,6 @@ Which combination of steps will meet these requirements? (Choose two.)
 
 #### Q233｜正确答案 A、E｜你的答案 A、B｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 B**　端点策略先于 API 的 Lambda 授权器检查请求。Bearer token 在这一步仍被当作匿名身份，请求到达授权器之前就被拒绝。
-> - **漏选 E**　用 AWS 凭证对请求做 SigV4 签名，端点才能识别调用方的 IAM 身份并与策略中的主体匹配。
->
-> AWS 文档　[VPC 端点策略](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-vpc-endpoint-policies.html)
-
 **题干**
 A company groups its AWS accounts in OUs in an organization in AWS Organizations. The company has deployed a set of Amazon API Gateway APIs in one of the Organizations accounts. The APIs are bound to the account's VPC and have no existing authentication mechanism. Only principals in a specific OU can have permissions to invoke the APIs.
 The company applies the following policy to the API Gateway interface VPC endpoint:
@@ -5154,10 +4586,6 @@ The company also updates the API Gateway resource policies to deny invocations t
 
 #### Q302｜正确答案 B｜你的答案 D｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　改用 SQS 作 S3 通知目标并改 Lambda 消费会改动原架构、增加组件与延迟。根因仍是缺 Lambda 资源策略。
-> - **应选 B**　为 Lambda 添加允许 S3 调用的资源策略，直接修复事件触发被拒的根因，不引入额外组件。
-
 **题干**
 A company configured an Amazon S3 event source for an AWS Lambda function. The company needs the Lambda function to run when a new object is created or an existing object is modified in a specific S3 bucket. The Lambda function will use the S3 bucket name and the S3 object key of the incoming event to read the contents of the new or modified S3 object. The Lambda function will parse the contents and save the parsed contents to an Amazon DynamoDB table.
 The Lambda function's execution role has permissions to read from the S3 bucket and to write to the DynamoDB table. During testing, a DevOps engineer discovers that the Lambda function does not run when objects are added to the S3 bucket or when existing objects are modified.
@@ -5183,10 +4611,6 @@ Which solution will resolve these problems?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q319｜正确答案 B｜你的答案 D｜已标记｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 D**　设置 STS 端点只改变凭证请求发到哪里。它没有把 Pod 的服务账号与 IAM 角色关联起来，不能完成 Pod Identity 授权。
-> - **应选 B**　确保节点可达 EKS Auth API 并部署配置 Pod Identity Agent 插件，是 Pod Identity 正常工作的必要前提。
 
 **题干**
 A company is using Amazon Elastic Kubernetes Service (Amazon EKS) to run its applications. The EKS cluster is successfully running multiple pods. The company stores the pod images in Amazon Elastic Container Registry (Amazon ECR).
@@ -5214,10 +4638,6 @@ Which solution will meet these requirements?
 
 #### Q331｜正确答案 A｜你的答案 B｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 B**　API Gateway 的公有端点不通过安全组控制入站（安全组作用于 VPC 内 ENI），无法把安全组“加到 API”上。且按 IP 段也不等同于按 VPC ID 限定。
-> - **应选 A**　资源策略用 aws:SourceVpc 仅允许指定 VPC ID 访问 API，直接满足“仅特定 VPC 可访问”，是 API Gateway 原生支持的方式。
-
 **题干**
 A company has deployed a new REST API by using Amazon API Gateway. The company uses the API to access confidential data. The API must be accessed from only specific VPCs in the company.
 Which solution will meet these requirements?
@@ -5242,10 +4662,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q356｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　Config 托管规则只检测桶是否启用加密并报告/发 SNS 通知，属于发现合规偏差，不能阻止未加密对象上传，不满足“ensure”。
-> - **应选 D**　SCP 拒绝 s3:putObject 且条件为加密头不是 aws:kms，挂在组织根覆盖所有账户，从源头上强制 KMS 加密。
 
 **题干**
 A company uses an organization in AWS Organizations to manage many AWS accounts. The company has enabled all features for the organization. The company uses AWS CloudFormation StackSets to deploy configurations to the accounts. The company uses AWS Config to monitor an Amazon S3 bucket.
@@ -5272,10 +4688,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q391｜正确答案 A｜你的答案 C｜错因：C 审题/多选条件漏判
-
-> **作答复盘**
-> - **错选 C**　让 DevOps 组直接承担 pipeline 角色，等于允许团队绕过流水线自行部署。SCP 又仅排除 DevOps 工程师，而非限定只有 pipeline 角色可改资源，违背核心要求。
-> - **应选 A**　组只读 + 工程师独立管理员权限集并可 AssumeRole pipeline 角色 + SCP 仅允许 pipeline 角色改资源，同时满足隔离与应急，运维效率最高。
 
 **题干**
 A company manages environments for its application in multiple AWS accounts. Each environment account is in a different OU in AWS Organizations.
@@ -5304,13 +4716,6 @@ Which solution will meet these requirements with the MOST operational efficiency
 **错因分类（主因）**：C 审题/多选条件漏判
 
 #### Q413｜正确答案 A、B、C｜你的答案 A、D、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 D**　策略附在角色而不是用户上，普通用户没有 AssumeRole 权限，无法承担对应角色，链路的起点缺失。
-> - **错选 F**　用 IAM 组按项目组织用户不能实现基于标签的细粒度匹配，组本身也不能作为 AssumeRole 的标签条件对象，仍缺少用户侧 AssumeRole 策略。
-> - **漏选 B**　在既有岗位策略中加 StringEquals 比较资源标签与 PrincipalTag，使用户只能访问本项目资源，同时保留开发/数据库管理员的服务边界。
-> - **漏选 C**　把允许 AssumeRole 的策略附加到所有 IAM 用户，并以 ResourceTag 与 PrincipalTag 匹配为条件，员工只能承担所属项目与岗位的角色。
 
 **题干**
 A company wants to improve its security practices by enforcing least privilege across all projects.
@@ -5348,10 +4753,6 @@ Which solution will meet these requirements? (Choose three.)
 
 #### Q35｜正确答案 A｜你的答案 D｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　同区域复制是 S3 桶之间的复制，Storage Gateway 不是 S3 复制目标，无法把直接写入 S3 的变更复制到网关缓存。必须通过 RefreshCache 刷新。
-> - **应选 A**　每晚由 EventBridge 定时触发 Lambda 执行 RefreshCache，刷新网关缓存，使第三方直接写入 S3 的对象早晨可见。
-
 **题干**
 A company uses AWS Storage Gateway in file gateway mode in front of an Amazon S3 bucket that is used by multiple resources. In the morning when business begins, users do not see the objects processed by a third party the previous evening. When a DevOps engineer looks directly at the S3 bucket, the data is there, but it is missing in Storage Gateway.
 Which solution ensures that all the updated third-party files are available in the morning?
@@ -5376,10 +4777,6 @@ Which solution ensures that all the updated third-party files are available in t
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q213｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　下载对象再 PutObject 只是手工拷贝，不保留原对象的元数据、标签和复制状态，也不会按复制配置处理版本。在双向复制场景还可能与复制规则冲突，不是原生重试复制。
-> - **应选 D**　Lambda 用 S3 Batch Operations 的 Replicate 操作对失败对象原生重试复制，保留元数据与复制状态，由复制失败通知触发，符合要求。
 
 **题干**
 A company deploys an application to two AWS Regions. The application creates and stores objects in an Amazon S3 bucket that is in the same Region as the application. Both deployments of the application need to have access to all the objects and their metadata from both Regions. The company has configured two- way replication between the S3 buckets and has enabled S3 Replication metrics on each S3 bucket.
@@ -5406,11 +4803,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q219｜正确答案 A、D、F｜你的答案 A、C、D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A、D**　这些选项可以保留。
-> - **错选 C**　单向 CRR 规则只复制规则启用后的新对象，不覆盖源桶已有对象，也无法实现双向故障切换，缺少已有对象复制且方向不对。
-> - **漏选 F**　用 S3 Batch Operations 复制操作把源桶已有对象批量复制到目标桶，覆盖存量对象，无需自写同步脚本。
 
 **题干**
 A company deploys an application in two AWS Regions. The application currently uses an Amazon S3 bucket in the primary Region to store data.
@@ -5442,13 +4834,6 @@ Which combination of steps will meet these requirements with the MOST operationa
 
 #### Q272｜正确答案 A、B、C｜你的答案 B、D、F｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 B**　这些选项可以保留。
-> - **错选 D**　S3 Transfer Acceleration 只加速客户端上传下载，不控制复制时限，也不能实现区域故障切换。
-> - **错选 F**　UpdateRoutingControlStates 是 Route 53 ARC 的 API，用于操作路由控制，不适用于 MRAP 的桶路由。
-> - **漏选 A**　S3 RTC 为复制提供 15 分钟内完成的服务等级目标，直接满足复制时限要求。
-> - **漏选 C**　SubmitMultiRegionAccessPointRoutes 可更新 MRAP 路由，把流量切到另一区域的桶，无需改应用或改 DNS。
-
 **题干**
 A company runs an application that uses an Amazon S3 bucket to store images. A DevOps engineer needs to implement a multi-Region strategy for the objects that are stored in the S3 bucket. The company needs to be able to fail over to an S3 bucket in another AWS Region. When an image is added to either S3 bucket, the image must be replicated to the other S3 bucket within 15 minutes.
 The DevOps engineer enables two-way replication between the S3 buckets.
@@ -5479,11 +4864,6 @@ Which combination of steps should the DevOps engineer take next to meet the requ
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q400｜正确答案 A、C、E｜你的答案 C、E、F｜错因：D 场景目标/优化词误判
-
-> **作答复盘**
-> - **已选对 C、E**　这些选项可以保留。
-> - **错选 F**　重新部署镜像需要自行维护两地同步，故障转移路由还会让备区在正常时不分担流量。与镜像复制和按延迟路由相比，额外操作更多。
-> - **漏选 A**　ECR 复制复用镜像更省改动，延迟路由把用户导向较低延迟区域，符合高可用且配置最少的要求。
 
 **题干**
 A company uses a CI/CD pipeline to deploy its workload in the ap-southeast-2 Region. The company receives images through a Network Load Balancer (NLB) and processes the images in AWS Fargate tasks on an Amazon Elastic Container Service (Amazon ECS) cluster.
@@ -5518,11 +4898,6 @@ Which combination of steps will meet these requirements with the FEWEST configur
 
 #### Q404｜正确答案 A、B、C｜你的答案 A、C、F｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 A、C**　这些选项可以保留。
-> - **错选 F**　用 Route 53 ARC 迁移流量涉及 DNS 与健康检查协调，不能直接切换 S3 桶路由，运维效率低。正确 API 是 SubmitMultiRegionAccessPointRoutes。
-> - **漏选 B**　主备模式的多区域接入点提供单一全局端点，集中管理两个区域的桶。
-
 **题干**
 A company runs an application that uses an Amazon S3 bucket to store images. A DevOps engineer needs to implement a multi-Region disaster recover (DR) strategy for the S3 objects. The DevOps engineer enables two-way replication between the S3 buckets.
 The company must be able to fail over to a second S3 bucket that is in a second AWS Region. When an image is added to either S3 bucket, the image must be replicated to the other S3 bucket within 15 minutes.
@@ -5556,10 +4931,6 @@ Which combination of steps will meet these requirements in the MOST operationall
 
 #### Q46｜正确答案 D｜你的答案 B｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 B**　CodeDeploy 部署组不负责单元测试，测试应由 CodeBuild 完成，仅靠部署组无法实现功能迁移。
-> - **应选 D**　CodePipeline 触发 CodeBuild 测试，CodeDeploy 用 appspec 钩子重启服务、files 更新权限，部署组关联 ALB 自动处理注册。
-
 **题干**
 A company wants to use AWS development tools to replace its current bash deployment scripts. The company currently deploys a LAMP application to a group of Amazon EC2 instances behind an Application Load Balancer (ALB). During the deployments, the company unit tests the committed application, stops and starts services, unregisters and re-registers instances with the load balancer, and updates file permissions. The company wants to maintain the same deployment functionality through the shift to using AWS services.
 Which solution will meet these requirements?
@@ -5585,12 +4956,6 @@ Which solution will meet these requirements?
 
 #### Q77｜正确答案 C｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　同一部署组可以覆盖多个伸缩组，但把所有实例放进同一部署组，没有分别定义每个 ALB 与其专属实例组的部署关系，也没有独立的并行动作。
-> - **应选 C**　每对 ALB 和伸缩组使用独立部署组，共用应用和流水线。让这些部署动作以相同顺序号并行运行，就能同时发布又保留各自的目标范围。
->
-> AWS 文档　[部署组与负载均衡器](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-create-load-balancer.html)
-
 **题干**
 A DevOps engineer is architecting a continuous development strategy for a company’s software as a service (SaaS) web application running on AWS. For application and security reasons, users subscribing to this application are distributed across multiple Application Load Balancers (ALBs), each of which has a dedicated Auto Scaling group and fleet of Amazon EC2 instances. The application does not require a build stage, and when it is committed to AWS CodeCommit, the application must trigger a simultaneous deployment to all ALBs, Auto Scaling groups, and EC2 fleets.
 Which architecture will meet these requirements with the LEAST amount of configuration?
@@ -5615,14 +4980,6 @@ Which architecture will meet these requirements with the LEAST amount of configu
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q83｜正确答案 A、D｜你的答案 B、C｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 B**　如果发起人无权创建部署，请求会在调用 API 时就被拒绝。题中已经产生了部署记录，而且实例上的生命周期事件全部是 Skipped，故障发生在后面的执行环节。
-> - **错选 C**　EC2 实例通过伸缩组或标签进入部署组，无需逐台向 CodeDeploy 端点注册。题中实例已在部署组内，选错目标解释不了这些实例的所有步骤都被跳过。
-> - **漏选 A**　实例无法访问 CodeDeploy 端点时，代理收不到部署指令，生命周期脚本根本没有开始执行，所以全部显示 Skipped。
-> - **漏选 D**　代理用实例配置文件里的角色权限获取部署所需的资源。缺少合适的角色时，即使部署请求已受理，实例也无法完成部署准备。
->
-> AWS 文档　[排查部署失败](https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html)
 
 **题干**
 A DevOps engineer is deploying a new version of a company’s application in an AWS CodeDeploy deployment group associated with its Amazon EC2 instances. After some time, the deployment fails. The engineer realizes that all the events associated with the specific deployment ID are in a Skipped status, and code was not deployed in the instances associated with the deployment group.
@@ -5652,10 +5009,6 @@ What are valid reasons for this failure? (Choose two.)
 
 #### Q155｜正确答案 B｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　Beanstalk 滚动部署和增强健康关注实例健康状况，不提供基于 CPU 告警阈值的自动回滚，还需迁移应用平台。
-> - **应选 B**　OneAtATime 逐台部署，CPU 告警关联部署组并开启告警回滚，满足监控和自动回滚。
-
 **题干**
 A company has a mission-critical application on AWS that uses automatic scaling. The company wants the deployment lifecycle to meet the following parameters:
 The application must be deployed one instance at a time to ensure the remaining fleet continues to serve traffic.
@@ -5683,10 +5036,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q204｜正确答案 A｜你的答案 C｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 C**　新增 Department=Marketing 组并与原组取 AND，只会部署到有 Marketing 标签的实例（包括新实例），反而误部署。
-> - **应选 A**　拆成两个标签组后需同时满足 Environment=Production 和 Name=ApplicationA，新实例不满足 Name 条件被排除。
 
 **题干**
 A company has an AWS CodeDeploy application. The application has a deployment group that uses a single tag group to identify instances for the deployment of ApplicationA. The single tag group configuration identifies instances that have Environment=Production and Name=ApplicationA tags for the deployment of ApplicationA.
@@ -5716,10 +5065,6 @@ Which solution will meet these requirements?
 
 #### Q90｜正确答案 A｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　CodePipeline 没有 API Gateway 导出 SDK 的原生集成，也没有可通过 S3 动作调用 CloudFront 失效的集成。
-> - **应选 A**　Lambda 封装拉取 SDK、上传 S3 和 CloudFront 缓存失效，作为部署后动作保证新 SDK 自动可用。
-
 **题干**
 A company deploys updates to its Amazon API Gateway API several times a week by using an AWS CodePipeline pipeline. As part of the update process, the company exports the JavaScript SDK for the API from the API Gateway console and uploads the SDK to an Amazon S3 bucket.
 The company has configured an Amazon CloudFront distribution that uses the S3 bucket as an origin.
@@ -5747,10 +5092,6 @@ Which solution will meet these requirements?
 
 #### Q94｜正确答案 C｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　单个 CodeBuild 内多进程并行无法让流水线中五个串行动作并行，需在流水线层面并行。
-> - **应选 C**　相同阶段和相同 runOrder 的动作并行执行，各 Lambda 独立互不依赖，适合并行加速。
-
 **题干**
 A business has an application that consists of five independent AWS Lambda functions.
 The DevOps engineer has built a CI/CD pipeline using AWS CodePipeline and AWS CodeBuild that builds, tests, packages, and deploys each Lambda function in sequence. The pipeline uses an Amazon EventBridge rule to ensure the pipeline starts as quickly as possible after a change is made to the application source code.
@@ -5777,11 +5118,6 @@ What should the DevOps engineer implement to BEST improve the speed of the pipel
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q276｜正确答案 A、D、E｜你的答案 B、D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 D、E**　这些选项可以保留。
-> - **错选 B**　CodeDeploy 也能部署，但需要额外维护应用、部署组以及 AppSpec 等文件。题目要求尽量少的配置，增加这层部署管理没有解决新的需求。
-> - **漏选 A**　CodePipeline 的 Amazon ECS 动作提供程序直接更新 ECS 服务，管理开销最低，无需 CodeDeploy 额外配置。
 
 **题干**
 A DevOps engineer needs to implement integration tests into an existing AWS CodePipeline CI/CD workflow for an Amazon Elastic Container Service (Amazon ECS) service. The CI/CD workflow retrieves new application code from an AWS CodeCommit repository and builds a container image. The CI/CD workflow then uploads the container image to Amazon Elastic Container Registry (Amazon ECR) with a new image tag version.
@@ -5814,10 +5150,6 @@ Which combination of steps will meet these requirements with the LEAST managemen
 
 #### Q397｜正确答案 D｜你的答案 C｜错因：C 审题/多选条件漏判
 
-> **作答复盘**
-> - **错选 C**　两条流水线满足独立部署，但前端静态网站不能用 CodeDeploy 部署到 S3，应使用 S3 动作提供程序。
-> - **应选 D**　两条独立流水线分别构建部署，后端用 CodeDeploy 到 EC2、前端用 S3 动作到存储桶，满足独立发布。
-
 **题干**
 A company is developing an ecommerce application that has a backend that runs on Amazon EC2 instances. The application has a static frontend website that is hosted in an Amazon S3 bucket.
 The company uses a GitHub repository for version control and must automate builds and deployments whenever code is pushed to the main branch. The company must deploy changes to the frontend and backend independently of each other.
@@ -5843,12 +5175,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：C 审题/多选条件漏判
 
 #### Q410｜正确答案 A｜你的答案 C｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 C**　PR 并行验证符合要求。问题在主分支，SUPERSEDED 会让较新的执行替代仍在等待进入下一阶段的版本。即使正在部署的版本能完成，中间版本仍可能被跳过。
-> - **应选 A**　PR 使用 PARALLEL 并行验证，主分支使用 QUEUED 依次部署。每次发布都排队等前一次完成，因而不会跳过中间版本。
->
-> AWS 文档　[流水线执行模式](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html)
 
 **题干**
 A company uses a trunk-based development branching strategy. The company has two AWS CodePipeline pipelines that are integrated with a Git provider. The pull_request pipeline has a branch filter that matches the feature branches. The main_branch pipeline has a branch filter that matches the main branch.
@@ -5878,11 +5204,6 @@ Which solution will meet these requirements?
 #### 01_SDLC自动化 · CodeArtifact 制品仓库（错 4 题）
 
 #### Q262｜正确答案 B、C、D｜你的答案 C、D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C、D**　这些选项可以保留。
-> - **错选 E**　逐个团队编写资源策略是一对多维护，团队增多后开销大。用上游仓库即可集中共享。
-> - **漏选 B**　域在共享服务账号集中管理，授予组织只读和 CreateRepository，各团队可在本账号建仓库加入该域。
 
 **题干**
 A company has an organization in AWS Organizations for its multi-account environment. A DevOps engineer is developing an AWS CodeArtifact based strategy for application package management across the organization. Each application team at the company has its own account in the organization. Each application team also has limited access to a centralized shared services account.
@@ -5916,10 +5237,6 @@ Which combination of steps will meet these requirements with the LEAST administr
 
 #### Q374｜正确答案 A｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　AWS Artifact 是合规审计报告服务，不是制品仓库。CodeBuild 本地缓存只加速构建，不是可版本管理的依赖和产物仓库。
-> - **应选 A**　CodeArtifact 关联上游可缓存开源库，CodeBuild 构建并发布带语义版本的产物，一步满足全部要求。
-
 **题干**
 A company is developing code and wants to use semantic versioning. The company's DevOps team needs to create a pipeline for compiling the code. The team also needs to manage versions of the compiled code.
 If the code uses any open source libraries, the libraries must also be cached in the build process.
@@ -5946,10 +5263,6 @@ Which solution will meet these requirements?
 
 #### Q390｜正确答案 B｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　开发和生产共用一个仓库无法隔离环境，也不能保证包进入生产前先独立测试。EventBridge role 的说法也不准确。
-> - **应选 B**　开发与生产仓库分账号隔离，开发仓库策略限制开发者访问，EventBridge 触发流水线先测试再把包复制到生产。
-
 **题干**
 A company needs to manage shared libraries for various projects across its development AWS account and production AWS account. The company has configured IAM roles for developers and has defined an AWS CodePipeline pipeline by using the AWS Cloud Development Kit (AWS CDK).
 A DevOps engineer must implement a solution to ensure that only developers can access the latest versions of the libraries. The solution must test shared packages independently before the shared packages are consumed by other applications and before they go to production.
@@ -5975,10 +5288,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q468｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　AssociateExternalConnection 只能连接支持的公共外部仓库（如 Maven Central），不能连接本地仓库，也没有来源控制阻止公共上游。
-> - **应选 A**　VPC 端点提供私有访问。来源控制阻止外部公共上游入库，同时允许本地和域内上游发布。
 
 **题干**
 A company is moving Java workloads to Amazon EC2 instances in a VPC that has public and private subnets. The EC2 instances run in private subnets. The company uses an AWS Site-to-Site VPN connection to configure private connectivity between an on-premises network and the VPC.
@@ -6008,11 +5317,6 @@ Which solution will meet these requirements?
 
 #### Q29｜正确答案 B、D、E｜你的答案 B、E、F｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **已选对 B、E**　这些选项可以保留。
-> - **错选 F**　Cognito user pool 是应用用户的注册登录目录，不能替代 IAM 用户，也无法承载对 workload 账户角色的 AssumeRole 授权。
-> - **漏选 D**　在 operations 账户为每位团队成员创建 IAM 用户，满足集中管理用户且不在 workload 账户建用户的要求。
-
 **题干**
 A company has an organization in AWS Organizations. The organization includes workload accounts that contain enterprise applications. The company centrally manages users from an operations account. No users can be created in the workload accounts. The company recently added an operations team and must provide the operations team members with administrator access to each workload account.
 Which combination of actions will provide this access? (Choose three.)
@@ -6041,11 +5345,6 @@ Which combination of actions will provide this access? (Choose three.)
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q122｜正确答案 A、D、E｜你的答案 A、D、F｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **已选对 A、D**　这些选项可以保留。
-> - **错选 F**　让函数代入另一账户的角色不会建立到 EFS 挂载目标的网络路径。即使拿到临时凭证，NFS 流量仍到不了文件系统。
-> - **漏选 E**　跨账户、跨 VPC 挂载 EFS 要求网络可达，VPC 对等连接连接 Account A 与 Account B 的 VPC 是必需条件。
 
 **题干**
 A company is using an organization in AWS Organizations to manage multiple AWS accounts. The company’s development team wants to use AWS Lambda functions to meet resiliency requirements and is rewriting all applications to work with Lambda functions that are deployed in a VPC. The development team is using Amazon Elastic File System (Amazon EFS) as shared storage in Account A in the organization.
@@ -6078,10 +5377,6 @@ Which combination of steps should the DevOps engineer take to meet these require
 
 #### Q125｜正确答案 A｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　把信任方向写反，且 sts:AssumeRoleWithSAML 只适用于 SAML 联合身份，CodeBuild 使用 IAM 服务角色，不是 SAML，链路无法建立。
-> - **应选 A**　应用账户的部署角色信任 DevOps 账户中的 CodeBuild 角色，随后由 EKS 将部署身份映射为集群权限。调用方向和授权对象都对应上了。
-
 **题干**
 A global company manages multiple AWS accounts by using AWS Control Tower. The company hosts internal applications and public applications.
 Each application team in the company has its own AWS account for application hosting. The accounts are consolidated in an organization in AWS Organizations. One of the AWS Control Tower member accounts serves as a centralized DevOps account with CI/CD pipelines that application teams use to deploy applications to their respective target AWS accounts. An IAM role for deployment exists in the centralized DevOps account.
@@ -6108,12 +5403,6 @@ Which solution will resolve this error?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q247｜正确答案 A｜你的答案 B｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 B**　Organizations 有委派策略，但 CreateAccount 只能从管理账户调用。只给成员账户中的 Lambda 角色加上同名权限，调用仍发生在错误的账户中。
-> - **应选 A**　管理账户角色承载组织创建权限并信任新账户 Lambda 执行角色，代码承担角色后调用，既能在新账户运行又满足仅创建账户所需权限。
->
-> AWS 文档　[CreateAccount](https://docs.aws.amazon.com/organizations/latest/APIReference/API_CreateAccount.html)
 
 **题干**
 A company uses an organization in AWS Organizations to manage its AWS accounts. The company's DevOps team has developed an AWS Lambda function that calls the Organizations API to create new AWS accounts.
@@ -6143,10 +5432,6 @@ Which solution will meet these requirements?
 
 #### Q131｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　构建环境本身已使用该服务角色，无需再 assume role。仓库策略控制访问，不能完成 docker login，缺少的是 get-login-password 换取令牌。
-> - **应选 A**　get-login-password 用服务角色临时凭证换取 ECR 登录令牌，docker login 完成认证后即可推送镜像。
-
 **题干**
 A company builds a container image in an AWS CodeBuild project by running Docker commands. After the container image is built, the CodeBuild project uploads the container image to an Amazon S3 bucket. The CodeBuild project has an IAM service role that has permissions to access the S3 bucket.
 A DevOps engineer needs to replace the S3 bucket with an Amazon Elastic Container Registry (Amazon ECR) repository to store the container images. The DevOps engineer creates an ECR private image repository in the same AWS Region of the CodeBuild project. The DevOps engineer adjusts the IAM service role with the permissions that are necessary to work with the new ECR repository. The DevOps engineer also places new repository information into the docker build command and the docker push command that are used in the buildspec.yml file.
@@ -6173,11 +5458,6 @@ Which solution will resolve the issue of failed access to the ECR repository?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q322｜正确答案 C、E、F｜你的答案 A、C、E｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C、E**　这些选项可以保留。
-> - **错选 A**　用 CodeBuild 定时复制需自行维护项目、规则和失败处理，运维开销大。拉取缓存是托管能力，无需自建同步。
-> - **漏选 F**　ECR 镜像层存储在 S3，缺少 S3 gateway endpoint 时无公网将无法下载镜像层。
 
 **题干**
 A company is running an internal application in an Amazon Elastic Container Service (Amazon ECS)
@@ -6211,10 +5491,6 @@ Which combination of steps will meet these requirements with the LEAST operation
 
 #### Q376｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　ECR 复制规则只在私有注册表之间（跨区域/跨账号）复制，不能从上游公共仓库拉取镜像，无法抵御上游故障。
-> - **应选 D**　私有仓库存自有镜像并开启基本扫描，拉取缓存规则缓存上游镜像，单个私有注册表即兼顾扫描和上游故障韧性。
-
 **题干**
 A DevOps engineer is creating a CI/CD pipeline to build container images. The engineer needs to store container images in Amazon Elastic Container Registry (Amazon ECR) and scan the images for common vulnerabilities. The CI/CD pipeline must be resilient to outages in upstream source container image repositories.
 Which solution will meet these requirements?
@@ -6242,10 +5518,6 @@ Which solution will meet these requirements?
 
 #### Q16｜正确答案 A｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　如果服务角色读不到代码，通常能看到流水线已启动、源操作失败。题干是提交十分钟后仍没有执行记录，先检查触发规则。
-> - **应选 A**　检查是否存在针对 main 分支的 EventBridge 规则，可直接定位流水线未被触发的原因。
-
 **题干**
 A development team is using AWS CodeCommit to version control application code and AWS CodePipeline to orchestrate software deployments. The team has decided to use a remote main branch as the trigger for the pipeline to integrate code changes. A developer has pushed code changes to the CodeCommit repository, but noticed that the pipeline had no reaction, even after 10 minutes.
 Which of the following actions should be taken to troubleshoot this issue?
@@ -6270,10 +5542,6 @@ Which of the following actions should be taken to troubleshoot this issue?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q69｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　CodeCommit 通知规则不能把 CodeBuild 项目当作直接通知目标。PR 创建时，即使产生通知也不会自动启动测试。
-> - **应选 B**　EventBridge 规则匹配 CodeCommit 的 pullRequestCreated 事件并带仓库、分支信息触发 CodeBuild，满足合并前对 PR 跑测试的要求。
 
 **题干**
 A development team uses AWS CodeCommit, AWS CodePipeline, and AWS CodeBuild to develop and deploy an application. Changes to the code are submitted by pull requests. The development team reviews and merges the pull requests, and then the pipeline builds and tests the application.
@@ -6300,10 +5568,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q106｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　新的 Allow 只描述了可以推送的功能分支。开发者的原策略仍允许直推 main，新增一条范围更小的许可不会收回原来的权限。
-> - **应选 A**　补充策略中的显式 Deny 覆盖托管策略的 Allow，Resource 限定具体仓库、条件限定 main 分支，既禁止直推 main，又保留功能分支与其他仓库的权限。
 
 **题干**
 A company uses AWS CodeCommit for source code control. Developers apply their changes to various feature branches and create pull requests to move those changes to the main branch when the changes are ready for production.
@@ -6333,11 +5597,6 @@ What should the company do to restrict the developers’ ability to push changes
 
 #### Q121｜正确答案 B、E｜你的答案 A、E｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 A**　无需在各账户建制品桶并复制制品。跨账户动作可直接读取流水线账户的制品桶，复制增加复杂度且不解决 KMS 授权问题。
-> - **漏选 B**　创建客户托管 KMS 密钥并在密钥策略中允许 CloudFormation 动作角色解密，再让流水线使用该密钥加密制品，解决 AWS 托管密钥无法跨账户使用的问题。
-
 **题干**
 A company is building a new pipeline by using AWS CodePipeline and AWS CodeBuild in a build account.
 The pipeline consists of two stages. The first stage is a CodeBuild job to build and package an AWS Lambda function. The second stage consists of deployment actions that operate on two different AWS accounts: a development environment account and a production environment account. The deployment stages use the AWS CloudFormation action that CodePipeline invokes to deploy the infrastructure that the Lambda function requires.
@@ -6366,13 +5625,6 @@ Which combination of actions must the DevOps engineer perform to resolve this er
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q463｜正确答案 A、D、F｜你的答案 B、E、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 F**　这些选项可以保留。
-> - **错选 B**　CodeArtifact 存 npm、pip、Maven 等软件包，不是流水线构建/测试制品存储。制品应放 S3，容器镜像放 ECR。
-> - **错选 E**　把跨账户角色也建在共享账户后，测试和生产账户内都没有供流水线代入的部署角色，无法在目标账户内取得相应权限。
-> - **漏选 A**　共享账户提供流水线执行角色和 CodeBuild 服务角色，测试、生产账户各提供一个受信任的部署角色。这样流水线能分别进入两个目标账户执行部署。
-> - **漏选 D**　S3 用于保存流水线构建/测试制品，ECR 存储 Lambda 容器镜像，符合制品存储要求。
 
 **题干**
 A company is building a dataset catalog that runs on AWS Lambda functions. The company uses AWS CodeBuild to deliver product updates to the Lambda functions as container images by using AWS Serverless Application Model (AWS SAM).
@@ -6405,10 +5657,6 @@ Which combination of solutions will meet these requirements? (Choose three.)
 
 #### Q464｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　制品无法从非流水线账户 B 直接传给非流水线账户 C 是架构限制，不是 C 的 CodeBuild 缺少读取权限。即使补齐权限，制品也须经 Account A 的制品存储中转，根因是缺少回到流水线账户的中间步骤。
-> - **应选 B**　缺少在流水线账户 Account A 中取回并重新发布制品的中间步骤，导致 B 生成的制品无法被 C 引用，这是根因。
-
 **题干**
 A DevOps engineer is supporting an application deployment that uses a pipeline in AWS CodePipeline.
 The pipeline has multiple steps and uses resources in three AWS accounts.
@@ -6440,11 +5688,6 @@ What is the likely root cause of this error?
 
 #### Q157｜正确答案 A、E｜你的答案 B、E｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 B**　缩短 HealthCheckIntervalSeconds 只让检测更快，不能替换已故障实例，也无法应对内存泄漏。
-> - **漏选 A**　将 ASG 健康检查类型设为 ELB，实例未通过负载均衡健康检查即判为不健康并自动替换，恢复服务。
-
 **题干**
 A DevOps engineer notices that all Amazon EC2 instances running behind an Application Load Balancer in an Auto Scaling group are failing to respond to user requests. The EC2 instances are also failing target group HTTP health checks.
 Upon inspection, the engineer notices the application process was not running in any EC2 instances.
@@ -6474,10 +5717,6 @@ Which combination of actions will meet these requirements? (Choose two.)
 
 #### Q274｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　目标组 ARN 加 ElbV2TargetGroupsCanServeTraffic 的 readiness check 只做就绪检查与告警，不会把 ALB 流量移出故障可用区，无法实现分区转移。
-> - **应选 B**　关闭目标组跨区负载均衡后各可用区仅服务本区实例，再用 ARC zonal shift 将 ALB 流量移出故障可用区，满足要求。
-
 **题干**
 A company has an application that runs on Amazon EC2 instances behind an Application Load Balancer (ALB). The EC2 instances are in multiple Availability Zones. The application was misconfigured in a single Availability Zone, which caused a partial outage of the application.
 A DevOps engineer made changes to ensure that the unhealthy EC2 instances in one Availability Zone do not affect the healthy EC2 instances in the other Availability Zones. The DevOps engineer needs to test the application's failover and shift where the ALB sends traffic. During failover, the ALB must avoid sending traffic to the Availability Zone where the failure has occurred.
@@ -6503,10 +5742,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q359｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　合成探测只有在访问失败时才告警。路由配置发生了改变，应用仍可能正常响应，这时探测会通过，支持团队却收不到变更通知。
-> - **应选 A**　ELB 健康检查依据应用响应判断健康，异常实例停止接收流量。AWS Config 规则持续合规检查并在流量路由配置变更时经 SNS 通知支持团队。
 
 **题干**
 A company runs applications on Amazon EC2 instances that are in an Amazon EC2 Auto Scaling group.
@@ -6538,10 +5773,6 @@ Which solution will meet these requirements?
 
 #### Q4｜正确答案 B｜你的答案 A｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　你要检查的是 EBS 卷。把自定义规则指向全部 EC2 资源，既扩大了评估范围，又要自己维护判断卷是否缺少 Backup_Frequency 标签的逻辑。
-> - **应选 B**　托管规则按 EC2::Volume 资源类型检测标签缺失，不合规时自动运行自定义 SSM Automation 打上 weekly 标签，满足持续保障。
-
 **题干**
 A company requires its developers to tag all Amazon Elastic Block Store (Amazon EBS) volumes in an account to indicate a desired backup frequency. This requirement Includes EBS volumes that do not require backups. The company uses custom tags named Backup_Frequency that have values of none, daily, or weekly that correspond to the desired backup frequency. An audit finds that developers are occasionally not tagging the EBS volumes.
 A DevOps engineer needs to ensure that all EBS volumes always have the Backup_Frequency tag so that the company can perform backups at least weekly unless a different value is specified.
@@ -6568,10 +5799,6 @@ Which solution will meet these requirements?
 
 #### Q228｜正确答案 A｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　Lambda 执行角色决定函数自身访问 AWS 服务的权限，不决定 AWS Config 能否调用该函数，调用仍会被拒绝。
-> - **应选 A**　Lambda 的资源策略控制谁能调用该函数，AWS Config 需要针对 config.amazonaws.com 的调用权限，补充授权即可修复调用失败。
-
 **题干**
 A DevOps team has created a Custom Lambda rule in AWS Config. The rule monitors Amazon Elastic Container Repository (Amazon ECR) policy statements for ecr:* actions. When a noncompliant repository is detected, Amazon EventBridge uses Amazon Simple Notification Service (Amazon SNS) to route the notification to a security team.
 When the custom AWS Config rule is evaluated, the AWS Lambda function fails to run.
@@ -6597,10 +5824,6 @@ Which solution will resolve the issue?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q308｜正确答案 A｜你的答案 C｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 C**　自定义规则需自写评估逻辑、运维成本更高。托管规则即可检测，且把规则评估与调用 Lambda 修复混为一谈，不满足尽快落地。
-> - **应选 A**　Config 托管规则原生检查安全组是否对 0.0.0.0/0 开放 SSH，周期触发可及时评估并调用 Lambda 修复，覆盖全账户检测与修复。
 
 **题干**
 During a security audit, a company discovered that some security groups allow SSH traffic from 0.0.0.0/0.
@@ -6629,11 +5852,6 @@ Which solution will meet these requirements?
 #### 05_事件响应 · EventBridge 事件驱动响应（错 3 题）
 
 #### Q237｜正确答案 B、C、E｜你的答案 C、E、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C、E**　这些选项可以保留。
-> - **错选 F**　X-Ray SDK 埋点要改代码并重新部署，违反‘无需重新部署’，且不解决规则目标未收到事件。
-> - **漏选 B**　启用 CloudTrail 并以 S3 为存储，可记录 EventBridge 相关事件供查看追踪，无需改应用。
 
 **题干**
 A company has an event-driven JavaScript application. The application uses decoupled AWS managed services that publish, consume, and route events. During application testing, events are not delivered to the target that is specified by an Amazon EventBridge rule.
@@ -6665,10 +5883,6 @@ Which combination of steps should the DevOps team take to meet these requirement
 
 #### Q305｜正确答案 C｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　规则建在 DevOps 账户、目标为其他账户总线是把事件从 DevOps 发出去，而非汇聚进来。且资源策略应配置在接收方（DevOps）总线上。
-> - **应选 C**　更新 DevOps 账户默认事件总线的资源策略允许来自各账户的事件，并在每个账户建规则匹配 Amazon Connect 事件、目标为 DevOps 总线，实现集中接收。
-
 **题干**
 A company has several AWS accounts. An Amazon Connect instance runs in each account. The company uses an Amazon EventBridge default event bus in each account for event handling.
 A DevOps team needs to receive all the Amazon Connect events in a single DevOps account.
@@ -6694,10 +5908,6 @@ Which solution meets these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q471｜正确答案 A｜你的答案 C｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 C**　Lambda 单次执行最长 15 分钟，无法可靠跑完 10–30 分钟脚本。Step Functions 重试不能突破限制，组件更多。
-> - **应选 A**　托管 Glue 直接复用 Python 脚本、支持 10–30 分钟运行，事件驱动加 SNS 通知，运维最省。
 
 **题干**
 A company runs a data processing pipeline on AWS every day. The pipeline downloads data from an Amazon S3 bucket to Amazon EC2 instances. The company runs a batch analysis process on the downloaded data by manually running a custom Python script. The batch process usually takes 10 to 30 minutes to complete the analysis.
@@ -6727,12 +5937,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 
 #### Q74｜正确答案 D｜你的答案 C｜已标记｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　对所有主体无条件拒绝读取，会连需要下载制品的账户一起拒绝。显式拒绝优先于允许，给这些账户另写 Allow 也无法恢复访问。
-> - **应选 D**　先从上传命令移除 --acl authenticated-read，防止新制品继续向所有 AWS 账户开放，再用桶策略授权指定账户。存量对象也要清理宽泛的 ACL。
->
-> AWS 文档　[显式拒绝](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
-
 **题干**
 A company is using an AWS CodeBuild project to build and package an application. The packages are copied to a shared Amazon S3 bucket before being deployed across multiple AWS accounts.
 The buildspec.yml file contains the following:
@@ -6760,12 +5964,6 @@ What steps should the DevOps engineer take to stop this?
 
 #### Q76｜正确答案 D｜你的答案 B｜错因：A 概念/服务分工混淆
 
-> **作答复盘　·　注意题库前提**
-> - **错选 B**　Config 要先发现桶、评估配置，再运行补救。它能帮助处理存量桶，但评估到补救之间存在时间差，无法保证在创建瞬间强制配置。
-> - **题库选项 D**　题库把 D 当成创建前拦截，但它把上传对象的加密条件用在 CreateBucket 上，无法设置桶默认加密或修复旧桶。新上传对象已默认至少使用 SSE-S3，D 不宜照搬。
->
-> AWS 文档　[CreateBucket 请求](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) · [S3 默认加密](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html)
-
 **题干**
 A company is using Amazon S3 buckets to store important documents. The company discovers that some S3 buckets are not encrypted. Currently, the company’s IAM users can create new S3 buckets without encryption. The company is implementing a new requirement that all S3 buckets must be encrypted.
 A DevOps engineer must implement a solution to ensure that server-side encryption is enabled on all existing S3 buckets and all new S3 buckets. The encryption must be enabled on new S3 buckets as soon as the S3 buckets are created. The default encryption type must be 256-bit Advanced Encryption Standard (AES-256).
@@ -6791,10 +5989,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q205｜正确答案 D｜你的答案 A｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 A**　同区域复制只是原样复制对象，不做也不支持按应用差异脱敏，复制出的仍是原始敏感数据。
-> - **应选 D**　为每个应用建 Object Lambda 访问点，读取时由各自 Lambda 按需脱敏，共享原始数据桶且满足每应用不同脱敏要求。
 
 **题干**
 A company is launching an application that stores raw data in an Amazon S3 bucket. Three applications need to access the data to generate reports. The data must be redacted differently for each application before the applications can access the data.
@@ -6822,11 +6016,6 @@ Which solution will meet these requirements?
 #### 06_安全与合规 · 补丁基线与 Patch Manager（错 3 题）
 
 #### Q47｜正确答案 A、B、F｜你的答案 A、C、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A、F**　这些选项可以保留。
-> - **错选 C**　本地机器应通过 Hybrid Activation 注册并由 IAM 服务角色授权，不推荐也不需要在每台机器创建长期 IAM access key，安全性和管理性都更差。
-> - **漏选 B**　给 EC2 实例附加允许 SSM 管理的 IAM 实例角色（instance profile），实例才能被 Systems Manager 纳管打补丁。
 
 **题干**
 A company runs an application with an Amazon EC2 and on-premises configuration. A DevOps engineer needs to standardize patching across both environments. Company policy dictates that patching only happens during non-business hours.
@@ -6856,11 +6045,6 @@ Which combination of actions will meet these requirements? (Choose three.)
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q118｜正确答案 C、E、F｜你的答案 C、D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C、E**　这些选项可以保留。
-> - **错选 D**　监听基线更新事件触发 Run Command 打补丁不符合按计划窗口打补丁的流程，基线更新不代表应立即在所有设备执行，还需额外事件匹配开发，非计划化自动化方案。
-> - **漏选 F**　on-prem 用激活码/ID 安装 SSM Agent 并注册，Greengrass 更新 IAM token exchange 角色以部署 SSM Agent，使两类设备都被纳管。
 
 **题干**
 A company deploys its corporate infrastructure on AWS across multiple AWS Regions and Availability Zones. The infrastructure is deployed on Amazon EC2 instances and connects with AWS IoT Greengrass devices. The company deploys additional resources on on-premises servers that are located in the corporate headquarters.
@@ -6892,10 +6076,6 @@ Which combination of steps must the DevOps team take to implement automated patc
 
 #### Q333｜正确答案 A｜你的答案 D｜已标记｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　拆成两个基线后，一次 BaselineOverride 只能指定一个基线，两个来源无法同时生效，需要额外切换和多次运行，复杂度和工作量都高于合为一个基线。
-> - **应选 A**　单个自定义基线整合默认 OS 仓库和自定义仓库，运行 AWS-RunPatchBaseline 并通过 BaselineOverride 选用即可，配置与调用都最简洁。
-
 **题干**
 A company that uses electronic patient health records runs a fleet of Amazon EC2 instances with an Amazon Linux operating system. The company must continuously ensure that the EC2 instances are running operating system patches and application patches that are in compliance with current privacy regulations. The company uses a custom repository to store application patches.
 A DevOps engineer needs to automate the deployment of operating system patches and application patches. The DevOps engineer wants to use both the default operating system patch repository and the custom patch repository.
@@ -6924,10 +6104,6 @@ Which solution will meet these requirements with the LEAST effort?
 
 #### Q10｜正确答案 C｜你的答案 A｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　AllowedBuckets 只是项目层的桶限制配置，不会让请求变为已认证，也未授予下载凭证，仍是不认证访问。
-> - **应选 C**　桶策略禁止未认证访问，服务角色提供临时凭证，AWS CLI 自动签名请求，安全且符合项目需求。
-
 **题干**
 A security review has identified that an AWS CodeBuild project is downloading a database population script from an Amazon S3 bucket using an unauthenticated request. The security team does not allow unauthenticated requests to S3 buckets for this project.
 How can this issue be corrected in the MOST secure manner?
@@ -6952,12 +6128,6 @@ How can this issue be corrected in the MOST secure manner?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q434｜正确答案 C｜你的答案 D｜错因：A 概念/服务分工混淆
-
-> **作答复盘　·　注意题库前提**
-> - **错选 D**　选择 Secrets Manager 可以处理凭证轮换，但仅授权流水线角色使用密钥，没有给执行构建并写出制品的 CodeBuild 角色相应权限。
-> - **应选 C**　题库抓住了两点，给 CodeBuild 角色密钥使用权限，并为凭证设置每月轮换。注意 CODEBUILD_KMS_KEY_ID 反映构建使用的密钥，实际应在项目中配置加密密钥。
->
-> AWS 文档　[构建环境变量](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-env-vars.html) · [构建项目配置](https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html)
 
 **题干**
 A company in a highly regulated industry is building an artifact by using AWS CodeBuild and AWS CodePipeline. The company must connect to an external authenticated API during the building process.
@@ -6987,10 +6157,6 @@ Which solution will meet these requirements?
 
 #### Q63｜正确答案 B｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　SCP 只是权限边界，规定可执行哪些 API，不会主动开启 Config。允许 Config API 调用不等于已启用 Config，还需创建记录器与投递渠道。
-> - **应选 B**　服务管理权限的 StackSet 配置为对新账户自动部署，可在新账户创建时自动启用 AWS Config，是官方原生方案。
-
 **题干**
 A company has enabled all features for its organization in AWS Organizations. The organization contains 10 AWS accounts. The company has turned on AWS CloudTrail in all the accounts. The company expects the number of AWS accounts in the organization to increase to 500 during the next year. The company plans to use multiple OUs for these accounts.
 The company has enabled AWS Config in each existing AWS account in the organization. A DevOps engineer must implement a solution that enables AWS Config automatically for all future AWS accounts that are created in the organization.
@@ -7016,10 +6182,6 @@ Which solution will meet this requirement?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q382｜正确答案 B｜你的答案 A｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　Account Factory 自定义需先启用 Control Tower 并使用其账户工厂，题干未说明已使用 Control Tower，且其定制主要面向账户创建流程，比服务管理型 StackSet 更重。服务管理型 StackSet 可直接覆盖所有现有和未来账户。
-> - **应选 B**　启用 StackSets 可信访问并使用服务管理权限加自动部署，可集中定义一次并传播到现有及未来所有账户，运维效率最高。
 
 **题干**
 A company is implementing a standardized security baseline across its AWS accounts. The accounts are in an organization in AWS Organizations.
@@ -7049,10 +6211,6 @@ Which solution will meet these requirements with the MOST operational efficiency
 
 #### Q159｜正确答案 A｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　Fn::GetAtt 只能获取同一模板内已声明资源的属性，不能查询账户中是否已启用 GuardDuty，也无法在创建资源前动态决定是否创建。
-> - **应选 A**　自定义资源可调用 Lambda 动态检查并仅在未启用时启用 GuardDuty，避免重复启用导致 StackSet 部署失败。
-
 **题干**
 A company manages AWS accounts for application teams in AWS Control Tower. Individual application teams are responsible for securing their respective AWS accounts.
 A DevOps engineer needs to enable Amazon GuardDuty for all AWS accounts in which the application teams have not already enabled GuardDuty. The DevOps engineer is using AWS CloudFormation StackSets from the AWS Control Tower management account.
@@ -7078,10 +6236,6 @@ How should the DevOps engineer configure the CloudFormation template to prevent 
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q235｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　S3 资源的 DeletionPolicy 不支持 Empty 取值，合法取值只有 Retain、Delete、Snapshot 等。CloudFormation 不会因该属性自动清空桶，仍需在删除流程中清空对象。
-> - **应选 B**　删除失败因桶非空。修改自定义资源 Lambda 在 Delete 请求时递归清空桶，之后再删除桶即可成功。
 
 **题干**
 A company has developed a static website hosted on an Amazon S3 bucket. The website is deployed using AWS CloudFormation. The CloudFormation template defines an S3 bucket and a custom resource that copies content into the bucket from a source location.
@@ -7111,10 +6265,6 @@ What is the MOST likely cause and how can the DevOps engineer mitigate this prob
 
 #### Q19｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　AWS Config conformance pack 与 account-part-of-organizations 规则用于检测账户是否属于组织，不会设置或更改账户的支持计划，无法解决 Basic→Enterprise 的问题。
-> - **应选 D**　在 AFT 部署输入配置中把 aft_feature_enterprise_support 设为 True 并重新部署，AFT 创建新账户时即使用 Enterprise Support。
-
 **题干**
 A company uses AWS Organizations and AWS Control Tower to manage all the company's AWS accounts. The company uses the Enterprise Support plan.
 A DevOps engineer is using Account Factory for Terraform (AFT) to provision new accounts. When new accounts are provisioned, the DevOps engineer notices that the support plan for the new accounts is set to the Basic Support plan. The DevOps engineer needs to implement a solution to provision the new accounts with the Enterprise Support plan.
@@ -7140,13 +6290,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q163｜正确答案 B、C、F｜你的答案 A、C、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C**　这些选项可以保留。
-> - **错选 A**　为 CloudFormation 启用 Organizations 可信访问、使用服务管理权限是 StackSets 的配置，用于批量部署到 OU/账户，不是让账户自助请求定制的机制。
-> - **错选 E**　CfCT 用于把模板自动部署到指定 OU 的账户，属于集中推送方案，不是通过 Control Tower 提供给账户请求的服务目录产品。
-> - **漏选 B**　创建信任 AWSControlTowerAdmin 的 AWSControlTowerBlueprintAccess 角色并授予 Service Catalog 管理权限，可让 Control Tower 代表账户部署定制产品。
-> - **漏选 F**　先创建包含各定制资源的 CloudFormation 模板，作为 Service Catalog 产品的基础。
 
 **题干**
 A company has an AWS Control Tower landing zone that manages its organization in AWS Organizations.
@@ -7182,10 +6325,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q266｜正确答案 D｜你的答案 C｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　Volume Gateway 提供 iSCSI 块卷，不提供 SMB/NFS 文件共享。且 Volume Gateway 不支持跨区域复制（CRR 是 S3 功能），无法把存储复制到 DR 区域供实例访问。
-> - **应选 D**　FSx for NetApp ONTAP 同时支持 SMB 与 NFS，并可通过 SnapMirror 跨区域复制到 DR 区域，满足 Windows/Linux 共享与复制要求。
-
 **题干**
 A company is migrating its on-premises Windows applications and Linux applications to AWS. The company will use automation to launch Amazon EC2 instances to mirror the on-premises configurations.
 The migrated applications require access to shared storage that uses SMB for Windows and NFS for Linux.
@@ -7212,12 +6351,6 @@ Which storage solution will meet these requirements?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q271｜正确答案 A、D｜你的答案 B、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 B**　需要修改的是目标（新账户）保管库的访问策略以允许主账户写入，而不是主账户的保管库。主账户保管库策略不影响复制目标。
-> - **错选 E**　新账户的 KMS 密钥由新账户自身使用，不需要共享回主账户。真正缺失的是主账户密钥未共享给新账户，以及目标保管库策略未允许主账户。
-> - **漏选 A**　修改新账户目标保管库的访问策略允许主账户写入，是跨账户复制的必要条件。
-> - **漏选 D**　修改主账户 KMS 密钥的密钥策略，与目标新账户共享密钥，使新账户能解密源端备份进行复制。
 
 **题干**
 A company uses an organization in AWS Organizations that has all features enabled. The company uses AWS Backup in a primary account and uses an AWS Key Management Service (AWS KMS) key to encrypt the backups.
@@ -7251,10 +6384,6 @@ Which combination of steps must the company take so that backups can be copied t
 
 #### Q162｜正确答案 B｜你的答案 A｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　HPA 已配置了最大 Pod 数，立刻扩到最大是症状。HPA 只依据 requests 计算的利用率扩缩，不能修正不合理的资源 requests，无法解决根本原因。
-> - **应选 B**　VPA 根据实际使用量调整 Pod 的 CPU/内存 requests，纠正导致 HPA 误判的资源配置，从而解决部署即扩满的问题。
-
 **题干**
 A company runs applications in an Amazon Elastic Kubernetes Service (Amazon EKS) cluster. The EKS cluster uses an Application Load Balancer to route traffic to the applications that run in the cluster.
 A new application that was migrated to the EKS cluster is performing poorly. All the other applications in the EKS cluster maintain appropriate operation. The new application scales out horizontally to the preconfigured maximum number of pods immediately upon deployment, before any user traffic routes to the web application.
@@ -7280,11 +6409,6 @@ Which solution will resolve the scaling behavior of the web application in the E
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q282｜正确答案 A、D｜你的答案 A、B｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 B**　metric filter 只能从 CloudWatch Logs 日志事件中提取指标，而 JVM 指标是通过 9404 端口抓取的指标端点，不是日志，采集方式不成立。
-> - **漏选 D**　ADOT sidecar 从 9404 端口采集 JVM 指标发布到 Managed Prometheus，再用 target tracking 策略以该指标为目标扩缩 Fargate。
 
 **题干**
 A DevOps engineer manages a Java-based application that runs in an Amazon Elastic Container Service (Amazon ECS) cluster on AWS Fargate. Auto scaling has not been configured for the application.
@@ -7315,10 +6439,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 
 #### Q168｜正确答案 C｜你的答案 D｜已标记｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　可见性超时控制消息何时重新可见，不能指出同一批中哪几条已成功。只改超时仍会在整批失败时重新处理成功的记录。
-> - **应选 C**　ReportBatchItemFailures 支持部分批处理响应，函数可只上报失败消息，成功消息无需重试，避免重复处理，同时保留批量并行扩展能力。
-
 **题干**
 A DevOps engineer is building a solution that uses Amazon Simple Queue Service (Amazon SQS)
 standard queues. The solution also includes an AWS Lambda function and an Amazon DynamoDB table.
@@ -7346,11 +6466,6 @@ Which solution will meet these requirements?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q465｜正确答案 C、D、F｜你的答案 C、E、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 C、F**　这些选项可以保留。
-> - **错选 E**　读副本用于分担读流量，本 API 主要是写 Aurora，且不能解决连接数配额问题。
-> - **漏选 D**　Lambda 的 CPU 与内存成正比，提高内存可加快 CPU 密集任务，降低响应时间。
 
 **题干**
 A company deploys an API by using an Application Load Balancer (ALB) that targets an AWS Lambda function. The API takes a list of tasks as an input and typically processes the tasks in 40 seconds. The API is CPU intensive and performs writes to an Amazon Aurora PostgreSQL DB cluster. The API also performs frequent large-scale Amazon S3 object PUT requests to the same prefix of a S3 bucket.
@@ -7384,11 +6499,6 @@ Which combination of solutions will meet this requirement? (Choose three.)
 
 #### Q230｜正确答案 C、E、F｜你的答案 A、C、F｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 C、F**　这些选项可以保留。
-> - **错选 A**　AWS Config 与多账户聚合器不捕获 CloudTrail 管理事件中的 root 登录调用，也不能把日志转发到 CloudWatch Logs。
-> - **漏选 E**　CloudTrail 组织跟踪覆盖组织内所有账户，并把事件投递到 CloudWatch Logs，是后续筛选与查询的基础。
-
 **题干**
 A company uses AWS Organizations to manage its AWS accounts. The company wants its monitoring system to receive an alert when a root user logs in. The company also needs a dashboard to display any log activity that the root user generates.
 Which combination of steps will meet these requirements? (Choose three.)
@@ -7418,10 +6528,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q289｜正确答案 B｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　CloudWatch Metrics Insights 只能查询 CloudWatch 指标，不能对 CloudTrail 日志做 SQL 查询，无法满足活动洞察要求。
-> - **应选 B**　组织跟踪统一覆盖所有账户并集中投递到管理账户。数据事件覆盖 S3 访问，CloudWatch 异常检测自动发现异常，Athena 直接对日志做 SQL 查询。
-
 **题干**
 A large company runs critical workloads in multiple AWS accounts. The AWS accounts are managed under AWS Organizations with all features enabled. The company stores confidential customer data in an Amazon S3 bucket. Access to the S3 bucket requires multiple levels of approval.
 The company wants to monitor when the S3 bucket is accessed by using the AWS CLI. The company also wants insights into the various activities performed by other users on all other S3 buckets in the AWS accounts to detect any issues.
@@ -7450,10 +6556,6 @@ Which solution will meet these requirements?
 
 #### Q141｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　每个数据点代表 1 小时。9/12 要求 12 小时内有 9 小时越界，只有 3 小时越界时不会停机。这里还应选 EC2 停止操作。
-> - **应选 B**　3 out of 12 对应 3 小时，not breaching 保证缺失数据不停止实例，EC2 操作可直接停止实例。
-
 **题干**
 A company plans to use Amazon CloudWatch to monitor its Amazon EC2 instances. The company needs to stop EC2 instances when the average of the NetworkPacketsIn metric is less than 5 for at least 3 hours in a 12-hour time window. The company must evaluate the metric every hour. The EC2 instances must continue to run if there is missing data for the NetworkPacketsIn metric during the evaluation period.
 A DevOps engineer creates a CloudWatch alarm for the NetworkPacketsIn metric. The DevOps engineer configures a threshold value of 5 and an evaluation period of 1 hour.
@@ -7479,10 +6581,6 @@ Which set of additional actions should the DevOps engineer take to meet these re
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q288｜正确答案 B｜你的答案 A｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　ApproximateNumberOfMessagesDelayed 只统计设置了延迟投递、尚不可见的消息，不反映积压队列大小，且用 average 不合适。
-> - **应选 B**　ApproximateNumberOfMessagesVisible 反映可被消费的积压消息数，sum 加静态阈值配合 1 小时周期可直接告警，并复用现有 SNS，运维效率最高。
 
 **题干**
 A DevOps team manages infrastructure for an application. The application uses long-running processes to process items from an Amazon Simple Queue Service (Amazon SQS) queue. The application is deployed to an Auto Scaling group.
@@ -7513,12 +6611,6 @@ Which solution will meet these requirements with the MOST operational efficiency
 
 #### Q146｜正确答案 B｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘　·　注意题库前提**
-> - **错选 A**　把日志送入数据流、把 Lambda 接到输出端，只搭好了传输路径。A 没有说明如何把日志转换为检测所需的指标、产生异常判断并只对异常启动响应。
-> - **应选 B**　旧题用 Firehose 把数据送到 S3，由 Lookout for Metrics 检测指标异常，再经 Lambda 发送事件。该服务已于 2025 年 10 月 10 日停用，此处仅解释历史评分。
->
-> AWS 文档　[服务停用说明](https://aws.amazon.com/blogs/machine-learning/transitioning-off-amazon-lookout-for-metrics/)
-
 **题干**
 A company uses AWS and has a VPC that contains critical compute infrastructure with predictable traffic patterns. The company has configured VPC flow logs that are published to a log group in Amazon CloudWatch Logs.
 The company's DevOps team needs to configure a monitoring solution for the VPC flow logs to identify anomalies in network traffic to the VPC over time. If the monitoring solution detects an anomaly, the company needs the ability to initiate a response to the anomaly.
@@ -7544,10 +6636,6 @@ How should the DevOps team configure the monitoring solution to meet these requi
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q349｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　LogAnomalyPriority 用 medium，且按每小时异常总和与期望值比较，检测的是全量日志异常而非仅被阻止流量突变，配置逻辑也不符合异常检测告警用法。
-> - **应选 A**　针对被阻止请求建立自定义指标，再用异常检测学习基线，仅在被阻止流量异常突变时告警，避免其它日志行为与规则调优造成误报。
 
 **题干**
 A company runs a web application on Amazon Elastic Kubernetes Service (Amazon EKS). The company uses Amazon CloudFront to distribute the application. The company recently enabled AWS WAF. The company set up Amazon CloudWatch Logs to send logs to an aws-waf-logs log group.
@@ -7580,10 +6668,6 @@ Which solution will meet these requirements?
 
 #### Q62｜正确答案 D｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　登录记录先作为日志事件到达，不能直接当成指标告警。再引入队列和工作实例来安排清理，也增加了需要维护的组件。
-> - **应选 D**　CloudWatch Logs 订阅 Lambda 实时处理登录事件并为实例打标签，EventBridge 每日定时 Lambda 清理带标签实例，自动满足 24 小时要求。
-
 **题干**
 A production account has a requirement that any Amazon EC2 instance that has been logged in to manually must be terminated within 24 hours. All applications in the production account are using Auto Scaling groups with the Amazon CloudWatch Logs agent configured.
 How can this process be automated?
@@ -7608,13 +6692,6 @@ How can this process be automated?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q478｜正确答案 B、D、F｜你的答案 A、D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 D**　这些选项可以保留。
-> - **错选 A**　awsfirelens 需要额外配置日志路由和 Firehose 目标，container insights 与 enhanced observability 与日志投递 S3 无关。
-> - **错选 E**　目标组没有访问日志开关，ECS 服务也不直接向 S3 写日志，访问日志只能由负载均衡器发出。
-> - **漏选 B**　awslogs 驱动把容器应用日志发送到 CloudWatch Logs，是后续订阅 Firehose 的基础。
-> - **漏选 F**　CloudWatch Logs 订阅筛选器将日志实时转发到 Firehose，Firehose 投递 S3，实现近实时分析。
 
 **题干**
 A company uses an Amazon Elastic Container Service (Amazon ECS) cluster that runs on Amazon EC2 instances to run a workload. The company wants to run multiple ECS services in the cluster. The architecture includes an Application Load Balancer (ALB) in the frontend and multiple target groups that route traffic.
@@ -7649,10 +6726,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q332｜正确答案 B｜你的答案 D｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 D**　缩短间隔后，检查会在应用还没启动完成时更快累计失败次数，任务反而更早被替换。需要延长的是启动阶段的健康检查宽限期。
-> - **应选 B**　延长健康检查宽限期给新任务更多启动时间，避免未就绪就被回收。
-
 **题干**
 A company runs a website by using an Amazon Elastic Container Service (Amazon ECS) service that is connected to an Application Load Balancer (ALB). The service was in a steady state with tasks responding to requests successfully.
 A DevOps engineer updated the task definition with a new container image and deployed the new task definition to the service. The DevOps engineer noticed that the service is frequently stopping and starting new tasks because the ALB health checks are failing.
@@ -7678,10 +6751,6 @@ What should the DevOps engineer do to troubleshoot the failed deployment?
 **错因分类（主因）**：B 机制细节/配置边界不清
 
 #### Q396｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　OIDC provider 用于 IRSA 给 Pod 授 IAM 角色，与节点加入无关。
-> - **应选 A**　排除 VPC 子网与 172.17.0.0/16 重叠，消除地址冲突，节点才能注册到集群。
 
 **题干**
 A DevOps engineer successfully creates an Amazon Elastic Kubernetes Service (Amazon EKS) cluster that includes managed node groups. When the DevOps engineer tries to add node groups to the cluster, the cluster returns an error that states, "NodeCreationFailure: Instances failed to join the Kubernetes cluster." The DevOps engineer confirms that the EC2 worker nodes are running and that the EKS cluster is in an active state.
@@ -7709,11 +6778,6 @@ How should the DevOps engineer troubleshoot this issue?
 #### 05_事件响应 · 安全事件响应（错 2 题）
 
 #### Q432｜正确答案 B、E｜你的答案 A、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 A**　GuardDuty S3 Protection 关注异常访问行为。没有发现可疑访问，并不代表照片已经通过恶意软件扫描，因而不能把这类发现作为放行条件。
-> - **漏选 B**　配合对象标签使用基于标签的访问控制（TBAC），只允许读取扫描结果为无威胁的对象，阻止未扫描或含威胁的照片被其他用户访问。
 
 **题干**
 A DevOps engineer is building a photo sharing website that gives users the ability to upload photos and to view photos that other users share. Users upload photos to an Amazon S3 bucket by using presigned URLs.
@@ -7743,10 +6807,6 @@ Which combination of steps will meet these requirements? (Choose two.)
 
 #### Q480｜正确答案 C｜你的答案 D｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　Security Hub 可以集中查看发现，但仍需接入能识别挖矿行为的检测服务。如果只对这一种发现做响应，先汇聚再转发多了一层配置。
-> - **应选 C**　GuardDuty 直接检测挖矿 finding 并推 EventBridge，事件驱动 Lambda 终止实例，最快且开发量最少。
-
 **题干**
 A DevOps engineer must implement a solution that immediately terminates Amazon EC2 instances in Auto Scaling groups when cryptocurrency mining activity is detected.
 Which solution will meet these requirements with the LEAST development effort?
@@ -7773,11 +6833,6 @@ Which solution will meet these requirements with the LEAST development effort?
 #### 06_安全与合规 · 漏洞扫描与 Inspector（错 2 题）
 
 #### Q238｜正确答案 A、E｜你的答案 D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 D**　为每个扫描前仓库各建一条 CodePipeline 加 CodeBuild，仓库越多流水线越多，配置与维护开销明显高于事件驱动的 Lambda 方案。
-> - **漏选 A**　集中一套扫描前/后仓库并用资源策略按组织授权，管理点单一，扫描前后仓库分离且无需逐账户维护。
 
 **题干**
 A company is migrating its container-based workloads to an AWS Organizations multi-account environment. The environment consists of application workload accounts that the company uses to deploy and run the containerized workloads. The company has also provisioned a shared services account for shared workloads in the organization.
@@ -7809,10 +6864,6 @@ Which combination of steps will meet these requirements with the LEAST administr
 
 #### Q312｜正确答案 A｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　基础扫描在推送时发现的主要是操作系统包漏洞。以后才披露的依赖漏洞不会因为这次推送自动被持续复查。
-> - **应选 A**　增强扫描自动对私有仓库镜像做持续、定期漏洞扫描，检测软件包漏洞并按严重程度出报告，满足常规扫描要求。
-
 **题干**
 A company uses Amazon Elastic Container Registry (Amazon ECR) private registries to store container images.
 A DevOps team needs to ensure that the container images are regularly scanned for software package vulnerabilities.
@@ -7841,10 +6892,6 @@ Which solution will meet this requirement?
 
 #### Q52｜正确答案 B｜你的答案 A｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　Inspector 没有按 EBS 加密状态判定合规的规则。CloudFormation 模板只是部署定义，不能保证持续评估，也不会自动覆盖新账户合规状态。
-> - **应选 B**　Config 组织规则检查 EBS 加密并给未加密卷标记不合规，SCP 阻止关闭或删除 Config，保证检查始终存在并自动部署到各账户。
-
 **题干**
 A company uses AWS Organizations to manage multiple accounts. Information security policies require that all unencrypted Amazon EBS volumes be marked as non-compliant. A DevOps engineer needs to automatically deploy the solution and ensure that this compliance check is always present.
 Which solution will accomplish this?
@@ -7869,10 +6916,6 @@ Which solution will accomplish this?
 **错因分类（主因）**：A 概念/服务分工混淆
 
 #### Q133｜正确答案 C｜你的答案 A｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 A**　CloudFormation 漂移检测只对 CFN 管理的资源且需触发运行，控制台直接修改资源或非 CFN 资源无法近实时发现，也没有集中合规仪表盘，还会误用于支持团队的手工操作场景。
-> - **应选 C**　Config 持续记录与规则近实时识别偏差，conformance pack 自动修复，Security Hub 集中展示不合规资源与事件及时间戳，全部为托管功能，开发量最小。
 
 **题干**
 A company is using AWS to run digital workloads. Each application team in the company has its own AWS account for application hosting. The accounts are consolidated in an organization in AWS Organizations.
@@ -7903,10 +6946,6 @@ Which solution will meet these requirements with the LEAST development overhead?
 
 #### Q152｜正确答案 D｜你的答案 B｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 B**　AfterInstall 脚本失败会留下钩子失败记录，代理不会因此单独把两台机器自动还原。题中部署整体成功，更应核对两台实例加入伸缩组的时间。
-> - **应选 D**　ASG 在部署过程中启动的新实例未被当前部署覆盖，启动配置/上一版本使其保持旧版本，导致两台仍是旧版本。
-
 **题干**
 A DevOps engineer is using AWS CodeDeploy across a fleet of Amazon EC2 instances in an EC2 Auto Scaling group. The associated CodeDeploy deployment group, which is integrated with EC2 Auto Scaling, is configured to perform in-place deployments with CodeDeployDefault.OneAtATime. During an ongoing new deployment, the engineer discovers that, although the overall deployment finished successfully, two out of five instances have the previous application revision deployed. The other three instances have the newest application revision.
 What is likely causing this issue?
@@ -7933,10 +6972,6 @@ What is likely causing this issue?
 #### 01_SDLC自动化 · ECS 部署控制器与断路器（错 1 题）
 
 #### Q452｜正确答案 A｜你的答案 B｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 B**　金丝雀只说明先把多少流量给新版本。B 没有交代哪个告警会触发回滚，也没有明确用蓝绿部署保留可切回的旧任务集。
-> - **应选 A**　ECS 蓝绿部署配合金丝雀流量配置只让部分用户先验证，告警触发时自动回滚，满足子集验证与失败恢复。
 
 **题干**
 A company uses AWS CodePipeline to automate the release process for a container-based application.
@@ -7968,11 +7003,6 @@ Which solution will meet these requirements?
 
 #### Q256｜正确答案 C、E｜你的答案 B、E｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **已选对 E**　这些选项可以保留。
-> - **错选 B**　update-stack-instances 用于 CloudFormation StackSets 实例更新，不是更新 Lambda 代码的命令。
-> - **漏选 C**　CodeUri 指向本地目录时 sam deploy 会自动打包上传新代码并更新栈，能部署新版本。
-
 **题干**
 A developer is using the AWS Serverless Application Model (AWS SAM) to create a prototype for an AWS Lambda function. The AWS SAM template contains an AWS::Serverless::Function resource that has the CodeUri property that points to an Amazon S3 location. The developer wants to identify the correct commands for deployment before creating a CI/CD pipeline.
 The developer creates an archive of the Lambda function code named package.zip. The developer uploads the .zip file archive to the S3 location specified in the CodeUri property. The developer runs the sam deploy command and deploys the Lambda function. The developer updates the Lambda function code and uses the same steps to deploy the new version of the Lambda function. The sam deploy command fails and returns an error of no changes to deploy.
@@ -8002,11 +7032,6 @@ Which solutions will deploy the new version? (Choose two.)
 #### 01_SDLC自动化 · 基础设施变更流水线与回滚（错 1 题）
 
 #### Q58｜正确答案 A、D｜你的答案 A、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 E**　只创建变更集不执行，基础设施改动不会生效。审批后必须执行变更集才能更新资源。
-> - **漏选 D**　先创建变更集预览基础设施改动并暂停审批，批准后执行变更集再触发 CodeDeploy，完整且安全。
 
 **题干**
 A company runs an application on Amazon EC2 instances. The company uses a series of AWS CloudFormation stacks to define the application resources. A developer performs updates by building and testing the application on a laptop and then uploading the build output and CloudFormation stack templates to Amazon S3. The developer's peers review the changes before the developer performs the CloudFormation stack update and installs a new version of the application onto the EC2 instances.
@@ -8039,10 +7064,6 @@ Which combination of steps will meet the company’s requirements? (Choose two.)
 
 #### Q364｜正确答案 D｜你的答案 A｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　用 Elastic Beanstalk 部署应用并托管压测工具增加管理负担，且 EventBridge 无法直接控制流水线放行或失败，回滚发生在部署之后而非测试门禁，不符合要求。
-> - **应选 D**　CodeBuild 托管运行测试、S3 存产物、CloudWatch 告警和 Lambda 自定义操作，端到端复用原生 CI/CD 服务，最少运维且能在指标不达标时阻止生产部署。
-
 **题干**
 A company is developing an ecommerce application on AWS. The company wants to make sure that the application can handle sudden increases in traffic.
 The company uses AWS CodePipeline for its CI/CD process. The company must implement a solution to integrate automated load testing into the CI/CD pipeline to validate the application's performance. The solution must perform production deployment only if the performance exceeds a threshold.
@@ -8070,10 +7091,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 #### 01_SDLC自动化 · 蓝绿金丝雀滚动与全量部署（错 1 题）
 
 #### Q293｜正确答案 A｜你的答案 D｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 D**　Route 53 记录指向 ALB，流量进入哪个目标组由 ALB 监听器决定，而非 Route 53。目标组也没有可供 Route 53 指向的独立端点，更新 Route 53 不能把流量切到绿色目标组。
-> - **应选 A**　先在绿色环境完成滚动重启部署新版本，再用 AWS CLI 更新 ALB 把流量切到绿色目标组，顺序正确且一次性切换。
 
 **题干**
 A DevOps engineer needs to configure a blue/green deployment for an existing three-tier application. The application runs on Amazon EC2 instances and uses an Amazon RDS database. The EC2 instances run behind an Application Load Balancer (ALB) and are in an Auto Scaling group.
@@ -8104,10 +7121,6 @@ Which solution will meet these requirements?
 
 #### Q447｜正确答案 D｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　SCP 挂在组织根上会影响整个组织所有账户，而题干只要求新账户。且 SCP 拦的是 RunInstances API，在堆栈执行中才失败，而非用 Guard Hook 在模板校验阶段提前阻断，不是最贴合要求的 CloudFormation 原生控制。
-> - **应选 D**　Guard 规则校验实例类型是否在批准列表，Guard Hook 在新账户激活后在堆栈操作前评估，阻止不合规资源创建。
-
 **题干**
 A company uses an organization in AWS Organizations that has all features enabled to manage multiple AWS accounts. The company has enabled AWS Config in all accounts. The company requires developers to create AWS CloudFormation stacks in a new AWS account to test features for a new application that the developers are building.
 The company wants to ensure that the developers can use only approved Amazon EC2 instance types for the application.
@@ -8135,10 +7148,6 @@ Which solution will meet these requirements?
 #### 02_配置管理与IaC · Golden AMI 与 EC2 Image Builder（错 1 题）
 
 #### Q250｜正确答案 C｜你的答案 B｜已标记｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 B**　容器镜像是构建并推送到 ECR，CodeDeploy 用于部署应用/EC2/ECS，并非向 ECR 发布镜像的工具。且未使用 Image Builder 的容器配方。
-> - **应选 C**　用 EC2 Image Builder 容器配方构建基础镜像，直接分发到三个区域的 ECR 仓库并每周运行，原生满足要求。
 
 **题干**
 A company uses containers for its applications. The company learns that some container images are missing required security configurations.
@@ -8168,10 +7177,6 @@ Which solution will meet these requirements?
 
 #### Q39｜正确答案 D｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　StackSets 面向管理员跨账户/跨区域批量部署，不提供带审批、约束、版本和标签选项的自助产品目录，开发者难以按版本自助部署，也无法强制标签与区域限制。
-> - **应选 D**　用经审批模板创建 Service Catalog 产品，按版本提供自助部署并配合约束、标签选项和区域限制，保证资源合规。
-
 **题干**
 A company wants to use AWS CloudFormation for infrastructure deployment. The company has strict tagging and resource requirements and wants to limit the deployment to two Regions. Developers will need to deploy multiple versions of the same application.
 Which solution ensures resources are deployed in accordance with company policy?
@@ -8199,10 +7204,6 @@ Which solution ensures resources are deployed in accordance with company policy?
 
 #### Q470｜正确答案 C｜你的答案 B｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 B**　Inventory 资源数据同步到 S3 每次同步覆盖同一对象（写入当前快照），不能天然形成历史变更记录，还需额外的版本化设计。仅靠生命周期删除对象也无法保留历史追踪。
-> - **应选 C**　SSM Inventory 采集清单，AWS Config 记录 ManagedInstanceInventory 的配置历史并追踪变更，保留期可设 7 年，满足要求且运维开销最小。
-
 **题干**
 A DevOps engineer needs a solution to catalog all applications that are installed on on-premises servers and Amazon EC2 instances. The solution must track historical changes and retain the data for 7 years.
 Which solution will meet these requirements with the LEAST operational overhead?
@@ -8229,10 +7230,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 #### 02_配置管理与IaC · UpdatePolicy 与 Auto Scaling 组更新（错 1 题）
 
 #### Q112｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　安装 CloudWatch 代理加订阅过滤器和 Lambda 调用 SignalResource 过于复杂，仍需更新策略配合，且日志流式处理有延迟、可靠性差。
-> - **应选 A**　cfn-signal 上报结果配合 WaitOnResourceSignals 和超时设置，CloudFormation 能感知 user data 失败并令部署失败。
 
 **题干**
 A DevOps engineer has implemented a CI/CD pipeline to deploy an AWS CloudFormation template that provisions a web application. The web application consists of an Application Load Balancer (ALB), a target group, a launch template that uses an Amazon Linux 2 AMI, an Auto Scaling group of Amazon EC2 instances, a security group, and an Amazon RDS for MySQL database. The launch template includes user data that specifies a script to install and start the application.
@@ -8263,10 +7260,6 @@ How can the DevOps engineer ensure that the CloudFormation deployment will fail 
 
 #### Q80｜正确答案 D｜你的答案 C｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 C**　SSM Resource Data Sync 只同步 SSM 资源数据（如 Inventory），不能把配置文件内容推送到实例。
-> - **应选 D**　CloudFormation Init 元数据承载配置，cfn-init 启动时写入、cfn-hup 轮询更新，满足源码同管和最小延迟要求。
-
 **题干**
 An application running on a set of Amazon EC2 instances in an Auto Scaling group requires a configuration file to operate. The instances are created and maintained with AWS CloudFormation. A DevOps engineer wants the instances to have the latest configuration file when launched, and wants changes to the configuration file to be reflected on all the instances with a minimal delay when the CloudFormation template is updated. Company policy requires that application configuration files be maintained along with AWS infrastructure configuration files in source control.
 Which solution will accomplish this?
@@ -8293,14 +7286,6 @@ Which solution will accomplish this?
 #### 03_弹性云方案 · Application Auto Scaling 与 Lambda 并发（错 1 题）
 
 #### Q211｜正确答案 A、C、E｜你的答案 B、D、F｜已标记｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 B**　Lambda 每个并发实例独立运行，代码内连接池无法跨并发实例共享连接，效果有限。应由 RDS Proxy 统一管理连接池。
-> - **错选 D**　在 handler 内每次调用都打开和关闭连接会为每个请求新建连接，增加数据库连接压力，使问题更严重。
-> - **错选 F**　直连 Aurora 集群端点会绕过 RDS Proxy 的连接池与保护机制，高并发下连接数激增导致延迟上升。
-> - **漏选 A**　RDS Proxy 连接 Aurora reader 端点并设置最大连接比例，可池化保护数据库，缓解高并发下的延迟与吞吐问题。
-> - **漏选 C**　在 handler 外初始化数据库连接，同一执行环境的后续调用可复用连接，避免每次调用新建连接。
-> - **漏选 E**　Lambda 连接代理端点，才能利用 RDS Proxy 的连接池和连接数保护。
 
 **题干**
 A DevOps engineer is building an application that uses an AWS Lambda function to query an Amazon Aurora MySQL DB cluster. The Lambda function performs only read queries. Amazon EventBridge events invoke the Lambda function.
@@ -8336,10 +7321,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q375｜正确答案 C｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　CodePipeline 阶段不支持直接配置 AWS FIS 操作来引用实验模板，没有这种内置 action。
-> - **应选 C**　Lambda 函数调用 StartExperiment 并作为流水线 Lambda 操作执行，集成简单、运维开销最小。
-
 **题干**
 A company uses a pipeline in AWS CodePipeline to deploy an application. The company created an AWS Fault Injection Service (AWS FIS) experiment template to test the resiliency of the application. A DevOps engineer needs to integrate the experiment into the pipeline.
 Which solution will meet this requirement?
@@ -8366,11 +7347,6 @@ Which solution will meet this requirement?
 #### 03_弹性云方案 · 数据库故障转移与切换演练（错 1 题）
 
 #### Q255｜正确答案 B、D｜你的答案 B、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 B**　这些选项可以保留。
-> - **错选 E**　Global Accelerator 的端点组绑定单一区域，不能把两个区域的 ALB 放入同一个端点组，选项描述不成立。
-> - **漏选 D**　两区 ALB 加 Route 53 故障转移路由与健康检查，主区异常时切到备区 ALB，ASG 保障容量，满足 10 分钟 RTO。
 
 **题干**
 A company needs a strategy for failover and disaster recovery of its data and application. The application uses a MySQL database and Amazon EC2 instances. The company requires a maximum RPO of 2 hours and a maximum RTO of 10 minutes for its data and application at all times.
@@ -8401,10 +7377,6 @@ Which combination of deployment strategies will meet these requirements? (Choose
 
 #### Q421｜正确答案 B｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　多个 CloudFront 分发加 Route 53 延迟路由需分别管理和同步，延迟路由按 DNS 位置选路而非利用边缘节点，且缺少源故障转移，运维工作量更大。
-> - **应选 B**　单分发加 Origin Shield、缓存行为 TTL、跨 Region 源故障转移和 S3 复制，最简洁地满足全球性能与高可用。
-
 **题干**
 A global company uses Amazon S3 to host its product catalog website in the us-east-1 Region. The company must improve website performance for users across different geographical regions and must reduce the load on the origin server. The company must implement a highly available cross-Region solution that uses Amazon CloudFront.
 Which solution will meet these requirements with the LEAST operational effort?
@@ -8431,10 +7403,6 @@ Which solution will meet these requirements with the LEAST operational effort?
 #### 04_监控与日志 · CloudWatch Logs 与 Logs Insights（错 1 题）
 
 #### Q191｜正确答案 A｜你的答案 D｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 D**　Athena 适合临时 SQL 查询而非日志告警，且 CloudWatch 指标筛选器作用于日志而非 Athena 查询结果，方案不可行。
-> - **应选 A**　WAF 原生支持把日志发送到 CloudWatch Logs，metric filter 可按模式生成指标并建告警，团队无需自建基础设施，运维开销最小。
 
 **题干**
 A company uses AWS WAF to protect its cloud infrastructure. A DevOps engineer needs to give an operations team the ability to analyze log messages from AWS WAF. The operations team needs to be able to create alarms for specific patterns in the log output.
@@ -8463,10 +7431,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 
 #### Q300｜正确答案 C｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　基础监控 5 分钟一次不满足 60 秒要求，且 MemoryBytesUsed 不是 EC2 内置指标，不装代理无法获得。
-> - **应选 C**　详细监控以 1 分钟间隔提供 NetworkIn，CloudWatch 代理采集 mem_used，满足 60 秒粒度及内存监控要求。
-
 **题干**
 A DevOps engineer deploys an application to a fleet of Amazon Linux EC2 instances. The DevOps engineer needs to monitor system metrics across the fleet. The DevOps engineer wants to monitor the relationship between network traffic and memory utilization for the application code. The DevOps engineer wants to track the data on a 60 second interval.
 Which solution will meet these requirements?
@@ -8493,11 +7457,6 @@ Which solution will meet these requirements?
 #### 04_监控与日志 · CloudWatch 指标与维度（错 1 题）
 
 #### Q195｜正确答案 A、D、F｜你的答案 A、D、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 A、D**　这些选项可以保留。
-> - **错选 E**　把更多历史数据留在内存并不等于日查询会更快。若查询只覆盖最近一天，额外的旧数据不参与此次查询，反而增加内存存储用量。
-> - **漏选 F**　题库假设热数据留在内存、历史数据在磁存储保留更久。实际应先让内存窗口覆盖日查询范围，单凭两个保留期的大小关系不能断定查询速度。
 
 **题干**
 A company is developing an application that will generate log events. The log events consist of five distinct metrics every one tenth of a second and produce a large amount of data.
@@ -8531,10 +7490,6 @@ Which combination of steps will meet these requirements with the FASTEST query p
 
 #### Q341｜正确答案 A｜你的答案 D｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　订阅筛选器处理的是日志而非指标，无法收集和转换应用的自定义指标，也不能自动捕获新增指标，不满足题干对指标数据的要求。
-> - **应选 A**　指标流按命名空间过滤收集应用及 CloudWatch 指标，新增指标自动包含。Firehose + Lambda 完成转换并写到 S3，满足全部要求。
-
 **题干**
 A company runs several applications in the same AWS account. The applications send logs to Amazon CloudWatch.
 A data analytics team needs to collect performance metrics and custom metrics from the applications. The analytics team needs to transform the metrics data before storing the data in an Amazon S3 bucket. The analytics team must automatically collect any new metrics that are added to the CloudWatch namespace.
@@ -8562,11 +7517,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 #### 04_监控与日志 · X-Ray 与 OpenTelemetry（错 1 题）
 
 #### Q43｜正确答案 A、C｜你的答案 C、E｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **已选对 C**　这些选项可以保留。
-> - **错选 E**　每个请求都要计算指标并发起上传调用，统计本身就增加了用户等待的时间。汇总指标也无法像请求追踪那样定位耗时发生在哪个环节。
-> - **漏选 A**　在本地服务器侧安装 CloudWatch agent 采集并上传相关日志，采集在代理中完成，不阻塞请求，能提供排障所需数据。
 
 **题干**
 A DevOps team manages an API running on-premises that serves as a backend for an Amazon API Gateway endpoint. Customers have been complaining about high response latencies, which the development team has verified using the API Gateway latency metrics in Amazon CloudWatch. To identify the cause, the team needs to collect relevant data without introducing additional latency.
@@ -8596,14 +7546,6 @@ Which actions should be taken to accomplish this? (Choose two.)
 #### 04_监控与日志 · 容器可观测性与托管 Prometheus（错 1 题）
 
 #### Q298｜正确答案 B、C、E｜你的答案 A、D、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **错选 A**　CloudWatch agent 以 StatefulSet 部署不适合节点级指标采集，也不是在 EKS 上观测应用延迟的推荐方式。
-> - **错选 D**　CloudWatchAgentAdminPolicy 权限过大，违反最小必要权限要求。
-> - **错选 F**　控制平面日志记录集群管理和审计活动，其中没有应用请求耗时。仅开启这类日志得不到题干要求的应用延迟。
-> - **漏选 B**　ADOT Collector 可采集应用与基础设施指标、追踪并发送到 CloudWatch，适合排查响应时间与稳定性问题。
-> - **漏选 C**　IRSA 将服务账户映射到最小权限 IAM 角色，CloudWatchAgentServerPolicy 只授予向 CloudWatch 写入所需权限，符合最小权限。
-> - **漏选 E**　IRSA 依赖集群的 IAM OIDC 提供方做身份联合，必须先配置 OIDC。
 
 **题干**
 A company has a web application that is hosted on an Amazon Elastic Kubernetes Service (Amazon EKS)
@@ -8640,12 +7582,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q479｜正确答案 C｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　S3 Storage Lens 提供存储用量与活动聚合指标及建议，不能生成对象级重复清单，也不能调用 Lambda 删除对象。
-> - **应选 C**　Inventory 提供对象清单，Athena 根据 ETag 筛出疑似重复对象，再由 Batch Operations 调用 Lambda。分段上传等情况下 ETag 不等于整个文件的 MD5，删除前还要核实内容。
->
-> AWS 文档　[分段上传与校验](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
-
 **题干**
 A company uses machine learning (ML) on transactional data that a development team uploads from multiple sources to an Amazon S3 bucket. The development team finds duplicate objects in the S3 bucket across multiple prefixes. The duplications are increasing the company’s storage costs.
 The company wants to implement an automated solution to identify and remove duplicate objects from the S3 bucket.
@@ -8674,10 +7610,6 @@ Which solution will meet this requirement?
 
 #### Q123｜正确答案 B｜你的答案 D｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　CloudTrail 记录 API 调用审计，不包含 AWS 计划维护通知，AWS Support 与 CloudTrail 集成也不是事件通知渠道。
-> - **应选 B**　EventBridge 可接收 AWS Health 事件并筛选 EC2 计划维护通知，经 SNS 与 Lambda 分发到 Slack 和邮箱，并附带实例标签信息。
-
 **题干**
 A media company has several thousand Amazon EC2 instances in an AWS account. The company is using Slack and a shared email inbox for team communications and important updates. A DevOps engineer needs to send all AWS-scheduled EC2 maintenance notifications to the Slack channel and the shared inbox. The solution must include the instances’ Name and Owner tags.
 Which solution will meet these requirements?
@@ -8704,10 +7636,6 @@ Which solution will meet these requirements?
 #### 05_事件响应 · Auto Scaling 活动与生命周期排查（错 1 题）
 
 #### Q73｜正确答案 A｜你的答案 C｜错因：D 场景目标/优化词误判
-
-> **作答复盘**
-> - **错选 C**　Running 状态的预热池实例持续产生计算费用，虽然能缩短启动时间，但不是最具成本效益的方案。
-> - **应选 A**　Stopped 状态的预热实例仅产生存储费用，需要时快速启动。生命周期钩子在应用就绪后再完成，避免过早接收流量，成本最低。
 
 **题干**
 A company has an application that runs on Amazon EC2 instances that are in an Auto Scaling group.
@@ -8737,11 +7665,6 @@ Which solution is the MOST cost-effective way to reduce the application startup 
 #### 05_事件响应 · Kinesis 事件流处理（错 1 题）
 
 #### Q217｜正确答案 A、B、F｜你的答案 B、D、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 B、F**　这些选项可以保留。
-> - **错选 D**　增大批次没有增加消费者的读取带宽。多个消费者仍会竞争同一分片的吞吐量，单次需要处理的记录却更多。
-> - **漏选 A**　增强扇出为消费者提供专用吞吐，减少与其他消费者争用分片读取。
 
 **题干**
 A company has an application that runs on AWS Lambda and sends logs to Amazon CloudWatch Logs.
@@ -8776,10 +7699,6 @@ Which combination of steps will reduce the latency? (Choose three.)
 
 #### Q265｜正确答案 D｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　Kinesis + Lambda 只解决了输入解耦和并行消费，多步顺序、每步状态保存与失败步骤单独重试仍需自己在代码中实现，未满足只重跑失败步骤。
-> - **应选 D**　用 Step Functions 把各步骤解耦为任务并调用 Lambda（每步 5 分钟内，适配 Lambda），借助状态机重试与捕获，仅重跑失败步骤。
-
 **题干**
 A company is running a custom-built application that processes records. All the components run on Amazon EC2 instances that run in an Auto Scaling group. Each record's processing is a multistep sequential action that is compute-intensive. Each step is always completed in 5 minutes or less.
 A limitation of the current system is that if any steps fail, the application has to reprocess the record from the beginning. The company wants to update the architecture so that the application must reprocess only the failed steps.
@@ -8808,10 +7727,6 @@ What is the MOST operationally efficient solution that meets these requirements?
 
 #### Q182｜正确答案 B｜你的答案 C｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 C**　AWS Health Dashboard 反映服务事件与账户健康问题，并不监控服务配额使用是否接近上限，其事件模式不适用。
-> - **应选 B**　用 Lambda 定期刷新 Trusted Advisor 检查，EventBridge 规则匹配 Trusted Advisor 事件并触发 Lambda 通知负责人，复用现成检查，开发量最小。
-
 **题干**
 A company has multiple development groups working in a single shared AWS account. The senior manager of the groups wants to be alerted via a third-party API call when the creation of resources approaches the service limits for the account.
 Which solution will accomplish this with the LEAST amount of development effort?
@@ -8839,10 +7754,6 @@ Which solution will accomplish this with the LEAST amount of development effort?
 
 #### Q79｜正确答案 B｜你的答案 A｜错因：E 题干缺漏/低置信题
 
-> **作答复盘**
-> - **错选 A**　构建、部署失败虽然也会出现 FAILED，但动作类别是 Build 或 Deploy。过滤条件还要求 category 等于 Approval，所以这两类事件都会被排除。
-> - **应选 B**　同时满足 Approval 和 FAILED 的审批动作才会命中，包括被拒绝而失败的审批。模式没有限定流水线名称，因而覆盖所有流水线。
-
 **题干**
 A company is implementing AWS CodePipeline to automate its testing process. The company wants to be notified when the execution state fails and used the following custom event pattern in Amazon EventBridge:
 Which type of events will match this event pattern?
@@ -8869,10 +7780,6 @@ Which type of events will match this event pattern?
 #### 05_事件响应 · 根因分析与故障定位（错 1 题）
 
 #### Q357｜正确答案 A｜你的答案 D｜已标记｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 D**　未在集群上开启 DevOps Guru，无法监控该集群。额外用 EventBridge 接收数据库事件属冗余。
-> - **应选 A**　在集群开启 Performance Insights 与 DevOps Guru，并由 DevOps Guru 经 SNS 通知，正好满足主动洞察与推荐动作。
 
 **题干**
 A company uses an Amazon Aurora PostgreSQL DB cluster and loads transactional data into the database every 5 hours. Data analysts use the Aurora PostgreSQL database to run short-running queries, create complex aggregated queries, and create simple reports that use the data. The data analysts also manually update the data, including deleting and inserting data.
@@ -8903,10 +7810,6 @@ Which solution will meet these requirements?
 
 #### Q414｜正确答案 C｜你的答案 A｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　设置容量为 1 只能保证伸缩组补回一台实例。新建实例的 ID 会变，无法按题意保留故障实例的身份与配置。
-> - **应选 C**　StatusCheckFailed_System 的 ALARM 配合 EC2 recover 动作，在健康硬件上恢复原实例。
-
 **题干**
 A company runs a development environment website and database on an Amazon EC2 instance that uses Amazon Elastic Block Store (Amazon EBS) storage. The company wants to make the instance more resilient to underlying hardware issues. The company wants to automatically recover the EC2 instance if AWS determines the instance has lost network connectivity.
 Which solution will meet these requirements?
@@ -8933,10 +7836,6 @@ Which solution will meet these requirements?
 #### 06_安全与合规 · IAM Access Analyzer 访问分析（错 1 题）
 
 #### Q186｜正确答案 A｜你的答案 D｜错因：C 审题/多选条件漏判
-
-> **作答复盘**
-> - **错选 D**　D 已把账户移入新 OU，却把允许列表挂在管理账户上。移除 OU 的 FullAWSAccess 后，这张列表没有在目标 OU 生效，可能连原来使用的服务也被拦住。
-> - **应选 A**　把只含活跃服务的允许列表挂在目标 OU，再分离该 OU 的 FullAWSAccess。这样 OU 中的账户才会受到这份服务范围限制。
 
 **题干**
 A company is launching an application. The application must use only approved AWS services. The account that runs the application was created less than 1 year ago and is assigned to an AWS Organizations OU.
@@ -8965,15 +7864,6 @@ Which solution will meet these requirements?
 #### 06_安全与合规 · IAM Identity Center 与身份联合（错 1 题）
 
 #### Q270｜正确答案 A、D、F｜你的答案 B、C、F｜错因：B 机制细节/配置边界不清
-
-> **作答复盘　·　注意题库前提**
-> - **已选对 F**　这些选项可以保留。
-> - **题库未计分 B**　这项与题库给分不同，但路径有依据。组织实例在管理账户启用，再把日常管理委派给成员账户，并不会因此授予团队登录管理账户的权限。
-> - **错选 C**　AWSSSODirectoryAdministrator 授予目录管理权限。题目要为成员账户配置权限集和分配，开放目录管理既超出需要，也没有解决这项授权。
-> - **题库选项 A**　题库想让团队只使用新账户。但在成员账户单独启用的账户实例不能管理组织内各账户的访问权限。这里要区分组织实例的位置和日常管理的账户。
-> - **漏选 D**　将面向成员账户管理的 AWSSSOMemberAccountAdministrator 放入权限集后分配给团队组，按职责限制管理范围。
->
-> AWS 文档　[组织实例](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html) · [委派管理](https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.html)
 
 **题干**
 A company uses AWS Organizations to manage hundreds of AWS accounts. The company has a team that is responsible for AWS Identity and Access Management (IAM).
@@ -9008,10 +7898,6 @@ Which combination of steps will meet these requirements? (Choose three.)
 
 #### Q239｜正确答案 B｜你的答案 A｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 A**　题干已说明有一个专门创建、供服务账号承担的 IAM 角色去访问 Secrets Manager，问题不在 EKS 集群角色，而在 KMS 密钥策略未授权该调用角色。
-> - **应选 B**　密钥策略缺少对服务账号所承担 IAM 角色的解密授权，是 Secrets Manager 因 KMS 拒绝而返回 403 的根因。
-
 **题干**
 A company uses an Amazon Elastic Kubernetes Service (Amazon EKS) cluster to deploy its web applications on containers. The web applications contain confidential data that cannot be decrypted without specific credentials.
 A DevOps engineer has stored the credentials in AWS Secrets Manager. The secrets are encrypted by an AWS Key Management Service (AWS KMS) customer managed key. A Kubernetes service account for a third-party tool makes the secrets available to the applications. The service account assumes an IAM role that the company created to access the secrets.
@@ -9040,11 +7926,6 @@ What is the root cause of this issue?
 #### 06_安全与合规 · Macie 敏感数据发现（错 1 题）
 
 #### Q169｜正确答案 A、D｜你的答案 A、E｜错因：B 机制细节/配置边界不清
-
-> **作答复盘**
-> - **已选对 A**　这些选项可以保留。
-> - **错选 E**　题干未说明桶按 production 标签区分，只扫描标记为 production 的对象会漏掉其他环境与未打标签桶的敏感数据发现，不能只靠假设的标签做成本优化。
-> - **漏选 D**　用最后修改时间条件限定扫描范围，只发现近期变更对象，避免反复扫描历史数据而不损失新数据发现能力。
 
 **题干**
 A company has a new AWS account that teams will use to deploy various applications. The teams will create many Amazon S3 buckets for application-specific purposes and to store AWS CloudTrail logs. The company has enabled Amazon Macie for the account.
@@ -9076,10 +7957,6 @@ Which solutions will meet these requirements? (Choose two.)
 
 #### Q433｜正确答案 D｜你的答案 A｜错因：B 机制细节/配置边界不清
 
-> **作答复盘**
-> - **错选 A**　Secrets Manager 托管轮换不支持 ElastiCache(Redis OSS) 用户凭证，需使用对应 Lambda 模板。且未设置轮换窗口与保留路径，无法满足轮换要求。
-> - **应选 D**　Secrets Manager 提供 ElastiCache(Redis OSS) 轮换 Lambda 模板，设 60 天计划和轮换窗口即可自动轮换。应用通过 Parameter Store 保留路径读取机密，满足全部要求。
-
 **题干**
 A company requires all its employees to access secrets and parameters through AWS Systems Manager Parameter Store. All secrets must automatically rotate every 60 days.
 A DevOps engineer must add a new secret to give an application access to an Amazon ElastiCache (Redis OSS) cluster.
@@ -9107,11 +7984,6 @@ Which solution will meet these requirements with the LEAST operational overhead?
 #### 06_安全与合规 · Security Hub 多账户集中与自动化（错 1 题）
 
 #### Q170｜正确答案 B、C｜你的答案 B、E｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **已选对 B**　这些选项可以保留。
-> - **错选 E**　Amazon Inspector 只做工作负载漏洞扫描，结果有限，不能跨账户汇聚并分组各类安全发现形成整体安全态势，应使用 Security Hub。
-> - **漏选 C**　Security Hub 可跨账户集中收集、分组安全发现，并能在账户加入组织时自动检测/启用新账户，维持统一安全态势。
 
 **题干**
 A company uses an organization in AWS Organizations to manage its AWS accounts. The company recently acquired another company that has standalone AWS accounts. The acquiring company's DevOps team needs to consolidate the administration of the AWS accounts for both companies and retain full administrative control of the accounts. The DevOps team also needs to collect and group findings across all the accounts to implement and maintain a security posture.
@@ -9142,12 +8014,6 @@ Which combination of steps should the DevOps team take to meet these requirement
 
 #### Q8｜正确答案 A、C｜你的答案 D、E｜已标记｜错因：A 概念/服务分工混淆
 
-> **作答复盘**
-> - **错选 D**　GuardDuty 负责发现威胁。新建 ALB 或 API 时，它没有把 Web ACL 关联上去的策略动作。
-> - **错选 E**　Config 托管规则可以报告资源缺少 Web ACL。E 仅配置检查规则，没有另外配置补救动作，新资源仍可能没有保护。
-> - **漏选 A**　指定安全账户为 Firewall Manager 的委派管理员，是跨整个组织集中管理 WAF 策略的前提。
-> - **漏选 C**　Firewall Manager 的 WAF 策略可自动把 Web ACL 关联到组织内新建的 ALB 与 API Gateway，从源头预防违规。
-
 **题干**
 A company’s security team requires that all external Application Load Balancers (ALBs) and Amazon API Gateway APIs are associated with AWS WAF web ACLs. The company has hundreds of AWS accounts, all of which are included in a single organization in AWS Organizations. The company has configured AWS Config for the organization. During an audit, the company finds some externally facing ALBs that are not associated with AWS WAF web ACLs.
 Which combination of steps should a DevOps engineer take to prevent future violations? (Choose two.)
@@ -9177,10 +8043,6 @@ Which combination of steps should a DevOps engineer take to prevent future viola
 #### 06_安全与合规 · 审计与取证（错 1 题）
 
 #### Q320｜正确答案 C｜你的答案 B｜错因：A 概念/服务分工混淆
-
-> **作答复盘**
-> - **错选 B**　IAM Access Analyzer 未使用访问分析给出的是未使用权限的发现，用于最小权限评估，并不统计最常用或最活跃的用户和角色。
-> - **应选 C**　创建组织级 CloudTrail 轨迹，在 Athena 建带分区投影的表加载日志并查询，跨账户找出 top 用户与角色，无服务器即席查询，运维效率最高。
 
 **题干**
 A company has multiple AWS accounts in an organization in AWS Organizations that has all features enabled. The company’s DevOps administrator needs to improve security across all the company's AWS accounts. The administrator needs to identify the top users and roles in use across all accounts.

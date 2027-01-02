@@ -7,33 +7,48 @@
 .topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:26px 24px 22px}
 .wrap{max-width:1080px;margin:0 auto}.topbar h1{margin:0 0 6px;font-size:26px}.topbar p{margin:0;opacity:.88;font-size:13.5px}
 main{max-width:1080px;margin:24px auto 60px;padding:0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:0 3px 14px rgba(16,24,40,.05);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px rgba(16,24,40,.05);margin-bottom:16px;border-top:4px solid var(--green);overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:16px;margin-top:16px}
 a.item{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:18px 20px;box-shadow:0 2px 8px rgba(16,24,40,.04);transition:.15s}
 a.item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.09);border-color:#b9c8e8}
 a.item h2{margin:0 0 6px;font-size:17px}a.item p{margin:0;font-size:13.5px;color:#475467}
 .k{font-size:11px;font-weight:700;color:#1d4ed8;background:#eef3ff;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:8px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stat{background:#eef4ff;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{color:#1d4ed8}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 24px;padding:14px 0 18px;border-top:1px solid var(--line)}.stat{background:#eef4ff;border-radius:10px;padding:8px 12px;font-size:13px}.stat b{color:#1d4ed8}
 .small{font-size:12.5px;color:var(--muted)}
+.start{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px 24px;text-decoration:none;color:inherit}
+.start:hover{background:#f2fbf9}
+.start:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.start .k{background:#def5ef;color:#05675d;margin-bottom:4px}
+.start h2{font-size:22px;margin:0 0 4px}
+.start p{font-size:14px;margin:0;color:#475467}
+.start .open{background:var(--green);color:#fff;border-radius:9px;padding:9px 17px;font-size:15px;font-weight:600}
+@media(max-width:600px){.start{padding:16px}.start h2{font-size:19px}.stats{margin-inline:16px}.start .open{width:100%;text-align:center}}
 </style></head>
 <body>
-<div class="topbar"><div class="wrap"><h1>DOP-C02 复习强化</h1><p>截至 2027-01-01 · 已全部完成 477/477 题 · 241 对 / 236 错 · 正确率 50.5% · 标记 84 · 已整合为总手册</p></div></div>
+<div class="topbar"><div class="wrap"><h1>DOP-C02 复习强化</h1><p>截至 2027-01-01 · 已全部完成 477/477 题 · 241 对 / 236 错 · 正确率 50.5% · 标记 84</p></div></div>
 <main>
   <div class="card">
-    <p style="margin:0;font-size:14px">原先 16 份分散的复习文档已整合为一份《DOP-C02 复习强化总手册》，旧分册已移入 <code>archive/</code> 归档，日常只需要打开总手册即可。交互脑图仍保留为独立文件方便考前速览。</p>
+    <a class="start" href="DOP-C02_知识点聚合版.html" aria-labelledby="aggregate-title aggregate-open">
+      <div>
+        <span class="k">推荐入口</span>
+        <h2 id="aggregate-title">DOP-C02 知识点聚合版</h2>
+        <p>按六大领域复习 96 个考点，搜索题号查看错因，或打开 20 张关系图与决策树。</p>
+      </div>
+      <span class="open" id="aggregate-open">打开聚合版 →</span>
+    </a>
     <div class="stats">
       <span class="stat"><b>477 / 477</b> 已作答</span>
       <span class="stat"><b>241</b> 对 / <a href="../AWS_DOP-C02_五层知识体系与备考知识库.html#wrong"><b>236</b> 错 · 查看逐题错因</a></span>
       <span class="stat"><b>50.5%</b> 正确率</span>
-      <span class="stat"><b>84</b> 标记</span>
-      <span class="stat"><b>91 / 91</b> 知识点覆盖</span>
+      <span class="stat"><a href="DOP-C02_知识点聚合版.html#marked"><b>84</b> 道标记题</a></span>
+      <span class="stat"><a href="DOP-C02_知识点聚合版.html#topics"><b>96</b> 个考点</a> · 其中 91 个有练习题</span>
     </div>
   </div>
   <div class="grid">
     <a class="item" href="DOP-C02_复习强化总手册.html">
-      <span class="k">主文档 · 推荐</span>
+      <span class="k">完整手册</span>
       <h2>DOP-C02 复习强化总手册</h2>
-      <p>主题整合版：统一最新完成口径（477/477）、七大板块重组、去重合并重复快照与分离错题解析、完整保留 236 道错题逐项事实核查、核心知识速查、477 题状态表与 Mermaid 脑图。</p>
+      <p>按章节阅读核心知识、备考策略和 236 道错题的逐项解析，查阅 477 题状态表与 Mermaid 图源。</p>
     </a>
     <a class="item" href="DOP-C02_交互复习脑图.html">
       <span class="k">考前速览</span>
@@ -43,7 +58,7 @@ a.item h2{margin:0 0 6px;font-size:17px}a.item p{margin:0;font-size:13.5px;color
     <a class="item" href="archive/index.html">
       <span class="k">归档</span>
       <h2>历史分册归档</h2>
-      <p>原来的 01–16 分册、README、旧版 index 等保留备查；内容均已并入总手册。</p>
+      <p>查阅原来的 01–16 分册、说明文档和旧版首页。</p>
     </a>
     <a class="item" href="../AWS_DOP-C02_五层知识体系与备考知识库.html">
       <span class="k">知识库 · 网页版</span>
