@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOP-C02 错题答疑（2027-01-02）</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d9e0ec;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
+.topbar{background:linear-gradient(135deg,#12233f,#1d4ed8 65%,#0f766e);color:#fff;padding:24px}
+.wrap{max-width:1080px;margin:0 auto}.topbar h1{margin:0 0 6px;font-size:25px}.topbar p{margin:0;opacity:.9;font-size:13.5px}
+.topnav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.topnav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px}.topnav a{font-size:13px;color:#344054;text-decoration:none;padding:5px 9px;border-radius:8px}.topnav a:hover{background:#eef3ff;color:var(--blue)}
+main{max-width:1080px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 28px;box-shadow:0 3px 14px rgba(16,24,40,.05);margin-bottom:16px}
+h2{font-size:20px;margin:0 0 10px;padding-left:10px;border-left:5px solid var(--blue)}h3{font-size:16px;margin:14px 0 6px}
+p{margin:8px 0}.tag{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;margin-right:6px;background:#eef3ff;color:var(--blue);font-weight:600}
+.ok{background:#e8f7f5;color:var(--green)}.bad{background:#fef0ef;color:var(--red)}.warn{background:#fff6e6;color:var(--amber)}
+ul,ol{padding-left:22px;margin:8px 0}li{margin:4px 0}
+code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.take{background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 12px;margin-top:10px}
+.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.backtop{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;text-decoration:none;border-radius:99px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px}
+@media print{.topbar,.topnav,.backtop{display:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}}
+</style></head>
+<body id="top">
+<div class="topbar"><div class="wrap"><h1>DOP-C02 错题答疑</h1><p>2027-01-02 · 共 7 题 · 整理自本次练习后的逐题答疑</p></div></div>
+<nav class="topnav"><div class="wrap">
+<a href="index.html">主页</a><a href="DOP-C02_复习强化总手册.html">总手册</a>
+<a href="#q173">Q173</a><a href="#q168">Q168</a><a href="#q171">Q171</a><a href="#q43">Q43</a><a href="#q334">Q334</a><a href="#q6">Q6</a><a href="#q48">Q48</a>
+</div></nav>
+<main>
+<div class="card">
+<p style="margin:0">本页记录最近逐题讨论的 7 道 DOP-C02 题目：正确答案、关键判断链路、错误选项为什么不成立。所有题号均为原题库题号（Question N）。</p>
+</div>
+
+<section class="card" id="q173">
+<h2>Q173｜正确答案 B，不是 A</h2>
+<p><span class="tag">考点</span>SSM Automation / State Manager · 域加入</p>
+<h3>题目要点</h3>
+<p>已有 CloudFormation 模板包含 EC2 Launch Template、IAM Role、Security Group、Auto Scaling Group；要求所有 Windows EC2 实例自动加入 AWS Managed Microsoft AD，且全部由 CloudFormation 定义。</p>
+<h3>为什么 B 对</h3>
+<ul>
+<li>给 Launch Template / ASG 启动的实例加 tag，确保新实例自带目标 tag；</li>
+<li>在 CloudFormation 中创建独立的 <code>AWS::SSM::Association</code>，文档选择 AWS 托管 Automation runbook <code>AWS-JoinDirectoryServiceDomain</code>，目标用 tag 选中实例；</li>
+<li>实例 IAM Role 附加 <code>AmazonSSMManagedInstanceCore</code>（让 SSM Agent 注册）和 <code>AmazonSSMDirectoryServiceAccess</code>（允许 SSM 执行目录加入）；</li>
+<li>新实例启动后自动被 Association 覆盖并加入域。</li>
+</ul>
+<h3>为什么 A 不对</h3>
+<ul>
+<li><strong>EC2 Launch Template 没有 <code>SSMAssociation</code> 这个属性</strong>；SSM Association 是独立的 <code>AWS::SSM::Association</code> 资源，不能写进 LaunchTemplate。</li>
+<li>A 还要创建自定义 <code>AWS::SSM::Document</code> 实现入域流程，而 AWS 已提供托管 runbook <code>AWS-JoinDirectoryServiceDomain</code>，自建文档运营开销更高。</li>
+</ul>
+<div class="take"><strong>一句话：</strong>B 用「tag + SSM Association + AWS 托管 runbook」自动入域；A 的 LaunchTemplate 属性不存在，且自己造 SSM Document。</div>
+</section>
+
+<section class="card" id="q168">
+<h2>Q168｜正确答案 C，不是 D</h2>
+<p><span class="tag">考点</span>SQS 标准队列 + Lambda 事件源映射</p>
+<h3>题目要点</h3>
+<p>Lambda 从 SQS 标准队列拉取消息写入 DynamoDB；要求最大化 Lambda 扩展性，同时防止成功处理的消息被重复处理。</p>
+<h3>为什么 C 对</h3>
+<ul>
+<li>在 Lambda 事件源映射的 <code>FunctionResponseTypes</code> 中加入 <code>ReportBatchItemFailures</code>；</li>
+<li>默认批次中只要一条失败，整批都会被当作失败并重新可见；启用后 Lambda 返回 <code>batchItemFailures</code> 列表，只重试失败消息，已成功的消息不再重复处理；</li>
+<li>仍可保持较大 batch，扩展性最好。</li>
+</ul>
+<h3>为什么 D 不对</h3>
+<ul>
+<li><code>VisibilityTimeout</code> 是 SQS 队列属性，不是 Lambda 事件源映射上的配置项；</li>
+<li>可见性超时只控制消息何时重新可见，解决不了批次中部分成功、部分失败导致成功消息被整批重试的问题；</li>
+<li>调 visibility timeout 也不能处理调用节流下的重复处理。</li>
+</ul>
+<p>A 缩短 batch window、B 把 batch size 降到 1 都会降低吞吐/扩展性，且不能精确控制部分失败重试。</p>
+<div class="take"><strong>一句话：</strong>C 把重试粒度从“整批”缩小到“失败消息”；D 把 SQS 队列属性和事件源映射配置混在一起。</div>
+</section>
+
+<section class="card" id="q171">
+<h2>Q171｜正确答案 B，不是 D</h2>
+<p><span class="tag">考点</span>CodeBuild 测试报告 / S3 生命周期</p>
+<h3>题目要点</h3>
+<p>CodeBuild 构建过程中运行测试并输出 test report；公司必须保存测试报告 90 天。</p>
+<h3>为什么 B 对</h3>
+<ul>
+<li>buildspec 的 <code>reports</code> 部分创建 report group 并指定报告路径、格式；</li>
+<li>用 EventBridge 构建完成事件触发 Lambda，把报告复制到 S3；</li>
+<li>S3 Lifecycle rule 在 90 天后过期删除对象。</li>
+</ul>
+<h3>为什么 D 不对</h3>
+<ul>
+<li><code>reports</code> 和 <code>artifacts</code> 是 buildspec 的两个独立部分；<strong>不存在“把 report group 配置成 artifact”这种配置</strong>；</li>
+<li>S3 artifact destination 上传的是构建工件，不是 report group 中的测试报告；</li>
+<li>“90 天对象过期”应配置在 S3 Lifecycle，不是 buildspec。</li>
+</ul>
+<div class="take"><strong>一句话：</strong>B 是「report group 生成报告 → 复制到 S3 → S3 Lifecycle 保留 90 天」；D 把 report group 当成 artifact，配置不存在。</div>
+</section>
+
+<section class="card" id="q43">
+<h2>Q43｜正确答案 A、C，不是 B</h2>
+<p><span class="tag">考点</span>X-Ray / CloudWatch Agent / 本地 API 延迟排查</p>
+<h3>题目要点</h3>
+<p>本地 API 作为 API Gateway 后端；已通过 API Gateway 延迟指标确认高延迟；需要收集数据定位原因，且不能引入额外延迟（Choose two）。</p>
+<h3>为什么 C 对、B 错</h3>
+<ul>
+<li>B 和 C 前半段都启用 API Gateway X-Ray tracing 并修改应用捕获 segment；</li>
+<li><strong>B</strong> 要求在每次请求中直接把 segment 上传到 X-Ray → 同步网络调用进入请求路径，增加延迟；</li>
+<li><strong>C</strong> 使用本地 X-Ray daemon 异步批量上报，不阻塞请求，符合“without introducing additional latency”。</li>
+</ul>
+<p>A 在服务器端安装 CloudWatch Agent 异步上传日志到 CloudWatch，也不会把上传延迟放到响应路径中，因此正确。</p>
+<div class="take"><strong>一句话：</strong>X-Ray 本地/容器/EC2 标准做法是 SDK 发本地 daemon、daemon 异步上报；B 在请求内同步直传会增加延迟。</div>
+</section>
+
+<section class="card" id="q334">
+<h2>Q334｜正确答案 D、E、F（原题库答案键有误）</h2>
+<p><span class="tag warn">更正</span>原题库曾把答案记为 C、D、E；实际 F 正确，已修正题库与复习材料。</p>
+<h3>题目要点</h3>
+<p>Control Tower 已注册所有 OU 并纳入所有账户；需要自定义每个账户中 Control Tower 托管的 AWS Config configuration recorder，且未来新注册账户也自动生效（Choose three）。</p>
+<h3>F 为什么对</h3>
+<ul>
+<li>Control Tower 会发出账户注册/更新、landing zone 更新等生命周期事件，管理账户中的 EventBridge 规则可据此调用 Lambda；</li>
+<li>重新注册每个已注册 OU 让现有账户应用配置；未来账户注册/更新时事件会再次触发规则；</li>
+<li>D/E 提供跨账户角色链：Lambda 承担管理账户角色（E），该角色再承担每个成员账户的 <code>AWSControlTowerExecution</code>（D）。</li>
+</ul>
+<h3>C 为什么错</h3>
+<ul>
+<li>根 OU 不是可以重新注册的治理目标，Control Tower 要求逐个重新注册已注册的 OU；</li>
+<li>只监听 OU 注册/重新注册事件的规则覆盖不了未来新账户注册事件。</li>
+</ul>
+<p>B 为什么错：Config delegated administrator 账户中的 Lambda 只能修改该账户自己的 configuration recorder，覆盖不了所有成员账户。</p>
+<div class="take"><strong>一句话：</strong>你的答案 B、D、F 中 D/F 正确，B 应换成 E；原题库键 C、D、E 是错的，已按 D、E、F 修正。</div>
+</section>
+
+<section class="card" id="q6">
+<h2>Q6｜正确答案 A、D、F，不是 C</h2>
+<p><span class="tag">考点</span>KMS 跨账户授权 + 加密 AMI + Auto Scaling</p>
+<h3>题目要点</h3>
+<p>源账户有未加密自定义 AMI 和自建 KMS key；目标账户的 Auto Scaling Group 要用该 AMI 启动实例；所有跨账户共享的 AMI 必须加密（Choose three）。</p>
+<h3>正确链路</h3>
+<ol>
+<li><strong>A</strong>：源账户把未加密 AMI 复制成加密 AMI，指定自建 KMS key；</li>
+<li><strong>F</strong>：源账户把加密 AMI 共享给目标账户；</li>
+<li><strong>D</strong>：源账户修改 key policy，授权目标账户创建 grant；目标账户再创建 KMS grant，委托给本账户的 Auto Scaling service-linked role。</li>
+</ol>
+<h3>为什么 C 不对</h3>
+<ul>
+<li>目标账户的 <code>AWSServiceRoleForAutoScaling</code> 属于目标账户，源账户不应直接替它建 grant；</li>
+<li>标准跨账户模式是源账户 key policy 允许目标账户 <code>kms:CreateGrant</code>，目标账户自己为 ASG 服务角色创建 grant；</li>
+<li>B 错在默认 EBS key 是 AWS 托管 key，不能跨账户共享；E 错在共享未加密 AMI 不满足加密要求。</li>
+</ul>
+<div class="take"><strong>一句话：</strong>D 是「源账户授权、目标账户自己为 ASG 服务角色建 grant」；C 是源账户越权替目标账户的 SLR 建 grant。</div>
+</section>
+
+<section class="card" id="q48">
+<h2>Q48｜正确答案 D，不是 A</h2>
+<p><span class="tag">考点</span>AWS Control Tower Account Factory / CfCT 自动化</p>
+<h3>题目要点</h3>
+<p>通过 Control Tower Account Factory 创建新账户时，要自动应用按 OU/账户定制的 CloudFormation 模板和 SCP；所有 OU 已注册 Control Tower；要求最自动化。</p>
+<h3>为什么 D 对</h3>
+<ul>
+<li><strong>CfCT（Customizations for AWS Control Tower）</strong>是 Control Tower 官方自定义方案；</li>
+<li>CodeCommit 仓库中放 CloudFormation 模板和 SCP JSON，通过 manifest 按 OU/账户关联；</li>
+<li>新账户创建或账户加入已注册 OU 时自动部署模板并应用 SCP。</li>
+</ul>
+<h3>为什么 A 不对</h3>
+<ul>
+<li>Service Catalog 是按需手动启动产品，并不会在新账户创建时自动部署资源；</li>
+<li>A 还要用 AWS CLI 和 JSON 手动部署 SCP，不是自动流程；</li>
+<li>没有覆盖“新账户创建 → 自动按 OU/账户定制”的完整自动化链路。</li>
+</ul>
+<div class="take"><strong>一句话：</strong>A 是 Service Catalog 手动 provision + CLI 手动 SCP；D 是 CfCT 自动按 OU/账户部署 CloudFormation 和 SCP。</div>
+</section>
+
+<p style="text-align:center;color:#667085;font-size:12.5px;margin-top:24px">
+<a href="index.html">← 返回复习强化主页</a> · <a href="DOP-C02_复习强化总手册.html">打开总手册</a>
+</p>
+</main>
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+</body></html>
